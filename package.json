@@ -10,7 +10,9 @@
     "test:jsonld": "node scripts/verify-jsonld-render.mjs",
     "test:collections": "node scripts/test-collections-deeplink.mjs",
     "test:forms": "node scripts/test-forms.mjs",
-    "test:cart": "node scripts/test-cart.mjs"
+    "test:cart": "node scripts/test-cart.mjs",
+    "test:icons": "node scripts/test-icons.mjs",
+    "icons:sync": "node scripts/sync-icon-sprite.mjs"
   },
   "devDependencies": {
     "@tailwindcss/container-queries": "^0.1.1",
