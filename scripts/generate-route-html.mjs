@@ -28,6 +28,7 @@ import { generateSitemapXml, generateLlmsFullTxt } from '../src/sitemap-generato
 import { generateGoogleMerchantXml } from '../src/merchant-feed-generator.mjs';
 import { fillOrderPlaceholders, WHATSAPP_DISPLAY_NUMBER } from '../src/order-steps.mjs';
 import { getAllBlogPosts, generateBlogIndexHtml, generateBlogPostHtml } from '../src/blog-engine.mjs';
+import { trimIconSpriteToUsed } from '../src/icons.mjs';
 
 const DIST_DIR = path.resolve('dist');
 const PUBLIC_DIR = path.resolve('public');
@@ -367,7 +368,7 @@ async function writeRouteHtml(baseHtml, screenId) {
   );
   const outputDir = path.join(DIST_DIR, route.outputDir);
   await mkdir(outputDir, { recursive: true });
-  await writeFile(path.join(outputDir, 'index.html'), routeHtml);
+  await writeFile(path.join(outputDir, 'index.html'), trimIconSpriteToUsed(routeHtml));
 }
 
 function injectProductDetail(html, product, catalog) {
@@ -659,18 +660,20 @@ async function writeProductHtml(baseHtml, product, catalog) {
   const finalHtml = insertProductSchema(metaHtml, product, detailHtml);
   const outputDir = path.join(DIST_DIR, 'products', product.id);
   await mkdir(outputDir, { recursive: true });
-  await writeFile(path.join(outputDir, 'index.html'), finalHtml);
+  await writeFile(path.join(outputDir, 'index.html'), trimIconSpriteToUsed(finalHtml));
 }
 
 const rawBaseHtml = restoreFaqFocusOutline(await readFile(INDEX_PATH, 'utf8'));
 const baseHtml = fillOrderPlaceholders(injectPreRenderedProducts(rawBaseHtml));
 await writeFile(
   INDEX_PATH,
-  injectHomeHeroPreload(
-    insertRouteSchema(
-      updateMetadata(ensureUnifiedFooter(isolateScreen(baseHtml, 'screen-home')), getRouteMetadata('screen-home')),
-      'screen-home',
-      baseHtml,
+  trimIconSpriteToUsed(
+    injectHomeHeroPreload(
+      insertRouteSchema(
+        updateMetadata(ensureUnifiedFooter(isolateScreen(baseHtml, 'screen-home')), getRouteMetadata('screen-home')),
+        'screen-home',
+        baseHtml,
+      ),
     ),
   ),
 );
@@ -696,7 +699,7 @@ async function writeBlogPages(baseHtml) {
     posts,
     unifiedFooterHtml: UNIFIED_FOOTER_HTML,
   });
-  await writeFile(path.join(blogDir, 'index.html'), blogIndexHtml);
+  await writeFile(path.join(blogDir, 'index.html'), trimIconSpriteToUsed(blogIndexHtml));
 
   for (const post of posts) {
     const postDir = path.join(blogDir, post.slug);
@@ -708,7 +711,7 @@ async function writeBlogPages(baseHtml) {
       unifiedFooterHtml: UNIFIED_FOOTER_HTML,
       catalog,
     });
-    await writeFile(path.join(postDir, 'index.html'), postHtml);
+    await writeFile(path.join(postDir, 'index.html'), trimIconSpriteToUsed(postHtml));
   }
 
   console.log(`Generated route HTML for /blog and ${posts.length} blog posts`);
