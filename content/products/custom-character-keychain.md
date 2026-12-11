@@ -5,5 +5,3 @@ It suits people who want a charm that looks like something specific: a favourite
 Because the design is custom, the final details are confirmed on WhatsApp before making begins. Tell us your idea, the colours and the theme, and we agree what the finished keychain will look like.
 
 To keep the colour bright, keep it away from prolonged direct sunlight. For light dust, a soft, dry brush or a gentle shake outdoors is enough.
-
-Every piece is made to order and delivered in 1–2 weeks: we confirm the final price and delivery charge with you on WhatsApp before making begins, you pay a 50% advance by UPI or Google Pay, and you approve a photo of the finished gift before you pay the balance and we dispatch it.

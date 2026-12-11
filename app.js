@@ -2040,6 +2040,17 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             navigateTo(targetScreen, transition, { routeSearch: url.search, targetPath: url.pathname });
+
+            // An in-app link can carry a fragment (product pages link to
+            // /#how-ordering-works). navigateTo only handles the path, so bring
+            // the target into view once the screen transition has finished.
+            if (url.hash && url.hash.length > 1) {
+                const scrollToFragment = () => {
+                    const fragmentEl = document.getElementById(url.hash.slice(1));
+                    if (fragmentEl) fragmentEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                };
+                setTimeout(scrollToFragment, 400);
+            }
         }, true);
 
         document.addEventListener('click', (e) => {

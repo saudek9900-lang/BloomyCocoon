@@ -5,5 +5,3 @@ It is a gift favourite for birthdays, baby gifting and keepsakes, and it appears
 Shade details are confirmed with you on WhatsApp before making begins, so the bunny can be cream, pastel or a colour you have in mind. If you want to dress up the gift, a note card or warm fairy lights can be added.
 
 Keep it away from prolonged direct sunlight and avoid placing heavy objects on top of it, which can squash its shape. Not sure how to clean your plushie? Ask us before you wash it.
-
-Every piece is made to order and delivered in 1–2 weeks: we confirm the final price and delivery charge with you on WhatsApp before making begins, you pay a 50% advance by UPI or Google Pay, and you approve a photo of the finished gift before you pay the balance and we dispatch it.
