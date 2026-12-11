@@ -15,6 +15,7 @@ import {
 } from './src/route-content.mjs';
 import { getProductAltText } from './src/product-cards.mjs';
 import { hydrateOrderPlaceholders } from './src/order-steps.mjs';
+import { setIcon } from './src/icons.mjs';
 
 /* BloomyCocoon Main Application Controller */
 
@@ -1341,16 +1342,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const stickyIcon = document.getElementById('detail-sticky-add-icon');
             const stickyText = document.getElementById('detail-sticky-add-text');
             if (stickyIcon && stickyText) {
-                stickyIcon.textContent = 'check';
+                setIcon(stickyIcon, 'check');
                 stickyText.textContent = 'Added to Cart';
                 setTimeout(() => {
-                    stickyIcon.textContent = 'add_shopping_cart';
+                    setIcon(stickyIcon, 'add_shopping_cart');
                     stickyText.textContent = 'Add to Cart';
                 }, 1500);
             } else {
-                stickyAddBtn.innerHTML = `<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span><span>Added to Cart</span>`;
+                stickyAddBtn.innerHTML = `<svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Added to Cart</span>`;
                 setTimeout(() => {
-                    stickyAddBtn.innerHTML = `<span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_shopping_cart</span><span>Add to Cart</span>`;
+                    stickyAddBtn.innerHTML = `<svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-add_shopping_cart"/></svg><span>Add to Cart</span>`;
                 }, 1500);
             }
         }
@@ -1514,7 +1515,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <details class="faq-details group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
                             <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
                                 <span>${escapeHTML(question)}</span>
-                                <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true">expand_more</span>
+                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
                             </summary>
                             <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">
                                 ${escapeHTML(answer)}
@@ -2873,7 +2874,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="cart-gifting-section bg-surface-container/70 border border-outline-variant/25 rounded-2xl ${isDrawer ? 'p-3.5 space-y-3 mt-3' : 'p-5 sm:p-6 space-y-4 mt-6 shadow-sm'}">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">redeem</span>
+                        <svg class="icon text-secondary text-[20px]" aria-hidden="true" focusable="false"><use href="#i-redeem"/></svg>
                         <span class="font-label-md ${isDrawer ? 'text-xs' : 'text-sm'} font-bold text-on-surface">Make It Extra Special</span>
                     </div>
                     <span class="text-[10px] text-secondary font-semibold bg-white/80 px-2.5 py-0.5 rounded-full border border-secondary/15">Artisan Touches</span>
@@ -2886,7 +2887,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <input type="checkbox" data-gift-addon="card" onchange="toggleGiftAddon('card')" ${cartGiftAddons.card.enabled ? 'checked' : ''} class="mt-0.5 rounded text-secondary focus:ring-secondary accent-secondary w-5 h-5 cursor-pointer">
                             <div class="flex-1 min-w-0">
                                 <div class="flex items-center justify-between">
-                                    <span class="font-label-md text-xs font-bold text-on-surface"><span aria-hidden="true" class="material-symbols-outlined text-[14px] align-middle">edit_note</span> Handwritten Calligraphy Card</span>
+                                    <span class="font-label-md text-xs font-bold text-on-surface"><svg aria-hidden="true" class="icon text-[14px] align-middle" focusable="false"><use href="#i-edit_note"/></svg> Handwritten Calligraphy Card</span>
                                     <span class="text-xs font-bold text-secondary tabular-nums">+₹${cartGiftAddons.card.price}</span>
                                 </div>
                                 <p class="text-[11px] text-on-surface-variant/80 mt-0.5">Written on craft cardstock with custom wax seal stamp</p>
@@ -2909,7 +2910,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <input type="checkbox" data-gift-addon="fairyLights" onchange="toggleGiftAddon('fairyLights')" ${cartGiftAddons.fairyLights.enabled ? 'checked' : ''} class="mt-0.5 rounded text-secondary focus:ring-secondary accent-secondary w-5 h-5 cursor-pointer">
                             <div class="flex-1 min-w-0">
                                 <div class="flex items-center justify-between">
-                                    <span class="font-label-md text-xs font-bold text-on-surface"><span aria-hidden="true" class="material-symbols-outlined text-[14px] align-middle">auto_awesome</span> Warm Fairy Lights String</span>
+                                    <span class="font-label-md text-xs font-bold text-on-surface"><svg aria-hidden="true" class="icon text-[14px] align-middle" focusable="false"><use href="#i-auto_awesome"/></svg> Warm Fairy Lights String</span>
                                     <span class="text-xs font-bold text-secondary tabular-nums">+₹${cartGiftAddons.fairyLights.price}</span>
                                 </div>
                                 <p class="text-[11px] text-on-surface-variant/80 mt-0.5">Micro-LED warm copper wire woven through flowers (includes battery)</p>
@@ -2939,7 +2940,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <img src="${escapeHTML(getThumbnailImage(img))}" alt="${escapeHTML(catalogItem.name)}" class="w-full h-32 sm:h-36 object-cover rounded-xl border border-outline-variant/15 group-hover:scale-105 transition-transform" width="200" height="150" loading="lazy">
                         </a>
                         <button type="button" data-quick-look="${catalogItem.id}" class="quick-look-btn absolute bottom-2 right-2 w-11 h-11 min-w-[44px] min-h-[44px] p-0 rounded-full bg-white/90 hover:bg-white backdrop-blur-sm text-secondary border border-secondary/20 shadow-sm flex items-center justify-center focus-visible:opacity-100 transition-all cursor-pointer" aria-label="Quick look at ${escapeHTML(catalogItem.name)}">
-                            <span class="material-symbols-outlined text-[20px] leading-none" aria-hidden="true">visibility</span>
+                            <svg class="icon text-[20px] leading-none" aria-hidden="true" focusable="false"><use href="#i-visibility"/></svg>
                         </button>
                     </div>
                     <div>
@@ -2950,7 +2951,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                     </div>
                     <button type="button" data-add-to-cart="${catalogItem.id}" aria-controls="sideCart" class="mt-3 w-full bg-secondary hover:bg-secondary/90 text-white text-xs font-semibold py-2 px-3 rounded-full flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-95 min-h-[44px]">
-                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+                        <svg class="icon text-[15px]" aria-hidden="true" focusable="false"><use href="#i-add"/></svg>
                         <span>Add to Basket</span>
                     </button>
                 </div>
@@ -2961,13 +2962,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="space-y-6">
                 <div class="text-center py-12 px-6 rounded-3xl bg-surface-container-low/70 border border-outline-variant/20 flex flex-col items-center gap-3">
                     <div class="w-16 h-16 rounded-full bg-primary-container/70 flex items-center justify-center text-secondary">
-                        <span class="material-symbols-outlined text-3xl" aria-hidden="true">shopping_basket</span>
+                        <svg class="icon text-3xl" aria-hidden="true" focusable="false"><use href="#i-shopping_basket"/></svg>
                     </div>
                     <h2 class="font-headline-sm text-xl text-primary font-bold">Your basket is waiting for blooms</h2>
                     <p class="font-body-md text-xs sm:text-sm text-on-surface-variant max-w-md leading-relaxed">Explore our slow-crafted bouquets, cute plushies, and keepsakes made with love in Mampad, Kerala.</p>
                     <a href="/collections" class="mt-2 inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-secondary text-white font-label-md text-xs hover:opacity-90 active:scale-95 transition-all shadow-sm min-h-[44px]">
                         <span>Browse Handmade Collection</span>
-                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                        <svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
                     </a>
                 </div>
 
@@ -2979,7 +2980,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         <a href="/collections" class="text-xs font-semibold text-secondary hover:underline flex items-center gap-0.5">
                             <span>View All</span>
-                            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+                            <svg class="icon text-[14px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
                         </a>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
@@ -3016,7 +3017,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                     </div>
                                 </div>
                                 <button data-remove-btn="${escapeHTML(item.id)}" onclick="removeFromCart('${item.id}')" aria-label="Remove ${escapeHTML(item.name)} from cart" class="cart-remove-btn w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-error-container/40 text-on-surface-variant hover:text-error transition-all shrink-0" title="Remove item">
-                                    <span class="material-symbols-outlined text-[19px]" aria-hidden="true">delete</span>
+                                    <svg class="icon text-[19px]" aria-hidden="true" focusable="false"><use href="#i-delete"/></svg>
                                 </button>
                             </div>
                             ${desc ? `<p class="text-xs text-on-surface-variant/80 mt-1.5 leading-relaxed line-clamp-2">${escapeHTML(desc)}</p>` : ''}
@@ -3039,7 +3040,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <!-- Bottom row: Custom colour or note for this item -->
                     <div class="pt-1.5">
                         <div class="relative">
-                            <span class="material-symbols-outlined text-on-surface-variant text-[16px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">palette</span>
+                            <svg class="icon text-on-surface-variant text-[16px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg>
                             <input type="text" data-item-note="${escapeHTML(item.id)}" value="${escapeHTML(item.itemNote || '')}" oninput="updateItemNote('${item.id}', this.value)" placeholder="Custom colours or wish for this item (e.g. blush pink petals, baby name 'Aarav')..." class="min-h-[44px] w-full bg-white border border-outline-variant/25 rounded-xl pl-8 pr-3 py-2 text-base md:text-xs text-on-surface placeholder:text-on-surface-variant/75 focus:bg-white focus:ring-1 focus:ring-secondary/40 transition-all" aria-label="Custom colour or personalisation wish for ${escapeHTML(item.name)}">
                         </div>
                     </div>
@@ -3179,7 +3180,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 container.innerHTML = `
                     <div class="text-center py-12 flex flex-col items-center gap-3">
                         <div class="w-16 h-16 rounded-full bg-primary-container/70 flex items-center justify-center text-secondary">
-                            <span class="material-symbols-outlined text-3xl" aria-hidden="true">shopping_basket</span>
+                            <svg class="icon text-3xl" aria-hidden="true" focusable="false"><use href="#i-shopping_basket"/></svg>
                         </div>
                         <div>
                             <p class="font-headline-sm text-lg text-secondary font-semibold">Your basket is waiting for blooms</p>
@@ -3187,7 +3188,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         <a href="/collections" onclick="setCartOpen(false)" class="mt-2 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-secondary text-white font-label-md text-xs hover:opacity-90 active:scale-95 transition-all shadow-sm min-h-[44px]">
                             <span>Browse Collection</span>
-                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                            <svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
                         </a>
                     </div>
                 `;
@@ -3207,7 +3208,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <a href="/products/${item.id}" onclick="closeCart()" class="relative group cursor-pointer shrink-0 block" title="View details of ${escapeHTML(item.name)}">
                                     <img src="${escapeHTML(getThumbnailImage(item.img))}" alt="${escapeHTML(item.name)}" class="w-20 h-20 sm:w-22 sm:h-22 object-cover rounded-xl border border-outline-variant/20 shadow-sm group-hover:scale-105 transition-transform" width="88" height="88" loading="lazy">
                                     <div class="absolute inset-0 bg-black/15 rounded-xl opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white" aria-hidden="true">
-                                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                                        <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-visibility"/></svg>
                                     </div>
                                 </a>
                                 <div class="flex-1 min-w-0">
@@ -3220,7 +3221,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                             </div>
                                         </div>
                                         <button data-remove-btn="${escapeHTML(item.id)}" onclick="removeFromCart('${item.id}')" aria-label="Remove ${escapeHTML(item.name)} from cart" class="cart-remove-btn w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-error-container/30 text-on-surface-variant hover:text-error transition-all shrink-0" title="Remove item">
-                                             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                                             <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-delete"/></svg>
                                          </button>
                                      </div>
 
@@ -3239,7 +3240,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                                      ${item.itemNote ? `
                                          <div class="mt-2 text-[11px] text-secondary bg-secondary/8 rounded-lg px-2.5 py-1 flex items-center gap-1.5 border border-secondary/15">
-                                             <span class="material-symbols-outlined text-[13px]" aria-hidden="true">palette</span>
+                                             <svg class="icon text-[13px]" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg>
                                              <span class="truncate">${escapeHTML(item.itemNote)}</span>
                                          </div>
                                      ` : ''}
@@ -3256,10 +3257,10 @@ document.addEventListener('DOMContentLoaded', () => {
                          <a href="/cart" onclick="closeCart()" class="block p-3 rounded-2xl bg-secondary/8 border border-secondary/20 hover:bg-secondary/15 transition-all text-xs group">
                              <div class="flex items-center justify-between">
                                  <span class="font-bold text-secondary flex items-center gap-1.5">
-                                     <span class="material-symbols-outlined text-[18px]" aria-hidden="true">redeem</span>
+                                     <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-redeem"/></svg>
                                      <span>Add Gift Card &amp; Fairy Lights</span>
                                  </span>
-                                 <span class="material-symbols-outlined text-[16px] text-secondary group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span>
+                                 <svg class="icon text-[16px] text-secondary group-hover:translate-x-0.5 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
                              </div>
                              <p class="text-[11px] text-on-surface-variant/80 mt-1">Personalise with hand-calligraphed cards and fairy lights on the full cart page.</p>
                          </a>
@@ -3868,11 +3869,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const iconWrapper = document.createElement('div');
         iconWrapper.className = 'w-16 h-16 bg-tertiary text-on-tertiary rounded-full flex items-center justify-center mx-auto mb-sm';
 
-        const icon = document.createElement('span');
-        icon.className = 'material-symbols-outlined text-3xl';
-        icon.setAttribute('aria-hidden', 'true');
-        icon.textContent = 'done';
-        iconWrapper.appendChild(icon);
+        iconWrapper.insertAdjacentHTML('beforeend', '<svg class="icon text-3xl" aria-hidden="true" focusable="false"><use href="#i-done"/></svg>');
 
         const heading = document.createElement('h3');
         heading.className = 'font-headline-sm text-headline-sm text-secondary';
@@ -4053,7 +4050,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             </picture>
                         </a>
                         <button type="button" data-quick-look="${product.id}" class="quick-look-btn absolute bottom-3 right-3 z-10 min-w-[44px] min-h-[44px] px-3.5 py-2 rounded-full bg-white/90 hover:bg-white text-secondary border border-secondary/20 backdrop-blur-sm shadow-sm flex items-center justify-center gap-1.5 text-xs font-label-md focus-visible:opacity-100 transition-opacity cursor-pointer" aria-label="Quick look at ${escapeHTML(product.name)}">
-                            <span class="material-symbols-outlined text-[18px] leading-none" aria-hidden="true">visibility</span>
+                            <svg class="icon text-[18px] leading-none" aria-hidden="true" focusable="false"><use href="#i-visibility"/></svg>
                             <span>Quick Look</span>
                         </button>
                         <div class="absolute top-md right-md flex flex-col gap-2 items-end pointer-events-none">
@@ -4071,7 +4068,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div class="text-right">
                                 <span class="font-headline-sm text-secondary block font-bold tabular-nums">Starting from ${formatStartingPrice(product.startingPrice)}</span>
                                 <button type="button" data-add-to-cart="${product.id}" aria-controls="sideCart" aria-label="Add to Cart: ${escapeHTML(product.name)}" class="mt-base flex items-center gap-xs text-secondary font-label-md group/btn bg-white/70 hover:bg-secondary hover:text-white px-4 py-2 rounded-full transition-colors border border-secondary shadow-sm min-h-[44px]">
-                                    Add to Cart <span class="material-symbols-outlined" data-icon="add" aria-hidden="true">add</span>
+                                    Add to Cart <svg class="icon" data-icon="add" aria-hidden="true" focusable="false"><use href="#i-add"/></svg>
                                 </button>
                             </div>
                         </div>
@@ -4090,7 +4087,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </picture>
                     </a>
                     <button type="button" data-quick-look="${product.id}" class="quick-look-btn absolute bottom-2 right-2 z-10 w-11 h-11 min-w-[44px] min-h-[44px] p-0 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-full bg-white/90 hover:bg-white text-secondary border border-secondary/20 backdrop-blur-sm shadow-sm flex items-center justify-center gap-1.5 text-xs font-label-md focus-visible:opacity-100 transition-opacity cursor-pointer" aria-label="Quick look at ${escapeHTML(product.name)}">
-                        <span class="material-symbols-outlined text-[20px] leading-none" aria-hidden="true">visibility</span>
+                        <svg class="icon text-[20px] leading-none" aria-hidden="true" focusable="false"><use href="#i-visibility"/></svg>
                         <span class="hidden sm:inline">Quick Look</span>
                     </button>
                     <div class="absolute top-base left-base pointer-events-none">
@@ -4104,7 +4101,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="flex justify-between items-center gap-2 pt-1 border-t border-outline-variant/10 mt-2">
                         <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">Starting from ${formatStartingPrice(product.startingPrice)}</span>
                         <button type="button" data-add-to-cart="${product.id}" aria-controls="sideCart" aria-label="Add ${escapeHTML(product.name)} to cart" class="min-w-[44px] min-h-[44px] px-3 py-2 rounded-full border border-secondary flex items-center justify-center gap-1 text-secondary font-label-md text-xs hover:bg-secondary hover:text-white active:scale-95 transition-all shadow-sm">
-                            <span class="material-symbols-outlined text-[18px]" data-icon="add" aria-hidden="true">add</span>
+                            <svg class="icon text-[18px]" data-icon="add" aria-hidden="true" focusable="false"><use href="#i-add"/></svg>
                             <span class="hidden sm:inline">Add</span>
                         </button>
                     </div>

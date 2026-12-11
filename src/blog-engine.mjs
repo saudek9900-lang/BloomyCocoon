@@ -351,7 +351,7 @@ export function generateBlogIndexHtml({ baseHtml, posts, unifiedFooterHtml }) {
           <div>
             <div class="flex items-center gap-2 text-xs font-label-md text-on-surface-variant mb-3 flex-wrap">
               <span class="inline-flex items-center gap-1">
-                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">calendar_today</span>
+                <svg class="icon text-[14px]" aria-hidden="true" focusable="false"><use href="#i-calendar_today"/></svg>
                 <time datetime="${post.date}">${formattedDate}</time>
               </span>
               <span>•</span>
@@ -369,7 +369,7 @@ export function generateBlogIndexHtml({ baseHtml, posts, unifiedFooterHtml }) {
           <div>
             <a href="/blog/${post.slug}" class="inline-flex items-center gap-2 font-label-md text-sm text-secondary font-semibold group-hover:translate-x-1 transition-transform">
               <span>Read article</span>
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
             </a>
           </div>
         </div>
@@ -377,7 +377,7 @@ export function generateBlogIndexHtml({ baseHtml, posts, unifiedFooterHtml }) {
       }).join('\n')
     : `
       <div class="col-span-full py-16 text-center max-w-md mx-auto">
-        <span class="material-symbols-outlined text-outline-variant text-4xl mb-3" aria-hidden="true">article</span>
+        <svg class="icon text-outline-variant text-4xl mb-3" aria-hidden="true" focusable="false"><use href="#i-article"/></svg>
         <h2 class="font-headline-sm text-xl font-semibold text-on-surface mb-2">New Stories Coming Soon</h2>
         <p class="font-body-md text-sm text-on-surface-variant">We are preparing thoughtful crochet guides and handcrafted gift ideas. Check back soon!</p>
       </div>`;
@@ -551,7 +551,7 @@ export function generateBlogPostHtml({ baseHtml, post, allPosts, unifiedFooterHt
   const relatedListHtml = relatedLinks.map((relPath) => `
     <li>
       <a href="${relPath}" class="inline-flex items-center gap-2 text-secondary font-medium hover:underline">
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
         <span>${escapeHtml(getPathDisplayLabel(relPath))}</span>
       </a>
     </li>`).join('\n');
@@ -569,7 +569,7 @@ export function generateBlogPostHtml({ baseHtml, post, allPosts, unifiedFooterHt
       </div>
       <a href="/blog/${other.slug}" class="text-xs font-semibold text-secondary hover:underline inline-flex items-center gap-1">
         <span>Read article</span>
-        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+        <svg class="icon text-[14px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
       </a>
     </article>`).join('\n');
 
@@ -622,12 +622,12 @@ export function generateBlogPostHtml({ baseHtml, post, allPosts, unifiedFooterHt
 
           <!-- Custom Orders CTA -->
           <div class="bg-secondary-container/60 rounded-2xl p-6 md:p-8 text-center max-w-2xl mx-auto border border-secondary-fixed/40">
-            <span class="material-symbols-outlined text-secondary text-3xl mb-2" aria-hidden="true">edit_note</span>
+            <svg class="icon text-secondary text-3xl mb-2" aria-hidden="true" focusable="false"><use href="#i-edit_note"/></svg>
             <h3 class="font-headline-sm text-lg md:text-xl font-bold text-on-surface mb-2">Looking for a Custom Crochet Gift?</h3>
             <p class="font-body-md text-sm md:text-base text-on-surface-variant mb-5">Have a specific flower combination, custom plushie idea, or personalised colour theme in mind? We craft custom keepsakes slowly for your meaningful celebrations.</p>
             <a href="/custom-order" class="inline-flex items-center gap-2 bg-secondary text-white font-label-md text-sm md:text-base py-3 px-6 rounded-full hover:opacity-90 active:scale-95 transition-all shadow-sm">
               <span>Start Custom Order</span>
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
             </a>
           </div>
 
@@ -638,7 +638,7 @@ export function generateBlogPostHtml({ baseHtml, post, allPosts, unifiedFooterHt
               <h3 class="font-headline-sm text-lg md:text-xl font-bold text-on-surface">More from BloomyCocoon Blog</h3>
               <a href="/blog" class="text-xs font-semibold text-secondary hover:underline inline-flex items-center gap-1">
                 <span>View all articles</span>
-                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+                <svg class="icon text-[14px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
               </a>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -647,7 +647,7 @@ export function generateBlogPostHtml({ baseHtml, post, allPosts, unifiedFooterHt
           </div>` : `
           <div class="text-center pt-4">
             <a href="/blog" class="inline-flex items-center gap-2 text-secondary font-semibold hover:underline">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg>
               <span>Back to BloomyCocoon Blog</span>
             </a>
           </div>`}

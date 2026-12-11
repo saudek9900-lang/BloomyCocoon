@@ -123,24 +123,17 @@ button:disabled:focus-visible {
 }
 
 @layer components {
-    .material-symbols-outlined {
-        font-family: 'Material Symbols Outlined';
-        font-weight: 400;
-        font-style: normal;
+    .icon {
         font-size: 24px;
         line-height: 1;
-        letter-spacing: normal;
-        text-transform: none;
-        display: inline-block;
-        white-space: nowrap;
-        overflow: hidden;
         width: 1em;
-        box-sizing: content-box;
+        height: 1em;
+        height: 1lh;
+        display: inline-block;
+        vertical-align: baseline;
         flex-shrink: 0;
-        direction: ltr;
-        font-feature-settings: 'liga';
-        -webkit-font-feature-settings: 'liga';
-        -webkit-font-smoothing: antialiased;
+        fill: currentColor;
+        overflow: hidden;
     }
 }
 
@@ -699,7 +692,7 @@ button[onclick="navigateBack()"] span {
     .mobile-feature-panel > div:first-child { max-height: 190px; }
     .mobile-feature-panel h2 br { display: none; }
     .mobile-review-card { padding: 14px !important; }
-    .mobile-review-card .material-symbols-outlined { font-size: 18px; }
+    .mobile-review-card .icon { font-size: 18px; }
     .mobile-product-grid { gap: 10px !important; }
     .product-card { border-radius: 12px !important; }
     .product-card > div:first-child { height: 132px !important; }
@@ -725,7 +718,7 @@ button[onclick="navigateBack()"] span {
     .mobile-contact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
     .mobile-contact-grid a { padding: 12px 8px !important; border-radius: 14px !important; min-width: 0; }
     .mobile-contact-grid .w-16, .mobile-contact-grid .h-16 { width: 42px !important; height: 42px !important; margin-bottom: 8px !important; }
-    .mobile-contact-grid .material-symbols-outlined { font-size: 22px !important; }
+    .mobile-contact-grid .icon { font-size: 22px !important; }
     .mobile-contact-grid p { font-size: 12px !important; line-height: 1.25 !important; overflow-wrap: anywhere; }
     .mobile-contact-grid span.font-label-md { font-size: 12px !important; padding: 4px 8px !important; }
     .compact-process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
