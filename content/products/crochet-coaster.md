@@ -5,5 +5,3 @@ It suits housewarming gifts, desk setups and tea-time tables, and we list it wit
 Yarn and colours are chosen with you on WhatsApp, so you can ask for shades that suit a table, a desk or a person. We confirm everything before making begins.
 
 Keep it in a clean, dry place away from prolonged moisture, and avoid prolonged direct sunlight so the colours stay lovely. Dust it gently with a soft, dry brush.
-
-Every piece is made to order and delivered in 1–2 weeks: we confirm the final price and delivery charge with you on WhatsApp before making begins, you pay a 50% advance by UPI or Google Pay, and you approve a photo of the finished gift before you pay the balance and we dispatch it.

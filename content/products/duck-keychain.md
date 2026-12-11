@@ -5,5 +5,3 @@ It suits friends who like a little humour in their accessories, and it is a simp
 Confirm your preferred yarn colours on WhatsApp before stitching begins. If you want it to sit well with other charms or a particular bag, tell us and we agree the shades with you first.
 
 Keep it somewhere clean and dry, away from prolonged moisture. Not sure how to clean it? Ask us before washing it.
-
-Every piece is made to order and delivered in 1–2 weeks: we confirm the final price and delivery charge with you on WhatsApp before making begins, you pay a 50% advance by UPI or Google Pay, and you approve a photo of the finished gift before you pay the balance and we dispatch it.
