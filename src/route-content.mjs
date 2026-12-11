@@ -591,34 +591,49 @@ export function getCategoryLabel(categoryId) {
   return CATEGORY_LABELS[categoryId] || 'Handmade';
 }
 
+// Heading above the 3 category FAQs on a product page. Category-specific, so the
+// heading matches the questions underneath it instead of promising care answers
+// that some categories do not have.
+export function getCategoryFaqHeading(categoryId) {
+  const label = CATEGORY_LABELS[categoryId];
+  return label ? `Common questions about ${label.toLowerCase()}` : 'Common questions';
+}
+
 export const CATEGORY_PRODUCT_FAQS = {
   bouquets: [
     ['Are there standard sizes for bouquets?', 'No, there are no standard sizes — stem count and size are confirmed with you on WhatsApp.'],
     ['How early should I order for an anniversary?', 'We recommend ordering at least 12–14 days ahead for anniversary gifting.'],
+    ['How should I look after a crochet bouquet?', 'Keep it out of prolonged direct sunlight and avoid pulling at the stems or attached details. For light dust, use a soft, dry brush.'],
   ],
   plushies: [
     ['Can I add a note card or fairy lights with this plushie?', 'Yes, a handwritten note card and warm fairy lights (with battery) can be added as gift add-ons.'],
     ['What if my plushie arrives damaged?', 'Please send an unboxing video within 24 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.'],
+    ['How should I look after a crochet plushie?', 'Dust it with a soft, dry brush, keep it out of prolonged direct sunlight and avoid placing heavy objects on top of it.'],
   ],
   keychains: [
     ['Is this keychain available in a fixed size?', 'There are no standard sizes — size is confirmed with you on WhatsApp.'],
     ['Can I order keychains in bulk for a party?', 'Yes, quantity and colours for bulk orders are confirmed directly on WhatsApp.'],
+    ['How should I look after a crochet keychain?', 'Avoid pulling at the stitches or attached details, and use a soft, dry brush for light dust.'],
   ],
   'baby-gifts': [
     ['Are standard sizes available for baby items?', 'No, there are no standard sizes — sizing is confirmed with you on WhatsApp to fit your little one.'],
     ['What if the baby gift arrives damaged?', 'Please send an unboxing video within 24 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.'],
+    ['Can I choose the colours and add a name?', 'Yes. Colours, size and names are confirmed with you on WhatsApp before making begins.'],
   ],
   accessories: [
     ['Does the yarn come in a specific brand or type?', "Yarn varies by preference and availability — we don't commit to a specific brand or type."],
     ['Can I add a gift note card with this accessory?', 'Yes, a handwritten note card can be added as a gift add-on.'],
+    ['How should I look after a crochet accessory?', 'Avoid pulling at the stitches, keep it out of prolonged direct sunlight and use a soft, dry brush for light dust.'],
   ],
   'home-decor': [
     ['Can I get this in a custom size for my space?', 'There are no standard sizes — size is confirmed with you on WhatsApp to fit your space.'],
     ['What if my home decor piece arrives damaged?', 'Please send an unboxing video within 24 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.'],
+    ['How should I look after a crochet decor piece?', 'Keep it out of prolonged direct sunlight, avoid placing heavy objects on it and use a soft, dry brush for light dust.'],
   ],
   'gift-combos': [
     ["Can I customise what's included in this combo?", 'Yes, the mix of items in a combo is confirmed with you directly on WhatsApp.'],
     ['Can I add a note card or fairy lights to this combo?', 'Yes, both can be added as gift add-ons at checkout.'],
+    ['How long does a gift combo take to make?', 'Every combo is made to order and delivered in 1\u20132 weeks. The timeline is confirmed with you on WhatsApp before making begins.'],
   ],
 };
 
