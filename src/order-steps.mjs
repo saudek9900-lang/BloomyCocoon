@@ -32,7 +32,7 @@ export function getOrderStepsHtml({ heading = true } = {}) {
       <li class="flex items-start gap-3 rounded-2xl bg-surface-container-low border border-outline-variant/15 p-4">
         <span class="w-9 h-9 shrink-0 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-md text-sm font-bold" aria-hidden="true">${index + 1}</span>
         <span class="flex items-start gap-2 pt-1.5 font-body-md text-sm md:text-base text-on-surface">
-          <span class="material-symbols-outlined text-secondary text-[20px] shrink-0" aria-hidden="true">${step.icon}</span>
+          <svg class="icon text-secondary text-[20px] shrink-0" aria-hidden="true" focusable="false"><use href="#i-${step.icon}"/></svg>
           <span>${escapeText(step.text)}</span>
         </span>
       </li>`).join('');
@@ -43,7 +43,7 @@ export function getOrderStepsHtml({ heading = true } = {}) {
 
 export function getTrustStripHtml() {
   const items = TRUST_ITEMS.map((item) => `
-      <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">${item.icon}</span><span>${escapeText(item.text)}</span></li>`).join('');
+      <li class="flex items-center gap-1.5"><svg class="icon text-secondary text-[16px]" aria-hidden="true" focusable="false"><use href="#i-${item.icon}"/></svg><span>${escapeText(item.text)}</span></li>`).join('');
   return `<ul class="product-trust-strip flex flex-wrap gap-x-4 gap-y-1.5 mt-3 text-xs text-on-surface-variant list-none p-0">${items}
     </ul>`;
 }

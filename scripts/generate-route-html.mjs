@@ -132,7 +132,6 @@ function stripTags(value) {
 
 function stripIconText(value) {
   return String(value)
-    .replace(/<span\b(?=[^>]*\bclass=["'][^"']*\bmaterial-symbols(?:-outlined)?\b)[^>]*>[\s\S]*?<\/span>/gi, ' ')
     .replace(/\b(?:expand_more|keyboard_arrow_\w+|chevron_\w+|chevron)\b/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -480,13 +479,13 @@ function injectProductDetail(html, product, catalog) {
   // 8. Add to Cart button
   next = next.replace(
     /<button\b[^>]*\bid=["']detail-add-to-cart-btn["'][^>]*>([\s\S]*?)<\/button>/i,
-    `<button type="button" id="detail-add-to-cart-btn" data-add-to-cart="${escapeHtml(product.id)}" aria-controls="sideCart" onclick="handleDetailAddToCart()" class="flex-1 min-h-[48px] bg-secondary text-white py-3 px-6 rounded-full font-label-md text-sm md:text-base flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-sm cursor-pointer"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_shopping_cart</span><span id="detail-add-to-cart-text">Add to Cart</span></button>`
+    `<button type="button" id="detail-add-to-cart-btn" data-add-to-cart="${escapeHtml(product.id)}" aria-controls="sideCart" onclick="handleDetailAddToCart()" class="flex-1 min-h-[48px] bg-secondary text-white py-3 px-6 rounded-full font-label-md text-sm md:text-base flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-sm cursor-pointer"><svg class="icon text-[20px]" aria-hidden="true" focusable="false"><use href="#i-add_shopping_cart"/></svg><span id="detail-add-to-cart-text">Add to Cart</span></button>`
   );
 
   // 9. WhatsApp button
   next = next.replace(
     /<a\b[^>]*\bid=["']detail-whatsapp-btn["'][^>]*>([\s\S]*?)<\/a>/i,
-    `<a id="detail-whatsapp-btn" href="https://wa.me/919061174579?text=${waMessage}" target="_blank" rel="noopener" class="min-h-[48px] bg-[#075E54] text-white py-3 px-6 rounded-full font-label-md text-sm md:text-base flex items-center justify-center gap-2 hover:bg-[#064e46] active:scale-95 transition-all shadow-sm cursor-pointer"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span><span>Order on WhatsApp</span></a>`
+    `<a id="detail-whatsapp-btn" href="https://wa.me/919061174579?text=${waMessage}" target="_blank" rel="noopener" class="min-h-[48px] bg-[#075E54] text-white py-3 px-6 rounded-full font-label-md text-sm md:text-base flex items-center justify-center gap-2 hover:bg-[#064e46] active:scale-95 transition-all shadow-sm cursor-pointer"><svg class="icon text-[20px]" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><span>Order on WhatsApp</span></a>`
   );
 
   // 10. Sticky Mobile Bar
@@ -504,7 +503,7 @@ function injectProductDetail(html, product, catalog) {
   );
   next = next.replace(
     /<a\b[^>]*\bid=["']detail-sticky-wa-btn["'][^>]*>([\s\S]*?)<\/a>/i,
-    `<a id="detail-sticky-wa-btn" href="https://wa.me/919061174579?text=${waMessage}" target="_blank" rel="noopener" class="bg-[#075E54] hover:bg-[#064e46] text-white w-11 h-11 rounded-full flex items-center justify-center active:scale-95 transition-all shadow-sm min-h-[44px] min-w-[44px]" aria-label="Order on WhatsApp"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span></a>`
+    `<a id="detail-sticky-wa-btn" href="https://wa.me/919061174579?text=${waMessage}" target="_blank" rel="noopener" class="bg-[#075E54] hover:bg-[#064e46] text-white w-11 h-11 rounded-full flex items-center justify-center active:scale-95 transition-all shadow-sm min-h-[44px] min-w-[44px]" aria-label="Order on WhatsApp"><svg class="icon text-[20px]" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></a>`
   );
 
   // 11. Lightbox Image
@@ -538,7 +537,7 @@ function injectProductDetail(html, product, catalog) {
                         <details class="faq-details group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
                             <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
                                 <span>${escapeHtml(question)}</span>
-                                <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true">expand_more</span>
+                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
                             </summary>
                             <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">
                                 ${escapeHtml(answer)}
