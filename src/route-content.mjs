@@ -633,9 +633,61 @@ export const CATEGORY_PRODUCT_FAQS = {
   'gift-combos': [
     ["Can I customise what's included in this combo?", 'Yes, the mix of items in a combo is confirmed with you directly on WhatsApp.'],
     ['Can I add a note card or fairy lights to this combo?', 'Yes, both can be added as gift add-ons at checkout.'],
-    ['How long does a gift combo take to make?', 'Every combo is made to order and delivered in 1\u20132 weeks. The timeline is confirmed with you on WhatsApp before making begins.'],
+    ['How long does a gift combo take to make?', 'Every combo is made to order and delivered in 1–2 weeks. The timeline is confirmed with you on WhatsApp before making begins.'],
   ],
 };
+
+// Which category a product page points to in its "Pairs well with" line.
+// A different category every time, so the two links can never collide with the
+// related-products grid (that grid fills up from the product's own category).
+const PAIRS_WITH_CATEGORY = {
+  bouquets: 'keychains',
+  plushies: 'baby-gifts',
+  keychains: 'plushies',
+  'baby-gifts': 'plushies',
+  accessories: 'keychains',
+  'home-decor': 'accessories',
+  'gift-combos': 'bouquets',
+};
+
+// Fixed, deterministic pick: walk the partner category in catalog order, starting
+// at twice this product's position inside its own category. Same input, same two
+// products every build, and the links spread across the whole partner category
+// instead of every page pointing at the same two items.
+export function getPairsWellWith(productId, catalog) {
+  const product = catalog.find((p) => p.id === productId);
+  if (!product) return [];
+  const partnerCategory = PAIRS_WITH_CATEGORY[product.category];
+  if (!partnerCategory) return [];
+
+  const partners = catalog.filter((p) => p.category === partnerCategory && p.id !== productId);
+  if (partners.length < 2) return [];
+
+  const ownCategory = catalog.filter((p) => p.category === product.category);
+  const position = Math.max(0, ownCategory.findIndex((p) => p.id === productId));
+  const start = (position * 2) % partners.length;
+
+  const excluded = new Set(getRelatedProductIds(productId, catalog));
+  const picked = [];
+  for (let step = 0; step < partners.length && picked.length < 2; step += 1) {
+    const candidate = partners[(start + step) % partners.length];
+    if (excluded.has(candidate.id) || picked.some((p) => p.id === candidate.id)) continue;
+    picked.push(candidate);
+  }
+  return picked.length === 2 ? picked : [];
+}
+
+// The 4 cards in the "You May Also Like" grid. Kept here so the product page,
+// the generator and the "Pairs well with" rule all agree on one definition.
+export function getRelatedProductIds(productId, catalog) {
+  const product = catalog.find((p) => p.id === productId);
+  if (!product) return [];
+  const categoryList = catalog.filter((p) => p.category === product.category);
+  const categoryIndex = categoryList.findIndex((p) => p.id === productId);
+  const sameCategory = [...categoryList.slice(categoryIndex + 1), ...categoryList.slice(0, categoryIndex)];
+  const otherCategory = catalog.filter((p) => p.id !== productId && p.category !== product.category);
+  return [...sameCategory, ...otherCategory].slice(0, 4).map((p) => p.id);
+}
 
 export function getCategoryPath(categoryId) {
   const screenId = CATEGORY_SCREEN_BY_ID[categoryId];

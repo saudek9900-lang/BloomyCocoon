@@ -16,6 +16,7 @@ import {
   getProductSchemaGraph,
   getMatchingOccasions,
   getCategoryFaqHeading,
+  getPairsWellWith,
 } from '../src/route-content.mjs';
 import {
   renderCollectionProductsHtml,
@@ -546,6 +547,17 @@ function injectProductDetail(html, product, catalog) {
       'product FAQ heading',
     );
   }
+
+  // 14. "Pairs well with": 2 real catalog products, never this product and never
+  // one of the 4 cards in the related-products grid below.
+  const pairsWith = getPairsWellWith(product.id, catalog);
+  const pairsHtml = pairsWith.length === 2
+    ? `Pairs well with: ${pairsWith.map((p) => `<a href="/products/${escapeHtml(p.id)}" class="text-secondary font-semibold hover:underline">${escapeHtml(p.name)}</a>`).join(' &middot; ')}`
+    : '';
+  next = next.replace(
+    /(<div\b[^>]*\bid=["']detail-pairs-with["'][^>]*>)([\s\S]*?)(<\/div>)/i,
+    `$1${pairsHtml}$3`
+  );
 
   return next;
 }

@@ -10,7 +10,8 @@ import {
     buildProductDescription,
     getMatchingOccasions,
     CATEGORY_PRODUCT_FAQS,
-    getCategoryFaqHeading
+    getCategoryFaqHeading,
+    getPairsWellWith
 } from './src/route-content.mjs';
 import { getProductAltText } from './src/product-cards.mjs';
 import { hydrateOrderPlaceholders } from './src/order-steps.mjs';
@@ -1522,6 +1523,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const faqHeadingEl = document.getElementById('detail-faq-heading');
         if (faqHeadingEl) faqHeadingEl.textContent = getCategoryFaqHeading(product.category);
+
+        const pairsWithEl = document.getElementById('detail-pairs-with');
+        if (pairsWithEl) {
+            const pairsWith = getPairsWellWith(product.id, collectionProducts);
+            pairsWithEl.innerHTML = pairsWith.length === 2
+                ? `Pairs well with: ${pairsWith.map(p => `<a href="/products/${escapeHTML(p.id)}" class="text-secondary font-semibold hover:underline">${escapeHTML(p.name)}</a>`).join(' &middot; ')}`
+                : '';
+        }
 
         const addBtn = document.getElementById('detail-add-to-cart-btn');
         if (addBtn) addBtn.setAttribute('data-add-to-cart', product.id);
