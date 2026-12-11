@@ -15,6 +15,8 @@ import {
   getProductRouteMetadata,
   getProductSchemaGraph,
   getMatchingOccasions,
+  getCategoryFaqHeading,
+  getPairsWellWith,
 } from '../src/route-content.mjs';
 import {
   renderCollectionProductsHtml,
@@ -517,7 +519,9 @@ function injectProductDetail(html, product, catalog) {
     `$1${occasionLinksHtml}$3`
   );
 
-  // 13. Category-specific FAQs, appended after the shared FAQ items
+  // 13. The 3 category FAQs. The shared FAQs that used to sit above them were
+  // removed in P6-2: they are on /faq, so repeating them on 71 pages only
+  // duplicated text. The accordion in index.html is empty and gets filled here.
   const categoryFaqs = CATEGORY_PRODUCT_FAQS[product.category] || [];
   if (categoryFaqs.length > 0) {
     const categoryFaqHtml = categoryFaqs.map(([question, answer]) => `
@@ -530,11 +534,30 @@ function injectProductDetail(html, product, catalog) {
                                 ${escapeHtml(answer)}
                             </p>
                         </details>`).join('');
-    next = next.replace(
+    next = replaceOne(
+      next,
       /(<div\b[^>]*\bid=["']detail-faq-accordion["'][^>]*>)([\s\S]*?)(<\/div>)/i,
-      `$1$2${categoryFaqHtml}\n                    $3`
+      `$1${categoryFaqHtml}\n                    $3`,
+      'product FAQ accordion',
+    );
+    next = replaceOne(
+      next,
+      /(<h2\b[^>]*\bid=["']detail-faq-heading["'][^>]*>)([\s\S]*?)(<\/h2>)/i,
+      `$1${escapeHtml(getCategoryFaqHeading(product.category))}$3`,
+      'product FAQ heading',
     );
   }
+
+  // 14. "Pairs well with": 2 real catalog products, never this product and never
+  // one of the 4 cards in the related-products grid below.
+  const pairsWith = getPairsWellWith(product.id, catalog);
+  const pairsHtml = pairsWith.length === 2
+    ? `Pairs well with: ${pairsWith.map((p) => `<a href="/products/${escapeHtml(p.id)}" class="text-secondary font-semibold hover:underline">${escapeHtml(p.name)}</a>`).join(' &middot; ')}`
+    : '';
+  next = next.replace(
+    /(<div\b[^>]*\bid=["']detail-pairs-with["'][^>]*>)([\s\S]*?)(<\/div>)/i,
+    `$1${pairsHtml}$3`
+  );
 
   return next;
 }
