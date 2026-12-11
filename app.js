@@ -8,7 +8,10 @@ import {
     getRouteSchemaGraph,
     buildProductTitle,
     buildProductDescription,
-    getMatchingOccasions
+    getMatchingOccasions,
+    CATEGORY_PRODUCT_FAQS,
+    getCategoryFaqHeading,
+    getPairsWellWith
 } from './src/route-content.mjs';
 import { getProductAltText } from './src/product-cards.mjs';
 import { hydrateOrderPlaceholders } from './src/order-steps.mjs';
@@ -1501,6 +1504,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 : '';
         }
 
+        // The 3 category FAQs. Written into the (empty) accordion rather than
+        // appended, so a static product page and an in-app route end up with the
+        // same markup and therefore the same FAQPage JSON-LD.
+        const faqAccordionEl = document.getElementById('detail-faq-accordion');
+        if (faqAccordionEl) {
+            const categoryFaqs = CATEGORY_PRODUCT_FAQS[product.category] || [];
+            faqAccordionEl.innerHTML = categoryFaqs.map(([question, answer]) => `
+                        <details class="faq-details group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
+                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
+                                <span>${escapeHTML(question)}</span>
+                                <span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true">expand_more</span>
+                            </summary>
+                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">
+                                ${escapeHTML(answer)}
+                            </p>
+                        </details>`).join('');
+        }
+        const faqHeadingEl = document.getElementById('detail-faq-heading');
+        if (faqHeadingEl) faqHeadingEl.textContent = getCategoryFaqHeading(product.category);
+
+        const pairsWithEl = document.getElementById('detail-pairs-with');
+        if (pairsWithEl) {
+            const pairsWith = getPairsWellWith(product.id, collectionProducts);
+            pairsWithEl.innerHTML = pairsWith.length === 2
+                ? `Pairs well with: ${pairsWith.map(p => `<a href="/products/${escapeHTML(p.id)}" class="text-secondary font-semibold hover:underline">${escapeHTML(p.name)}</a>`).join(' &middot; ')}`
+                : '';
+        }
+
         const addBtn = document.getElementById('detail-add-to-cart-btn');
         if (addBtn) addBtn.setAttribute('data-add-to-cart', product.id);
 
@@ -2018,6 +2049,17 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             navigateTo(targetScreen, transition, { routeSearch: url.search, targetPath: url.pathname });
+
+            // An in-app link can carry a fragment (product pages link to
+            // /#how-ordering-works). navigateTo only handles the path, so bring
+            // the target into view once the screen transition has finished.
+            if (url.hash && url.hash.length > 1) {
+                const scrollToFragment = () => {
+                    const fragmentEl = document.getElementById(url.hash.slice(1));
+                    if (fragmentEl) fragmentEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                };
+                setTimeout(scrollToFragment, 400);
+            }
         }, true);
 
         document.addEventListener('click', (e) => {

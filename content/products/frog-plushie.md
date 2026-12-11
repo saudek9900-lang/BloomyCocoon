@@ -5,5 +5,3 @@ It suits anyone who enjoys something a little different from the usual bunny or 
 Tell us the expression and the colours you would like on WhatsApp, and we confirm the details with you before making begins. Because every frog is stitched to order, small changes are part of the process.
 
 Keep it away from prolonged direct sunlight and avoid placing heavy objects on top of it, which can squash its shape. Not sure how to clean your plushie? Ask us before you wash it.
-
-Every piece is made to order and delivered in 1–2 weeks: we confirm the final price and delivery charge with you on WhatsApp before making begins, you pay a 50% advance by UPI or Google Pay, and you approve a photo of the finished gift before you pay the balance and we dispatch it.
