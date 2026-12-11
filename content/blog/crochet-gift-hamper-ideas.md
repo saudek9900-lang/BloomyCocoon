@@ -1,0 +1,125 @@
+---
+title: "Crochet Gift Hamper Ideas for Every Occasion"
+description: "Handmade crochet gift hamper ideas for birthdays, anniversaries and new babies, with real starting prices from ₹399. Build a custom hamper on WhatsApp."
+titleSuffix: " | BloomyCocoon"
+slug: "crochet-gift-hamper-ideas"
+date: "2026-12-11"
+image: "images/hero_crochet_scene_custom-crochet-hamper.png"
+imageAlt: "A wicker basket holding a crochet flower bouquet, a teddy bear in a green scarf, a drawstring pouch, a heart, a letter A keychain and a flower charm"
+related:
+  - "/crochet-gift-combos"
+  - "/birthday-gifts"
+  - "/anniversary-gifts"
+  - "/baby-shower-gifts"
+products:
+  - "custom-crochet-hamper"
+  - "birthday-mini-gift-box"
+  - "anniversary-gift-box"
+  - "newborn-gift-hamper"
+---
+
+A single gift is lovely. A hamper says a little more: someone sat down, thought about the person, and put several things together for them. A crochet gift hamper does that with handmade pieces, so it is something the person can keep and use long after the occasion is over.
+
+This guide shares crochet gift hamper ideas for birthdays, anniversaries, new babies and small thank-you moments. Every hamper below is a real BloomyCocoon product with its starting price, and you can see all of them together on our [gift combos and hampers page](/crochet-gift-combos).
+
+## What goes into a crochet gift hamper
+
+A good hamper has a mix. Think of one piece to hold, one to display, one to carry, and one that carries a message. For example, a plushie to hold, a flower to display, a keychain to carry and a handwritten note card for the words.
+
+A handwritten note card and warm fairy lights can both be added to our gift combos as add-ons. Ask for them when you order, and we confirm the details with you on WhatsApp.
+
+## Small hamper ideas
+
+### Keychain + Flower Combo
+
+The [Keychain + Flower Combo](/products/keychain-flower-combo) pairs a handmade keychain with a handmade flower. It is the simplest "hamper" we make: two small pieces given together, with colours matched on WhatsApp. It suits students, friends and surprise notes. Starting from ₹399.
+
+### Mini Bouquet + Note Card
+
+The [Mini Bouquet + Note Card](/products/mini-bouquet-note-card) is a mini crochet bouquet with a note card, for the times when the words matter as much as the flowers. It suits birthdays, apologies and thank-yous. Starting from ₹499.
+
+### Couple Keychain Combo
+
+The [Couple Keychain Combo](/products/couple-keychain-combo) is a pair of coordinated keychains, a small gift for two people. It works well as an anniversary or Valentine's gift when a full box feels like too much. Starting from ₹499.
+
+## Birthday hamper ideas
+
+### Plushie + Flower Combo
+
+The [Plushie + Flower Combo](/products/plushie-flower-combo) puts a cosy plushie next to a handmade flower. It is a good choice when a flower alone feels too small and a plushie alone feels too plain. Starting from ₹799.
+
+### Birthday Mini Gift Box
+
+The [Birthday Mini Gift Box](/products/birthday-mini-gift-box) is a birthday-ready box with soft add-ons and packaging. Tell us who it is for and what they like, and we plan the box with you. Starting from ₹999.
+
+For more options, see our [birthday gifts page](/birthday-gifts).
+
+## Anniversary and couple hamper ideas
+
+### Couple Bouquet Combo
+
+The [Couple Bouquet Combo](/products/couple-bouquet-combo) is a romantic combo built around bouquet gifting, for couples who want a keepsake rather than fresh flowers that fade. Starting from ₹1,199.
+
+### Anniversary Gift Box
+
+The [Anniversary Gift Box](/products/anniversary-gift-box) holds crochet keepsakes, flowers and gift-ready packaging. Colours and contents are confirmed with you on WhatsApp, so the box can reflect the two people it is for. Starting from ₹1,499.
+
+More ideas are on our [anniversary gifts page](/anniversary-gifts).
+
+## Baby hamper ideas
+
+### Baby Gift Combo
+
+The [Baby Gift Combo](/products/baby-gift-combo) brings a few handmade pieces together, so one gift feels generous. The pieces are finalised through WhatsApp, and sizing for any wearable piece is confirmed with you. Starting from ₹1,499.
+
+### Newborn Gift Hamper
+
+The [Newborn Gift Hamper](/products/newborn-gift-hamper) is a larger gift with baby pieces, plush details and packaging, brought together as one hamper. It suits baby showers and newborn visits. Starting from ₹1,999.
+
+You can see more in our [baby shower gifts](/baby-shower-gifts) and [crochet baby gifts](/crochet-baby-gifts) pages.
+
+## Build your own custom hamper
+
+If none of the ready ideas fits, the [Custom Crochet Hamper](/products/custom-crochet-hamper) is a fully custom hamper that combines crochet pieces, notes, flowers and packaging. Nothing in it is fixed until you decide. Starting from ₹1,999.
+
+Here is one way to plan it:
+
+1. Pick the person and the occasion.
+2. Choose a main piece, such as a [Mini Teddy Plushie](/products/mini-teddy-plushie) (starting from ₹399) or a [bouquet](/crochet-bouquets).
+3. Add small pieces, such as a [Single Crochet Rose](/products/single-crochet-rose) or a [Heart Keychain](/products/heart-keychain) (each starting from ₹149), or an [Initial Letter Keychain](/products/initial-letter-keychain) with their initial (starting from ₹199).
+4. Add a handwritten note card.
+5. Message us on WhatsApp with your idea and your colours.
+
+We confirm the contents, colours and the final quote with you before making begins. If you want something very specific, our [custom order page](/custom-order) explains how to ask.
+
+## How to order a hamper
+
+1. Choose a hamper, or describe your own idea, on the website or on WhatsApp.
+2. We confirm the contents, colours, final price and delivery charge with you on WhatsApp before making begins. Prices on the site are "Starting from" prices.
+3. You pay a 50% advance by UPI or Google Pay.
+4. We send you a photo of the finished hamper to approve.
+5. You pay the balance, and we dispatch it.
+
+Every hamper is made to order by hand and delivered in 1–2 weeks. We deliver across Kerala and India. If your date is fixed, such as a birthday or an anniversary, message us early so we can plan around it.
+
+## Frequently asked questions
+
+### What is in a crochet gift hamper?
+
+It depends on the hamper. Each one on this page lists the kind of pieces it holds, and the exact contents are confirmed with you on WhatsApp before making begins.
+
+### Can I choose what goes into my hamper?
+
+Yes. The mix of items in a combo is confirmed with you directly on WhatsApp, and the Custom Crochet Hamper is fully custom.
+
+### Can I add a note card or fairy lights?
+
+Yes. A handwritten note card and warm fairy lights can be added as gift add-ons.
+
+### How long does a hamper take?
+
+Every hamper is made to order and delivered in 1–2 weeks.
+
+## Ready to plan your hamper?
+
+Browse our [gift combos and hampers](/crochet-gift-combos), or message us on WhatsApp with the person, the occasion and the colours you have in mind. We will confirm everything with you before we start.
