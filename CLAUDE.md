@@ -58,11 +58,11 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | P4-1 | Seasonal pages (Father's Day to Diwali) | content/p4-1-seasonal | MERGED (#25) | P3-1 |
 | P4-2 | Workshops details (L3) | content/p4-2-workshops | PARKED (Q10: owner parked it) | - |
 | P5-1 | Product photo galleries | img/p5-1-photos | PARKED (owner: no images for now) | - |
-| P5-2 | New Sunflower + Lily bouquets | feat/p5-2-new-bouquets | PARKED (owner: no images for now) | - |
+| P5-2 | New Sunflower + Lily bouquets | feat/p5-2-new-bouquets | MERGED (#54) | - |
 | P5-3 | Hidden IPTC tag on feed images | - | PARKED (Q14) | - |
 | P6-1 | Product meta fix + CTR titles (L6) | content/p6-1-snippets | MERGED (#56) | - |
-| P6-2 | Product page de-duplication, run ALONE (L6) | content/p6-2-product-dedupe | READY | P6-1 |
-| P6-3 | Icons to inline SVG, run ALONE (L6) | ui/p6-3-svg-icons | NOT DRAFTED | P6-2 |
+| P6-2 | Product page de-duplication, run ALONE (L6) | content/p6-2-product-dedupe | MERGED (#58) | P6-1 |
+| P6-3 | Icons to inline SVG, run ALONE (L6) | ui/p6-3-svg-icons | MERGED (#64) | P6-2 |
 | P6-4 | Internal links to unindexed products + remove SearchAction (L6) | seo/p6-4-links | NOT DRAFTED | P6-2 |
 | P6-5 | Post: crochet keychain gift guide (L6) | content/p6-5-keychain-post | MERGED (#59) | - |
 | P6-6 | Post: handmade gifts for a newborn (L6) | content/p6-6-newborn-post | MERGED (#60) | - |
@@ -120,6 +120,7 @@ Rules for parallel chats:
 - Handmade crochet gifts. Site: https://www.bloomycocoon.com (www is canonical). Based in Mampad, Malappuram, Kerala.
 - Owner: Saud EK. Makers: his sisters. Blog byline: "BloomyCocoon Studio".
 - 69 products, 7 categories (bouquets, plushies, keychains, baby-gifts, accessories, home-decor, gift-combos). Product data: src/catalog.json.
+- Icons are inline SVG (no icon font). Paths live in src/icons.mjs; after adding an icon run `npm run icons:sync` (writes the sprite into index.html). `npm run test:icons` guards it. Use `<svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-NAME"/></svg>`.
 - Stack: Vite + vanilla JS SPA + Tailwind v3.4 on Vercel. Build: `npm run build` (vite build + scripts/generate-route-html.mjs, which writes static HTML per route, sitemap.xml, llms-full.txt, google-merchant-feed.xml). JSON-LD guard: `npm run test:jsonld`.
 
 ## Git rules (override anything in older prompts)
