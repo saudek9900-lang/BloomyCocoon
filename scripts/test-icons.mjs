@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ICON_NAMES } from '../src/icons.mjs';
+import { ICON_NAMES, DYNAMIC_ICON_NAMES } from '../src/icons.mjs';
 import { syncedIndexHtml } from './sync-icon-sprite.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,7 +30,19 @@ for (const f of sourceFiles) {
 }
 unknown.size ? fail(`unknown icons in source: ${[...unknown].join(', ')}`) : pass('every icon name in source is in src/icons.mjs');
 
-// 4. Built pages: every <use> resolves, no font words, no font request
+// 4. app.js inserts icons via HTML template strings at runtime (toasts, cart-button flash, the
+// sideCart/quick-look markup). A page's built-time trimmed sprite (src/icons.mjs,
+// trimIconSpriteToUsed) always keeps DYNAMIC_ICON_NAMES regardless of that page's own markup, so
+// that list must cover every such icon app.js can actually insert.
+const appJsHtml = readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+const dynamicInAppJs = new Set([...appJsHtml.matchAll(/href="#i-([a-z0-9_]+)"/g)].map((m) => m[1]));
+const dynamicKnown = new Set(DYNAMIC_ICON_NAMES);
+const missingDynamic = [...dynamicInAppJs].filter((n) => !dynamicKnown.has(n));
+missingDynamic.length
+  ? fail(`app.js inserts #i-${missingDynamic.join(', #i-')} at runtime but DYNAMIC_ICON_NAMES (src/icons.mjs) doesn't list ${missingDynamic.length > 1 ? 'them' : 'it'} - built pages without it in their own markup would ship a broken icon`)
+  : pass('DYNAMIC_ICON_NAMES covers every icon app.js inserts via HTML template strings');
+
+// 5. Built pages: every <use> resolves, no font words, no font request
 const dist = path.join(ROOT, 'dist');
 if (existsSync(dist)) {
   const pages = [];
