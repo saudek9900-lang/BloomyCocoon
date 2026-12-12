@@ -1,83 +1,40 @@
 # P6-4: Internal links to unindexed products + remove SearchAction
 
-Start by syncing local files with GitHub (CLAUDE.md step 0). Branch: seo/p6-4-links. PR title: "P6-4: Internal links to unindexed products + remove SearchAction". Lane L6. Model: Sonnet 5.5, medium thinking.
-Read first: docs/claude/growth-plan-2026-11-28.md (why this task exists), docs/claude/data/owner-answers.md Q20 (the exact unindexed list this task uses), and CLAUDE.md (rules).
+Start by syncing local files with GitHub (CLAUDE.md step 0). Branch: seo/p6-4-links. PR title: "P6-4: Internal links to unindexed products + remove SearchAction". Lane L6. Needs P6-2 merged. Model: Sonnet 5.5, medium thinking.
+Read first: docs/claude/growth-plan-2026-11-28.md (why), CLAUDE.md (rules).
 
 ## Why
-- Search Console (owner-answers.md Q20, 12 Dec 2026): 37 of 71 products are not indexed. Category pages already list every product in their category, and /collections lists all 71, but occasion pages and blog posts only link to a hand-picked few products each. Indexed pages that Google already crawls regularly can pass discovery to the unindexed products they link to.
-- The WebSite JSON-LD on every page still carries a SearchAction `potentialAction` pointing at a sitelinks search box. Google retired the sitelinks search box in Nov 2024; this template URL shows up as a "referring page" for most products in Search Console and does nothing useful.
+41 product URLs are not indexed. 15 of them are the owner's current Search Console priority list (as of 11 Dec 2026): frog-plushie, mushroom-keychain, initial-letter-keychain, baby-bunny-plushie, baby-bear-plushie, baby-name-garland, crochet-earrings, bag-charm, crochet-coin-pouch, crochet-phone-sleeve, mini-flower-pot, crochet-plant-holder, baby-gift-combo, custom-premium-bouquet, custom-crochet-hamper. Google needs a crawl path (an internal link) to find and index a URL; the occasion pages and blog posts that already rank are the best source of that path. Also: Google retired the sitelinks search box in Nov 2024, so the WebSite SearchAction schema (`/collections?search={search_term_string}`) is dead weight and shows up as a "referring page" for most products in URL Inspection.
 
-## T1: Remove the dead SearchAction schema
-In `index.html`, inside the `#site-schema` JSON-LD `@graph`, the `WebSite` entry has a `"potentialAction": { "@type": "SearchAction", ... }` property. Delete that property (keep the rest of the `WebSite` entry: `@type`, `@id`, `name`, `url`, `description`, `inLanguage`, `publisher`). This block is untouched by the per-route build step, so it is present on every generated page — removing it here removes it everywhere. Run `npm run test:jsonld` after, to confirm nothing else depended on it.
+## Steps
+T1 Gift picks data
+- In `src/route-content.mjs` add `UNINDEXED_GIFT_PICKS` (the 15 ids above, in that order) and a deterministic picker `getGiftPicks(catalog, { categories, exclude, seed, limit })`: rotate the list by `seed`, keep only products whose category is in `categories` and whose id is not in `exclude`, return the first `limit`. Add `getGiftPicksForOccasion(screenId, catalog)` that derives `categories` from the products already on that occasion page (`OCCASION_PRODUCTS[screenId]`), excludes those same ids, and seeds on the screen's position in `OCCASION_PRODUCTS` so picks rotate across pages instead of repeating the same 3.
 
-## T2: "Gift picks" on occasion pages (15 pages)
-Each occasion screen in `index.html` (`<section id="screen-X-gifts">`) has a curated product grid (e.g. `id="anniversary-product-grid"`) inside a `<section class="mb-14">` with an `<h2>Curated ... Selections</h2>`. Immediately after that section's closing `</section>` (before the FAQ section), add a new, lightweight section — no product images, just pill-style links, to keep the per-page weight small (this follows the P6-8 icon-payload work: new content should not add it back):
+T2 Occasion pages
+- For each of the 15 occasion screens in index.html (anniversary, valentines, send-kerala, kerala-gifts, eid, vishu, mothers-day, fathers-day, friendship-day, raksha-bandhan, onam, diwali, birthday, baby-shower, return-gifts), add an empty "Gift picks" section right after the existing product grid section, with an empty container `id="<prefix>-gift-picks"` (same prefix as its `-product-grid` id).
+- In `scripts/generate-route-html.mjs`, after filling `OCCASION_GRID_MAP` grids, fill each `-gift-picks` container using `getGiftPicksForOccasion` + `renderCollectionProductsHtml`, so both the static per-route HTML and the SPA shell (same `dist/index.html`) carry the links. Skip the section (leave the container empty, no heading left dangling) if a page has zero matches.
 
-```html
-<section class="mb-14">
-    <h2 class="font-headline-md text-2xl text-primary mb-4">More Gift Picks</h2>
-    <ul class="flex flex-wrap gap-3">
-        <li><a href="/products/<id>" class="inline-flex items-center gap-2 bg-surface-container-low hover:bg-secondary-container px-4 py-2.5 rounded-full text-sm font-label-md text-on-surface transition-colors"><svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg> <Product Name></a></li>
-        ...
-    </ul>
-</section>
-```
+T3 Blog posts
+- In `src/blog-engine.mjs`, add a "Gift picks" section (new heading, separate from the existing "Gifts from this guide" block) after the existing per-post product cards. Derive the post's categories from its `products:` frontmatter ids and from any category-page path in its `related:` list (map path -> category via `CATEGORY_PAGES`/`ROUTE_CONTENT`). Exclude ids already in `products:`. Seed on the post's index in `getAllBlogPosts()` so picks rotate across posts. Apply to every post in content/blog/ (all are indexed per the 28 Nov check).
+- Limit to 3 picks per post/page. No pick on a page/post where nothing matches its categories — do not force it.
 
-For each occasion screen, the picks are: every unindexed product (owner-answers.md Q20) whose category is already one of that occasion's existing curated categories, that is not already in that occasion's own product grid, capped at 4. Use each product's real name and category from `src/catalog.json` (do not retype them by hand — look them up). This is the exact, already-computed list (screen id | picks by product id):
-
-| Screen | Picks |
-|---|---|
-| screen-anniversary-gifts | single-crochet-rose, single-sunflower-stem, mini-bouquet-note-card, baby-gift-combo |
-| screen-valentines-day-gifts | single-sunflower-stem, custom-crochet-hamper, baby-gift-combo, initial-letter-keychain |
-| screen-send-gifts-to-kerala | single-crochet-rose, single-sunflower-stem, custom-premium-bouquet, couple-bouquet-combo |
-| screen-crochet-gifts-kerala | single-crochet-rose, single-sunflower-stem, custom-premium-bouquet, initial-letter-keychain |
-| screen-eid-gifts | single-crochet-rose, single-sunflower-stem, custom-premium-bouquet, couple-bouquet-combo |
-| screen-vishu-gifts | single-crochet-rose, single-sunflower-stem, custom-premium-bouquet, couple-bouquet-combo |
-| screen-mothers-day-gifts | single-crochet-rose, single-sunflower-stem, custom-premium-bouquet, couple-bouquet-combo |
-| screen-diwali-gifts | couple-bouquet-combo, baby-gift-combo, couple-keychain-combo, initial-letter-keychain |
-| screen-onam-gifts | single-crochet-rose, single-sunflower-stem, custom-premium-bouquet, couple-bouquet-combo |
-| screen-raksha-bandhan-gifts | couple-bouquet-combo, baby-gift-combo, couple-keychain-combo, strawberry-keychain |
-| screen-friendship-day-gifts | single-sunflower-stem, custom-premium-bouquet, couple-bouquet-combo, custom-crochet-hamper |
-| screen-fathers-day-gifts | couple-bouquet-combo, baby-gift-combo, couple-keychain-combo, strawberry-keychain |
-| screen-birthday-gifts | single-crochet-rose, custom-premium-bouquet, couple-bouquet-combo, baby-gift-combo |
-| screen-baby-shower-gifts | mini-bouquet-note-card, couple-bouquet-combo, custom-crochet-hamper, couple-keychain-combo |
-| screen-return-gifts | single-sunflower-stem, custom-premium-bouquet, mini-bouquet-note-card, couple-bouquet-combo |
-
-Do not add this block to /collections, category pages, /cart or /workshops — only the 15 occasion screens above.
-
-## T3: "Gift picks" on blog posts (append to existing `products:` frontmatter)
-Blog posts already render a "Gifts from this guide" product-card section from the `products:` list in each post's frontmatter (`src/blog-engine.mjs`, `generateBlogPostHtml`). For this task, just add more product ids to each post's existing `products:` list (reuses the existing mechanism, no new code) — append the ids below in order, after the ids already there:
-
-| Post | Add to `products:` |
-|---|---|
-| crochet-bouquet-price-guide.md | single-sunflower-stem, custom-premium-bouquet |
-| crochet-bouquet-vs-fresh-flowers.md | single-sunflower-stem, custom-premium-bouquet |
-| crochet-gift-hamper-ideas.md | mini-bouquet-note-card, couple-bouquet-combo, baby-gift-combo, couple-keychain-combo |
-| crochet-gift-ideas-christmas-new-year.md | mini-bouquet-note-card, couple-bouquet-combo, custom-crochet-hamper, baby-gift-combo |
-| crochet-keychain-gift-guide.md | cat-keychain, mushroom-keychain |
-| crochet-return-gift-ideas.md | single-crochet-rose, strawberry-keychain, teddy-keychain, crochet-earrings |
-| crochet-vs-knitting-difference.md | single-crochet-rose, single-sunflower-stem, custom-premium-bouquet, bunny-plushie |
-| handmade-crochet-gifts-for-newborn-baby.md | baby-booties, baby-cap, baby-name-garland, baby-bunny-plushie |
-| send-gift-to-kerala-from-uae.md | single-crochet-rose, single-sunflower-stem, custom-premium-bouquet, couple-bouquet-combo |
-| valentines-day-crochet-gift-ideas.md | single-crochet-rose, single-sunflower-stem, custom-premium-bouquet, mini-bouquet-note-card |
-| what-is-amigurumi-crochet-plushies-guide.md | frog-plushie, dinosaur-plushie, custom-animal-plushie, mini-pocket-plushies |
-
-`crochet-return-gift-ideas.md` and `handmade-crochet-gifts-for-newborn-baby.md` currently have no `products:` field at all — add a new one with just the ids above (the post's own `related:` links and visible description already name these categories: return-gift-ideas names "single flowers, keychains and charms"; the newborn post names "booties, caps... name garlands... plushies").
-
-Each post's "Gifts from this guide" section will now show more cards than before (up to 8 total for the two hamper/combo-heavy posts). That is expected and fine — do not cap or trim it.
+T4 Remove SearchAction
+- Delete the `potentialAction` (`SearchAction`) property from the `WebSite` node in index.html's `#site-schema` JSON-LD. Leave the rest of the WebSite node (name, url, description, inLanguage, publisher) untouched.
 
 ## Rules
-- Only use the unindexed list in owner-answers.md Q20. Do not add links for the "now indexed" exceptions it lists (anniversary-gift-box, mini-teddy-plushie, couple-keychain-set, custom-character-keychain) — they don't need this.
-- Do not touch /custom-order or /crochet-care (owner-answers.md Q20 flags them as unindexed pages, but that's a separate, undrafted problem — out of scope here).
-- No invented product facts, prices or names: pull name/category straight from `src/catalog.json`.
-- Every new link must be a plain `<a href="/products/<id>">`, matching the site's existing internal product-link convention (so `npm run test:jsonld` and the build's own link checks stay happy).
-- Do not commit `public/sitemap.xml` (the build regenerates it) or edit CLAUDE.md status rows (synced separately).
+- Only real catalog items and data (src/catalog.json). Invent nothing: no new products, no sizes, no prices beyond "Starting from", no claims.
+- Keep every URL, canonical and redirect. Exactly one H1, one canonical, one footer per page. Valid JSON-LD. No shippingDetails, aggregateRating or review.
+- Do not touch product pages, category pages, or app.js (occasion/category grids and now gift-picks blocks are filled at build time into the shared dist/index.html, which is also the SPA shell — no runtime JS needed).
+- Do not commit public/sitemap.xml.
 
 ## Verify (in the final report)
-- `grep -c 'potentialAction' index.html` is 0, and `npm run test:jsonld` still passes (nothing else referenced the SearchAction).
-- Count of `<a href="/products/` across all 15 occasion screens in built `dist/` output went up by exactly 4 per screen (or fewer where fewer than 4 unindexed products matched that screen's categories) — paste the before/after counts.
-- For the 11 blog posts: each post's rendered "Gifts from this guide" section now includes every id in its table row above, in addition to what was already there.
-- `npm run build`, `npm run test:jsonld`, `npm run test:icons` all pass.
-- `git fetch origin && git merge origin/main` before opening the PR.
-- After all checks pass, merge the PR yourself by the "Merging" rules in CLAUDE.md, then sync local main and confirm the commit is on origin/main. Include the merge commit id in the final report.
-- Next runnable L6 task after this: none currently drafted beyond this (P6-5 to P6-7 are already merged). Tell Saud if a new one needs drafting.
+- List, for each of the 15 occasion pages and each blog post, which gift-pick products were linked (or "none matched").
+- Confirm all 15 priority product ids are linked from at least one page.
+- `git fetch origin && git merge origin/main`, then `npm run build`, `npm run test:jsonld` and every `test:*` script must pass.
+- Confirm the SearchAction/potentialAction block is gone from the built site-schema and nothing else in the WebSite node changed.
+- Confirm one H1 and one canonical on a sample of built pages (an occasion page and a blog post).
+- If everything passes, merge the PR yourself by the "Merging" rules in CLAUDE.md, sync main, report the merge commit id.
+- Next runnable task: P6-3 (icons to inline SVG) is NOT DRAFTED and runs alone (Opus 5.5, high). Tell Saud to ask the planning chat for it.
+
+## 2026-12-12 update: fuller unindexed list exists, not yet acted on
+After this prompt was written and the task below was implemented (PR #66), a fresher Search Console check (owner-answers.md Q20, 12 Dec 2026) found 37 unindexed products, not 15 — a superset of the 15 above plus 22 more (single-crochet-rose, single-sunflower-stem, mini-bouquet-note-card, couple-bouquet-combo, couple-keychain-combo, strawberry-keychain, teddy-keychain, cat-keychain, bunny-plushie, cat-plushie, dinosaur-plushie, custom-animal-plushie, mini-pocket-plushies, baby-booties, baby-cap, baby-shower-mini-set, crochet-coaster, table-decor-piece, door-hanging, custom-name-decor, wall-hanging, and custom-crochet-hamper/custom-premium-bouquet/baby-gift-combo/initial-letter-keychain/crochet-earrings, already in the 15). `UNINDEXED_GIFT_PICKS` in `src/route-content.mjs` still only lists the original 15. Extending it to the fuller 37-list is real follow-up work (bigger rotation pool, same mechanism) — not done here. Ask Saud whether to draft a P6-4b for it before running one.

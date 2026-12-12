@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { marked } from 'marked';
-import { ROUTE_SCHEMA_ID } from './route-content.mjs';
+import { ROUTE_SCHEMA_ID, getGiftPicks, getCategoryIdFromPath } from './route-content.mjs';
 import { getProductCardMarkup, formatStartingPrice } from './product-cards.mjs';
 
 const SITE_ORIGIN = 'https://www.bloomycocoon.com';
@@ -546,6 +546,34 @@ export function generateBlogPostHtml({ baseHtml, post, allPosts, unifiedFooterHt
             </div>
           </section>` : '';
 
+  // Gift picks: real catalog products not yet indexed by Google, matched by
+  // category to this post's own featured products and related category pages.
+  // Gives Google a crawl path to them. Deterministic: same post, same picks.
+  const postCategories = new Set();
+  for (const id of productIds) {
+    const category = catalog.find((item) => item.id === id)?.category;
+    if (category) postCategories.add(category);
+  }
+  for (const relPath of Array.isArray(post.related) ? post.related : []) {
+    const categoryId = getCategoryIdFromPath(relPath);
+    if (categoryId) postCategories.add(categoryId);
+  }
+  const postSeed = allPosts.findIndex((p) => p.slug === post.slug);
+  const giftPicks = getGiftPicks(catalog, {
+    categories: postCategories,
+    exclude: productIds,
+    seed: postSeed,
+    limit: 3,
+  });
+  const giftPicksHtml = giftPicks.length > 0 ? `
+          <!-- Gift picks: links to help Google find products it hasn't indexed yet -->
+          <section aria-labelledby="blog-gift-picks-heading">
+            <h2 id="blog-gift-picks-heading" class="font-headline-sm text-lg md:text-xl font-bold text-on-surface mb-4">Gift Picks</h2>
+            <div class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter">
+              ${giftPicks.map((product) => getProductCardMarkup({ ...product, featured: false })).join('\n')}
+            </div>
+          </section>` : '';
+
   // Related links block
   const relatedLinks = Array.isArray(post.related) ? post.related : [];
   const relatedListHtml = relatedLinks.map((relPath) => `
@@ -611,6 +639,7 @@ export function generateBlogPostHtml({ baseHtml, post, allPosts, unifiedFooterHt
         <!-- End of Post Sections -->
         <div class="mt-12 md:mt-16 pt-10 border-t border-outline-variant/20 space-y-10">
           ${productsHtml}
+          ${giftPicksHtml}
           ${relatedLinks.length > 0 ? `
           <!-- Related Site Guides & Collections -->
           <div class="bg-surface-container-low rounded-2xl p-6 md:p-8 border border-outline-variant/20">

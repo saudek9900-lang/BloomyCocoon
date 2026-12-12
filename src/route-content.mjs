@@ -502,6 +502,16 @@ const CATEGORY_SCREEN_BY_ID = Object.fromEntries(
   Object.entries(CATEGORY_PAGES).map(([screenId, categoryId]) => [categoryId, screenId]),
 );
 
+const PATH_TO_CATEGORY = Object.fromEntries(
+  Object.entries(CATEGORY_PAGES).map(([screenId, categoryId]) => [ROUTE_CONTENT[screenId].path, categoryId]),
+);
+
+// Maps a category page path (e.g. "/crochet-keychains") to its catalog category id.
+// Returns null for any other path (occasion pages, /custom-order, etc).
+export function getCategoryIdFromPath(path) {
+  return PATH_TO_CATEGORY[path] || null;
+}
+
 export const ROUTE_SCREEN_IDS = Object.keys(ROUTE_CONTENT);
 export const STATIC_ROUTE_SCREEN_IDS = ROUTE_SCREEN_IDS.filter(screenId => screenId !== 'screen-home');
 
@@ -675,6 +685,63 @@ export function getPairsWellWith(productId, catalog) {
     picked.push(candidate);
   }
   return picked.length === 2 ? picked : [];
+}
+
+// 15 real catalog products the owner's Search Console data flagged as not yet
+// indexed by Google as of 11 Dec 2026. Internal links from pages that already
+// rank (occasion pages, blog posts) give Google a crawl path to find them.
+export const UNINDEXED_GIFT_PICKS = [
+  'frog-plushie',
+  'mushroom-keychain',
+  'initial-letter-keychain',
+  'baby-bunny-plushie',
+  'baby-bear-plushie',
+  'baby-name-garland',
+  'crochet-earrings',
+  'bag-charm',
+  'crochet-coin-pouch',
+  'crochet-phone-sleeve',
+  'mini-flower-pot',
+  'crochet-plant-holder',
+  'baby-gift-combo',
+  'custom-premium-bouquet',
+  'custom-crochet-hamper',
+];
+
+// Fixed, deterministic pick: rotate UNINDEXED_GIFT_PICKS by `seed`, then keep the
+// first `limit` products whose category is in `categories` and whose id is not
+// in `exclude`. Same input, same picks every build; a different seed per page
+// spreads the 15 ids across pages instead of every page showing the same 3.
+export function getGiftPicks(catalog, { categories, exclude = [], seed = 0, limit = 3 } = {}) {
+  const categorySet = new Set(categories);
+  const excludeSet = new Set(exclude);
+  const total = UNINDEXED_GIFT_PICKS.length;
+  const offset = ((seed % total) + total) % total;
+  const rotated = [...UNINDEXED_GIFT_PICKS.slice(offset), ...UNINDEXED_GIFT_PICKS.slice(0, offset)];
+  const picks = [];
+  for (const id of rotated) {
+    if (picks.length >= limit) break;
+    if (excludeSet.has(id)) continue;
+    const product = catalog.find((p) => p.id === id);
+    if (!product || !categorySet.has(product.category)) continue;
+    picks.push(product);
+  }
+  return picks;
+}
+
+// Gift picks for one occasion screen: categories come from the products already
+// shown on that page, those same ids are excluded, and the seed is the screen's
+// position in OCCASION_PRODUCTS so picks rotate across the 15 occasion pages.
+export function getGiftPicksForOccasion(screenId, catalog) {
+  const productIds = OCCASION_PRODUCTS[screenId];
+  if (!productIds) return [];
+  const categories = new Set(
+    productIds
+      .map((id) => catalog.find((p) => p.id === id)?.category)
+      .filter(Boolean),
+  );
+  const seed = Object.keys(OCCASION_PRODUCTS).indexOf(screenId);
+  return getGiftPicks(catalog, { categories, exclude: productIds, seed, limit: 3 });
 }
 
 // The 4 cards in the "You May Also Like" grid. Kept here so the product page,
