@@ -607,7 +607,7 @@ export const CATEGORY_PRODUCT_FAQS = {
   ],
   plushies: [
     ['Can I add a note card or fairy lights with this plushie?', 'Yes, a handwritten note card and warm fairy lights (with battery) can be added as gift add-ons.'],
-    ['What if my plushie arrives damaged?', 'Please send an unboxing video within 24 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.'],
+    ['What if my plushie arrives damaged?', 'Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.'],
     ['How should I look after a crochet plushie?', 'Dust it with a soft, dry brush, keep it out of prolonged direct sunlight and avoid placing heavy objects on top of it.'],
   ],
   keychains: [
@@ -617,7 +617,7 @@ export const CATEGORY_PRODUCT_FAQS = {
   ],
   'baby-gifts': [
     ['Are standard sizes available for baby items?', 'No, there are no standard sizes — sizing is confirmed with you on WhatsApp to fit your little one.'],
-    ['What if the baby gift arrives damaged?', 'Please send an unboxing video within 24 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.'],
+    ['What if the baby gift arrives damaged?', 'Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.'],
     ['Can I choose the colours and add a name?', 'Yes. Colours, size and names are confirmed with you on WhatsApp before making begins.'],
   ],
   accessories: [
@@ -627,7 +627,7 @@ export const CATEGORY_PRODUCT_FAQS = {
   ],
   'home-decor': [
     ['Can I get this in a custom size for my space?', 'There are no standard sizes — size is confirmed with you on WhatsApp to fit your space.'],
-    ['What if my home decor piece arrives damaged?', 'Please send an unboxing video within 24 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.'],
+    ['What if my home decor piece arrives damaged?', 'Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.'],
     ['How should I look after a crochet decor piece?', 'Keep it out of prolonged direct sunlight, avoid placing heavy objects on it and use a soft, dry brush for light dust.'],
   ],
   'gift-combos': [
