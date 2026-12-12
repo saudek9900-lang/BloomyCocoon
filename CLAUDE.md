@@ -63,7 +63,8 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | P6-1 | Product meta fix + CTR titles (L6) | content/p6-1-snippets | MERGED (#56) | - |
 | P6-2 | Product page de-duplication, run ALONE (L6) | content/p6-2-product-dedupe | MERGED (#58) | P6-1 |
 | P6-3 | Icons to inline SVG, run ALONE (L6) | ui/p6-3-svg-icons | MERGED (#64) | P6-2 |
-| P6-4 | Internal links to unindexed products + remove SearchAction (L6) | seo/p6-4-links | READY (prompt: docs/claude/prompts/P6-4-internal-links.md) | P6-2 |
+| P6-4 | Internal links to unindexed products + remove SearchAction (L6) | seo/p6-4-links | MERGED (#66) | P6-2 |
+| P6-4b | Extend Gift picks to the fuller 37-unindexed list (L6, not drafted) | - | NOT DRAFTED (see owner-answers.md Q20) | P6-4 |
 | P6-5 | Post: crochet keychain gift guide (L6) | content/p6-5-keychain-post | MERGED (#59) | - |
 | P6-6 | Post: handmade gifts for a newborn (L6) | content/p6-6-newborn-post | MERGED (#60) | - |
 | P6-7 | Post: crochet gift hamper ideas (L6) | content/p6-7-hamper-post | MERGED (#61) | - |
@@ -80,7 +81,7 @@ Image tasks (P5) always come last, and only when Saud has uploaded the images.
 | L3 Content pages (CLOSED: P3-5 and P3-4 merged, P4-2 parked) | P3-5, P3-4, P4-2 | P3-5 high; others medium |
 | L4 UI | P3-17, P3-18, P3-19, P3-20, P3-21, then P3-15 (alone), then P3-16. Audit: docs/claude/audits/2026-11-20-ui-site-audit.md | Sonnet 5.5, medium |
 | L5 Images | P5-1, P5-2, P5-3 (last, alone) | Sonnet 5.5, medium |
-| L6 Growth (plan: docs/claude/growth-plan-2026-11-28.md) | P6-1, then P6-2 (alone), P6-3 (alone), P6-4, then P6-5 to P6-7, then P6-8 (alone) | P6-1, P6-4: Sonnet 5.5 medium; P6-2, P6-3: Opus 5.5 high; posts: Sonnet 5.5 high; P6-8: Sonnet 5.5 medium |
+| L6 Growth (plan: docs/claude/growth-plan-2026-11-28.md) | P6-1, then P6-2 (alone), P6-3 (alone), P6-4, then P6-5 to P6-7, then P6-8 (alone), then P6-4b once drafted | P6-1, P6-4: Sonnet 5.5 medium; P6-2, P6-3: Opus 5.5 high; posts: Sonnet 5.5 high; P6-8: Sonnet 5.5 medium |
 
 Can run at the same time: L1, L2 and L3 (different files, small overlaps). L0 can always run.
 Cannot run at the same time:
