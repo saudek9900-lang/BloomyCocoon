@@ -17,6 +17,7 @@ import {
   getMatchingOccasions,
   getCategoryFaqHeading,
   getPairsWellWith,
+  getGiftPicksForOccasion,
 } from '../src/route-content.mjs';
 import {
   renderCollectionProductsHtml,
@@ -81,6 +82,15 @@ function injectPreRenderedProducts(html) {
     const gridPattern = new RegExp(`(<div\\b[^>]*\\bid=["']${gridId}["'][^>]*>)([\\s\\S]*?)(<\\/div>)`, 'i');
     if (gridPattern.test(next)) {
       next = next.replace(gridPattern, `$1\n${occasionHtml}\n$3`);
+    }
+
+    const giftPicksId = gridId.replace(/-product-grid$/, '-gift-picks');
+    const giftPicks = getGiftPicksForOccasion(screenId, catalog);
+    if (giftPicks.length === 0) continue;
+    const giftPicksHtml = renderCollectionProductsHtml(giftPicks);
+    const giftPicksPattern = new RegExp(`(<div\\b[^>]*\\bid=["']${giftPicksId}["'][^>]*>)([\\s\\S]*?)(<\\/div>)`, 'i');
+    if (giftPicksPattern.test(next)) {
+      next = next.replace(giftPicksPattern, `$1\n${giftPicksHtml}\n$3`);
     }
   }
 
