@@ -687,46 +687,84 @@ export function getPairsWellWith(productId, catalog) {
   return picked.length === 2 ? picked : [];
 }
 
-// 15 real catalog products the owner's Search Console data flagged as not yet
-// indexed by Google as of 11 Dec 2026. Internal links from pages that already
-// rank (occasion pages, blog posts) give Google a crawl path to find them.
+// 37 real catalog products the owner's Search Console data flagged as not yet
+// indexed by Google as of 12 Dec 2026 (docs/claude/data/owner-answers.md Q20).
+// Internal links from pages that already rank (occasion pages, blog posts)
+// give Google a crawl path to find them.
 export const UNINDEXED_GIFT_PICKS = [
-  'frog-plushie',
-  'mushroom-keychain',
+  'single-crochet-rose',
+  'single-sunflower-stem',
+  'custom-premium-bouquet',
+  'mini-bouquet-note-card',
+  'couple-bouquet-combo',
+  'custom-crochet-hamper',
+  'baby-gift-combo',
+  'couple-keychain-combo',
   'initial-letter-keychain',
+  'strawberry-keychain',
+  'teddy-keychain',
+  'cat-keychain',
+  'mushroom-keychain',
+  'bunny-plushie',
+  'cat-plushie',
+  'frog-plushie',
+  'dinosaur-plushie',
+  'custom-animal-plushie',
+  'mini-pocket-plushies',
+  'baby-booties',
+  'baby-cap',
+  'baby-name-garland',
+  'baby-shower-mini-set',
   'baby-bunny-plushie',
   'baby-bear-plushie',
-  'baby-name-garland',
   'crochet-earrings',
   'bag-charm',
   'crochet-coin-pouch',
   'crochet-phone-sleeve',
+  'crochet-coaster',
   'mini-flower-pot',
+  'crochet-garland',
+  'table-decor-piece',
+  'door-hanging',
+  'custom-name-decor',
   'crochet-plant-holder',
-  'baby-gift-combo',
-  'custom-premium-bouquet',
-  'custom-crochet-hamper',
+  'wall-hanging',
 ];
 
-// Fixed, deterministic pick: rotate UNINDEXED_GIFT_PICKS by `seed`, then keep the
-// first `limit` products whose category is in `categories` and whose id is not
-// in `exclude`. Same input, same picks every build; a different seed per page
-// spreads the 15 ids across pages instead of every page showing the same 3.
+// Build-time only: how many times each unindexed id has already been picked
+// in this process. getGiftPicks uses it to prefer ids that haven't had a
+// gift-pick link yet. A fresh `node` process runs for every `npm run build`,
+// so this always starts empty; output stays deterministic for one build as
+// long as pages/posts ask for picks in the same order every time, which they
+// do (occasion pages in OCCASION_PRODUCTS order via generate-route-html.mjs,
+// then blog posts in getAllBlogPosts() order via blog-engine.mjs).
+const giftPickUsage = new Map();
+
+// Fixed, deterministic pick: filter UNINDEXED_GIFT_PICKS down to the ids whose
+// category is in `categories` and whose id is not in `exclude`, rotate that
+// filtered list by `seed` (so two pages requesting the same category don't
+// request it in the same order), then sort by how little each id has been
+// used so far across the build (ties broken by the rotation order) and take
+// the first `limit`. The usage-based sort is what actually spreads the fixed
+// 37-item pool across every page and post instead of a handful of ids near
+// the front of a category winning every pick.
 export function getGiftPicks(catalog, { categories, exclude = [], seed = 0, limit = 3 } = {}) {
   const categorySet = new Set(categories);
   const excludeSet = new Set(exclude);
-  const total = UNINDEXED_GIFT_PICKS.length;
-  const offset = ((seed % total) + total) % total;
-  const rotated = [...UNINDEXED_GIFT_PICKS.slice(offset), ...UNINDEXED_GIFT_PICKS.slice(0, offset)];
-  const picks = [];
-  for (const id of rotated) {
-    if (picks.length >= limit) break;
-    if (excludeSet.has(id)) continue;
+  const pool = UNINDEXED_GIFT_PICKS.filter((id) => {
+    if (excludeSet.has(id)) return false;
     const product = catalog.find((p) => p.id === id);
-    if (!product || !categorySet.has(product.category)) continue;
-    picks.push(product);
+    return Boolean(product) && categorySet.has(product.category);
+  });
+  if (pool.length === 0) return [];
+  const offset = ((seed % pool.length) + pool.length) % pool.length;
+  const rotated = [...pool.slice(offset), ...pool.slice(0, offset)];
+  const ranked = [...rotated].sort((a, b) => (giftPickUsage.get(a) || 0) - (giftPickUsage.get(b) || 0));
+  const picks = ranked.slice(0, limit);
+  for (const id of picks) {
+    giftPickUsage.set(id, (giftPickUsage.get(id) || 0) + 1);
   }
-  return picks;
+  return picks.map((id) => catalog.find((p) => p.id === id));
 }
 
 // Gift picks for one occasion screen: categories come from the products already
