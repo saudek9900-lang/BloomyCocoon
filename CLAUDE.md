@@ -67,6 +67,7 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | P6-5 | Post: crochet keychain gift guide (L6) | content/p6-5-keychain-post | MERGED (#59) | - |
 | P6-6 | Post: handmade gifts for a newborn (L6) | content/p6-6-newborn-post | MERGED (#60) | - |
 | P6-7 | Post: crochet gift hamper ideas (L6) | content/p6-7-hamper-post | MERGED (#61) | - |
+| P6-8 | Icon sprite payload trim, run ALONE (L6, follow-up to P6-3) | ui/p6-8-icon-sprite-trim | MERGED (#68) | P6-3 |
 
 Image tasks (P5) always come last, and only when Saud has uploaded the images.
 
@@ -79,7 +80,7 @@ Image tasks (P5) always come last, and only when Saud has uploaded the images.
 | L3 Content pages (CLOSED: P3-5 and P3-4 merged, P4-2 parked) | P3-5, P3-4, P4-2 | P3-5 high; others medium |
 | L4 UI | P3-17, P3-18, P3-19, P3-20, P3-21, then P3-15 (alone), then P3-16. Audit: docs/claude/audits/2026-11-20-ui-site-audit.md | Sonnet 5.5, medium |
 | L5 Images | P5-1, P5-2, P5-3 (last, alone) | Sonnet 5.5, medium |
-| L6 Growth (plan: docs/claude/growth-plan-2026-11-28.md) | P6-1, then P6-2 (alone), P6-3 (alone), P6-4, then P6-5 to P6-7 | P6-1, P6-4: Sonnet 5.5 medium; P6-2, P6-3: Opus 5.5 high; posts: Sonnet 5.5 high |
+| L6 Growth (plan: docs/claude/growth-plan-2026-11-28.md) | P6-1, then P6-2 (alone), P6-3 (alone), P6-4, then P6-5 to P6-7, then P6-8 (alone) | P6-1, P6-4: Sonnet 5.5 medium; P6-2, P6-3: Opus 5.5 high; posts: Sonnet 5.5 high; P6-8: Sonnet 5.5 medium |
 
 Can run at the same time: L1, L2 and L3 (different files, small overlaps). L0 can always run.
 Cannot run at the same time:
@@ -91,6 +92,7 @@ Cannot run at the same time:
 - P3-23 (UK spelling) edits text in index.html, app.js, route-content, catalog.json and llms files, so it conflicts with every lane. Run it alone, after P3-22 and P3-24 are merged and no other task PR is open.
 - Two tasks inside L3 both add or edit pages and the shared lists below. One after another.
 - P6-2 (product template, 71 pages) and P6-3 (icons, site-wide) run ALONE, when no other task PR is open. P6-4 starts after P6-2 is merged. P6-5 to P6-7 only add blog files and may run next to P6-4, one PR at a time.
+- P6-8 (build-time icon-sprite trim in scripts/generate-route-html.mjs and src/icons.mjs, affects every built page) also runs ALONE, after P6-3 is merged.
 - P6-1 edits src/route-content.mjs and blog frontmatter: do not run it next to another task that edits them.
 
 Rules for parallel chats:
