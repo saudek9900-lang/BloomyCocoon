@@ -3,11 +3,11 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getIconSpriteHtml } from '../src/icons.mjs';
+import { getIconSpriteHtml, ICON_SPRITE_MARKER } from '../src/icons.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INDEX_PATH = path.join(ROOT, 'index.html');
-const MARKER = /([ \t]*)<!-- icon-sprite:start[^>]*-->[\s\S]*?<!-- icon-sprite:end -->/;
+const MARKER = ICON_SPRITE_MARKER;
 
 export function syncedIndexHtml(html) {
   if (!MARKER.test(html)) throw new Error('index.html has no icon-sprite markers');
