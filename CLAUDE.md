@@ -63,7 +63,7 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | P6-1 | Product meta fix + CTR titles (L6) | content/p6-1-snippets | MERGED (#56) | - |
 | P6-2 | Product page de-duplication, run ALONE (L6) | content/p6-2-product-dedupe | MERGED (#58) | P6-1 |
 | P6-3 | Icons to inline SVG, run ALONE (L6) | ui/p6-3-svg-icons | MERGED (#64) | P6-2 |
-| P6-4 | Internal links to unindexed products + remove SearchAction (L6) | seo/p6-4-links | NOT DRAFTED | P6-2 |
+| P6-4 | Internal links to unindexed products + remove SearchAction (L6) | seo/p6-4-links | READY (prompt: docs/claude/prompts/P6-4-internal-links.md) | P6-2 |
 | P6-5 | Post: crochet keychain gift guide (L6) | content/p6-5-keychain-post | MERGED (#59) | - |
 | P6-6 | Post: handmade gifts for a newborn (L6) | content/p6-6-newborn-post | MERGED (#60) | - |
 | P6-7 | Post: crochet gift hamper ideas (L6) | content/p6-7-hamper-post | MERGED (#61) | - |
