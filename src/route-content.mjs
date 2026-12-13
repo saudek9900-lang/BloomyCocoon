@@ -107,7 +107,7 @@ export const ROUTE_CONTENT = {
     path: '/valentines-day-gifts',
     outputDir: 'valentines-day-gifts',
     title: "Crochet Valentine's Day Gifts for 14 February | BloomyCocoon",
-    description: "Handmade crochet Valentine's Day gifts for 14 February: rose bouquets, couple keychains and gift boxes. Message us 2 weeks ahead. Details on WhatsApp.",
+    description: "Handmade crochet Valentine's Day gifts for 14 February 2027: rose bouquets, couple keychains and gift boxes. Order by 31 Jan 2027 for 14 Feb delivery.",
     schemaType: 'CollectionPage',
     breadcrumbName: "Valentine's Day Gifts",
   },

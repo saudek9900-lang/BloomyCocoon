@@ -3,6 +3,7 @@ title: "Valentine's Day Crochet Gift Ideas"
 description: "Find meaningful Valentine's Day crochet gift ideas, from flowers to plushies and keychains. Thoughtful handmade surprises made with soft yarn."
 slug: "valentines-day-crochet-gift-ideas"
 date: "2026-11-13"
+updated: "2026-12-13"
 image: "images/strawberry_keychain.png"
 imageAlt: "A red and green handmade crochet strawberry keychain with a metal keyring"
 related:
@@ -19,7 +20,9 @@ products:
 
 Valentine's Day gives us a chance to show appreciation to the people we care about. While chocolates and paper cards are common choices, they often disappear quickly. Many people look for gifts that feel more personal and thoughtful.
 
-Handmade crochet items make wonderful Valentine's Day presents. Made by hand with soft yarn, they carry a gentle warmth that factory items cannot match. Here are sweet and simple crochet gift ideas to surprise your partner this Valentine's Day.
+Handmade crochet items make wonderful Valentine's Day presents. Made by hand with soft yarn, they carry a gentle warmth that factory items cannot match. Here are sweet and simple crochet gift ideas to surprise your partner for Valentine's Day on 14 February 2027.
+
+Every gift here is made to order and delivered in 1–2 weeks, so message us on WhatsApp by 31 January 2027 to have it ready in time. See the full range on our [Valentine's Day Gifts](/valentines-day-gifts) page.
 
 ## Crochet Roses and Bouquets
 
