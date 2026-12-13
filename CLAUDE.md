@@ -47,7 +47,7 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | P2-5 | UI Phase B/C audit (docs only) | ui/p2-5-audit | MERGED (#20) | - |
 | P3-1 | Vishu + Mother's Day pages | content/p3-1-spring-pages | MERGED (#21) | P2-4 |
 | P3-2 | Crochet bouquet price guide | content/p3-2-price-guide | MERGED (#22) | - |
-| P3-3 | Product sizes | content/p3-3-sizes | PARKED (owner: no size data) | - |
+| P3-3 | Product sizes | seo/p3-3-sizes | MERGED (#75) | - |
 | P3-4 | About the makers (L3) | content/p3-4-about | MERGED (#39) | - |
 | P3-5 | Gulf country pages (L3) | content/p3-5-gulf-pages | MERGED (#38) | P2-2 |
 | P3-6 | Malayalam page | content/p3-6-malayalam | PARKED (owner: no Malayalam pages) | P2-2 |
