@@ -18,6 +18,7 @@ import {
   getCategoryFaqHeading,
   getPairsWellWith,
   getGiftPicksForOccasion,
+  formatProductSize,
 } from '../src/route-content.mjs';
 import {
   renderCollectionProductsHtml,
@@ -469,6 +470,19 @@ function injectProductDetail(html, product, catalog) {
   next = next.replace(
     /(<span\b[^>]*\bid=["']detail-product-price["'][^>]*>)([\s\S]*?)(<\/span>)/i,
     `$1Starting from ₹${safePrice}$3`
+  );
+
+  // 6b. Size (owner-provided, docs/claude/data/owner-answers.md Q1). Hidden
+  // when a product has no size data.
+  const sizeText = formatProductSize(product);
+  const sizeClass = sizeText ? 'text-sm text-on-surface-variant' : 'text-sm text-on-surface-variant hidden';
+  const sizeInner = sizeText
+    ? `<span class="font-semibold text-on-surface">${escapeHtml(sizeText)}</span> — size and details are confirmed on WhatsApp when ordering.`
+    : '';
+  const sizeMarkup = `<p id="detail-product-size" class="${sizeClass}">${sizeInner}</p>`;
+  next = next.replace(
+    /<p\b[^>]*\bid=["']detail-product-size["'][^>]*>[\s\S]*?<\/p>/i,
+    sizeMarkup
   );
 
   // 7. Description

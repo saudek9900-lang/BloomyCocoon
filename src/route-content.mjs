@@ -840,6 +840,17 @@ export function buildProductDescription(name, description, price) {
   return fit || fallback;
 }
 
+// "Size: 15 x 5 cm" for a fixed size, or "Size: about 30 x 20 cm, varies by
+// order" for the 4 fully-custom products (owner-provided, docs/claude/data/owner-answers.md Q1).
+// Returns '' when a product has no size data, so the caller can hide the row.
+export function formatProductSize(product) {
+  const size = product?.size;
+  if (!size || typeof size.h !== 'number' || typeof size.w !== 'number') return '';
+  return size.varies
+    ? `Size: about ${size.h} x ${size.w} cm, varies by order`
+    : `Size: ${size.h} x ${size.w} cm`;
+}
+
 export function getProductRouteMetadata(product) {
   const safePrice = Number(product.startingPrice) || 149;
   return {
