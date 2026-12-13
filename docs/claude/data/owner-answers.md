@@ -6,7 +6,7 @@ Never guessed by Claude. Leave TODO if unsure.
 
 ## Q1 Product sizes (used by P3-3)
 Height x width in cm (or "fits in palm" style text), at least the top 20 products. Format: product-id: size
-No size data available. Do not state sizes.
+Sizes are now provided for all 71 products (approved 13 Dec 2026) and may be stated on product pages. See src/catalog.json for the per-product `size` field.
 
 ## Q2 Gulf shipping (P2-2, P3-5)
 Can you courier to UAE / Saudi / Qatar / Oman / Kuwait / Bahrain? Which courier, cost, transit time? Or Kerala delivery only?
