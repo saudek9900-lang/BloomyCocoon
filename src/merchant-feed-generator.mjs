@@ -1,4 +1,8 @@
+import { isFixedPrice } from './product-cards.mjs';
+
 const SITE_ORIGIN = 'https://www.bloomycocoon.com';
+const FEED_SHIPPING_PRICE_INR = 60;
+const FEED_PREORDER_LEAD_DAYS = 14;
 
 const GOOGLE_PRODUCT_CATEGORIES = {
   bouquets: 'Home & Garden > Decor > Artificial Flora',
@@ -29,7 +33,23 @@ function escapeXml(value) {
     .replace(/'/g, '&apos;');
 }
 
-export function generateGoogleMerchantXml(catalog) {
+// ISO 8601 date-time with a fixed +05:30 (IST) offset, `leadDays` after
+// `buildDate`. Computed from the build date so nothing is hard-coded.
+function formatAvailabilityDate(buildDate, leadDays) {
+  const future = new Date(buildDate.getTime() + leadDays * 24 * 60 * 60 * 1000);
+  const istMillis = future.getTime() + (5 * 60 + 30) * 60 * 1000;
+  const ist = new Date(istMillis);
+  const pad = (n) => String(n).padStart(2, '0');
+  const y = ist.getUTCFullYear();
+  const m = pad(ist.getUTCMonth() + 1);
+  const d = pad(ist.getUTCDate());
+  return `${y}-${m}-${d}T00:00:00+05:30`;
+}
+
+export function generateGoogleMerchantXml(catalog, buildDate = new Date()) {
+  const availabilityDate = formatAvailabilityDate(buildDate, FEED_PREORDER_LEAD_DAYS);
+  const feedItems = catalog.filter(isFixedPrice);
+
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
   xml += '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n';
   xml += '  <channel>\n';
@@ -37,7 +57,7 @@ export function generateGoogleMerchantXml(catalog) {
   xml += `    <link>${SITE_ORIGIN}</link>\n`;
   xml += '    <description>Handcrafted crochet bouquets, amigurumi plushies, keychains, and custom gifts made slowly in Kerala. Pan-India delivery.</description>\n';
 
-  for (const product of catalog) {
+  for (const product of feedItems) {
     const safePrice = Number(product.startingPrice) || 149;
     const priceFormatted = `${safePrice}.00 INR`;
     const productUrl = `${SITE_ORIGIN}/products/${product.id}`;
@@ -45,7 +65,7 @@ export function generateGoogleMerchantXml(catalog) {
     const googleCategory = GOOGLE_PRODUCT_CATEGORIES[product.category] || 'Home & Garden > Decor > Artificial Flora';
     const categoryLabel = CATEGORY_LABELS[product.category] || 'Handmade Gift';
     const cleanDesc = (product.description || '').trim();
-    const fullDesc = `${cleanDesc} Handmade to order in Kerala. Custom colours and personalised options available on WhatsApp. Starting from ₹${safePrice}.`;
+    const fullDesc = `${cleanDesc} Handmade to order in Kerala. Custom colours and personalised options available on WhatsApp.`;
     const productTitle = `${product.name} - Handmade Crochet ${categoryLabel}`;
 
     xml += '    <item>\n';
@@ -55,8 +75,13 @@ export function generateGoogleMerchantXml(catalog) {
     xml += `      <g:link>${escapeXml(productUrl)}</g:link>\n`;
     xml += `      <g:image_link>${escapeXml(imageUrl)}</g:image_link>\n`;
     xml += '      <g:condition>new</g:condition>\n';
-    xml += '      <g:availability>in_stock</g:availability>\n';
+    xml += '      <g:availability>preorder</g:availability>\n';
+    xml += `      <g:availability_date>${availabilityDate}</g:availability_date>\n`;
     xml += `      <g:price>${priceFormatted}</g:price>\n`;
+    xml += '      <g:shipping>\n';
+    xml += '        <g:country>IN</g:country>\n';
+    xml += `        <g:price>${FEED_SHIPPING_PRICE_INR}.00 INR</g:price>\n`;
+    xml += '      </g:shipping>\n';
     xml += '      <g:brand>BloomyCocoon</g:brand>\n';
     xml += `      <g:mpn>${escapeXml(product.id)}</g:mpn>\n`;
     xml += '      <g:identifier_exists>no</g:identifier_exists>\n';

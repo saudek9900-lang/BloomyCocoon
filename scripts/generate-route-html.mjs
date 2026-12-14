@@ -25,6 +25,7 @@ import {
   getProductImage,
   getResponsiveWebpSrcset,
   getProductAltText,
+  isFixedPrice,
 } from '../src/product-cards.mjs';
 import { generateSitemapXml, generateLlmsFullTxt } from '../src/sitemap-generator.mjs';
 import { generateGoogleMerchantXml } from '../src/merchant-feed-generator.mjs';
@@ -757,8 +758,9 @@ await writeFile(path.join(PUBLIC_DIR, 'llms-full.txt'), llmsFullTxt);
 await writeFile(path.join(DIST_DIR, 'llms-full.txt'), llmsFullTxt);
 console.log(`Generated llms-full.txt with ${catalog.length} catalog products`);
 
-// Generate Google Merchant Centre XML feed
+// Generate Google Merchant Centre XML feed (P3-8 test set: fixedPrice products only)
 const merchantXml = generateGoogleMerchantXml(catalog);
 await writeFile(path.join(PUBLIC_DIR, 'google-merchant-feed.xml'), merchantXml);
 await writeFile(path.join(DIST_DIR, 'google-merchant-feed.xml'), merchantXml);
-console.log(`Generated google-merchant-feed.xml for ${catalog.length} catalog products`);
+const feedItemCount = catalog.filter(isFixedPrice).length;
+console.log(`Generated google-merchant-feed.xml for ${feedItemCount} catalog products`);
