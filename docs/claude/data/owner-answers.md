@@ -6,7 +6,7 @@ Never guessed by Claude. Leave TODO if unsure.
 
 ## Q1 Product sizes (used by P3-3)
 Height x width in cm (or "fits in palm" style text), at least the top 20 products. Format: product-id: size
-No size data available. Do not state sizes.
+Sizes are now provided for all 71 products (approved 13 Dec 2026) and may be stated on product pages. See src/catalog.json for the per-product `size` field.
 
 ## Q2 Gulf shipping (P2-2, P3-5)
 Can you courier to UAE / Saudi / Qatar / Oman / Kuwait / Bahrain? Which courier, cost, transit time? Or Kerala delivery only?
@@ -77,3 +77,7 @@ Answer (Saud, 20 Nov 2026): UK spelling for all visible text.
 ## Q19 About-page durability wording (full-site audit X1, used by P3-22)
 Change "securing every thread for a lifetime of use" to "so it lasts for years with gentle care"?
 Answer (Saud, 20 Nov 2026): OK.
+
+## Q20 Unindexed products per Search Console (P6-4)
+Which products are currently not indexed by Google, so Claude knows which ones the "Gift picks" links should target? (Search Console -> Pages -> Not indexed, or URL Inspection per product.)
+Answer (Saud, 12 Dec 2026): Unindexed per Search Console URL Inspection, 12 Dec 2026 (37 of 71): single-crochet-rose, single-sunflower-stem, custom-premium-bouquet, mini-bouquet-note-card, couple-bouquet-combo, custom-crochet-hamper, baby-gift-combo, couple-keychain-combo, initial-letter-keychain, strawberry-keychain, teddy-keychain, cat-keychain, mushroom-keychain, bunny-plushie, cat-plushie, frog-plushie, dinosaur-plushie, custom-animal-plushie, mini-pocket-plushies, baby-booties, baby-cap, baby-name-garland, baby-shower-mini-set, baby-bunny-plushie, baby-bear-plushie, crochet-earrings, bag-charm, crochet-coin-pouch, crochet-phone-sleeve, crochet-coaster, mini-flower-pot, crochet-garland, table-decor-piece, door-hanging, custom-name-decor, crochet-plant-holder, wall-hanging. Now indexed, so these don't need links: anniversary-gift-box, mini-teddy-plushie, couple-keychain-set, custom-character-keychain. Also unindexed, but pages not products (out of scope for P6-4): /custom-order, /crochet-care.

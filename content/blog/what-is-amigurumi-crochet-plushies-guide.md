@@ -1,7 +1,7 @@
 ---
-title: "What Is Amigurumi? Meaning, Examples & Handmade Gift Ideas"
+title: "What Is Amigurumi? Handmade Crochet Plushies, From ₹299"
 titleSuffix: ""
-description: "Amigurumi is the Japanese craft of small stuffed crochet figures. Learn what it means, how plushies are worked in spirals and why they make a lovely gift."
+description: "Amigurumi is the Japanese craft of stuffed crochet toys. See what it means, then shop handmade plushies from ₹299, made in Kerala, delivery across India."
 slug: "what-is-amigurumi-crochet-plushies-guide"
 date: "2026-11-13"
 image: "images/crochet_bunny_plush.png"

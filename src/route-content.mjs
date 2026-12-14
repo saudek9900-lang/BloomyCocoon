@@ -107,7 +107,7 @@ export const ROUTE_CONTENT = {
     path: '/valentines-day-gifts',
     outputDir: 'valentines-day-gifts',
     title: "Crochet Valentine's Day Gifts for 14 February | BloomyCocoon",
-    description: "Handmade crochet Valentine's Day gifts for 14 February: rose bouquets, couple keychains and gift boxes. Message us 2 weeks ahead. Details on WhatsApp.",
+    description: "Handmade crochet Valentine's Day gifts for 14 February 2027: rose bouquets, couple keychains and gift boxes. Order by 31 Jan 2027 for 14 Feb delivery.",
     schemaType: 'CollectionPage',
     breadcrumbName: "Valentine's Day Gifts",
   },
@@ -210,8 +210,8 @@ export const ROUTE_CONTENT = {
   'screen-return-gifts': {
     path: '/return-gifts',
     outputDir: 'return-gifts',
-    title: 'Crochet Return Gifts: From ₹149 | BloomyCocoon',
-    description: 'Handmade crochet return gifts for birthdays and functions in Kerala, from ₹149. Bulk orders welcome with no minimum, confirmed directly on WhatsApp.',
+    title: 'Crochet Return Gifts, Bulk OK: From ₹149 | BloomyCocoon',
+    description: 'Handmade crochet return gifts from ₹149. Bulk orders, no minimum quantity, made in Kerala, delivery across India. Price confirmed on WhatsApp.',
     schemaType: 'CollectionPage',
     breadcrumbName: 'Return Gifts & Favors',
   },
@@ -502,6 +502,16 @@ const CATEGORY_SCREEN_BY_ID = Object.fromEntries(
   Object.entries(CATEGORY_PAGES).map(([screenId, categoryId]) => [categoryId, screenId]),
 );
 
+const PATH_TO_CATEGORY = Object.fromEntries(
+  Object.entries(CATEGORY_PAGES).map(([screenId, categoryId]) => [ROUTE_CONTENT[screenId].path, categoryId]),
+);
+
+// Maps a category page path (e.g. "/crochet-keychains") to its catalog category id.
+// Returns null for any other path (occasion pages, /custom-order, etc).
+export function getCategoryIdFromPath(path) {
+  return PATH_TO_CATEGORY[path] || null;
+}
+
 export const ROUTE_SCREEN_IDS = Object.keys(ROUTE_CONTENT);
 export const STATIC_ROUTE_SCREEN_IDS = ROUTE_SCREEN_IDS.filter(screenId => screenId !== 'screen-home');
 
@@ -677,6 +687,101 @@ export function getPairsWellWith(productId, catalog) {
   return picked.length === 2 ? picked : [];
 }
 
+// 37 real catalog products the owner's Search Console data flagged as not yet
+// indexed by Google as of 12 Dec 2026 (docs/claude/data/owner-answers.md Q20).
+// Internal links from pages that already rank (occasion pages, blog posts)
+// give Google a crawl path to find them.
+export const UNINDEXED_GIFT_PICKS = [
+  'single-crochet-rose',
+  'single-sunflower-stem',
+  'custom-premium-bouquet',
+  'mini-bouquet-note-card',
+  'couple-bouquet-combo',
+  'custom-crochet-hamper',
+  'baby-gift-combo',
+  'couple-keychain-combo',
+  'initial-letter-keychain',
+  'strawberry-keychain',
+  'teddy-keychain',
+  'cat-keychain',
+  'mushroom-keychain',
+  'bunny-plushie',
+  'cat-plushie',
+  'frog-plushie',
+  'dinosaur-plushie',
+  'custom-animal-plushie',
+  'mini-pocket-plushies',
+  'baby-booties',
+  'baby-cap',
+  'baby-name-garland',
+  'baby-shower-mini-set',
+  'baby-bunny-plushie',
+  'baby-bear-plushie',
+  'crochet-earrings',
+  'bag-charm',
+  'crochet-coin-pouch',
+  'crochet-phone-sleeve',
+  'crochet-coaster',
+  'mini-flower-pot',
+  'crochet-garland',
+  'table-decor-piece',
+  'door-hanging',
+  'custom-name-decor',
+  'crochet-plant-holder',
+  'wall-hanging',
+];
+
+// Build-time only: how many times each unindexed id has already been picked
+// in this process. getGiftPicks uses it to prefer ids that haven't had a
+// gift-pick link yet. A fresh `node` process runs for every `npm run build`,
+// so this always starts empty; output stays deterministic for one build as
+// long as pages/posts ask for picks in the same order every time, which they
+// do (occasion pages in OCCASION_PRODUCTS order via generate-route-html.mjs,
+// then blog posts in getAllBlogPosts() order via blog-engine.mjs).
+const giftPickUsage = new Map();
+
+// Fixed, deterministic pick: filter UNINDEXED_GIFT_PICKS down to the ids whose
+// category is in `categories` and whose id is not in `exclude`, rotate that
+// filtered list by `seed` (so two pages requesting the same category don't
+// request it in the same order), then sort by how little each id has been
+// used so far across the build (ties broken by the rotation order) and take
+// the first `limit`. The usage-based sort is what actually spreads the fixed
+// 37-item pool across every page and post instead of a handful of ids near
+// the front of a category winning every pick.
+export function getGiftPicks(catalog, { categories, exclude = [], seed = 0, limit = 3 } = {}) {
+  const categorySet = new Set(categories);
+  const excludeSet = new Set(exclude);
+  const pool = UNINDEXED_GIFT_PICKS.filter((id) => {
+    if (excludeSet.has(id)) return false;
+    const product = catalog.find((p) => p.id === id);
+    return Boolean(product) && categorySet.has(product.category);
+  });
+  if (pool.length === 0) return [];
+  const offset = ((seed % pool.length) + pool.length) % pool.length;
+  const rotated = [...pool.slice(offset), ...pool.slice(0, offset)];
+  const ranked = [...rotated].sort((a, b) => (giftPickUsage.get(a) || 0) - (giftPickUsage.get(b) || 0));
+  const picks = ranked.slice(0, limit);
+  for (const id of picks) {
+    giftPickUsage.set(id, (giftPickUsage.get(id) || 0) + 1);
+  }
+  return picks.map((id) => catalog.find((p) => p.id === id));
+}
+
+// Gift picks for one occasion screen: categories come from the products already
+// shown on that page, those same ids are excluded, and the seed is the screen's
+// position in OCCASION_PRODUCTS so picks rotate across the 15 occasion pages.
+export function getGiftPicksForOccasion(screenId, catalog) {
+  const productIds = OCCASION_PRODUCTS[screenId];
+  if (!productIds) return [];
+  const categories = new Set(
+    productIds
+      .map((id) => catalog.find((p) => p.id === id)?.category)
+      .filter(Boolean),
+  );
+  const seed = Object.keys(OCCASION_PRODUCTS).indexOf(screenId);
+  return getGiftPicks(catalog, { categories, exclude: productIds, seed, limit: 3 });
+}
+
 // The 4 cards in the "You May Also Like" grid. Kept here so the product page,
 // the generator and the "Pairs well with" rule all agree on one definition.
 export function getRelatedProductIds(productId, catalog) {
@@ -733,6 +838,17 @@ export function buildProductDescription(name, description, price) {
 
   const fit = candidates.find((candidate) => candidate.length >= 110 && candidate.length <= 160);
   return fit || fallback;
+}
+
+// "Size: 15 x 5 cm" for a fixed size, or "Size: about 30 x 20 cm, varies by
+// order" for the 4 fully-custom products (owner-provided, docs/claude/data/owner-answers.md Q1).
+// Returns '' when a product has no size data, so the caller can hide the row.
+export function formatProductSize(product) {
+  const size = product?.size;
+  if (!size || typeof size.h !== 'number' || typeof size.w !== 'number') return '';
+  return size.varies
+    ? `Size: about ${size.h} x ${size.w} cm, varies by order`
+    : `Size: ${size.h} x ${size.w} cm`;
 }
 
 export function getProductRouteMetadata(product) {

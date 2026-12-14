@@ -17,6 +17,8 @@ import {
   getMatchingOccasions,
   getCategoryFaqHeading,
   getPairsWellWith,
+  getGiftPicksForOccasion,
+  formatProductSize,
 } from '../src/route-content.mjs';
 import {
   renderCollectionProductsHtml,
@@ -28,6 +30,7 @@ import { generateSitemapXml, generateLlmsFullTxt } from '../src/sitemap-generato
 import { generateGoogleMerchantXml } from '../src/merchant-feed-generator.mjs';
 import { fillOrderPlaceholders, WHATSAPP_DISPLAY_NUMBER } from '../src/order-steps.mjs';
 import { getAllBlogPosts, generateBlogIndexHtml, generateBlogPostHtml } from '../src/blog-engine.mjs';
+import { trimIconSpriteToUsed } from '../src/icons.mjs';
 
 const DIST_DIR = path.resolve('dist');
 const PUBLIC_DIR = path.resolve('public');
@@ -80,6 +83,15 @@ function injectPreRenderedProducts(html) {
     const gridPattern = new RegExp(`(<div\\b[^>]*\\bid=["']${gridId}["'][^>]*>)([\\s\\S]*?)(<\\/div>)`, 'i');
     if (gridPattern.test(next)) {
       next = next.replace(gridPattern, `$1\n${occasionHtml}\n$3`);
+    }
+
+    const giftPicksId = gridId.replace(/-product-grid$/, '-gift-picks');
+    const giftPicks = getGiftPicksForOccasion(screenId, catalog);
+    if (giftPicks.length === 0) continue;
+    const giftPicksHtml = renderCollectionProductsHtml(giftPicks);
+    const giftPicksPattern = new RegExp(`(<div\\b[^>]*\\bid=["']${giftPicksId}["'][^>]*>)([\\s\\S]*?)(<\\/div>)`, 'i');
+    if (giftPicksPattern.test(next)) {
+      next = next.replace(giftPicksPattern, `$1\n${giftPicksHtml}\n$3`);
     }
   }
 
@@ -367,7 +379,7 @@ async function writeRouteHtml(baseHtml, screenId) {
   );
   const outputDir = path.join(DIST_DIR, route.outputDir);
   await mkdir(outputDir, { recursive: true });
-  await writeFile(path.join(outputDir, 'index.html'), routeHtml);
+  await writeFile(path.join(outputDir, 'index.html'), trimIconSpriteToUsed(routeHtml));
 }
 
 function injectProductDetail(html, product, catalog) {
@@ -458,6 +470,19 @@ function injectProductDetail(html, product, catalog) {
   next = next.replace(
     /(<span\b[^>]*\bid=["']detail-product-price["'][^>]*>)([\s\S]*?)(<\/span>)/i,
     `$1Starting from ₹${safePrice}$3`
+  );
+
+  // 6b. Size (owner-provided, docs/claude/data/owner-answers.md Q1). Hidden
+  // when a product has no size data.
+  const sizeText = formatProductSize(product);
+  const sizeClass = sizeText ? 'text-sm text-on-surface-variant' : 'text-sm text-on-surface-variant hidden';
+  const sizeInner = sizeText
+    ? `<span class="font-semibold text-on-surface">${escapeHtml(sizeText)}</span> — size and details are confirmed on WhatsApp when ordering.`
+    : '';
+  const sizeMarkup = `<p id="detail-product-size" class="${sizeClass}">${sizeInner}</p>`;
+  next = next.replace(
+    /<p\b[^>]*\bid=["']detail-product-size["'][^>]*>[\s\S]*?<\/p>/i,
+    sizeMarkup
   );
 
   // 7. Description
@@ -659,18 +684,20 @@ async function writeProductHtml(baseHtml, product, catalog) {
   const finalHtml = insertProductSchema(metaHtml, product, detailHtml);
   const outputDir = path.join(DIST_DIR, 'products', product.id);
   await mkdir(outputDir, { recursive: true });
-  await writeFile(path.join(outputDir, 'index.html'), finalHtml);
+  await writeFile(path.join(outputDir, 'index.html'), trimIconSpriteToUsed(finalHtml));
 }
 
 const rawBaseHtml = restoreFaqFocusOutline(await readFile(INDEX_PATH, 'utf8'));
 const baseHtml = fillOrderPlaceholders(injectPreRenderedProducts(rawBaseHtml));
 await writeFile(
   INDEX_PATH,
-  injectHomeHeroPreload(
-    insertRouteSchema(
-      updateMetadata(ensureUnifiedFooter(isolateScreen(baseHtml, 'screen-home')), getRouteMetadata('screen-home')),
-      'screen-home',
-      baseHtml,
+  trimIconSpriteToUsed(
+    injectHomeHeroPreload(
+      insertRouteSchema(
+        updateMetadata(ensureUnifiedFooter(isolateScreen(baseHtml, 'screen-home')), getRouteMetadata('screen-home')),
+        'screen-home',
+        baseHtml,
+      ),
     ),
   ),
 );
@@ -696,7 +723,7 @@ async function writeBlogPages(baseHtml) {
     posts,
     unifiedFooterHtml: UNIFIED_FOOTER_HTML,
   });
-  await writeFile(path.join(blogDir, 'index.html'), blogIndexHtml);
+  await writeFile(path.join(blogDir, 'index.html'), trimIconSpriteToUsed(blogIndexHtml));
 
   for (const post of posts) {
     const postDir = path.join(blogDir, post.slug);
@@ -708,7 +735,7 @@ async function writeBlogPages(baseHtml) {
       unifiedFooterHtml: UNIFIED_FOOTER_HTML,
       catalog,
     });
-    await writeFile(path.join(postDir, 'index.html'), postHtml);
+    await writeFile(path.join(postDir, 'index.html'), trimIconSpriteToUsed(postHtml));
   }
 
   console.log(`Generated route HTML for /blog and ${posts.length} blog posts`);

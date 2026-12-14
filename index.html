@@ -161,14 +161,6 @@
           "inLanguage": ["en", "en-IN"],
           "publisher": {
             "@id": "https://www.bloomycocoon.com/#organization"
-          },
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://www.bloomycocoon.com/collections?search={search_term_string}"
-            },
-            "query-input": "required name=search_term_string"
           }
         },
         {
@@ -732,6 +724,16 @@
                         <p class="mt-3 font-body-lg text-base md:text-body-lg text-on-surface-variant">Find the perfect keepsake for anniversaries, birthdays, new arrivals, and celebration favors.</p>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <a href="/valentines-day-gifts" class="group bg-surface-container-low rounded-2xl p-6 border border-outline-variant/15 hover:border-secondary/30 transition-all hover:shadow-md flex flex-col justify-between">
+                            <div>
+                                <span aria-hidden="true" class="w-12 h-12 rounded-full bg-[#ffd6e0] text-[#8e2440] flex items-center justify-center mb-4"><svg class="icon text-2xl" aria-hidden="true" focusable="false"><use href="#i-favorite"/></svg></span>
+                                <h3 class="font-headline-sm text-lg text-primary group-hover:text-secondary transition-colors">Valentine's Day Gifts</h3>
+                                <p class="mt-2 font-caption text-on-surface-variant leading-relaxed">Rose bouquets, couple keychains and gift boxes for 14 February.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-secondary font-label-md text-xs mt-4 pt-3 border-t border-outline-variant/10">
+                                Explore Valentine's Day <svg class="icon text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
+                            </span>
+                        </a>
                         <a href="/anniversary-gifts" class="group bg-surface-container-low rounded-2xl p-6 border border-outline-variant/15 hover:border-secondary/30 transition-all hover:shadow-md flex flex-col justify-between">
                             <div>
                                 <span aria-hidden="true" class="w-12 h-12 rounded-full bg-[#fbd8d0] text-[#59413b] flex items-center justify-center mb-4"><svg class="icon text-2xl" aria-hidden="true" focusable="false"><use href="#i-favorite"/></svg></span>
@@ -773,6 +775,7 @@
                             </span>
                         </a>
                     </div>
+                    <p class="mt-6 font-body-md text-on-surface-variant text-center md:text-left">Planning ahead for Valentine's Day? Read our <a class="text-secondary font-label-md hover:underline" href="/blog/valentines-day-crochet-gift-ideas">Valentine's Day crochet gift ideas</a>.</p>
                 </section>
 
                 <!-- Custom Crochet Highlight -->
@@ -1962,6 +1965,14 @@
                     </div>
                 </section>
 
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="anniversary-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
                 <section class="my-12 max-w-3xl mx-auto">
                     <h2 class="font-headline-md text-2xl text-center mb-6 text-primary">Anniversary Gifting FAQs</h2>
                     <div class="space-y-3">
@@ -2017,8 +2028,11 @@
                     <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 leading-tight">
                         Handmade Crochet <span class="italic font-normal">Valentine's Day Gifts</span>
                     </h1>
+                    <p class="font-body-lg text-base md:text-body-lg text-on-surface-variant max-w-2xl leading-relaxed mb-4">
+                        Valentine's Day falls on 14 February 2027, and a handmade gift is a quiet way to say you thought of this one person. Every piece from BloomyCocoon is stitched slowly by hand in Mampad, Kerala — a rose bouquet, a pair of couple keychains or a gift box shaped around the person you are gifting. Crochet flowers do not wilt, so a bouquet stays with them long after the day.
+                    </p>
                     <p class="font-body-lg text-base md:text-body-lg text-on-surface-variant max-w-2xl leading-relaxed mb-6">
-                        Valentine's Day on 14 February is a lovely reason to give something made for one person. Our handmade crochet gifts are stitched slowly in Mampad, Kerala, so a rose bouquet, a pair of couple keychains or a gift box can be shaped around the person you are gifting. Crochet flowers do not wilt, so a bouquet stays with them long after the day, and colours and small details are confirmed with you on WhatsApp. Pick from the gifts below, then message us to confirm your final price, delivery charge and date. Every piece is made to order, so the sooner you write to us, the more time we have to make it with care. You can add a handwritten note card or warm fairy lights to any order, and we share a photo of the finished gift for your approval before dispatch.
+                        Pick from the gifts below, then message us on WhatsApp to confirm colours, your final price and the delivery charge. You can add a handwritten note card or warm fairy lights to any order, and we share a photo of the finished gift for your approval before dispatch.
                     </p>
                     <div class="flex flex-wrap gap-3 justify-center md:justify-start">
                         <a href="https://wa.me/919061174579" target="_blank" rel="noopener" class="bg-secondary text-white px-6 py-3 rounded-full font-label-md hover:opacity-90 transition-all flex items-center gap-2" data-whatsapp-message="Hi BloomyCocoon, I am looking for a handmade crochet Valentine's Day gift.">
@@ -2064,11 +2078,19 @@
                     </div>
                 </section>
 
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="valentines-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
                 <section class="mb-14 max-w-3xl mx-auto rounded-2xl bg-secondary-container/60 border border-secondary-fixed/40 p-6 md:p-8 flex items-start gap-4">
                     <svg class="icon text-secondary text-3xl shrink-0" aria-hidden="true" focusable="false"><use href="#i-schedule"/></svg>
                     <div>
                         <h2 class="font-headline-md text-2xl text-primary mb-2">Plan ahead</h2>
-                        <p class="font-body-md text-on-surface-variant leading-relaxed">Every gift is made by hand and delivered in 1–2 weeks. For Valentine's Day, message us at least 2 weeks before 14 February.</p>
+                        <p class="font-body-md text-on-surface-variant leading-relaxed">Every gift is made by hand and delivered in 1–2 weeks. For Valentine's Day on 14 February 2027, message us by 31 January 2027 so there is time to make and deliver.</p>
                     </div>
                 </section>
 
@@ -2085,7 +2107,7 @@
                                 <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
                             </summary>
                             <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">
-                                Every gift is made by hand and delivered in 1–2 weeks. For Valentine's Day, message us at least 2 weeks before 14 February.
+                                Every gift is made by hand and delivered in 1–2 weeks. For Valentine's Day on 14 February 2027, message us by 31 January 2027 so there is time to make and deliver.
                             </p>
                         </details>
                         <details class="faq-details group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
@@ -2190,6 +2212,14 @@
                         <span class="text-caption text-on-surface-variant">Confirmed on WhatsApp</span>
                     </div>
                     <div id="send-kerala-product-grid" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="send-kerala-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
                     </div>
                 </section>
 
@@ -2376,6 +2406,14 @@
                     </div>
                 </section>
 
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="kerala-gifts-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
                 <section class="mb-10 max-w-3xl mx-auto">
                     <h2 class="font-headline-md text-2xl text-primary mb-3">How your gift is made</h2>
                     <p class="font-body-md text-on-surface-variant leading-relaxed">Every gift is made to order. After you send your order on WhatsApp, we confirm the final price, the delivery charge and the date with you, and making begins only after that. When the gift is finished, we send you a photo to approve before you pay the balance and we dispatch it. You can ask us questions on chat at any step.</p>
@@ -2527,6 +2565,14 @@
                     </div>
                 </section>
 
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="eid-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
                 <section class="mb-10 max-w-3xl mx-auto">
                     <h2 class="font-headline-md text-2xl text-primary mb-3">Both Eids, and the dates</h2>
                     <p class="font-body-md text-on-surface-variant leading-relaxed">Eid al-Fitr 2027 is expected around 9-10 March, and Eid al-Adha around 16-17 May. The exact dates depend on the moon sighting, so please check the date for your area and message us a little early.</p>
@@ -2662,6 +2708,14 @@
                         <span class="text-caption text-on-surface-variant">Confirmed on WhatsApp</span>
                     </div>
                     <div id="vishu-product-grid" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="vishu-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
                     </div>
                 </section>
 
@@ -2803,6 +2857,14 @@
                     </div>
                 </section>
 
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="mothers-day-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
                 <section class="mb-10 max-w-3xl mx-auto">
                     <h2 class="font-headline-md text-2xl text-primary mb-3">When is Mother's Day 2027?</h2>
                     <p class="font-body-md text-on-surface-variant leading-relaxed">Mother's Day in India is on the second Sunday of May, which is 9 May in 2027. Message us a little early so there is time to make and deliver your gift.</p>
@@ -2941,6 +3003,14 @@
                     </div>
                 </section>
 
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="fathers-day-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
                 <section class="mb-10 max-w-3xl mx-auto">
                     <h2 class="font-headline-md text-2xl text-primary mb-3">When is Father's Day 2027?</h2>
                     <p class="font-body-md text-on-surface-variant leading-relaxed">Father's Day in India is on 20 June 2027. Message us at least 2 weeks before so there is time to make and deliver.</p>
@@ -3063,6 +3133,14 @@
                         <span class="text-caption text-on-surface-variant">Confirmed on WhatsApp</span>
                     </div>
                     <div id="friendship-day-product-grid" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="friendship-day-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
                     </div>
                 </section>
 
@@ -3191,6 +3269,14 @@
                     </div>
                 </section>
 
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="raksha-bandhan-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
                 <section class="mb-10 max-w-3xl mx-auto">
                     <h2 class="font-headline-md text-2xl text-primary mb-3">When is Raksha Bandhan 2027?</h2>
                     <p class="font-body-md text-on-surface-variant leading-relaxed">Raksha Bandhan in India is on 17 August 2027. Festival dates follow the lunar calendar, so please check the exact date with your family and message us a little early.</p>
@@ -3313,6 +3399,14 @@
                         <span class="text-caption text-on-surface-variant">Confirmed on WhatsApp</span>
                     </div>
                     <div id="onam-product-grid" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="onam-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
                     </div>
                 </section>
 
@@ -3445,6 +3539,14 @@
                     </div>
                 </section>
 
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="diwali-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
                 <section class="mb-10 max-w-3xl mx-auto">
                     <h2 class="font-headline-md text-2xl text-primary mb-3">When is Diwali 2027?</h2>
                     <p class="font-body-md text-on-surface-variant leading-relaxed">Diwali in India is on 29 October 2027. Festival dates follow the lunar calendar, so please check the exact date with your family and message us a little early.</p>
@@ -3568,6 +3670,14 @@
                     </div>
                 </section>
 
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="birthday-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
                 <section class="my-12 max-w-3xl mx-auto">
                     <h2 class="font-headline-md text-2xl text-center mb-6 text-primary">Birthday Gifting FAQs</h2>
                     <div class="space-y-3">
@@ -3667,6 +3777,14 @@
                         <span class="text-caption text-on-surface-variant">Confirmed on WhatsApp</span>
                     </div>
                     <div id="baby-shower-product-grid" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="baby-shower-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
                     </div>
                 </section>
 
@@ -3772,6 +3890,14 @@
                         <span class="text-caption text-on-surface-variant">Confirmed on WhatsApp</span>
                     </div>
                     <div id="return-gifts-product-grid" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
+                    </div>
+                </section>
+
+                <section class="mb-14">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="font-headline-md text-2xl text-primary">Gift Picks</h2>
+                    </div>
+                    <div id="return-gifts-gift-picks" class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter" aria-live="polite">
                     </div>
                 </section>
 
@@ -5071,6 +5197,10 @@
                             </div>
                             <div data-trust-strip></div>
                         </div>
+
+                        <p id="detail-product-size" class="text-sm text-on-surface-variant">
+                            <span class="font-semibold text-on-surface">Size: 15 x 5 cm</span> — size and details are confirmed on WhatsApp when ordering.
+                        </p>
 
                         <p id="detail-product-desc" class="font-body-md text-on-surface-variant text-base leading-relaxed">
                             Yarn and colours: chosen with you on WhatsApp.
