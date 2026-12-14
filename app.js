@@ -1251,8 +1251,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const note = (sharedCartNote || document.getElementById('cart-page-customer-note')?.value || document.getElementById('cart-customer-note')?.value || '').trim();
         let message = "Hello BloomyCocoon! 🌸 I would like to place an order for these handmade crochet items:\n\n";
 
+        let allFixedPrice = cart.length > 0;
+
         cart.forEach((item, index) => {
             const catalogItem = collectionProducts.find(p => p.id === item.id);
+            if (!isFixedPrice(catalogItem)) allFixedPrice = false;
             const badge = item.badge || catalogItem?.badge || '';
             const lineSubtotal = getSafePrice(item.price) * item.qty;
 
@@ -1305,7 +1308,9 @@ document.addEventListener('DOMContentLoaded', () => {
             message += `*Order Notes / Delivery Details:*\n${note}\n\n`;
         }
 
-        message += "I understand these are Starting from prices. Please help me confirm the final quote on WhatsApp based on size, colour, custom name, flowers, and delivery.\n\n";
+        if (!allFixedPrice) {
+            message += "I understand these are Starting from prices. Please help me confirm the final quote on WhatsApp based on size, colour, custom name, flowers, and delivery.\n\n";
+        }
         message += "50% advance by UPI or Google Pay once my order is confirmed on WhatsApp. Balance after I approve the photos, before dispatch.\n";
         message += "Delivery is available across Kerala and India.";
         return message;
@@ -1457,7 +1462,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (product) {
                 const safePrice = Number(product.startingPrice) || 149;
                 const pageTitle = buildProductTitle(product.name);
-                const pageDesc = buildProductDescription(product.name, product.description, safePrice);
+                const pageDesc = buildProductDescription(product.name, product.description, safePrice, isFixedPrice(product));
                 const canonicalUrl = `${SITE_ORIGIN}/products/${product.id}`;
                 const imageUrl = product.image ? `${SITE_ORIGIN}/${product.image}` : `${SITE_ORIGIN}/images/hero_crochet_scene.png`;
 
@@ -1565,7 +1570,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const stickyPrice = document.getElementById('detail-sticky-price');
         if (stickyPrice) {
-            stickyPrice.textContent = detailSelectedQty > 1 || addonsCost > 0 ? `Total: ₹${totalEst}` : `Starting from ₹${basePrice}`;
+            const basePriceText = isFixedPrice(detailCurrentProduct) ? `₹${basePrice}` : `Starting from ₹${basePrice}`;
+            stickyPrice.textContent = detailSelectedQty > 1 || addonsCost > 0 ? `Total: ₹${totalEst}` : basePriceText;
         }
     }
 
@@ -1584,7 +1590,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const totalEst = (basePrice * detailSelectedQty) + addonsCost;
-        let message = `Hi BloomyCocoon, I would like to order ${detailSelectedQty > 1 ? `${detailSelectedQty}x ` : ''}${detailCurrentProduct.name} (Starting from ₹${basePrice}${detailSelectedQty > 1 ? ' each' : ''}).`;
+        const basePricePrefix = isFixedPrice(detailCurrentProduct) ? '₹' : 'Starting from ₹';
+        let message = `Hi BloomyCocoon, I would like to order ${detailSelectedQty > 1 ? `${detailSelectedQty}x ` : ''}${detailCurrentProduct.name} (${basePricePrefix}${basePrice}${detailSelectedQty > 1 ? ' each' : ''}).`;
         if (addonsList.length > 0) {
             message += `\nAdd-ons: ${addonsList.join(', ')}.`;
             message += `\nEstimated starting total: ₹${totalEst}.`;
@@ -1791,7 +1798,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const priceEl = document.getElementById('detail-product-price');
         const safePrice = Number(product.startingPrice) || 149;
-        if (priceEl) priceEl.textContent = `Starting from ₹${safePrice}`;
+        if (priceEl) priceEl.textContent = isFixedPrice(product) ? `₹${safePrice}` : `Starting from ₹${safePrice}`;
+
+        const fixedPriceNoteEl = document.getElementById('detail-fixed-price-note');
+        if (fixedPriceNoteEl) fixedPriceNoteEl.classList.toggle('hidden', !isFixedPrice(product));
 
         const sizeEl = document.getElementById('detail-product-size');
         if (sizeEl) {
@@ -1854,7 +1864,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (stickyName) stickyName.textContent = product.name;
 
         const stickyPrice = document.getElementById('detail-sticky-price');
-        if (stickyPrice) stickyPrice.textContent = `Starting from ₹${safePrice}`;
+        if (stickyPrice) stickyPrice.textContent = isFixedPrice(product) ? `₹${safePrice}` : `Starting from ₹${safePrice}`;
 
         updateProductDetailActionLabels();
         updateProductDetailWhatsAppLinks();

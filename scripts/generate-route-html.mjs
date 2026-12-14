@@ -235,7 +235,7 @@ function updateMetadata(html, metadata) {
     const productTags = [
       `    <meta property="product:price:amount" content="${metadata.price}">`,
       `    <meta property="product:price:currency" content="INR">`,
-      `    <meta property="product:availability" content="in stock">`,
+      `    <meta property="product:availability" content="${escapeHtml(metadata.availability || 'in stock')}">`,
       `    <meta property="product:condition" content="new">`,
       `    <meta property="product:retailer_item_id" content="${escapeHtml(metadata.id)}">`,
       `    <meta property="product:brand" content="BloomyCocoon">`,
@@ -387,9 +387,11 @@ function injectProductDetail(html, product, catalog) {
   const image = getProductImage(product);
   const webpSrcset = getResponsiveWebpSrcset(image);
   const safePrice = Number(product.startingPrice) || 149;
+  const fixedPrice = isFixedPrice(product);
+  const priceText = fixedPrice ? `₹${safePrice}` : `Starting from ₹${safePrice}`;
   const categoryLabel = getCategoryLabel(product.category);
   const categoryPath = getCategoryPath(product.category);
-  const waMessage = encodeURIComponent(`Hi BloomyCocoon, I would like to order the ${product.name} (Starting from ₹${safePrice}). What colours and custom options are available?`);
+  const waMessage = encodeURIComponent(`Hi BloomyCocoon, I would like to order the ${product.name} (${priceText}). What colours and custom options are available?`);
 
   // Find 4 related products
   // Same-category products, starting after the current one and wrapping, so every product is linked from its neighbours.
@@ -470,7 +472,15 @@ function injectProductDetail(html, product, catalog) {
   // 6. Price
   next = next.replace(
     /(<span\b[^>]*\bid=["']detail-product-price["'][^>]*>)([\s\S]*?)(<\/span>)/i,
-    `$1Starting from ₹${safePrice}$3`
+    `$1${priceText}$3`
+  );
+
+  // 6a. Fixed-price delivery/preorder note (P3-8 merchant feed test set).
+  // Hidden for the other 61 products, which keep "Starting from" pricing.
+  const fixedPriceNoteClass = fixedPrice ? 'text-sm text-on-surface-variant' : 'text-sm text-on-surface-variant hidden';
+  next = next.replace(
+    /<p\b([^>]*\bid=["']detail-fixed-price-note["'][^>]*\bclass=["'])[^"']*(["'][^>]*>)([\s\S]*?)(<\/p>)/i,
+    `<p$1${fixedPriceNoteClass}$2Delivery ₹60 anywhere in India. Made to order in 1–2 weeks.$4`
   );
 
   // 6b. Size (owner-provided, docs/claude/data/owner-answers.md Q1). Hidden
@@ -515,7 +525,7 @@ function injectProductDetail(html, product, catalog) {
   );
   next = next.replace(
     /(<span\b[^>]*\bid=["']detail-sticky-price["'][^>]*>)([\s\S]*?)(<\/span>)/i,
-    `$1Starting from ₹${safePrice}$3`
+    `$1${priceText}$3`
   );
   next = next.replace(
     /<a\b[^>]*\bid=["']detail-sticky-wa-btn["'][^>]*>([\s\S]*?)<\/a>/i,
