@@ -126,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Single Crochet Tulip",
     "category": "bouquets",
     "startingPrice": 169,
+    "fixedPrice": true,
     "size": {
       "h": 16,
       "w": 5
@@ -152,6 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Rose Bouquet",
     "category": "bouquets",
     "startingPrice": 799,
+    "fixedPrice": true,
     "size": {
       "h": 25,
       "w": 18
@@ -165,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Tulip Bouquet",
     "category": "bouquets",
     "startingPrice": 899,
+    "fixedPrice": true,
     "size": {
       "h": 28,
       "w": 18
@@ -191,6 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Sunflower Bouquet",
     "category": "bouquets",
     "startingPrice": 899,
+    "fixedPrice": true,
     "size": {
       "h": 30,
       "w": 20
@@ -232,6 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Mini Teddy Plushie",
     "category": "plushies",
     "startingPrice": 399,
+    "fixedPrice": true,
     "size": {
       "h": 8,
       "w": 6
@@ -306,6 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Penguin Plushie",
     "category": "plushies",
     "startingPrice": 499,
+    "fixedPrice": true,
     "size": {
       "h": 14,
       "w": 9
@@ -369,6 +375,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Heart Keychain",
     "category": "keychains",
     "startingPrice": 149,
+    "fixedPrice": true,
     "size": {
       "h": 5,
       "w": 4
@@ -467,6 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Couple Keychain Set",
     "category": "keychains",
     "startingPrice": 399,
+    "fixedPrice": true,
     "size": {
       "h": 6,
       "w": 4
@@ -541,6 +549,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Baby Booties + Cap Set",
     "category": "baby-gifts",
     "startingPrice": 799,
+    "fixedPrice": true,
     "size": {
       "h": 12,
       "w": 12
@@ -754,6 +763,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Crochet Tote Bag",
     "category": "accessories",
     "startingPrice": 799,
+    "fixedPrice": true,
     "size": {
       "h": 35,
       "w": 35
@@ -4327,6 +4337,17 @@ document.addEventListener('DOMContentLoaded', () => {
         return safePrice > 0 ? `₹${formatPrice(safePrice)}` : 'Confirm on WhatsApp';
     }
 
+    // Merchant feed test set (P3-8, docs/claude/data/owner-answers.md Q13): these
+    // products show a fixed price instead of "Starting from" everywhere.
+    function isFixedPrice(product) {
+        return Boolean(product?.fixedPrice);
+    }
+
+    function formatCardPrice(product) {
+        const price = formatStartingPrice(product?.startingPrice);
+        return isFixedPrice(product) ? price : `Starting from ${price}`;
+    }
+
     function getProductCardMarkup(product) {
         const image = getProductImage(product);
         const rawFallback = categoryFallbackImages[product.category] || categoryFallbackImages.default;
@@ -4364,7 +4385,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <p class="font-body-md text-on-surface-variant">${escapeHTML(product.description)}</p>
                             </div>
                             <div class="text-right">
-                                <span class="font-headline-sm text-secondary block font-bold tabular-nums">Starting from ${formatStartingPrice(product.startingPrice)}</span>
+                                <span class="font-headline-sm text-secondary block font-bold tabular-nums">${formatCardPrice(product)}</span>
                                 <button type="button" data-add-to-cart="${product.id}" aria-controls="sideCart" aria-label="Add to Cart: ${escapeHTML(product.name)}" class="mt-base flex items-center gap-xs text-secondary font-label-md group/btn bg-white/70 hover:bg-secondary hover:text-white px-4 py-2 rounded-full transition-colors border border-secondary shadow-sm min-h-[44px]">
                                     Add to Cart <svg class="icon" data-icon="add" aria-hidden="true" focusable="false"><use href="#i-add"/></svg>
                                 </button>
@@ -4397,7 +4418,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h3 class="font-headline-sm text-headline-sm text-secondary mb-xs"><a href="/products/${product.id}" class="hover:underline">${escapeHTML(product.name)}</a></h3>
                     <p class="product-card-description text-caption text-on-surface-variant mb-sm">${escapeHTML(product.description)}</p>
                     <div class="flex justify-between items-center gap-2 pt-1 border-t border-outline-variant/10 mt-2">
-                        <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">Starting from ${formatStartingPrice(product.startingPrice)}</span>
+                        <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">${formatCardPrice(product)}</span>
                         <button type="button" data-add-to-cart="${product.id}" aria-controls="sideCart" aria-label="Add ${escapeHTML(product.name)} to cart" class="min-w-[44px] min-h-[44px] px-3 py-2 rounded-full border border-secondary flex items-center justify-center gap-1 text-secondary font-label-md text-xs hover:bg-secondary hover:text-white active:scale-95 transition-all shadow-sm">
                             <svg class="icon text-[18px]" data-icon="add" aria-hidden="true" focusable="false"><use href="#i-add"/></svg>
                             <span class="hidden sm:inline">Add</span>
