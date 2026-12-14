@@ -126,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Single Crochet Tulip",
     "category": "bouquets",
     "startingPrice": 169,
+    "fixedPrice": true,
     "size": {
       "h": 16,
       "w": 5
@@ -152,6 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Rose Bouquet",
     "category": "bouquets",
     "startingPrice": 799,
+    "fixedPrice": true,
     "size": {
       "h": 25,
       "w": 18
@@ -165,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Tulip Bouquet",
     "category": "bouquets",
     "startingPrice": 899,
+    "fixedPrice": true,
     "size": {
       "h": 28,
       "w": 18
@@ -191,6 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Sunflower Bouquet",
     "category": "bouquets",
     "startingPrice": 899,
+    "fixedPrice": true,
     "size": {
       "h": 30,
       "w": 20
@@ -232,6 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Mini Teddy Plushie",
     "category": "plushies",
     "startingPrice": 399,
+    "fixedPrice": true,
     "size": {
       "h": 8,
       "w": 6
@@ -306,6 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Penguin Plushie",
     "category": "plushies",
     "startingPrice": 499,
+    "fixedPrice": true,
     "size": {
       "h": 14,
       "w": 9
@@ -369,6 +375,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Heart Keychain",
     "category": "keychains",
     "startingPrice": 149,
+    "fixedPrice": true,
     "size": {
       "h": 5,
       "w": 4
@@ -467,6 +474,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Couple Keychain Set",
     "category": "keychains",
     "startingPrice": 399,
+    "fixedPrice": true,
     "size": {
       "h": 6,
       "w": 4
@@ -541,6 +549,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Baby Booties + Cap Set",
     "category": "baby-gifts",
     "startingPrice": 799,
+    "fixedPrice": true,
     "size": {
       "h": 12,
       "w": 12
@@ -754,6 +763,7 @@ document.addEventListener('DOMContentLoaded', () => {
     "name": "Crochet Tote Bag",
     "category": "accessories",
     "startingPrice": 799,
+    "fixedPrice": true,
     "size": {
       "h": 35,
       "w": 35
@@ -1241,8 +1251,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const note = (sharedCartNote || document.getElementById('cart-page-customer-note')?.value || document.getElementById('cart-customer-note')?.value || '').trim();
         let message = "Hello BloomyCocoon! 🌸 I would like to place an order for these handmade crochet items:\n\n";
 
+        let allFixedPrice = cart.length > 0;
+
         cart.forEach((item, index) => {
             const catalogItem = collectionProducts.find(p => p.id === item.id);
+            if (!isFixedPrice(catalogItem)) allFixedPrice = false;
             const badge = item.badge || catalogItem?.badge || '';
             const lineSubtotal = getSafePrice(item.price) * item.qty;
 
@@ -1295,7 +1308,9 @@ document.addEventListener('DOMContentLoaded', () => {
             message += `*Order Notes / Delivery Details:*\n${note}\n\n`;
         }
 
-        message += "I understand these are Starting from prices. Please help me confirm the final quote on WhatsApp based on size, colour, custom name, flowers, and delivery.\n\n";
+        if (!allFixedPrice) {
+            message += "I understand these are Starting from prices. Please help me confirm the final quote on WhatsApp based on size, colour, custom name, flowers, and delivery.\n\n";
+        }
         message += "50% advance by UPI or Google Pay once my order is confirmed on WhatsApp. Balance after I approve the photos, before dispatch.\n";
         message += "Delivery is available across Kerala and India.";
         return message;
@@ -1447,7 +1462,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (product) {
                 const safePrice = Number(product.startingPrice) || 149;
                 const pageTitle = buildProductTitle(product.name);
-                const pageDesc = buildProductDescription(product.name, product.description, safePrice);
+                const pageDesc = buildProductDescription(product.name, product.description, safePrice, isFixedPrice(product));
                 const canonicalUrl = `${SITE_ORIGIN}/products/${product.id}`;
                 const imageUrl = product.image ? `${SITE_ORIGIN}/${product.image}` : `${SITE_ORIGIN}/images/hero_crochet_scene.png`;
 
@@ -1555,7 +1570,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const stickyPrice = document.getElementById('detail-sticky-price');
         if (stickyPrice) {
-            stickyPrice.textContent = detailSelectedQty > 1 || addonsCost > 0 ? `Total: ₹${totalEst}` : `Starting from ₹${basePrice}`;
+            const basePriceText = isFixedPrice(detailCurrentProduct) ? `₹${basePrice}` : `Starting from ₹${basePrice}`;
+            stickyPrice.textContent = detailSelectedQty > 1 || addonsCost > 0 ? `Total: ₹${totalEst}` : basePriceText;
         }
     }
 
@@ -1574,7 +1590,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const totalEst = (basePrice * detailSelectedQty) + addonsCost;
-        let message = `Hi BloomyCocoon, I would like to order ${detailSelectedQty > 1 ? `${detailSelectedQty}x ` : ''}${detailCurrentProduct.name} (Starting from ₹${basePrice}${detailSelectedQty > 1 ? ' each' : ''}).`;
+        const basePricePrefix = isFixedPrice(detailCurrentProduct) ? '₹' : 'Starting from ₹';
+        let message = `Hi BloomyCocoon, I would like to order ${detailSelectedQty > 1 ? `${detailSelectedQty}x ` : ''}${detailCurrentProduct.name} (${basePricePrefix}${basePrice}${detailSelectedQty > 1 ? ' each' : ''}).`;
         if (addonsList.length > 0) {
             message += `\nAdd-ons: ${addonsList.join(', ')}.`;
             message += `\nEstimated starting total: ₹${totalEst}.`;
@@ -1781,7 +1798,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const priceEl = document.getElementById('detail-product-price');
         const safePrice = Number(product.startingPrice) || 149;
-        if (priceEl) priceEl.textContent = `Starting from ₹${safePrice}`;
+        if (priceEl) priceEl.textContent = isFixedPrice(product) ? `₹${safePrice}` : `Starting from ₹${safePrice}`;
+
+        const fixedPriceNoteEl = document.getElementById('detail-fixed-price-note');
+        if (fixedPriceNoteEl) fixedPriceNoteEl.classList.toggle('hidden', !isFixedPrice(product));
 
         const sizeEl = document.getElementById('detail-product-size');
         if (sizeEl) {
@@ -1844,7 +1864,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (stickyName) stickyName.textContent = product.name;
 
         const stickyPrice = document.getElementById('detail-sticky-price');
-        if (stickyPrice) stickyPrice.textContent = `Starting from ₹${safePrice}`;
+        if (stickyPrice) stickyPrice.textContent = isFixedPrice(product) ? `₹${safePrice}` : `Starting from ₹${safePrice}`;
 
         updateProductDetailActionLabels();
         updateProductDetailWhatsAppLinks();
@@ -4327,6 +4347,17 @@ document.addEventListener('DOMContentLoaded', () => {
         return safePrice > 0 ? `₹${formatPrice(safePrice)}` : 'Confirm on WhatsApp';
     }
 
+    // Merchant feed test set (P3-8, docs/claude/data/owner-answers.md Q13): these
+    // products show a fixed price instead of "Starting from" everywhere.
+    function isFixedPrice(product) {
+        return Boolean(product?.fixedPrice);
+    }
+
+    function formatCardPrice(product) {
+        const price = formatStartingPrice(product?.startingPrice);
+        return isFixedPrice(product) ? price : `Starting from ${price}`;
+    }
+
     function getProductCardMarkup(product) {
         const image = getProductImage(product);
         const rawFallback = categoryFallbackImages[product.category] || categoryFallbackImages.default;
@@ -4364,7 +4395,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <p class="font-body-md text-on-surface-variant">${escapeHTML(product.description)}</p>
                             </div>
                             <div class="text-right">
-                                <span class="font-headline-sm text-secondary block font-bold tabular-nums">Starting from ${formatStartingPrice(product.startingPrice)}</span>
+                                <span class="font-headline-sm text-secondary block font-bold tabular-nums">${formatCardPrice(product)}</span>
                                 <button type="button" data-add-to-cart="${product.id}" aria-controls="sideCart" aria-label="Add to Cart: ${escapeHTML(product.name)}" class="mt-base flex items-center gap-xs text-secondary font-label-md group/btn bg-white/70 hover:bg-secondary hover:text-white px-4 py-2 rounded-full transition-colors border border-secondary shadow-sm min-h-[44px]">
                                     Add to Cart <svg class="icon" data-icon="add" aria-hidden="true" focusable="false"><use href="#i-add"/></svg>
                                 </button>
@@ -4397,7 +4428,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h3 class="font-headline-sm text-headline-sm text-secondary mb-xs"><a href="/products/${product.id}" class="hover:underline">${escapeHTML(product.name)}</a></h3>
                     <p class="product-card-description text-caption text-on-surface-variant mb-sm">${escapeHTML(product.description)}</p>
                     <div class="flex justify-between items-center gap-2 pt-1 border-t border-outline-variant/10 mt-2">
-                        <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">Starting from ${formatStartingPrice(product.startingPrice)}</span>
+                        <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">${formatCardPrice(product)}</span>
                         <button type="button" data-add-to-cart="${product.id}" aria-controls="sideCart" aria-label="Add ${escapeHTML(product.name)} to cart" class="min-w-[44px] min-h-[44px] px-3 py-2 rounded-full border border-secondary flex items-center justify-center gap-1 text-secondary font-label-md text-xs hover:bg-secondary hover:text-white active:scale-95 transition-all shadow-sm">
                             <svg class="icon text-[18px]" data-icon="add" aria-hidden="true" focusable="false"><use href="#i-add"/></svg>
                             <span class="hidden sm:inline">Add</span>

@@ -1,3 +1,5 @@
+import { isFixedPrice } from './product-cards.mjs';
+
 export const SITE_ORIGIN = 'https://www.bloomycocoon.com';
 export const CANONICAL_URL = `${SITE_ORIGIN}/`;
 export const ROUTE_SCHEMA_ID = 'catalog-faq-schema';
@@ -809,12 +811,14 @@ export function buildProductTitle(name) {
   return full.length > 60 ? `${prefixed} | Handmade in Kerala` : full;
 }
 
-export function buildProductDescription(name, description, price) {
+export function buildProductDescription(name, description, price, fixedPrice = false) {
   const safePrice = Number(price) || 149;
-  const priceSentence = ` Starting from ₹${safePrice}.`;
+  const priceSentence = fixedPrice ? ` Price ₹${safePrice}.` : ` Starting from ₹${safePrice}.`;
   const madeWithWhatsapp = ' Made to order in Kerala, customise on WhatsApp.';
   const madeWithoutWhatsapp = ' Made to order in Kerala.';
-  const fallback = `Handmade crochet ${name}, made to order in Kerala. Starting from ₹${safePrice}.`;
+  const fallback = fixedPrice
+    ? `Handmade crochet ${name}, made to order in Kerala. Price ₹${safePrice}.`
+    : `Handmade crochet ${name}, made to order in Kerala. Starting from ₹${safePrice}.`;
 
   const raw = (description || '').trim();
   let firstSentence = (raw.split(/(?<=[.!?])\s+/)[0] || '').trim();
@@ -853,14 +857,18 @@ export function formatProductSize(product) {
 
 export function getProductRouteMetadata(product) {
   const safePrice = Number(product.startingPrice) || 149;
+  const fixedPrice = isFixedPrice(product);
   return {
     title: buildProductTitle(product.name),
-    description: buildProductDescription(product.name, product.description, safePrice),
+    description: buildProductDescription(product.name, product.description, safePrice, fixedPrice),
     canonical: getProductCanonical(product.id),
     image: product.image ? `${SITE_ORIGIN}/${product.image}` : `${SITE_ORIGIN}/images/hero_crochet_scene.png`,
     category: CATEGORY_LABELS[product.category] || 'Handmade Gift',
     price: safePrice,
     id: product.id,
+    // P3-8 merchant feed test set: the 10 fixedPrice products are preorder
+    // (made to order), not "in stock". See docs/claude/data/owner-answers.md Q13.
+    availability: fixedPrice ? 'preorder' : 'in stock',
   };
 }
 
@@ -929,7 +937,7 @@ export function getProductSchema(product, { hasWebp = null } = {}) {
       lowPrice: String(safePrice),
       priceCurrency: 'INR',
       offerCount: '1',
-      availability: 'https://schema.org/InStock',
+      availability: isFixedPrice(product) ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
       url: productUrl,
       priceValidUntil: '2027-12-31',

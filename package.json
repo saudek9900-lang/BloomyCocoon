@@ -12,6 +12,7 @@
     "test:forms": "node scripts/test-forms.mjs",
     "test:cart": "node scripts/test-cart.mjs",
     "test:icons": "node scripts/test-icons.mjs",
+    "test:feed": "node scripts/test-merchant-feed.mjs",
     "icons:sync": "node scripts/sync-icon-sprite.mjs"
   },
   "devDependencies": {
