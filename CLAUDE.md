@@ -52,7 +52,7 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | P3-5 | Gulf country pages (L3) | content/p3-5-gulf-pages | MERGED (#38) | P2-2 |
 | P3-6 | Malayalam page | content/p3-6-malayalam | PARKED (owner: no Malayalam pages) | P2-2 |
 | P3-7 | Return-gift packs | content/p3-7-packs | DONE (PR #78, merged 14 Dec 2026) | - |
-| P3-8 | Merchant feed test set | seo/p3-8-feed | READY (Q13 answered 14 Dec 2026) | - |
+| P3-8 | Merchant feed test set | seo/p3-8-feed | DONE (PR #79, merged 14 Dec 2026) | - |
 | P3-9 | Damage and remake policy | content/p3-9-policy | MERGED (#26) | - |
 | P3-10 | Phase B/C UI builds | - | MERGED (split into P3-10a, b, c)| P2-5 |
 | P4-1 | Seasonal pages (Father's Day to Diwali) | content/p4-1-seasonal | MERGED (#25) | P3-1 |
