@@ -61,7 +61,7 @@ No Malayalam text needed.
 
 ## Q13 Merchant feed test items (P3-8)
 5-10 product ids with an exact fixed price and a fixed shipping charge.
-Skip. No fixed-price test items.
+Answer (Saud, 14 Dec 2026): Test set of 10: rose-bouquet, tulip-bouquet, sunflower-bouquet, single-crochet-tulip, mini-teddy-plushie, penguin-plushie, heart-keychain, couple-keychain-set, baby-booties-cap-set, crochet-tote-bag. Price = catalog startingPrice, shown as a fixed price. Flat delivery fee Rs 60 (India). Availability: preorder (made to order, 1-2 weeks).
 
 ## Q14 Merchant feed images (P5-3)
 Do you use the Merchant feed? Which product images need Google's DigitalSourceType tag?
