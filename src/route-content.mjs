@@ -311,13 +311,13 @@ export const OCCASION_PRODUCTS = {
     'rose-bouquet',
     'single-crochet-rose',
     'couple-bouquet-combo',
-    'anniversary-gift-box',
     'couple-keychain-set',
-    'couple-keychain-combo',
     'heart-keychain',
     'plushie-flower-combo',
     'mini-bouquet-note-card',
     'custom-premium-bouquet',
+    'crochet-bracelet',
+    'flower-brooch',
   ],
   'screen-send-gifts-to-kerala': [
     'rose-bouquet',
@@ -362,10 +362,10 @@ export const OCCASION_PRODUCTS = {
     'plushie-flower-combo',
     'custom-crochet-hamper',
     'table-decor-piece',
-    'door-hanging',
-    'wall-hanging',
     'mini-flower-pot',
     'crochet-cushion-cover',
+    'crochet-plant-holder',
+    'crochet-coaster',
   ],
   'screen-mothers-day-gifts': [
     'rose-bouquet',
@@ -536,16 +536,49 @@ export function getRouteCanonical(screenId) {
   return `${SITE_ORIGIN}${route.path}`;
 }
 
+// og:image / twitter:image per category and occasion page, each an existing product
+// photo that fits the page. Routes not listed here (home, policy pages, /collections,
+// /custom-order, /about, /faq, /contact, /cart, /workshops) keep the default hero
+// image already in index.html, so social cards for the site's core pages stay as-is.
+const ROUTE_OG_IMAGE = {
+  // Category pages
+  'screen-crochet-bouquets': 'images/crochet_lavender_bouquet_lavender-bouquet.png',
+  'screen-crochet-plushies': 'images/crochet_bunny_plush_bunny-plushie.png',
+  'screen-crochet-keychains': 'images/crochet_flower_keychain_flower-keychain.png',
+  'screen-crochet-baby-gifts': 'images/crochet_bunny_plush_baby-booties-cap-set.png',
+  'screen-crochet-accessories': 'images/crochet_tote_bag_crochet-tote-bag.png',
+  'screen-crochet-home-decor': 'images/crochet_wall_hanging_wall-hanging.png',
+  'screen-crochet-gift-combos': 'images/mixed_luxury_bouquet_anniversary-gift-box.png',
+  // Occasion / gift pages
+  'screen-anniversary-gifts': 'images/mixed_luxury_bouquet_couple-bouquet-combo.png',
+  'screen-valentines-day-gifts': 'images/crochet_rose_bouquet_rose-bouquet.png',
+  'screen-send-gifts-to-kerala': 'images/crochet_rose_bouquet_mini-bouquet-note-card.png',
+  'screen-crochet-gifts-kerala': 'images/crochet_cat_plushie_cat-plushie.png',
+  'screen-eid-gifts': 'images/crochet_tulip_bouquet_tulip-bouquet.png',
+  'screen-vishu-gifts': 'images/crochet_mini_flower_pot.png',
+  'screen-mothers-day-gifts': 'images/crochet_flower_brooch.png',
+  'screen-diwali-gifts': 'images/crochet_wall_hanging_crochet-garland.png',
+  'screen-onam-gifts': 'images/doily_table_decor_table-decor-piece.png',
+  'screen-raksha-bandhan-gifts': 'images/mini_animal_keychain_teddy-keychain.png',
+  'screen-friendship-day-gifts': 'images/crochet_bag_charm_bag-charm.png',
+  'screen-fathers-day-gifts': 'images/crochet_car_hanging.png',
+  'screen-birthday-gifts': 'images/crochet_birthday_gift_box.png',
+  'screen-baby-shower-gifts': 'images/crochet_bunny_plush_baby-shower-mini-set.png',
+  'screen-return-gifts': 'images/heart_keychain_heart-keychain.png',
+};
+
 export function getRouteMetadata(screenId, { productCount } = {}) {
   const route = getRouteContent(screenId);
   const description = typeof productCount === 'number'
     ? route.description.replace('{{PRODUCT_COUNT}}', String(productCount))
     : route.description;
+  const ogImagePath = ROUTE_OG_IMAGE[screenId];
   return {
     title: route.title,
     description,
     canonical: getRouteCanonical(screenId),
     robots: route.robots || null,
+    image: ogImagePath ? `${SITE_ORIGIN}/${ogImagePath}` : null,
   };
 }
 
@@ -613,7 +646,7 @@ export function getCategoryFaqHeading(categoryId) {
 
 export const CATEGORY_PRODUCT_FAQS = {
   bouquets: [
-    ['Are there standard sizes for bouquets?', 'No, there are no standard sizes — stem count and size are confirmed with you on WhatsApp.'],
+    ['Are there standard sizes for bouquets?', 'The size shown on this page is the size for that bouquet. Stem colour and any changes are confirmed with you on WhatsApp.'],
     ['How early should I order for an anniversary?', 'We recommend ordering at least 12–14 days ahead for anniversary gifting.'],
     ['How should I look after a crochet bouquet?', 'Keep it out of prolonged direct sunlight and avoid pulling at the stems or attached details. For light dust, use a soft, dry brush.'],
   ],
@@ -623,14 +656,14 @@ export const CATEGORY_PRODUCT_FAQS = {
     ['How should I look after a crochet plushie?', 'Dust it with a soft, dry brush, keep it out of prolonged direct sunlight and avoid placing heavy objects on top of it.'],
   ],
   keychains: [
-    ['Is this keychain available in a fixed size?', 'There are no standard sizes — size is confirmed with you on WhatsApp.'],
+    ['Is this keychain available in a fixed size?', 'Yes — the size shown on this page is the size for that keychain. Colour and any changes are confirmed with you on WhatsApp.'],
     ['Can I order keychains in bulk for a party?', 'Yes, quantity and colours for bulk orders are confirmed directly on WhatsApp.'],
     ['How should I look after a crochet keychain?', 'Avoid pulling at the stitches or attached details, and use a soft, dry brush for light dust.'],
   ],
   'baby-gifts': [
-    ['Are standard sizes available for baby items?', 'No, there are no standard sizes — sizing is confirmed with you on WhatsApp to fit your little one.'],
+    ['Are standard sizes available for baby items?', 'Yes — the size shown on this page is the size for that item. Colour and any changes are confirmed with you on WhatsApp.'],
     ['What if the baby gift arrives damaged?', 'Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.'],
-    ['Can I choose the colours and add a name?', 'Yes. Colours, size and names are confirmed with you on WhatsApp before making begins.'],
+    ['Can I choose the colours and add a name?', 'Yes. Colour and name are confirmed with you on WhatsApp before making begins; size is as shown on this page.'],
   ],
   accessories: [
     ['Does the yarn come in a specific brand or type?', "Yarn varies by preference and availability — we don't commit to a specific brand or type."],
@@ -638,7 +671,7 @@ export const CATEGORY_PRODUCT_FAQS = {
     ['How should I look after a crochet accessory?', 'Avoid pulling at the stitches, keep it out of prolonged direct sunlight and use a soft, dry brush for light dust.'],
   ],
   'home-decor': [
-    ['Can I get this in a custom size for my space?', 'There are no standard sizes — size is confirmed with you on WhatsApp to fit your space.'],
+    ['What size is this home decor piece?', 'The size shown on this page is the size for that piece. Colour and any changes are confirmed with you on WhatsApp.'],
     ['What if my home decor piece arrives damaged?', 'Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.'],
     ['How should I look after a crochet decor piece?', 'Keep it out of prolonged direct sunlight, avoid placing heavy objects on it and use a soft, dry brush for light dust.'],
   ],

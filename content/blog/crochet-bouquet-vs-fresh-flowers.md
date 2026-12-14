@@ -4,8 +4,8 @@ description: "Compare crochet bouquets with fresh flowers on keepsake value, car
 titleSuffix: ""
 slug: "crochet-bouquet-vs-fresh-flowers"
 date: "2026-11-13"
-image: "images/mixed_luxury_bouquet.png"
-imageAlt: "A handmade crochet bouquet of pink and cream roses wrapped in kraft paper and tied with twine"
+image: "images/crochet_tulip_bouquet_single-crochet-tulip-landscape.png"
+imageAlt: "A single handmade crochet tulip stem laid flat against a plain background"
 related:
   - "/crochet-bouquets"
   - "/crochet-care"
