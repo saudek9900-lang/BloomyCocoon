@@ -22,7 +22,16 @@ No hand delivery, no pickup. Postal delivery only.
 
 ## Q5 Return-gift packs (P3-7)
 Minimum quantity, pack sizes and pack prices for return gifts and keychains.
-Bulk orders accepted. No minimum order quantity. No fixed pack sizes or pack prices given (price confirmed on WhatsApp).
+Answer (Saud, 14 Dec 2026): Still no minimum order quantity — buyers can order any number of single pieces, with larger quantities discussed on WhatsApp. Approved pack sizes and starting-from prices:
+
+| Pack | Items (one design or a mix of the listed designs) | Pieces | Starting from |
+|---|---|---|---|
+| Mini Pack | Heart or Flower Keychain | 10 | ₹1,490 |
+| Party Pack | Heart or Flower Keychain | 20 | ₹2,980 |
+| Cute Pack | Mushroom, Strawberry or Initial Letter Keychain | 20 | ₹3,980 |
+| Character Pack | Teddy, Bunny, Cat or Duck Keychain | 20 | ₹4,980 |
+
+Packs go up to 20 pieces. No pack discount — pack prices equal the catalog price per keychain (Heart/Flower ₹149, Mushroom/Strawberry/Initial ₹199, Teddy/Bunny/Cat/Duck ₹249) multiplied by the pieces. All prices are "Starting from"; the final price is confirmed on WhatsApp.
 
 ## Q6 Damage / remake / refund policy (P3-9)
 Customer must send an unboxing video, or raise a query within 2 days of delivery.
