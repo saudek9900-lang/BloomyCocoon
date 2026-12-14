@@ -937,7 +937,7 @@ export function getProductSchema(product, { hasWebp = null } = {}) {
       lowPrice: String(safePrice),
       priceCurrency: 'INR',
       offerCount: '1',
-      availability: 'https://schema.org/InStock',
+      availability: isFixedPrice(product) ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
       url: productUrl,
       priceValidUntil: '2027-12-31',
