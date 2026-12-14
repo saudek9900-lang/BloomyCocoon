@@ -1,7 +1,7 @@
 ---
-title: "Crochet Bouquet Price in India: From ₹149"
+title: "Crochet Bouquet Price Guide: From ₹149"
 titleSuffix: " | BloomyCocoon"
-description: "See starting-from prices for every BloomyCocoon bouquet and stem, plus add-ons and how ordering works. Final price is always confirmed on WhatsApp."
+description: "See real prices for every BloomyCocoon bouquet, from a ₹149 single stem to a ₹1,499 custom bouquet. Handmade in Kerala, delivery across India."
 slug: "crochet-bouquet-price-guide"
 date: "2026-11-20"
 image: "images/mixed_luxury_bouquet.png"

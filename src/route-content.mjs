@@ -210,8 +210,8 @@ export const ROUTE_CONTENT = {
   'screen-return-gifts': {
     path: '/return-gifts',
     outputDir: 'return-gifts',
-    title: 'Crochet Return Gifts: From ₹149 | BloomyCocoon',
-    description: 'Handmade crochet return gifts for birthdays and functions in Kerala, from ₹149. Bulk orders welcome with no minimum, confirmed directly on WhatsApp.',
+    title: 'Crochet Return Gifts, Bulk OK: From ₹149 | BloomyCocoon',
+    description: 'Handmade crochet return gifts from ₹149. Bulk orders, no minimum quantity, made in Kerala, delivery across India. Price confirmed on WhatsApp.',
     schemaType: 'CollectionPage',
     breadcrumbName: 'Return Gifts & Favors',
   },
