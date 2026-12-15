@@ -16,6 +16,7 @@
     "test:catalog": "node scripts/test-catalog.mjs",
     "icons:sync": "node scripts/sync-icon-sprite.mjs",
     "catalog:sync": "node scripts/sync-catalog.mjs",
+    "redirects:sync": "node scripts/sync-hidden-redirects.mjs",
     "image:make": "node scripts/make-image-sizes.mjs"
   },
   "devDependencies": {

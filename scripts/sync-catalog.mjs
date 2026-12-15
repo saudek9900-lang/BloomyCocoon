@@ -15,7 +15,13 @@ export function getCatalog() {
   return JSON.parse(readFileSync(CATALOG_PATH, 'utf8'));
 }
 
-export function syncedAppJs(appJs, catalog = getCatalog()) {
+// Hidden products must not appear anywhere on the live site, including the client-side copy
+// of the catalog that ships in every built page, so the app.js copy only ever gets the visible ones.
+export function getVisibleCatalog(catalog = getCatalog()) {
+  return catalog.filter((p) => !p.hidden);
+}
+
+export function syncedAppJs(appJs, catalog = getVisibleCatalog()) {
   if (!CATALOG_MARKER.test(appJs)) throw new Error('app.js has no catalog markers');
   return appJs.replace(CATALOG_MARKER, (_, indent) => {
     const json = JSON.stringify(catalog, null, 2);

@@ -1,10 +1,12 @@
 // P8-1 guard: keeps src/catalog.json safe to edit by hand or by a future admin screen.
 // Checks each product's id, category, price, images, long description and short description,
-// that app.js's inline copy is in sync, and that no product text contains a banned word.
+// that app.js's inline copy and vercel.json's hidden-product redirects are in sync, and that no
+// product text contains a banned word.
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { syncedAppJs } from './sync-catalog.mjs';
+import { syncedAppJs, getVisibleCatalog } from './sync-catalog.mjs';
+import { syncedVercelJson } from './sync-hidden-redirects.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const failures = [];
@@ -51,6 +53,10 @@ for (const p of catalog) {
     fail(`${id}: startingPrice "${p.startingPrice}" is not a positive whole number`);
   }
 
+  if ('hidden' in p && typeof p.hidden !== 'boolean') {
+    fail(`${id}: "hidden" must be true or false, got ${JSON.stringify(p.hidden)}`);
+  }
+
   if (!p.description || !p.description.trim()) {
     fail(`${id}: short description (catalog.json "description") is empty`);
   }
@@ -88,12 +94,22 @@ for (const p of catalog) {
 }
 if (!failures.length) pass(`all ${catalog.length} products have a valid id, category, price, images and descriptions`);
 
-// 2. app.js inline copy matches src/catalog.json
+// 2. app.js inline copy matches src/catalog.json (visible products only - hidden ones must not
+// ship in the client-side catalog either)
 const appJsPath = path.join(ROOT, 'app.js');
 const appJs = readFileSync(appJsPath, 'utf8');
-syncedAppJs(appJs, catalog) === appJs
+const visibleCatalog = getVisibleCatalog(catalog);
+syncedAppJs(appJs, visibleCatalog) === appJs
   ? pass('app.js product catalog is in sync with src/catalog.json')
   : fail('app.js product catalog is out of date (run: npm run catalog:sync)');
+
+// 3. vercel.json has a 301 redirect for every hidden product's old /products/{id} URL, and only
+// for hidden products
+const vercelJsonPath = path.join(ROOT, 'vercel.json');
+const vercelJson = readFileSync(vercelJsonPath, 'utf8');
+syncedVercelJson(vercelJson, catalog) === vercelJson
+  ? pass('vercel.json hidden-product redirects are in sync with src/catalog.json')
+  : fail('vercel.json hidden-product redirects are out of date (run: npm run redirects:sync)');
 
 // Summary
 console.log('');
