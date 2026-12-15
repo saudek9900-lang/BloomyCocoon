@@ -1,0 +1,39 @@
+{
+  "imageProvenance": [
+    "\\bai\\b",
+    "\\bartificial intelligence\\b",
+    "\\bgenerative ai\\b",
+    "\\bai[- ]generated\\b",
+    "\\bgenerated\\b",
+    "\\bgenerative\\b",
+    "\\brender(ed|ing)?\\b",
+    "\\bmidjourney\\b",
+    "\\bnano[- ]?banana\\b",
+    "\\bprompt(ed|ing)?\\b",
+    "\\bstable diffusion\\b",
+    "\\bdall-?e\\b"
+  ],
+  "yarnBrands": [
+    "\\bvardhman\\b",
+    "\\boswal\\b",
+    "\\bganga\\b",
+    "\\bpavitra\\b",
+    "\\bsumeet\\b",
+    "\\bred heart\\b",
+    "\\blion brand\\b",
+    "\\bbernat\\b",
+    "\\bcaron\\b",
+    "\\bloops ?&? ?threads\\b",
+    "\\bhamanaka\\b",
+    "\\bscheepjes\\b",
+    "\\bphentex\\b",
+    "\\bpatons\\b",
+    "\\bsirdar\\b"
+  ],
+  "other": [
+    "\\breview(s)?\\b",
+    "\\brating(s)?\\b",
+    "\\bin stock\\b",
+    "\\bonly \\d+ left\\b"
+  ]
+}
