@@ -38,7 +38,12 @@ const PUBLIC_DIR = path.resolve('public');
 const INDEX_PATH = path.join(DIST_DIR, 'index.html');
 const CATALOG_PATH = path.resolve('src/catalog.json');
 const hasPublicWebp = (relPath) => existsSync(path.join(PUBLIC_DIR, String(relPath || '').replace(/^\/+/, '')));
-const catalog = JSON.parse(await readFile(CATALOG_PATH, 'utf8'));
+const fullCatalog = JSON.parse(await readFile(CATALOG_PATH, 'utf8'));
+// Hidden products ("hidden": true) get no page, no sitemap/feed/llms entry, and are dropped from
+// every list (category, occasion, gift picks, pairs-well-with, JSON-LD, product count) - all of
+// which read from `catalog` below. Their old /products/{id} URL instead 301s to its category page
+// (npm run redirects:sync writes that into vercel.json); see scripts/sync-hidden-redirects.mjs.
+const catalog = fullCatalog.filter((p) => !p.hidden);
 const preRenderedProductsHtml = renderCollectionProductsHtml(catalog);
 
 const OCCASION_GRID_MAP = {
@@ -762,7 +767,15 @@ await writeFile(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml);
 console.log('Generated sitemap.xml with product image entries');
 
 // Generate llms-full.txt with complete catalog
-const baseLlms = await readFile(path.join(PUBLIC_DIR, 'llms.txt'), 'utf8');
+let baseLlms = await readFile(path.join(PUBLIC_DIR, 'llms.txt'), 'utf8');
+// Keeps the "Complete N-Product Catalog" line in llms.txt in sync with the catalog, whatever N
+// currently reads, so it never drifts when a product is added, removed or hidden.
+const syncedBaseLlms = baseLlms.replace(/Complete \d+-Product Catalog/, `Complete ${catalog.length}-Product Catalog`);
+if (syncedBaseLlms !== baseLlms) {
+  await writeFile(path.join(PUBLIC_DIR, 'llms.txt'), syncedBaseLlms);
+  console.log(`Updated product count in llms.txt to ${catalog.length}`);
+  baseLlms = syncedBaseLlms;
+}
 const llmsFullTxt = generateLlmsFullTxt(catalog, baseLlms);
 await writeFile(path.join(PUBLIC_DIR, 'llms-full.txt'), llmsFullTxt);
 await writeFile(path.join(DIST_DIR, 'llms-full.txt'), llmsFullTxt);

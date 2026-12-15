@@ -1,0 +1,133 @@
+// P8-1 guard: keeps src/catalog.json safe to edit by hand or by a future admin screen.
+// Checks each product's id, category, price, images, long description and short description,
+// that app.js's inline copy and vercel.json's hidden-product redirects are in sync, and that no
+// product text contains a banned word.
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { syncedAppJs, getVisibleCatalog } from './sync-catalog.mjs';
+import { syncedVercelJson } from './sync-hidden-redirects.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const failures = [];
+const pass = (m) => console.log(`PASS  ${m}`);
+const fail = (m) => { failures.push(m); console.log(`FAIL  ${m}`); };
+
+const CATALOG_PATH = path.join(ROOT, 'src/catalog.json');
+const catalog = JSON.parse(readFileSync(CATALOG_PATH, 'utf8'));
+
+const VALID_CATEGORIES = new Set([
+  'bouquets', 'plushies', 'keychains', 'baby-gifts', 'accessories', 'home-decor', 'gift-combos'
+]);
+const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const IMAGE_SIZES = [320, 480, 640];
+
+const bannedGroups = JSON.parse(readFileSync(path.join(ROOT, 'scripts/catalog-banned-words.json'), 'utf8'));
+const bannedPatterns = Object.entries(bannedGroups).flatMap(([group, patterns]) =>
+  patterns.map((p) => ({ group, regex: new RegExp(p, 'i') }))
+);
+
+function checkBannedWords(id, label, text) {
+  if (!text) return;
+  for (const { group, regex } of bannedPatterns) {
+    const m = text.match(regex);
+    if (m) fail(`${id}: ${label} contains a banned word ("${m[0]}", ${group})`);
+  }
+}
+
+// 1. Per-product checks
+const seenIds = new Set();
+for (const p of catalog) {
+  const id = p.id;
+
+  if (seenIds.has(id)) fail(`${id}: duplicate id`);
+  seenIds.add(id);
+
+  if (!ID_PATTERN.test(id)) fail(`${id}: id is not lowercase-with-hyphens`);
+
+  if (!VALID_CATEGORIES.has(p.category)) {
+    fail(`${id}: category "${p.category}" is not one of the 7 in use (${[...VALID_CATEGORIES].join(', ')})`);
+  }
+
+  if (!Number.isInteger(p.startingPrice) || p.startingPrice <= 0) {
+    fail(`${id}: startingPrice "${p.startingPrice}" is not a positive whole number`);
+  }
+
+  if ('hidden' in p && typeof p.hidden !== 'boolean') {
+    fail(`${id}: "hidden" must be true or false, got ${JSON.stringify(p.hidden)}`);
+  }
+
+  if (!p.description || !p.description.trim()) {
+    fail(`${id}: short description (catalog.json "description") is empty`);
+  }
+
+  // Image: the plain .webp, the PNG, and the -320/-480/-640 resized WebPs must all exist.
+  if (!p.image) {
+    fail(`${id}: no "image" field`);
+  } else {
+    const relPath = p.image.replace(/^\//, '');
+    const base = relPath.replace(/\.(png|webp)$/i, '');
+    const baseAbs = path.join(ROOT, 'public', base);
+    const sourceExt = path.extname(relPath).toLowerCase();
+    const sourceAbs = path.join(ROOT, 'public', relPath);
+    if (!existsSync(sourceAbs)) fail(`${id}: image file missing: public/${relPath}`);
+    if (sourceExt !== '.png' && !existsSync(`${baseAbs}.png`)) fail(`${id}: missing PNG: public/${base}.png`);
+    if (!existsSync(`${baseAbs}.webp`)) fail(`${id}: missing WebP: public/${base}.webp`);
+    for (const size of IMAGE_SIZES) {
+      if (!existsSync(`${baseAbs}-${size}.webp`)) fail(`${id}: missing ${size}px WebP: public/${base}-${size}.webp`);
+    }
+  }
+
+  // Long description
+  const mdPath = path.join(ROOT, 'content/products', `${id}.md`);
+  if (!existsSync(mdPath)) {
+    fail(`${id}: content/products/${id}.md is missing`);
+  } else if (!readFileSync(mdPath, 'utf8').trim()) {
+    fail(`${id}: content/products/${id}.md is empty`);
+  } else {
+    checkBannedWords(id, 'long description (content/products/*.md)', readFileSync(mdPath, 'utf8'));
+  }
+
+  checkBannedWords(id, 'name', p.name);
+  checkBannedWords(id, 'badge', p.badge);
+  checkBannedWords(id, 'short description (catalog.json "description")', p.description);
+}
+if (!failures.length) pass(`all ${catalog.length} products have a valid id, category, price, images and descriptions`);
+
+// 2. app.js inline copy matches src/catalog.json (visible products only - hidden ones must not
+// ship in the client-side catalog either)
+const appJsPath = path.join(ROOT, 'app.js');
+const appJs = readFileSync(appJsPath, 'utf8');
+const visibleCatalog = getVisibleCatalog(catalog);
+syncedAppJs(appJs, visibleCatalog) === appJs
+  ? pass('app.js product catalog is in sync with src/catalog.json')
+  : fail('app.js product catalog is out of date (run: npm run catalog:sync)');
+
+// 3. vercel.json has a 301 redirect for every hidden product's old /products/{id} URL, and only
+// for hidden products
+const vercelJsonPath = path.join(ROOT, 'vercel.json');
+const vercelJson = readFileSync(vercelJsonPath, 'utf8');
+syncedVercelJson(vercelJson, catalog) === vercelJson
+  ? pass('vercel.json hidden-product redirects are in sync with src/catalog.json')
+  : fail('vercel.json hidden-product redirects are out of date (run: npm run redirects:sync)');
+
+// 4. The "Complete N-Product Catalog" line in llms.txt names the visible product count
+// (npm run build corrects this automatically; this just catches it if someone commits without building)
+const llmsTxt = readFileSync(path.join(ROOT, 'public/llms.txt'), 'utf8');
+const llmsCountMatch = llmsTxt.match(/Complete (\d+)-Product Catalog/);
+if (!llmsCountMatch) {
+  fail('public/llms.txt has no "Complete N-Product Catalog" line to check');
+} else if (Number(llmsCountMatch[1]) !== visibleCatalog.length) {
+  fail(`public/llms.txt says "Complete ${llmsCountMatch[1]}-Product Catalog" but there are ${visibleCatalog.length} visible products (run: npm run build)`);
+} else {
+  pass(`public/llms.txt product count (${llmsCountMatch[1]}) matches the visible catalog`);
+}
+
+// Summary
+console.log('');
+if (failures.length) {
+  console.log(`${failures.length} catalog check(s) failed.`);
+  process.exit(1);
+} else {
+  console.log('All catalog checks passed.');
+}

@@ -13,7 +13,11 @@
     "test:cart": "node scripts/test-cart.mjs",
     "test:icons": "node scripts/test-icons.mjs",
     "test:feed": "node scripts/test-merchant-feed.mjs",
-    "icons:sync": "node scripts/sync-icon-sprite.mjs"
+    "test:catalog": "node scripts/test-catalog.mjs",
+    "icons:sync": "node scripts/sync-icon-sprite.mjs",
+    "catalog:sync": "node scripts/sync-catalog.mjs",
+    "redirects:sync": "node scripts/sync-hidden-redirects.mjs",
+    "image:make": "node scripts/make-image-sizes.mjs"
   },
   "devDependencies": {
     "@tailwindcss/container-queries": "^0.1.1",
@@ -21,6 +25,7 @@
     "autoprefixer": "^10.5.2",
     "marked": "^18.2.0",
     "postcss": "^8.5.26",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.19",
     "vite": "^8.1.3"
   }
