@@ -13,7 +13,10 @@
     "test:cart": "node scripts/test-cart.mjs",
     "test:icons": "node scripts/test-icons.mjs",
     "test:feed": "node scripts/test-merchant-feed.mjs",
-    "icons:sync": "node scripts/sync-icon-sprite.mjs"
+    "test:catalog": "node scripts/test-catalog.mjs",
+    "icons:sync": "node scripts/sync-icon-sprite.mjs",
+    "catalog:sync": "node scripts/sync-catalog.mjs",
+    "image:make": "node scripts/make-image-sizes.mjs"
   },
   "devDependencies": {
     "@tailwindcss/container-queries": "^0.1.1",
