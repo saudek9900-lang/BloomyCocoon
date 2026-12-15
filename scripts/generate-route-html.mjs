@@ -767,7 +767,15 @@ await writeFile(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml);
 console.log('Generated sitemap.xml with product image entries');
 
 // Generate llms-full.txt with complete catalog
-const baseLlms = await readFile(path.join(PUBLIC_DIR, 'llms.txt'), 'utf8');
+let baseLlms = await readFile(path.join(PUBLIC_DIR, 'llms.txt'), 'utf8');
+// Keeps the "Complete N-Product Catalog" line in llms.txt in sync with the catalog, whatever N
+// currently reads, so it never drifts when a product is added, removed or hidden.
+const syncedBaseLlms = baseLlms.replace(/Complete \d+-Product Catalog/, `Complete ${catalog.length}-Product Catalog`);
+if (syncedBaseLlms !== baseLlms) {
+  await writeFile(path.join(PUBLIC_DIR, 'llms.txt'), syncedBaseLlms);
+  console.log(`Updated product count in llms.txt to ${catalog.length}`);
+  baseLlms = syncedBaseLlms;
+}
 const llmsFullTxt = generateLlmsFullTxt(catalog, baseLlms);
 await writeFile(path.join(PUBLIC_DIR, 'llms-full.txt'), llmsFullTxt);
 await writeFile(path.join(DIST_DIR, 'llms-full.txt'), llmsFullTxt);

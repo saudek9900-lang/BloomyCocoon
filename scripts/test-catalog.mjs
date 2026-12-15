@@ -111,6 +111,18 @@ syncedVercelJson(vercelJson, catalog) === vercelJson
   ? pass('vercel.json hidden-product redirects are in sync with src/catalog.json')
   : fail('vercel.json hidden-product redirects are out of date (run: npm run redirects:sync)');
 
+// 4. The "Complete N-Product Catalog" line in llms.txt names the visible product count
+// (npm run build corrects this automatically; this just catches it if someone commits without building)
+const llmsTxt = readFileSync(path.join(ROOT, 'public/llms.txt'), 'utf8');
+const llmsCountMatch = llmsTxt.match(/Complete (\d+)-Product Catalog/);
+if (!llmsCountMatch) {
+  fail('public/llms.txt has no "Complete N-Product Catalog" line to check');
+} else if (Number(llmsCountMatch[1]) !== visibleCatalog.length) {
+  fail(`public/llms.txt says "Complete ${llmsCountMatch[1]}-Product Catalog" but there are ${visibleCatalog.length} visible products (run: npm run build)`);
+} else {
+  pass(`public/llms.txt product count (${llmsCountMatch[1]}) matches the visible catalog`);
+}
+
 // Summary
 console.log('');
 if (failures.length) {
