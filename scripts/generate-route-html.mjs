@@ -25,6 +25,7 @@ import {
   getProductImage,
   getResponsiveWebpSrcset,
   getProductAltText,
+  getGalleryItems,
   isFixedPrice,
 } from '../src/product-cards.mjs';
 import { generateSitemapXml, generateLlmsFullTxt } from '../src/sitemap-generator.mjs';
@@ -446,14 +447,68 @@ function injectProductDetail(html, product, catalog) {
                 </nav>`;
   next = next.replace(/<nav\b[^>]*\bid=["']detail-breadcrumbs["'][^>]*>[\s\S]*?<\/nav>/i, breadcrumbNav);
 
-  // 2. Picture
+  // 2. Picture / Gallery (P5-1a: optional catalog.json "gallery", main image is always slide 1)
   const webpFull = `/${image.replace(/^\//, '').replace(/\.png$/i, '.webp')}`;
   const webpThumb = `/${image.replace(/^\//, '').replace(/\.png$/i, '-320.webp')}`;
-  const pictureMarkup = `<picture id="detail-product-picture" class="contents">
-                                <source srcset="${escapeHtml(webpSrcset)}" sizes="(min-width: 768px) 50vw, 92vw" type="image/webp">
-                                <img id="detail-product-img" src="${escapeHtml(webpFull)}" alt="${escapeHtml(getProductAltText(product))}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" width="600" height="450" loading="eager" fetchpriority="high" decoding="async">
-                            </picture>`;
-  next = next.replace(/<picture\b[^>]*\bid=["']detail-product-picture["'][^>]*>[\s\S]*?<\/picture>/i, pictureMarkup);
+  const galleryItems = getGalleryItems(product);
+  const hasGallery = galleryItems.length > 1;
+
+  const slidesHtml = galleryItems.map((item, i) => {
+    const itemSrcset = i === 0 ? webpSrcset : getResponsiveWebpSrcset(item.image);
+    const itemWebpFull = `/${item.image.replace(/^\//, '').replace(/\.png$/i, '.webp')}`;
+    const pictureIdAttr = i === 0 ? ' id="detail-product-picture"' : '';
+    const imgIdAttr = i === 0 ? ' id="detail-product-img"' : '';
+    const loadingAttrs = i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+    return `<div class="snap-start shrink-0 w-full h-full" data-gallery-slide="${i}">
+                                    <picture${pictureIdAttr} class="contents">
+                                        <source srcset="${escapeHtml(itemSrcset)}" sizes="(min-width: 768px) 50vw, 92vw" type="image/webp">
+                                        <img${imgIdAttr} src="${escapeHtml(itemWebpFull)}" alt="${escapeHtml(item.alt)}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" width="600" height="450" ${loadingAttrs} decoding="async">
+                                    </picture>
+                                </div>`;
+  }).join('\n');
+  const trackMarkup = `<div id="detail-gallery-track" class="flex h-full w-full overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-roledescription="carousel" aria-label="Product photos">
+${slidesHtml}
+                            </div>`;
+  next = replaceOne(
+    next,
+    /<div\b[^>]*\bid=["']detail-gallery-track["'][^>]*>[\s\S]*?<\/div>\s*(?=<span\b[^>]*\bid=["']detail-product-badge["'])/i,
+    `${trackMarkup}\n                            `,
+    'product gallery track',
+  );
+
+  // 2a. Gallery nav controls (prev/next arrows, count badge) - shown only when there is more than 1 photo
+  const navButtonClass = (side) => `${hasGallery ? '' : 'hidden '}absolute ${side}-3 top-1/2 -translate-y-1/2 bg-surface/90 hover:bg-surface text-on-surface w-10 h-10 min-h-[40px] min-w-[40px] rounded-full shadow-sm ${hasGallery ? 'flex' : ''} items-center justify-center border border-outline-variant/20 transition-all active:scale-95 cursor-pointer`.replace(/\s+/g, ' ').trim();
+  next = replaceOne(
+    next,
+    /<button\b[^>]*\bid=["']detail-gallery-prev["'][^>]*>/i,
+    `<button type="button" id="detail-gallery-prev" class="${navButtonClass('left')}" aria-label="Previous photo">`,
+    'gallery prev button',
+  );
+  next = replaceOne(
+    next,
+    /<button\b[^>]*\bid=["']detail-gallery-next["'][^>]*>/i,
+    `<button type="button" id="detail-gallery-next" class="${navButtonClass('right')}" aria-label="Next photo">`,
+    'gallery next button',
+  );
+  const countClass = `${hasGallery ? '' : 'hidden '}absolute bottom-4 left-4 bg-surface/90 text-on-surface text-xs font-label-md px-3 py-1 rounded-full shadow-sm`.replace(/\s+/g, ' ').trim();
+  next = replaceOne(
+    next,
+    /(<span\b[^>]*\bid=["']detail-gallery-count["'][^>]*\baria-live=["']polite["'][^>]*>)([\s\S]*?)(<\/span>)/i,
+    `<span id="detail-gallery-count" class="${countClass}" aria-live="polite">${hasGallery ? `1 / ${galleryItems.length}` : ''}</span>`,
+    'gallery count indicator',
+  );
+
+  // 2b. Desktop thumbnail strip - empty and hidden unless there is a gallery
+  const thumbsHtml = hasGallery
+    ? galleryItems.map((item, i) => `<button type="button" class="gallery-thumb-btn rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-secondary' : 'border-transparent'} aspect-square bg-primary-container" data-gallery-thumb="${i}" aria-label="Show photo ${i + 1} of ${galleryItems.length}" aria-current="${i === 0 ? 'true' : 'false'}"><img src="${escapeHtml(`/${item.image.replace(/^\//, '').replace(/\.png$/i, '-320.webp')}`)}" alt="" width="80" height="80" loading="lazy" decoding="async" class="w-full h-full object-cover"></button>`).join('\n')
+    : '';
+  const thumbsClass = hasGallery ? 'grid grid-cols-6 gap-2' : 'hidden';
+  next = replaceOne(
+    next,
+    /(<div\b[^>]*\bid=["']detail-gallery-thumbs["'])[^>]*>([\s\S]*?)(<\/div>)/i,
+    `$1 class="${thumbsClass}" role="list" aria-label="Product photo thumbnails">${thumbsHtml}$3`,
+    'gallery thumbnail strip',
+  );
 
   // 3. Badge
   const badgeClass = product.badge

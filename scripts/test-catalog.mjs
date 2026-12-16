@@ -62,19 +62,44 @@ for (const p of catalog) {
   }
 
   // Image: the plain .webp, the PNG, and the -320/-480/-640 resized WebPs must all exist.
-  if (!p.image) {
-    fail(`${id}: no "image" field`);
-  } else {
-    const relPath = p.image.replace(/^\//, '');
+  function checkImageSizes(label, imagePath) {
+    const relPath = imagePath.replace(/^\//, '');
     const base = relPath.replace(/\.(png|webp)$/i, '');
     const baseAbs = path.join(ROOT, 'public', base);
     const sourceExt = path.extname(relPath).toLowerCase();
     const sourceAbs = path.join(ROOT, 'public', relPath);
-    if (!existsSync(sourceAbs)) fail(`${id}: image file missing: public/${relPath}`);
-    if (sourceExt !== '.png' && !existsSync(`${baseAbs}.png`)) fail(`${id}: missing PNG: public/${base}.png`);
-    if (!existsSync(`${baseAbs}.webp`)) fail(`${id}: missing WebP: public/${base}.webp`);
+    if (!existsSync(sourceAbs)) fail(`${id}: ${label} file missing: public/${relPath}`);
+    if (sourceExt !== '.png' && !existsSync(`${baseAbs}.png`)) fail(`${id}: ${label} missing PNG: public/${base}.png`);
+    if (!existsSync(`${baseAbs}.webp`)) fail(`${id}: ${label} missing WebP: public/${base}.webp`);
     for (const size of IMAGE_SIZES) {
-      if (!existsSync(`${baseAbs}-${size}.webp`)) fail(`${id}: missing ${size}px WebP: public/${base}-${size}.webp`);
+      if (!existsSync(`${baseAbs}-${size}.webp`)) fail(`${id}: ${label} missing ${size}px WebP: public/${base}-${size}.webp`);
+    }
+  }
+
+  if (!p.image) {
+    fail(`${id}: no "image" field`);
+  } else {
+    checkImageSizes('image', p.image);
+  }
+
+  // Gallery (optional, P5-1a): each extra photo needs the same PNG + WebP sizes as the main image.
+  if ('gallery' in p) {
+    if (!Array.isArray(p.gallery) || p.gallery.length === 0) {
+      fail(`${id}: "gallery" must be a non-empty array when present`);
+    } else {
+      p.gallery.forEach((entry, i) => {
+        const img = typeof entry === 'string' ? entry : entry?.image;
+        const alt = typeof entry === 'object' ? entry?.alt : undefined;
+        if (!img) {
+          fail(`${id}: gallery[${i}] has no image path`);
+          return;
+        }
+        checkImageSizes(`gallery[${i}]`, img);
+        if (typeof entry === 'object') {
+          if (!alt || !alt.trim()) fail(`${id}: gallery[${i}] has no "alt" text`);
+          else checkBannedWords(id, `gallery[${i}] alt text`, alt);
+        }
+      });
     }
   }
 

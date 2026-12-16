@@ -1,4 +1,4 @@
-import { isFixedPrice } from './product-cards.mjs';
+import { isFixedPrice, getGalleryItems } from './product-cards.mjs';
 
 export const SITE_ORIGIN = 'https://www.bloomycocoon.com';
 export const CANONICAL_URL = `${SITE_ORIGIN}/`;
@@ -952,12 +952,19 @@ export function getProductSchema(product, { hasWebp = null } = {}) {
   const imageUrl = getSchemaImageUrl(product, hasWebp);
   const safePrice = Number(product.startingPrice) || 149;
 
+  // P5-1a: a product with a catalog.json "gallery" lists every photo here (main + gallery);
+  // a product without one keeps the single image string, unchanged.
+  const galleryItems = getGalleryItems(product);
+  const imageField = galleryItems.length > 1
+    ? galleryItems.map((item) => getSchemaImageUrl({ image: item.image }, hasWebp))
+    : imageUrl;
+
   return {
     '@type': 'Product',
     '@id': `${productUrl}-product`,
     name: product.name,
     description: product.description || `Handmade crochet ${product.name} crafted in Kerala by BloomyCocoon.`,
-    image: imageUrl,
+    image: imageField,
     sku: product.id,
     mpn: product.id,
     category: CATEGORY_LABELS[product.category] || 'Handmade',
