@@ -1,4 +1,4 @@
-import { isFixedPrice } from './product-cards.mjs';
+import { isFixedPrice, getGalleryItems } from './product-cards.mjs';
 
 const SITE_ORIGIN = 'https://www.bloomycocoon.com';
 const FEED_SHIPPING_PRICE_INR = 60;
@@ -62,6 +62,8 @@ export function generateGoogleMerchantXml(catalog, buildDate = new Date()) {
     const priceFormatted = `${safePrice}.00 INR`;
     const productUrl = `${SITE_ORIGIN}/products/${product.id}`;
     const imageUrl = product.image ? `${SITE_ORIGIN}/${product.image}` : `${SITE_ORIGIN}/images/hero_crochet_scene.png`;
+    // P5-1a: extra catalog.json "gallery" photos (PNG), if any, as additional_image_link.
+    const additionalImageUrls = getGalleryItems(product).slice(1).map((item) => `${SITE_ORIGIN}${item.image}`);
     const googleCategory = GOOGLE_PRODUCT_CATEGORIES[product.category] || 'Home & Garden > Decor > Artificial Flora';
     const categoryLabel = CATEGORY_LABELS[product.category] || 'Handmade Gift';
     const cleanDesc = (product.description || '').trim();
@@ -74,6 +76,9 @@ export function generateGoogleMerchantXml(catalog, buildDate = new Date()) {
     xml += `      <g:description>${escapeXml(fullDesc)}</g:description>\n`;
     xml += `      <g:link>${escapeXml(productUrl)}</g:link>\n`;
     xml += `      <g:image_link>${escapeXml(imageUrl)}</g:image_link>\n`;
+    for (const url of additionalImageUrls) {
+      xml += `      <g:additional_image_link>${escapeXml(url)}</g:additional_image_link>\n`;
+    }
     xml += '      <g:condition>new</g:condition>\n';
     xml += '      <g:availability>preorder</g:availability>\n';
     xml += `      <g:availability_date>${availabilityDate}</g:availability_date>\n`;

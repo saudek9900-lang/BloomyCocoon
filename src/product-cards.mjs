@@ -65,6 +65,22 @@ export function getProductImage(product) {
   return img.startsWith('/') ? img : `/${img}`;
 }
 
+// The main image plus any extra photos from catalog.json's optional "gallery"
+// array (each entry a path string, or { image, alt }). Always has at least one
+// item; products without "gallery" return just the main image, unchanged.
+export function getGalleryItems(product) {
+  const mainAlt = getProductAltText(product);
+  const items = [{ image: getProductImage(product), alt: mainAlt }];
+  const extra = Array.isArray(product?.gallery) ? product.gallery : [];
+  for (const entry of extra) {
+    const img = typeof entry === 'string' ? entry : entry?.image;
+    if (!img) continue;
+    const alt = (typeof entry === 'object' && entry?.alt) ? entry.alt : mainAlt;
+    items.push({ image: img.startsWith('/') ? img : `/${img}`, alt });
+  }
+  return items;
+}
+
 function getWebpImagePath(imagePath) {
   const clean = imagePath.replace(/^\//, '');
   return `/${clean.replace(/\.png$/i, '.webp')}`;

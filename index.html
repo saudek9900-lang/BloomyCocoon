@@ -5204,17 +5204,33 @@
                     <!-- Visual Left Column -->
                     <div class="md:col-span-6 lg:col-span-6 space-y-4">
                         <div class="aspect-square md:aspect-[4/3] rounded-3xl overflow-hidden bg-primary-container relative border border-outline-variant/20 shadow-md group">
-                            <picture id="detail-product-picture" class="contents">
-                                <img id="detail-product-img" src="/images/hero_crochet_scene-640.webp" alt="Handmade crochet gift" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" width="600" height="450" loading="lazy">
-                            </picture>
+                            <div id="detail-gallery-track" class="flex h-full w-full overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-roledescription="carousel" aria-label="Product photos">
+                                <div class="snap-start shrink-0 w-full h-full" data-gallery-slide="0">
+                                    <picture id="detail-product-picture" class="contents">
+                                        <img id="detail-product-img" src="/images/hero_crochet_scene-640.webp" alt="Handmade crochet gift" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" width="600" height="450" loading="lazy">
+                                    </picture>
+                                </div>
+                            </div>
                             <span id="detail-product-badge" class="absolute top-4 left-4 bg-secondary text-white text-xs font-label-md px-3.5 py-1 rounded-full uppercase tracking-wider shadow-sm hidden"></span>
-                            
+
                             <!-- Tap to zoom lightbox trigger button -->
                             <button type="button" id="detail-zoom-trigger" onclick="openProductLightbox(undefined, undefined, this)" class="absolute bottom-4 right-4 bg-surface/90 hover:bg-surface text-secondary backdrop-blur-sm text-xs font-label-md px-3.5 py-2 min-h-[44px] rounded-full shadow-sm flex items-center gap-1.5 border border-outline-variant/20 transition-all active:scale-95 cursor-pointer" aria-label="Zoom product image">
                                 <svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-zoom_in"/></svg>
                                 <span>Zoom</span>
                             </button>
+
+                            <!-- Gallery controls: hidden unless the product has more than one photo -->
+                            <button type="button" id="detail-gallery-prev" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-surface/90 hover:bg-surface text-on-surface w-10 h-10 min-h-[40px] min-w-[40px] rounded-full shadow-sm items-center justify-center border border-outline-variant/20 transition-all active:scale-95 cursor-pointer" aria-label="Previous photo">
+                                <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg>
+                            </button>
+                            <button type="button" id="detail-gallery-next" class="hidden absolute right-3 top-1/2 -translate-y-1/2 bg-surface/90 hover:bg-surface text-on-surface w-10 h-10 min-h-[40px] min-w-[40px] rounded-full shadow-sm items-center justify-center border border-outline-variant/20 transition-all active:scale-95 cursor-pointer" aria-label="Next photo">
+                                <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
+                            </button>
+                            <span id="detail-gallery-count" class="hidden absolute bottom-4 left-4 bg-surface/90 text-on-surface text-xs font-label-md px-3 py-1 rounded-full shadow-sm" aria-live="polite"></span>
                         </div>
+
+                        <!-- Desktop thumbnail strip: empty and hidden unless the product has a gallery -->
+                        <div id="detail-gallery-thumbs" class="hidden" role="list" aria-label="Product photo thumbnails"></div>
 
                         <!-- Craftsmanship assurance seals -->
                         <div class="grid grid-cols-3 gap-2 text-center text-xs text-on-surface-variant font-label-md">

@@ -10,6 +10,9 @@ out-tsc/
 # Local deployment metadata
 .vercel/
 
+# Raw photos awaiting processing into public/images/ (never committed as-is)
+incoming-photos/
+
 # IDEs and editors
 .idea/
 .project

@@ -103,7 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         staticResponsiveImagePaths.forEach(addNormalizedPath);
         Object.values(categoryFallbackImages).forEach(addNormalizedPath);
-        collectionProducts.forEach((p) => addNormalizedPath(p.image));
+        collectionProducts.forEach((p) => {
+            addNormalizedPath(p.image);
+            (p.gallery || []).forEach((entry) => addNormalizedPath(typeof entry === 'string' ? entry : entry?.image));
+        });
         responsiveImagePathsCache = paths;
         return paths;
     }
@@ -140,12 +143,34 @@ document.addEventListener('DOMContentLoaded', () => {
     "id": "single-sunflower-stem",
     "name": "Single Sunflower Stem",
     "category": "bouquets",
-    "startingPrice": 199,
+    "startingPrice": 249,
     "size": {
-      "h": 18,
-      "w": 6
+      "h": 38,
+      "w": 11
     },
-    "image": "images/crochet_sunflower_bouquet_single-sunflower-stem.png",
+    "image": "images/single-sunflower-stem-1.png",
+    "gallery": [
+      {
+        "image": "images/single-sunflower-stem-2.png",
+        "alt": "Crochet sunflower stem held in hand"
+      },
+      {
+        "image": "images/single-sunflower-stem-3.png",
+        "alt": "Crochet sunflower stem in a ceramic vase on a wooden table"
+      },
+      {
+        "image": "images/single-sunflower-stem-4.png",
+        "alt": "Crochet sunflower stem in soft window light"
+      },
+      {
+        "image": "images/single-sunflower-stem-5.png",
+        "alt": "Crochet sunflower stem close up against a plain background"
+      },
+      {
+        "image": "images/crochet_sunflower_bouquet_single-sunflower-stem.png",
+        "alt": "Crochet sunflower stem resting on a linen surface"
+      }
+    ],
     "badge": "Sunny",
     "description": "A sunny flower for desk corners, jars and small surprise gifts."
   },
@@ -1531,6 +1556,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     let detailCurrentProduct = null;
+    let detailGalleryItems = [];
+    let detailGalleryIndex = 0;
     let detailSelectedQty = 1;
     let detailSelectedAddons = {
         card: false,
@@ -1670,7 +1697,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const img = document.getElementById('lightbox-img');
         if (!modal || !img) return;
 
-        const targetSrc = src || (detailCurrentProduct ? getWebpImagePath(getProductImage(detailCurrentProduct)) : img.src);
+        const activeGalleryImage = detailGalleryItems[detailGalleryIndex]?.image;
+        const targetSrc = src || (activeGalleryImage ? getWebpImagePath(activeGalleryImage) : (detailCurrentProduct ? getWebpImagePath(getProductImage(detailCurrentProduct)) : img.src));
         const targetAlt = alt || (detailCurrentProduct ? `${detailCurrentProduct.name} - Handcrafted crochet stitch detail` : 'Product image');
         img.onerror = () => {
             img.onerror = null;
@@ -1724,6 +1752,94 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Builds the swipeable/thumbnail gallery for the product detail image (P5-1a). Safe to call
+    // on every renderProductDetailScreen - it fully rebuilds the track/thumbs and re-binds events,
+    // so stale listeners from the previous product are never left behind.
+    function setupProductGallery(items) {
+        const track = document.getElementById('detail-gallery-track');
+        const thumbsEl = document.getElementById('detail-gallery-thumbs');
+        const prevBtn = document.getElementById('detail-gallery-prev');
+        const nextBtn = document.getElementById('detail-gallery-next');
+        const countEl = document.getElementById('detail-gallery-count');
+        if (!track) return;
+
+        const hasGallery = items.length > 1;
+        detailGalleryItems = items;
+        detailGalleryIndex = 0;
+
+        track.innerHTML = items.map((item, i) => {
+            const srcset = getResponsiveWebpSrcset(item.image);
+            const webpFull = getWebpImagePath(item.image);
+            const pictureIdAttr = i === 0 ? ' id="detail-product-picture"' : '';
+            const imgIdAttr = i === 0 ? ' id="detail-product-img"' : '';
+            const loadingAttrs = i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+            return `<div class="snap-start shrink-0 w-full h-full" data-gallery-slide="${i}">
+                        <picture${pictureIdAttr} class="contents">
+                            <source srcset="${escapeHTML(srcset)}" sizes="(min-width: 768px) 50vw, 92vw" type="image/webp">
+                            <img${imgIdAttr} src="${escapeHTML(webpFull)}" alt="${escapeHTML(item.alt)}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" width="600" height="450" ${loadingAttrs} decoding="async">
+                        </picture>
+                    </div>`;
+        }).join('');
+        track.scrollLeft = 0;
+
+        [prevBtn, nextBtn].forEach((btn) => {
+            if (!btn) return;
+            btn.classList.toggle('hidden', !hasGallery);
+            btn.classList.toggle('flex', hasGallery);
+        });
+        if (countEl) {
+            countEl.classList.toggle('hidden', !hasGallery);
+            countEl.textContent = hasGallery ? `1 / ${items.length}` : '';
+        }
+
+        function updateActiveSlideUI(index) {
+            if (countEl && hasGallery) countEl.textContent = `${index + 1} / ${items.length}`;
+            if (thumbsEl) {
+                thumbsEl.querySelectorAll('[data-gallery-thumb]').forEach((btn) => {
+                    const isActive = Number(btn.getAttribute('data-gallery-thumb')) === index;
+                    btn.classList.toggle('border-secondary', isActive);
+                    btn.classList.toggle('border-transparent', !isActive);
+                    btn.setAttribute('aria-current', isActive ? 'true' : 'false');
+                });
+            }
+        }
+
+        function goToSlide(index) {
+            const clamped = Math.max(0, Math.min(items.length - 1, index));
+            detailGalleryIndex = clamped;
+            track.scrollTo({ left: clamped * track.clientWidth, behavior: 'smooth' });
+            updateActiveSlideUI(clamped);
+        }
+
+        if (thumbsEl) {
+            if (hasGallery) {
+                thumbsEl.innerHTML = items.map((item, i) => {
+                    const thumbSrc = getThumbnailImage(item.image);
+                    return `<button type="button" class="gallery-thumb-btn rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-secondary' : 'border-transparent'} aspect-square bg-primary-container" data-gallery-thumb="${i}" aria-label="Show photo ${i + 1} of ${items.length}" aria-current="${i === 0 ? 'true' : 'false'}"><img src="${escapeHTML(thumbSrc)}" alt="" width="80" height="80" loading="lazy" decoding="async" class="w-full h-full object-cover"></button>`;
+                }).join('');
+                thumbsEl.className = 'grid grid-cols-6 gap-2';
+                thumbsEl.querySelectorAll('[data-gallery-thumb]').forEach((btn) => {
+                    btn.onclick = () => goToSlide(Number(btn.getAttribute('data-gallery-thumb')));
+                });
+            } else {
+                thumbsEl.innerHTML = '';
+                thumbsEl.className = 'hidden';
+            }
+        }
+
+        if (prevBtn) prevBtn.onclick = () => goToSlide(detailGalleryIndex - 1);
+        if (nextBtn) nextBtn.onclick = () => goToSlide(detailGalleryIndex + 1);
+
+        track.onscroll = () => {
+            if (!track.clientWidth) return;
+            const idx = Math.round(track.scrollLeft / track.clientWidth);
+            if (idx !== detailGalleryIndex) {
+                detailGalleryIndex = idx;
+                updateActiveSlideUI(idx);
+            }
+        };
+    }
+
     function renderProductDetailScreen(pathname = window.location.pathname) {
         const match = pathname.match(/^\/products?\/([^/?#]+)/);
         if (!match) return;
@@ -1758,23 +1874,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const breadcrumbName = document.getElementById('detail-breadcrumb-name');
         if (breadcrumbName) breadcrumbName.textContent = product.name;
 
-        const pictureEl = document.getElementById('detail-product-picture');
-        const imgEl = document.getElementById('detail-product-img');
         const imagePath = getProductImage(product);
-        if (pictureEl) {
-            let sourceEl = pictureEl.querySelector('source');
-            if (!sourceEl) {
-                sourceEl = document.createElement('source');
-                sourceEl.type = 'image/webp';
-                pictureEl.insertBefore(sourceEl, imgEl || null);
-            }
-            sourceEl.srcset = getResponsiveWebpSrcset(imagePath);
-            sourceEl.sizes = '(min-width: 768px) 50vw, 92vw';
-        }
-        if (imgEl) {
-            imgEl.src = imagePath;
-            imgEl.alt = getProductAltText(product);
-        }
+        setupProductGallery(getGalleryItems(product));
 
         const lightboxImg = document.getElementById('lightbox-img');
         if (lightboxImg) {
@@ -4298,6 +4399,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const img = product?.image || categoryFallbackImages[product?.category] || categoryFallbackImages.default;
         if (!img) return '/images/hero_crochet_scene.png';
         return img.startsWith('/') ? img : `/${img}`;
+    }
+
+    // The main image plus any extra photos from catalog.json's optional "gallery" array
+    // (each entry a path string, or { image, alt }). Mirrors getGalleryItems in src/product-cards.mjs.
+    function getGalleryItems(product) {
+        const mainAlt = getProductAltText(product);
+        const items = [{ image: getProductImage(product), alt: mainAlt }];
+        const extra = Array.isArray(product?.gallery) ? product.gallery : [];
+        for (const entry of extra) {
+            const img = typeof entry === 'string' ? entry : entry?.image;
+            if (!img) continue;
+            const alt = (typeof entry === 'object' && entry?.alt) ? entry.alt : mainAlt;
+            items.push({ image: img.startsWith('/') ? img : `/${img}`, alt });
+        }
+        return items;
     }
 
     function getWebpImagePath(imagePath) {
