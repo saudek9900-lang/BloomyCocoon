@@ -58,7 +58,9 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | P4-1 | Seasonal pages (Father's Day to Diwali) | content/p4-1-seasonal | MERGED (#25) | P3-1 |
 | P4-2 | Workshops details (L3) | content/p4-2-workshops | PARKED (Q10: owner parked it) | - |
 | P5-1 | Product photo galleries | img/p5-1-photos | PARKED (owner: no images for now) | - |
-| P5-1a | Single Sunflower Stem: price + photos (saud, 16 Dec 2026, PRIORITY) | img/p5-1a-sunflower-stem | READY | - |
+| P5-1a | Single Sunflower Stem: price + photos (saud, 16 Dec 2026, PRIORITY) | img/p5-1a-sunflower-stem | MERGED (#87) | - |
+| P5-1b | Baby Cap: price + photos, product page location cleanup (saud, 17 Dec 2026, PRIORITY) | img/p5-1b-baby-cap | READY | - |
+| P8 | Remove sunflower gallery 6th photo + fairy lights add-on (saud, ad hoc) | feat/p8-remove-fairylights-sunflower-gallery | MERGED (#88) | - |
 | P5-2 | New Sunflower + Lily bouquets | feat/p5-2-new-bouquets | MERGED (#54) | - |
 | P5-3 | Hidden IPTC tag on feed images | - | PARKED (Q14) | - |
 | P6-1 | Product meta fix + CTR titles (L6) | content/p6-1-snippets | MERGED (#56) | - |

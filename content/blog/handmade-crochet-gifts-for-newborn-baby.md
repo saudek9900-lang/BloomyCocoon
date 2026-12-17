@@ -30,7 +30,7 @@ The [Baby Booties](/products/baby-booties) are soft crochet booties made for new
 
 ### 2. Baby Cap
 
-The [Baby Cap](/products/baby-cap) is a cosy handmade cap crocheted in soft yarn, with custom colour and sizing options. It is a thoughtful first gift for a newborn. Starting from ₹399.
+The [Baby Cap](/products/baby-cap) is a cosy handmade cap crocheted in soft yarn, with custom colour and sizing options. It is a thoughtful first gift for a newborn. Starting from ₹649.
 
 ### 3. Baby Mittens
 
