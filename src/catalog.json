@@ -421,12 +421,17 @@
     "id": "baby-cap",
     "name": "Baby Cap",
     "category": "baby-gifts",
-    "startingPrice": 399,
+    "startingPrice": 649,
     "size": {
-      "h": 12,
-      "w": 12
+      "h": 15,
+      "w": 18
     },
-    "image": "images/crochet_headband_baby-cap.png",
+    "image": "images/baby-cap-1.png",
+    "gallery": [
+      { "image": "images/baby-cap-2.png", "alt": "Crochet baby cap with a scalloped brim, shown with yarn and a crochet hook" },
+      { "image": "images/baby-cap-3.png", "alt": "Crochet baby cap in a flat lay with pine and cinnamon styling" },
+      { "image": "images/baby-cap-4.png", "alt": "Crochet baby cap styled with dried flowers and linen" }
+    ],
     "description": "A cozy handmade baby cap with custom colour and sizing options."
   },
   {
