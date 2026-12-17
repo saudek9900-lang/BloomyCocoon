@@ -14,7 +14,7 @@ import {
     getPairsWellWith,
     formatProductSize
 } from './src/route-content.mjs';
-import { getProductAltText } from './src/product-cards.mjs';
+import { getProductAltText, getMaterialBadge } from './src/product-cards.mjs';
 import { hydrateOrderPlaceholders } from './src/order-steps.mjs';
 import { setIcon } from './src/icons.mjs';
 
@@ -1237,9 +1237,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // One delegated listener for every wa.me link. GA4 only (Meta already gets Contact / InitiateCheckout).
+    // Links with [data-whatsapp-message] are tracked once by hydrateExternalConversionLinks below
+    // (contact_whatsapp_click, with the same link_location) - skipped here so a click never logs twice.
     document.addEventListener('click', (e) => {
         const link = e.target.closest && e.target.closest('a[href*="wa.me"]');
-        if (!link) return;
+        if (!link || link.hasAttribute('data-whatsapp-message')) return;
         trackEvent('whatsapp_click', { link_location: getWhatsAppLinkLocation(link) });
     });
 
@@ -1285,11 +1287,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const note = (sharedCartNote || document.getElementById('cart-page-customer-note')?.value || document.getElementById('cart-customer-note')?.value || '').trim();
         let message = "Hello BloomyCocoon! 🌸 I would like to place an order for these handmade crochet items:\n\n";
 
-        let allFixedPrice = cart.length > 0;
-
         cart.forEach((item, index) => {
             const catalogItem = collectionProducts.find(p => p.id === item.id);
-            if (!isFixedPrice(catalogItem)) allFixedPrice = false;
             const badge = item.badge || catalogItem?.badge || '';
             const lineSubtotal = getSafePrice(item.price) * item.qty;
 
@@ -1338,11 +1337,9 @@ document.addEventListener('DOMContentLoaded', () => {
             message += `*Order Notes / Delivery Details:*\n${note}\n\n`;
         }
 
-        if (!allFixedPrice) {
-            message += "I understand these are Starting from prices. Please help me confirm the final quote on WhatsApp based on size, colour, custom name, flowers, and delivery.\n\n";
-        }
+        message += "I understand these are Starting from prices. Please help me confirm the final quote on WhatsApp based on size, colour, custom name, flowers, and delivery.\n\n";
         message += "50% advance by UPI or Google Pay once my order is confirmed on WhatsApp. Balance after I approve the photos, before dispatch.\n";
-        message += "Delivery is available across Kerala and India.";
+        message += "Delivery charge is confirmed on WhatsApp and is not included in the estimate above. Delivery is available across Kerala and India.";
         return message;
     }
 
@@ -1494,7 +1491,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const pageTitle = buildProductTitle(product.name);
                 const pageDesc = buildProductDescription(product.name, product.description, safePrice, isFixedPrice(product));
                 const canonicalUrl = `${SITE_ORIGIN}/products/${product.id}`;
-                const imageUrl = product.image ? `${SITE_ORIGIN}/${product.image}` : `${SITE_ORIGIN}/images/hero_crochet_scene.png`;
+                const imageUrl = `${SITE_ORIGIN}${getSocialImagePath(product.image)}`;
 
                 document.title = pageTitle;
                 document.querySelector('meta[name="description"]')?.setAttribute('content', pageDesc);
@@ -1598,7 +1595,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const stickyPrice = document.getElementById('detail-sticky-price');
         if (stickyPrice) {
-            const basePriceText = isFixedPrice(detailCurrentProduct) ? `₹${basePrice}` : `Starting from ₹${basePrice}`;
+            const basePriceText = `Starting from ₹${basePrice}`;
             stickyPrice.textContent = detailSelectedQty > 1 || addonsCost > 0 ? `Total: ₹${totalEst}` : basePriceText;
         }
     }
@@ -1614,8 +1611,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const totalEst = (basePrice * detailSelectedQty) + addonsCost;
-        const basePricePrefix = isFixedPrice(detailCurrentProduct) ? '₹' : 'Starting from ₹';
-        let message = `Hi BloomyCocoon, I would like to order ${detailSelectedQty > 1 ? `${detailSelectedQty}x ` : ''}${detailCurrentProduct.name} (${basePricePrefix}${basePrice}${detailSelectedQty > 1 ? ' each' : ''}).`;
+        let message = `Hi BloomyCocoon, I would like to order ${detailSelectedQty > 1 ? `${detailSelectedQty}x ` : ''}${detailCurrentProduct.name} (Starting from ₹${basePrice}${detailSelectedQty > 1 ? ' each' : ''}).`;
         if (addonsList.length > 0) {
             message += `\nAdd-ons: ${addonsList.join(', ')}.`;
             message += `\nEstimated starting total: ₹${totalEst}.`;
@@ -1891,10 +1887,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const priceEl = document.getElementById('detail-product-price');
         const safePrice = Number(product.startingPrice) || 149;
-        if (priceEl) priceEl.textContent = isFixedPrice(product) ? `₹${safePrice}` : `Starting from ₹${safePrice}`;
+        if (priceEl) priceEl.textContent = `Starting from ₹${safePrice}`;
 
         const fixedPriceNoteEl = document.getElementById('detail-fixed-price-note');
         if (fixedPriceNoteEl) fixedPriceNoteEl.classList.toggle('hidden', !isFixedPrice(product));
+
+        const materialBadge = getMaterialBadge(product);
+        const materialBadgeTextEl = document.getElementById('detail-badge-material');
+        if (materialBadgeTextEl) materialBadgeTextEl.textContent = materialBadge.text;
+        const materialBadgeIconEl = document.getElementById('detail-badge-material-icon');
+        if (materialBadgeIconEl) setIcon(materialBadgeIconEl, materialBadge.icon);
 
         const sizeEl = document.getElementById('detail-product-size');
         if (sizeEl) {
@@ -1957,7 +1959,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (stickyName) stickyName.textContent = product.name;
 
         const stickyPrice = document.getElementById('detail-sticky-price');
-        if (stickyPrice) stickyPrice.textContent = isFixedPrice(product) ? `₹${safePrice}` : `Starting from ₹${safePrice}`;
+        if (stickyPrice) stickyPrice.textContent = `Starting from ₹${safePrice}`;
 
         updateProductDetailActionLabels();
         updateProductDetailWhatsAppLinks();
@@ -4255,7 +4257,7 @@ document.addEventListener('DOMContentLoaded', () => {
         message += `Message: ${msg}\n`;
         message += "Source: Contact Page";
 
-        trackEvent('contact_whatsapp_click');
+        trackEvent('contact_whatsapp_click', { link_location: 'contact_form' });
         openWhatsAppMessage(message);
 
         // Success animation
@@ -4298,7 +4300,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (link.dataset.analyticsBound === 'true') return;
             link.dataset.analyticsBound = 'true';
             link.addEventListener('click', () => {
-                trackEvent('contact_whatsapp_click');
+                trackEvent('contact_whatsapp_click', { link_location: getWhatsAppLinkLocation(link) });
             });
         });
 
@@ -4416,6 +4418,16 @@ document.addEventListener('DOMContentLoaded', () => {
         return webpPath.replace(/\.webp$/i, '-320.webp');
     }
 
+    // og:image / twitter:image (owner decision, 17 Dec 2026): the small <name>-social.jpg
+    // JPEG sibling scripts/generate-social-jpegs.mjs makes for every catalog product and the
+    // default hero, not the multi-MB source PNG. Mirrors getProductRouteMetadata's build-time
+    // equivalent (src/route-content.mjs); falls back to the PNG for any image outside that set.
+    function getSocialImagePath(imagePath) {
+        const clean = String(imagePath || 'images/hero_crochet_scene.png').replace(/^\//, '');
+        if (!getResponsiveImagePathsSet().has(getNormalizedAssetKey(clean))) return `/${clean}`;
+        return `/${clean.replace(/\.png$/i, '-social.jpg')}`;
+    }
+
     function getProductImageSizes(isFeatured) {
         return isFeatured
             ? '(min-width: 1200px) 728px, (min-width: 768px) 64vw, 92vw'
@@ -4441,14 +4453,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Merchant feed test set (P3-8, docs/claude/data/owner-answers.md Q13): these
-    // products show a fixed price instead of "Starting from" everywhere.
+    // products are the 10 in the Google Merchant feed and use PreOrder availability
+    // in JSON-LD (owner decision, 17 Dec 2026). Visible price display no longer
+    // branches on this flag - every product consistently shows "Starting from".
     function isFixedPrice(product) {
         return Boolean(product?.fixedPrice);
     }
 
     function formatCardPrice(product) {
-        const price = formatStartingPrice(product?.startingPrice);
-        return isFixedPrice(product) ? price : `Starting from ${price}`;
+        return `Starting from ${formatStartingPrice(product?.startingPrice)}`;
     }
 
     function getProductCardMarkup(product) {
