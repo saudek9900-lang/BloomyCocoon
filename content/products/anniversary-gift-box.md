@@ -2,6 +2,6 @@ The Anniversary Gift Box is an anniversary box with crochet keepsakes, flowers a
 
 We list it on both our anniversary and Valentine's Day pages. It suits couples who like to mark milestones with something lasting, and it arrives ready to give.
 
-The final details of the box are confirmed with you on WhatsApp before making begins, so the colours and contents can reflect the two people it is for. A handwritten note card and warm fairy lights can be added.
+The final details of the box are confirmed with you on WhatsApp before making begins, so the colours and contents can reflect the two people it is for. A handwritten note card can be added.
 
 Keep the pieces away from prolonged direct sunlight and avoid placing heavy objects on them. For light dust, use a soft, dry brush and avoid pulling at the stitches.

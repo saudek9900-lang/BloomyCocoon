@@ -2,6 +2,6 @@ The Lily Bouquet is an elegant handmade bouquet of crochet lilies, crafted with 
 
 It suits anniversaries, thank-you gestures, and gentle celebrations, and is featured on our anniversary gifts page. It makes a thoughtful keepsake for someone who appreciates delicate, lasting floral gifts.
 
-Preferred shades of pink, ribbon choices, and wrapping paper are confirmed directly on WhatsApp before stitching begins. You can also add a handwritten note card with your words or warm fairy lights for an extra touch.
+Preferred shades of pink, ribbon choices, and wrapping paper are confirmed directly on WhatsApp before stitching begins. You can also add a handwritten note card with your words for an extra touch.
 
 Keep your crochet bouquet looking lovely by placing it in a dry, clean space away from direct, harsh sun. If dust gathers, dust lightly with a dry soft brush or gently shake it outdoors.

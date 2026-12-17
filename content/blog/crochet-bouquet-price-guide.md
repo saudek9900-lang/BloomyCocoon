@@ -51,12 +51,11 @@ Our range has two kinds of pieces, and the price difference comes from what you 
 
 ## Gift add-ons and their prices
 
-Two add-ons are available for gifts, and the prices are the same as you see in the cart:
+One add-on is available for gifts, and the price is the same as you see in the cart:
 
 - **Handwritten Calligraphy Card:** +₹49
-- **Warm Fairy Lights String:** +₹89
 
-The fairy lights come with a battery. If you add a calligraphy card, you can share the message you would like written on it when you confirm your order on WhatsApp.
+If you add a calligraphy card, you can share the message you would like written on it when you confirm your order on WhatsApp.
 
 ## How ordering works
 
