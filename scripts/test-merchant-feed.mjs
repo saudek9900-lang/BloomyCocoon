@@ -1,6 +1,8 @@
 // P3-8 guard: the Merchant feed test set (docs/claude/data/owner-answers.md Q13).
-// Run after `npm run build`. Checks the feed, the 10 fixedPrice product pages,
-// and that the other 61 product pages are untouched.
+// Run after `npm run build`. Checks the feed and the 10 fixedPrice product pages.
+// Owner decision, 17 Dec 2026: visible price wording is "Starting from" for every
+// product now, so the fixedPrice flag only drives feed membership, JSON-LD
+// availability (PreOrder vs InStock) and the delivery/preorder note - not price text.
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -61,13 +63,12 @@ for (const product of fixedPriceProducts) {
     ? pass(`${product.id}: feed price ${feedPrice} matches catalog startingPrice`)
     : fail(`${product.id}: feed price "${feedPrice}" does not match catalog startingPrice "${expectedPrice}"`);
 
-  const shippingMatch = block.match(/<g:shipping>([\s\S]*?)<\/g:shipping>/);
-  const shippingBlock = shippingMatch ? shippingMatch[1] : '';
-  const hasIN = /<g:country>IN<\/g:country>/.test(shippingBlock);
-  const hasShippingPrice = /<g:price>60\.00 INR<\/g:price>/.test(shippingBlock);
-  hasIN && hasShippingPrice
-    ? pass(`${product.id}: shipping is IN, 60.00 INR`)
-    : fail(`${product.id}: shipping block missing IN/60.00 INR (got: ${shippingBlock || 'none'})`);
+  // Owner decision, 17 Dec 2026: shipping is not a flat fee, so the feed no
+  // longer hardcodes a <g:shipping> node. Merchant Center shipping settings
+  // (if needed) are configured at the account level, not per item.
+  block.includes('<g:shipping>')
+    ? fail(`${product.id}: feed still has a hardcoded <g:shipping> block`)
+    : pass(`${product.id}: feed has no hardcoded shipping block`);
 
   field(block, 'availability') === 'preorder'
     ? pass(`${product.id}: feed availability is preorder`)
@@ -83,9 +84,9 @@ for (const product of fixedPriceProducts) {
     : fail(`${product.id}: availability_date "${availabilityDate}" is not a valid future ISO 8601 +05:30 date`);
 
   const imageLink = field(block, 'image_link') || '';
-  imageLink.endsWith('.png')
-    ? pass(`${product.id}: image_link ends .png`)
-    : fail(`${product.id}: image_link "${imageLink}" does not end .png`);
+  imageLink.endsWith('.jpg')
+    ? pass(`${product.id}: image_link ends .jpg`)
+    : fail(`${product.id}: image_link "${imageLink}" does not end .jpg`);
 
   const pagePath = path.join(dist, 'products', product.id, 'index.html');
   if (!existsSync(pagePath)) {
@@ -94,11 +95,14 @@ for (const product of fixedPriceProducts) {
   }
   const pageHtml = readFileSync(pagePath, 'utf8');
 
+  // Owner decision, 17 Dec 2026: visible price wording is "Starting from" for
+  // every product, including the fixedPrice/feed set. Only the feed price,
+  // JSON-LD availability and preorder note still distinguish these 10.
   const visiblePriceMatch = pageHtml.match(/id="detail-product-price"[^>]*>([^<]*)</);
   const visiblePrice = visiblePriceMatch ? visiblePriceMatch[1].trim() : null;
-  const expectedVisiblePrice = `₹${Number(product.startingPrice)}`;
+  const expectedVisiblePrice = `Starting from ₹${Number(product.startingPrice)}`;
   visiblePrice === expectedVisiblePrice
-    ? pass(`${product.id}: visible page price is "${visiblePrice}" (no "Starting from")`)
+    ? pass(`${product.id}: visible page price is "${visiblePrice}"`)
     : fail(`${product.id}: visible page price is "${visiblePrice}", expected "${expectedVisiblePrice}"`);
 
   let jsonLdPrice = null;

@@ -49,14 +49,25 @@ export function formatStartingPrice(price) {
 }
 
 // Merchant feed test set (P3-8, docs/claude/data/owner-answers.md Q13): these
-// products show a fixed price instead of "Starting from" everywhere.
+// products are the 10 in the Google Merchant feed and use PreOrder availability
+// in JSON-LD (owner decision, 17 Dec 2026). Visible price display no longer
+// branches on this flag - every product consistently shows "Starting from".
 export function isFixedPrice(product) {
   return Boolean(product?.fixedPrice);
 }
 
 export function formatCardPrice(product) {
-  const price = formatStartingPrice(product?.startingPrice);
-  return isFixedPrice(product) ? price : `Starting from ${price}`;
+  return `Starting from ${formatStartingPrice(product?.startingPrice)}`;
+}
+
+// Product detail "craftsmanship assurance" middle badge (owner decision, 17 Dec
+// 2026): "Never-Wilting Yarn" only makes sense for florals (it never wilts,
+// unlike real flowers). Every other category gets a truthful, category-neutral
+// claim instead - no yarn type or material is named here (ground rule).
+export function getMaterialBadge(product) {
+  return product?.category === 'bouquets'
+    ? { icon: 'spa', text: 'Never-Wilting Yarn' }
+    : { icon: 'verified', text: 'Handmade to Order' };
 }
 
 export function getProductImage(product) {

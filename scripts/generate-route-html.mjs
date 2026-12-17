@@ -27,6 +27,7 @@ import {
   getProductAltText,
   getGalleryItems,
   isFixedPrice,
+  getMaterialBadge,
 } from '../src/product-cards.mjs';
 import { generateSitemapXml, generateLlmsFullTxt } from '../src/sitemap-generator.mjs';
 import { generateGoogleMerchantXml } from '../src/merchant-feed-generator.mjs';
@@ -378,7 +379,7 @@ function insertRouteSchema(html, screenId, baseHtml) {
 
 async function writeRouteHtml(baseHtml, screenId) {
   const route = ROUTE_CONTENT[screenId];
-  const metadataOptions = screenId === 'screen-collection' ? { productCount: catalog.length } : {};
+  const metadataOptions = { hasFile: hasPublicWebp, ...(screenId === 'screen-collection' ? { productCount: catalog.length } : {}) };
   const routeHtml = insertRouteSchema(
     updateMetadata(ensureUnifiedFooter(isolateScreen(baseHtml, screenId)), getRouteMetadata(screenId, metadataOptions)),
     screenId,
@@ -394,7 +395,7 @@ function injectProductDetail(html, product, catalog) {
   const webpSrcset = getResponsiveWebpSrcset(image);
   const safePrice = Number(product.startingPrice) || 149;
   const fixedPrice = isFixedPrice(product);
-  const priceText = fixedPrice ? `₹${safePrice}` : `Starting from ₹${safePrice}`;
+  const priceText = `Starting from ₹${safePrice}`;
   const categoryLabel = getCategoryLabel(product.category);
   const categoryPath = getCategoryPath(product.category);
   const waMessage = encodeURIComponent(`Hi BloomyCocoon, I would like to order the ${product.name} (${priceText}). What colours and custom options are available?`);
@@ -517,6 +518,19 @@ ${slidesHtml}
   const badgeMarkup = `<span id="detail-product-badge" class="${badgeClass}">${escapeHtml(product.badge || '')}</span>`;
   next = next.replace(/<span\b[^>]*\bid=["']detail-product-badge["'][^>]*>[\s\S]*?<\/span>/i, badgeMarkup);
 
+  // 3a. Craftsmanship assurance "material" badge (owner decision, 17 Dec 2026):
+  // "Never-Wilting Yarn" only for bouquets/florals; every other category gets a
+  // truthful, category-neutral claim instead.
+  const materialBadge = getMaterialBadge(product);
+  next = next.replace(
+    /<svg\b([^>]*\bid=["']detail-badge-material-icon["'][^>]*)><use href="#i-[a-z0-9_]+"\/><\/svg>/i,
+    `<svg$1><use href="#i-${materialBadge.icon}"/></svg>`,
+  );
+  next = next.replace(
+    /(<span\b[^>]*\bid=["']detail-badge-material["'][^>]*>)([\s\S]*?)(<\/span>)/i,
+    `$1${escapeHtml(materialBadge.text)}$3`,
+  );
+
   // 4. Category
   next = next.replace(
     /(<span\b[^>]*\bid=["']detail-product-category["'][^>]*>)([\s\S]*?)(<\/span>)/i,
@@ -540,7 +554,7 @@ ${slidesHtml}
   const fixedPriceNoteClass = fixedPrice ? 'text-sm text-on-surface-variant' : 'text-sm text-on-surface-variant hidden';
   next = next.replace(
     /<p\b([^>]*\bid=["']detail-fixed-price-note["'][^>]*\bclass=["'])[^"']*(["'][^>]*>)([\s\S]*?)(<\/p>)/i,
-    `<p$1${fixedPriceNoteClass}$2Delivery ₹60 anywhere in India. Made to order in 1–2 weeks.$4`
+    `<p$1${fixedPriceNoteClass}$2Delivery: confirmed on WhatsApp. Made to order in 1–2 weeks.$4`
   );
 
   // 6b. Size (owner-provided, docs/claude/data/owner-answers.md Q1). Hidden
@@ -747,7 +761,7 @@ function injectHomeHeroPreload(html) {
 }
 
 async function writeProductHtml(baseHtml, product, catalog) {
-  const metadata = getProductRouteMetadata(product);
+  const metadata = getProductRouteMetadata(product, { hasFile: hasPublicWebp });
   metadata.isProduct = true;
   const detailHtml = injectProductDetail(baseHtml, product, catalog);
   const initialHtml = ensureUnifiedFooter(isolateScreen(detailHtml, 'screen-product-detail'));
@@ -837,7 +851,7 @@ await writeFile(path.join(DIST_DIR, 'llms-full.txt'), llmsFullTxt);
 console.log(`Generated llms-full.txt with ${catalog.length} catalog products`);
 
 // Generate Google Merchant Centre XML feed (P3-8 test set: fixedPrice products only)
-const merchantXml = generateGoogleMerchantXml(catalog);
+const merchantXml = generateGoogleMerchantXml(catalog, new Date(), { hasFile: hasPublicWebp });
 await writeFile(path.join(PUBLIC_DIR, 'google-merchant-feed.xml'), merchantXml);
 await writeFile(path.join(DIST_DIR, 'google-merchant-feed.xml'), merchantXml);
 const feedItemCount = catalog.filter(isFixedPrice).length;

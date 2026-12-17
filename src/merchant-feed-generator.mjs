@@ -1,7 +1,6 @@
 import { isFixedPrice, getGalleryItems } from './product-cards.mjs';
 
 const SITE_ORIGIN = 'https://www.bloomycocoon.com';
-const FEED_SHIPPING_PRICE_INR = 60;
 const FEED_PREORDER_LEAD_DAYS = 14;
 
 const GOOGLE_PRODUCT_CATEGORIES = {
@@ -46,7 +45,7 @@ function formatAvailabilityDate(buildDate, leadDays) {
   return `${y}-${m}-${d}T00:00:00+05:30`;
 }
 
-export function generateGoogleMerchantXml(catalog, buildDate = new Date()) {
+export function generateGoogleMerchantXml(catalog, buildDate = new Date(), { hasFile = null } = {}) {
   const availabilityDate = formatAvailabilityDate(buildDate, FEED_PREORDER_LEAD_DAYS);
   const feedItems = catalog.filter(isFixedPrice);
 
@@ -61,7 +60,14 @@ export function generateGoogleMerchantXml(catalog, buildDate = new Date()) {
     const safePrice = Number(product.startingPrice) || 149;
     const priceFormatted = `${safePrice}.00 INR`;
     const productUrl = `${SITE_ORIGIN}/products/${product.id}`;
-    const imageUrl = product.image ? `${SITE_ORIGIN}/${product.image}` : `${SITE_ORIGIN}/images/hero_crochet_scene.png`;
+    // Owner decision, 17 Dec 2026: image_link is a small JPEG, not the multi-MB
+    // PNG. Every feed item is fixedPrice, so the <name>-feed.jpg (1200x1200,
+    // scripts/generate-social-jpegs.mjs) sibling is expected to exist; falls
+    // back to the PNG if it hasn't been generated yet for a given product.
+    const rawImage = product.image || 'images/hero_crochet_scene.png';
+    const feedImageRel = rawImage.replace(/\.png$/i, '-feed.jpg');
+    const canUseFeedJpg = typeof hasFile === 'function' ? hasFile(feedImageRel) : feedImageRel !== rawImage;
+    const imageUrl = `${SITE_ORIGIN}/${canUseFeedJpg ? feedImageRel : rawImage}`;
     // P5-1a: extra catalog.json "gallery" photos (PNG), if any, as additional_image_link.
     const additionalImageUrls = getGalleryItems(product).slice(1).map((item) => `${SITE_ORIGIN}${item.image}`);
     const googleCategory = GOOGLE_PRODUCT_CATEGORIES[product.category] || 'Home & Garden > Decor > Artificial Flora';
@@ -83,10 +89,6 @@ export function generateGoogleMerchantXml(catalog, buildDate = new Date()) {
     xml += '      <g:availability>preorder</g:availability>\n';
     xml += `      <g:availability_date>${availabilityDate}</g:availability_date>\n`;
     xml += `      <g:price>${priceFormatted}</g:price>\n`;
-    xml += '      <g:shipping>\n';
-    xml += '        <g:country>IN</g:country>\n';
-    xml += `        <g:price>${FEED_SHIPPING_PRICE_INR}.00 INR</g:price>\n`;
-    xml += '      </g:shipping>\n';
     xml += '      <g:brand>BloomyCocoon</g:brand>\n';
     xml += `      <g:mpn>${escapeXml(product.id)}</g:mpn>\n`;
     xml += '      <g:identifier_exists>no</g:identifier_exists>\n';
