@@ -26,7 +26,7 @@ This guide shares crochet gift hamper ideas for birthdays, anniversaries, new ba
 
 A good hamper has a mix. Think of one piece to hold, one to display, one to carry, and one that carries a message. For example, a plushie to hold, a flower to display, a keychain to carry and a handwritten note card for the words.
 
-A handwritten note card and warm fairy lights can both be added to our gift combos as add-ons. Ask for them when you order, and we confirm the details with you on WhatsApp.
+A handwritten note card can be added to our gift combos as an add-on. Ask for it when you order, and we confirm the details with you on WhatsApp.
 
 ## Small hamper ideas
 
@@ -112,9 +112,9 @@ It depends on the hamper. Each one on this page lists the kind of pieces it hold
 
 Yes. The mix of items in a combo is confirmed with you directly on WhatsApp, and the Custom Crochet Hamper is fully custom.
 
-### Can I add a note card or fairy lights?
+### Can I add a note card?
 
-Yes. A handwritten note card and warm fairy lights can be added as gift add-ons.
+Yes. A handwritten note card can be added as a gift add-on.
 
 ### How long does a hamper take?
 

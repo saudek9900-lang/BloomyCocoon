@@ -651,7 +651,7 @@ export const CATEGORY_PRODUCT_FAQS = {
     ['How should I look after a crochet bouquet?', 'Keep it out of prolonged direct sunlight and avoid pulling at the stems or attached details. For light dust, use a soft, dry brush.'],
   ],
   plushies: [
-    ['Can I add a note card or fairy lights with this plushie?', 'Yes, a handwritten note card and warm fairy lights (with battery) can be added as gift add-ons.'],
+    ['Can I add a note card with this plushie?', 'Yes, a handwritten note card can be added as a gift add-on.'],
     ['What if my plushie arrives damaged?', 'Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.'],
     ['How should I look after a crochet plushie?', 'Dust it with a soft, dry brush, keep it out of prolonged direct sunlight and avoid placing heavy objects on top of it.'],
   ],
@@ -677,7 +677,7 @@ export const CATEGORY_PRODUCT_FAQS = {
   ],
   'gift-combos': [
     ["Can I customise what's included in this combo?", 'Yes, the mix of items in a combo is confirmed with you directly on WhatsApp.'],
-    ['Can I add a note card or fairy lights to this combo?', 'Yes, both can be added as gift add-ons at checkout.'],
+    ['Can I add a note card to this combo?', 'Yes, a handwritten note card can be added as a gift add-on at checkout.'],
     ['How long does a gift combo take to make?', 'Every combo is made to order and delivered in 1–2 weeks. The timeline is confirmed with you on WhatsApp before making begins.'],
   ],
 };

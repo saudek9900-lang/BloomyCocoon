@@ -165,10 +165,6 @@ document.addEventListener('DOMContentLoaded', () => {
       {
         "image": "images/single-sunflower-stem-5.png",
         "alt": "Crochet sunflower stem close up against a plain background"
-      },
-      {
-        "image": "images/crochet_sunflower_bouquet_single-sunflower-stem.png",
-        "alt": "Crochet sunflower stem resting on a linen surface"
       }
     ],
     "badge": "Sunny",
@@ -1059,8 +1055,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const cartGiftAddons = {
-        card: { enabled: false, price: 49, message: '' },
-        fairyLights: { enabled: false, price: 89 }
+        card: { enabled: false, price: 49, message: '' }
     };
 
     function loadCartFromStorage() {
@@ -1078,7 +1073,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const parsedAddons = JSON.parse(storedAddons);
                 if (parsedAddons && typeof parsedAddons === 'object') {
                     if (parsedAddons.card) Object.assign(cartGiftAddons.card, parsedAddons.card);
-                    if (parsedAddons.fairyLights) Object.assign(cartGiftAddons.fairyLights, parsedAddons.fairyLights);
                 }
             }
         } catch (e) {
@@ -1101,7 +1095,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function getGiftAddonsTotal() {
         let sum = 0;
         if (cartGiftAddons.card.enabled) sum += cartGiftAddons.card.price;
-        if (cartGiftAddons.fairyLights.enabled) sum += cartGiftAddons.fairyLights.price;
         return sum;
     }
 
@@ -1303,8 +1296,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const advanceAmount = Math.round(grandTotal * 0.5);
         const balanceAmount = grandTotal - advanceAmount;
 
-        const hasAddons = cartGiftAddons.card.enabled || 
-                          cartGiftAddons.fairyLights.enabled;
+        const hasAddons = cartGiftAddons.card.enabled;
 
         if (hasAddons) {
             message += `🎁 *Gift add-ons:*\n`;
@@ -1313,9 +1305,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (cartGiftAddons.card.message && cartGiftAddons.card.message.trim()) {
                     message += `  Card Message: "${cartGiftAddons.card.message.trim()}"\n`;
                 }
-            }
-            if (cartGiftAddons.fairyLights.enabled) {
-                message += `• Warm Fairy Lights String (+₹${cartGiftAddons.fairyLights.price})\n`;
             }
             message += `\n`;
         }
@@ -1560,8 +1549,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let detailGalleryIndex = 0;
     let detailSelectedQty = 1;
     let detailSelectedAddons = {
-        card: false,
-        fairyLights: false
+        card: false
     };
 
     window.changeProductDetailQty = function(delta) {
@@ -1574,10 +1562,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.updateProductDetailAddons = function() {
         const cardCheckbox = document.getElementById('detail-addon-card');
-        const lightsCheckbox = document.getElementById('detail-addon-lights');
 
         detailSelectedAddons.card = Boolean(cardCheckbox?.checked);
-        detailSelectedAddons.fairyLights = Boolean(lightsCheckbox?.checked);
 
         updateProductDetailActionLabels();
         updateProductDetailWhatsAppLinks();
@@ -1588,7 +1574,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const basePrice = Number(detailCurrentProduct.startingPrice) || 149;
         let addonsCost = 0;
         if (detailSelectedAddons.card) addonsCost += 49;
-        if (detailSelectedAddons.fairyLights) addonsCost += 89;
 
         const totalEst = (basePrice * detailSelectedQty) + addonsCost;
         
@@ -1612,10 +1597,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (detailSelectedAddons.card) {
             addonsCost += 49;
             addonsList.push('Calligraphy Note Card (+₹49)');
-        }
-        if (detailSelectedAddons.fairyLights) {
-            addonsCost += 89;
-            addonsList.push('Warm Fairy Lights (+₹89)');
         }
 
         const totalEst = (basePrice * detailSelectedQty) + addonsCost;
@@ -1653,10 +1634,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (detailSelectedAddons.card && cartGiftAddons.card) {
             cartGiftAddons.card.enabled = true;
         }
-        if (detailSelectedAddons.fairyLights && cartGiftAddons.fairyLights) {
-            cartGiftAddons.fairyLights.enabled = true;
-        }
-        if (detailSelectedAddons.card || detailSelectedAddons.fairyLights) {
+        if (detailSelectedAddons.card) {
             renderCart();
         }
 
@@ -1850,15 +1828,13 @@ document.addEventListener('DOMContentLoaded', () => {
         detailCurrentProduct = product;
         trackProductView(product);
         detailSelectedQty = 1;
-        detailSelectedAddons = { card: false, fairyLights: false };
+        detailSelectedAddons = { card: false };
 
         // Reset quantity & checkboxes
         const qtyVal = document.getElementById('detail-qty-val');
         if (qtyVal) qtyVal.textContent = '1';
         const cardBox = document.getElementById('detail-addon-card');
         if (cardBox) cardBox.checked = false;
-        const lightsBox = document.getElementById('detail-addon-lights');
-        if (lightsBox) lightsBox.checked = false;
 
         const catLabel = getCategoryLabel(product.category);
         const breadcrumbCat = document.getElementById('detail-breadcrumb-cat');
@@ -3258,7 +3234,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (cart.length === 0) {
             cartGiftAddons.card.enabled = false;
             cartGiftAddons.card.message = '';
-            cartGiftAddons.fairyLights.enabled = false;
         }
         renderCart(preservedFocus);
         if (removed) {
@@ -3323,20 +3298,6 @@ document.addEventListener('DOMContentLoaded', () => {
                                 </div>
                             </div>
                         ` : ''}
-                    </div>
-
-                    <!-- 2. Warm Fairy Lights -->
-                    <div class="gift-addon-item bg-white/95 rounded-xl p-3 border transition-all ${cartGiftAddons.fairyLights.enabled ? 'border-secondary ring-1 ring-secondary/30 bg-secondary/5' : 'border-outline-variant/20 hover:border-outline-variant/40'}">
-                        <label class="flex items-start gap-3 cursor-pointer min-h-[44px]">
-                            <input type="checkbox" data-gift-addon="fairyLights" onchange="toggleGiftAddon('fairyLights')" ${cartGiftAddons.fairyLights.enabled ? 'checked' : ''} class="mt-0.5 rounded text-secondary focus:ring-secondary accent-secondary w-5 h-5 cursor-pointer">
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-label-md text-xs font-bold text-on-surface"><svg aria-hidden="true" class="icon text-[14px] align-middle" focusable="false"><use href="#i-auto_awesome"/></svg> Warm Fairy Lights String</span>
-                                    <span class="text-xs font-bold text-secondary tabular-nums">+₹${cartGiftAddons.fairyLights.price}</span>
-                                </div>
-                                <p class="text-[11px] text-on-surface-variant/80 mt-0.5">Micro-LED warm copper wire woven through flowers (includes battery)</p>
-                            </div>
-                        </label>
                     </div>
                 </div>
             </div>
@@ -3679,11 +3640,11 @@ document.addEventListener('DOMContentLoaded', () => {
                              <div class="flex items-center justify-between">
                                  <span class="font-bold text-secondary flex items-center gap-1.5">
                                      <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-redeem"/></svg>
-                                     <span>Add Gift Card &amp; Fairy Lights</span>
+                                     <span>Add a Gift Card</span>
                                  </span>
                                  <svg class="icon text-[16px] text-secondary group-hover:translate-x-0.5 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
                              </div>
-                             <p class="text-[11px] text-on-surface-variant/80 mt-1">Personalise with hand-calligraphed cards and fairy lights on the full cart page.</p>
+                             <p class="text-[11px] text-on-surface-variant/80 mt-1">Personalise with a hand-calligraphed card on the full cart page.</p>
                          </a>
                      </div>
                  `;

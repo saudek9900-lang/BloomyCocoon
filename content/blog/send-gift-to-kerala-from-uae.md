@@ -29,7 +29,7 @@ If you would like ideas, browse our page on [sending gifts to Kerala](/send-gift
 
 ## Pick a gift that is made to order
 
-Every BloomyCocoon gift is crocheted by hand after you order. That is good news if you are far away, because it means the gift can be shaped around the person: the colours can suit them, and you can add a handwritten calligraphy note card with your own message. Warm fairy lights (with battery) can also be added to finish the gift.
+Every BloomyCocoon gift is crocheted by hand after you order. That is good news if you are far away, because it means the gift can be shaped around the person: the colours can suit them, and you can add a handwritten calligraphy note card with your own message to finish the gift.
 
 Prices on the site are shown as "Starting from". The final price is confirmed with you on WhatsApp, so you always know what you are paying before we start.
 
