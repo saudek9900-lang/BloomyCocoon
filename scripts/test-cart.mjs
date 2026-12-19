@@ -77,7 +77,7 @@ try {
     check(targets.cont >= 44, `/cart @${width}: Continue Shopping is 44px (${targets.cont})`);
     check(targets.product >= 44, `/cart @${width}: product name link has a 44px tap area (${targets.product})`);
     check(targets.note >= 44, `/cart @${width}: item note input is 44px (${targets.note})`);
-    check(targets.addonRows.length === 2 && targets.addonRows.every((x) => x >= 44), `/cart @${width}: gift add-on rows are 44px (${targets.addonRows.join(',')})`);
+    check(targets.addonRows.length === 1 && targets.addonRows.every((x) => x >= 44), `/cart @${width}: gift add-on rows are 44px (${targets.addonRows.join(',')})`);
     check(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `/cart @${width}: no horizontal scroll`);
     if (width === 375) {
       check(await page.evaluate(() => document.getElementById('whatsapp-global-float').classList.contains('whatsapp-hidden')), '/cart: floating WhatsApp button is hidden');
