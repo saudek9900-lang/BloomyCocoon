@@ -1,7 +1,7 @@
 ---
-title: "Crochet Bouquet Price Guide: From ₹149"
+title: "Crochet Bouquet Price in India: From ₹149"
 titleSuffix: " | BloomyCocoon"
-description: "See real prices for every BloomyCocoon bouquet, from a ₹149 single stem to a ₹1,499 custom bouquet. Handmade in Kerala, delivery across India."
+description: "Starting-from prices for handmade crochet rose, lily, tulip, sunflower and mixed bouquets, plus single stems from ₹149. Final price confirmed on WhatsApp."
 slug: "crochet-bouquet-price-guide"
 date: "2026-11-20"
 image: "images/crochet_rose_bouquet_single-crochet-rose-landscape.png"
@@ -18,6 +18,8 @@ products:
 ---
 
 If you are planning a crochet bouquet as a gift, the first question is usually simple: how much does it cost? This guide lists the prices of every bouquet and stem at BloomyCocoon, explains how our pricing works, and shows how to order, so you know what to expect before you send a message.
+
+In short: our crochet bouquets and stems start from ₹149 for a single stem, up to ₹1,499 for a custom bouquet, all as "Starting from" prices confirmed on WhatsApp.
 
 If you are shopping ahead of 14 February, see our [Valentine's Day Gifts](/valentines-day-gifts) page for curated bouquet and gift picks.
 

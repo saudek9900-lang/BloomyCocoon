@@ -244,8 +244,8 @@ export const ROUTE_CONTENT = {
   'screen-crochet-baby-gifts': {
     path: '/crochet-baby-gifts',
     outputDir: 'crochet-baby-gifts',
-    title: 'Crochet Baby Gifts: From ₹299 | BloomyCocoon',
-    description: 'Shop soft handmade crochet baby gifts in Kerala: booties, caps, mittens, rattles, name garlands and newborn hampers. Starting from ₹299 on WhatsApp.',
+    title: 'Crochet Baby Shower Gifts: From ₹299 | BloomyCocoon',
+    description: 'Shop handmade crochet baby gifts in Kerala: booties, caps, mittens, rattles, baby shower sets and newborn hampers. Starting from ₹299 on WhatsApp.',
     schemaType: 'CollectionPage',
     breadcrumbName: 'Baby Gifts',
   },
