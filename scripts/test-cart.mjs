@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 let chromium;
 try { ({ chromium } = require('playwright')); } catch { console.error('Playwright is not installed. Install it to run this check.'); process.exit(2); }
+require('./pw-system-chrome.cjs')(chromium);
 
 const PORT = 4185;
 const BASE = `http://127.0.0.1:${PORT}`;
