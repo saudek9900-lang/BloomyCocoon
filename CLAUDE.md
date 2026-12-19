@@ -72,9 +72,10 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | P6-6 | Post: handmade gifts for a newborn (L6) | content/p6-6-newborn-post | MERGED (#60) | - |
 | P6-7 | Post: crochet gift hamper ideas (L6) | content/p6-7-hamper-post | MERGED (#61) | - |
 | P6-8 | Icon sprite payload trim, run ALONE (L6, follow-up to P6-3) | ui/p6-8-icon-sprite-trim | MERGED (#68) | P6-3 |
-| P9-1 | Valentine's SEO push (L7, PRIORITY, before 1 Jan) | seo/p9-1-valentines | READY | - |
-| P9-2 | CTR titles: price guide + baby pages (L7) | seo/p9-2-ctr-titles | READY | P9-1 |
-| P9-3 | Page-2 pushes: UAE to Kerala + couple keychains (L7) | seo/p9-3-page2-pushes | READY | P9-2 |
+| P9-1 | Valentine's SEO push (L7, PRIORITY, before 1 Jan) | seo/p9-1-valentines | MERGED (#92) | - |
+| P9-2 | CTR titles: price guide + baby pages (L7) | seo/p9-2-ctr-titles | MERGED (#93) | P9-1 |
+| P9-3 | Page-2 pushes: UAE to Kerala + couple keychains (L7) | seo/p9-3-page2-pushes | MERGED (#94) | P9-2 |
+| P9-1b | Valentine's content follow-up (L7) | seo/p9-1b-valentines-content | MERGED (#95) | P9-1 |
 
 Image tasks (P5) always come last, and only when Saud has uploaded the images.
 
