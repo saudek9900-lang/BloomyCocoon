@@ -56,6 +56,29 @@ Our [Heart Keychain](/products/heart-keychain), [Strawberry Keychain](/products/
 
 Explore more small accessories in our [Crochet Keychains & Charms](/crochet-keychains) range.
 
+## Valentine's crochet gifts by budget
+
+These are Starting from prices; the final price is confirmed on WhatsApp.
+
+**Under ₹500**
+
+- [Single Crochet Rose](/products/single-crochet-rose): from ₹149
+- [Heart Keychain](/products/heart-keychain): from ₹149
+- [Strawberry Keychain](/products/strawberry-keychain): from ₹199
+- [Mini Teddy Plushie](/products/mini-teddy-plushie): from ₹399
+- [Couple Keychain Set](/products/couple-keychain-set): from ₹399
+- [Keychain + Flower Combo](/products/keychain-flower-combo): from ₹399
+- [Bunny Plushie](/products/bunny-plushie): from ₹499
+
+**₹500 to ₹1,000**
+
+- [Rose Bouquet](/products/rose-bouquet): from ₹799
+- [Plushie + Flower Combo](/products/plushie-flower-combo): from ₹799
+
+**Above ₹1,000**
+
+For a bigger gift, our [Valentine's Day gifts](/valentines-day-gifts) page includes bouquets and combos above ₹1,000.
+
 ## Handcrafted Touches for Relationship Milestones
 
 Valentine's Day is also a great time to celebrate broader relationship milestones. If you are celebrating an anniversary around the same time, choosing a handmade gift makes the day even more memorable.
@@ -76,3 +99,17 @@ Choosing thoughtful colour combinations makes the gift feel personal.
 ## A Thoughtful Way to Celebrate Love
 
 Valentine's Day is about showing your partner that you care. When you choose a handmade crochet gift, you give something created stitch by stitch with human hands. It can sit on their desk or shelf as a reminder of your care.
+
+## Valentine's gift FAQ
+
+### What is the last date to order for 14 February?
+
+Message us on WhatsApp by 31 January 2027. Every gift is made by hand and delivered in 1–2 weeks, so this leaves time to make and deliver it before 14 February 2027.
+
+### Can I add a note card?
+
+Yes. A handwritten calligraphy note card is available as a gift add-on. Share your message with us on WhatsApp.
+
+### Can I choose the colours?
+
+Yes. Colours and details are confirmed with you on WhatsApp before we start making your gift.

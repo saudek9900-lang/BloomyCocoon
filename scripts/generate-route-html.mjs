@@ -772,7 +772,17 @@ async function writeProductHtml(baseHtml, product, catalog) {
   await writeFile(path.join(outputDir, 'index.html'), trimIconSpriteToUsed(finalHtml));
 }
 
-const rawBaseHtml = restoreFaqFocusOutline(await readFile(INDEX_PATH, 'utf8'));
+// {{FROM_PRICE:product-id}} in index.html copy becomes "₹<startingPrice>" from src/catalog.json,
+// so prices written into page copy never drift from the catalog. An unknown or hidden id fails the build.
+function fillCatalogPrices(html) {
+  return html.replace(/\{\{FROM_PRICE:([a-z0-9-]+)\}\}/g, (_, id) => {
+    const product = catalog.find((p) => p.id === id);
+    if (!product) throw new Error(`index.html uses {{FROM_PRICE:${id}}} but no visible catalog product has that id`);
+    return `₹${Number(product.startingPrice).toLocaleString('en-IN')}`;
+  });
+}
+
+const rawBaseHtml = fillCatalogPrices(restoreFaqFocusOutline(await readFile(INDEX_PATH, 'utf8')));
 const baseHtml = fillOrderPlaceholders(injectPreRenderedProducts(rawBaseHtml));
 await writeFile(
   INDEX_PATH,
