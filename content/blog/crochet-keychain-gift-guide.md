@@ -19,6 +19,8 @@ products:
 
 A crochet keychain is one of the easiest handmade gifts to give. It is small, it gets used every day, and it works for almost anyone: a friend, a classmate, a sibling, a partner or a guest at your party. If you have searched for a crochet keyring and are not sure which design to pick, this guide goes through every keychain we make at BloomyCocoon, what each one suits, and what it costs.
 
+Gifting a partner? See our [Valentine's Day Gifts](/valentines-day-gifts) page for couple keychain sets and other picks.
+
 Every keychain is crocheted by hand in Mampad, Malappuram, Kerala, and made to order. That is why our prices are "Starting from" prices, and why you can choose your colours before we start.
 
 ## Crochet keychain prices at a glance
