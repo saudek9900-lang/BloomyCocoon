@@ -64,6 +64,10 @@ When your gift is finished, we send you a photo of it on WhatsApp so you can app
 
 Every gift is made by hand and delivered in 1–2 weeks. For birthdays, anniversaries, Onam, Vishu and Eid, message us at least 2 weeks before the day. That gives us time to confirm the details, make the gift with care and send it. If you are planning for Valentine's Day, see our [Valentine's Day gifts](/valentines-day-gifts) and plan ahead in the same way.
 
+## Can I send a birthday gift to Kerala from the UAE?
+
+Yes. Message us on WhatsApp from your UAE number, tell us whose birthday it is and where in Kerala the gift needs to go. Every gift is made to order and delivered in 1–2 weeks, so message us at least 2 weeks before the birthday. You pay by UPI or Google Pay, we deliver across Kerala and India, and the delivery charge is confirmed on WhatsApp before we start.
+
 ## A short checklist
 
 - Choose the person and the occasion.

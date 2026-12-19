@@ -116,8 +116,8 @@ export const ROUTE_CONTENT = {
   'screen-send-gifts-to-kerala': {
     path: '/send-gifts-to-kerala',
     outputDir: 'send-gifts-to-kerala',
-    title: 'Send Crochet Gifts to Kerala from the Gulf | BloomyCocoon',
-    description: 'Living in the Gulf? Order a handmade crochet gift on WhatsApp and we deliver it to family in India. Pay by UPI or Google Pay. Plan 2 weeks ahead.',
+    title: 'Send Gifts to Kerala from the UAE and Gulf | BloomyCocoon',
+    description: 'Sending a birthday gift to Kerala from the UAE or Gulf? Order a handmade crochet gift on WhatsApp or Instagram DM and pay by UPI or Google Pay.',
     schemaType: 'CollectionPage',
     breadcrumbName: 'Send Gifts to Kerala',
   },
