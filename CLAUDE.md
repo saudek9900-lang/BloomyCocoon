@@ -59,7 +59,7 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | P4-2 | Workshops details (L3) | content/p4-2-workshops | PARKED (Q10: owner parked it) | - |
 | P5-1 | Product photo galleries | img/p5-1-photos | PARKED (owner: no images for now) | - |
 | P5-1a | Single Sunflower Stem: price + photos (saud, 16 Dec 2026, PRIORITY) | img/p5-1a-sunflower-stem | MERGED (#87) | - |
-| P5-1b | Baby Cap: price + photos, product page location cleanup (saud, 17 Dec 2026, PRIORITY) | img/p5-1b-baby-cap | READY | - |
+| P5-1b | Baby Cap: price + photos, product page location cleanup (saud, 17 Dec 2026, PRIORITY) | img/p5-1b-baby-cap | MERGED (#89) | - |
 | P8 | Remove sunflower gallery 6th photo + fairy lights add-on (saud, ad hoc) | feat/p8-remove-fairylights-sunflower-gallery | MERGED (#88) | - |
 | P5-2 | New Sunflower + Lily bouquets | feat/p5-2-new-bouquets | MERGED (#54) | - |
 | P5-3 | Hidden IPTC tag on feed images | - | PARKED (Q14) | - |
@@ -72,6 +72,9 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | P6-6 | Post: handmade gifts for a newborn (L6) | content/p6-6-newborn-post | MERGED (#60) | - |
 | P6-7 | Post: crochet gift hamper ideas (L6) | content/p6-7-hamper-post | MERGED (#61) | - |
 | P6-8 | Icon sprite payload trim, run ALONE (L6, follow-up to P6-3) | ui/p6-8-icon-sprite-trim | MERGED (#68) | P6-3 |
+| P9-1 | Valentine's SEO push (L7, PRIORITY, before 1 Jan) | seo/p9-1-valentines | READY | - |
+| P9-2 | CTR titles: price guide + baby pages (L7) | seo/p9-2-ctr-titles | READY | P9-1 |
+| P9-3 | Page-2 pushes: UAE to Kerala + couple keychains (L7) | seo/p9-3-page2-pushes | READY | P9-2 |
 
 Image tasks (P5) always come last, and only when Saud has uploaded the images.
 
@@ -85,6 +88,7 @@ Image tasks (P5) always come last, and only when Saud has uploaded the images.
 | L4 UI | P3-17, P3-18, P3-19, P3-20, P3-21, then P3-15 (alone), then P3-16. Audit: docs/claude/audits/2026-11-20-ui-site-audit.md | Sonnet 5.5, medium |
 | L5 Images | P5-1, P5-2, P5-3 (last, alone) | Sonnet 5.5, medium |
 | L6 Growth (CLOSED: all tasks merged) | P6-1, then P6-2 (alone), P6-3 (alone), P6-4, then P6-5 to P6-7, then P6-8 (alone), then P6-4b. Plan: docs/claude/growth-plan-2026-11-28.md | P6-1, P6-4: Sonnet 5.5 medium; P6-2, P6-3: Opus 5.5 high; posts: Sonnet 5.5 high; P6-8: Sonnet 5.5 medium |
+| L7 SEO keywords (18 Dec 2026) | P9-1, then P9-2, then P9-3, one at a time (all edit src/route-content.mjs) | Sonnet 5.5, medium |
 
 Can run at the same time: L1, L2 and L3 (different files, small overlaps). L0 can always run.
 Cannot run at the same time:
