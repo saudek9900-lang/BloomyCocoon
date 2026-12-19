@@ -134,6 +134,10 @@ Rules for parallel chats:
 - Icons are inline SVG (no icon font). Paths live in src/icons.mjs; after adding an icon run `npm run icons:sync` (writes the sprite into index.html). `npm run test:icons` guards it. Use `<svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-NAME"/></svg>`.
 - Stack: Vite + vanilla JS SPA + Tailwind v3.4 on Vercel. Build: `npm run build` (vite build + scripts/generate-route-html.mjs, which writes static HTML per route, sitemap.xml, llms-full.txt, google-merchant-feed.xml). JSON-LD guard: `npm run test:jsonld`.
 
+## Testing
+- Browser tests (`test:cart`, `test:forms`, `test:collections`) need Playwright, which is not in package.json. Install it per session with `npm i --no-save playwright`.
+- On macOS 12 Playwright's Chromium cannot install. Run those 3 tests with the installed Google Chrome instead: `PW_USE_SYSTEM_CHROME=1 npm run test:cart` (same for the other two). The shim is scripts/pw-system-chrome.cjs; without the variable nothing changes.
+
 ## Git rules (override anything in older prompts)
 - Prompts were first written for another tool. Where they say "Do not push", it means: push ONLY the task branch.
 - Never push directly to main. Never force-push. Never delete branches. Merge only through a pull request, by the "Merging" rules below.
