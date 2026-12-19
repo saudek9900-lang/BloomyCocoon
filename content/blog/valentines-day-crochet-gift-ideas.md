@@ -1,9 +1,9 @@
 ---
 title: "Valentine's Day Crochet Gift Ideas"
-description: "Find meaningful Valentine's Day crochet gift ideas, from flowers to plushies and keychains. Thoughtful handmade surprises made with soft yarn."
+description: "Handmade crochet Valentine's Day gift ideas: flowers, plushies and keychains. Message us on WhatsApp by 31 Jan 2027 to have your gift ready for 14 Feb."
 slug: "valentines-day-crochet-gift-ideas"
 date: "2026-11-13"
-updated: "2026-12-13"
+updated: "2026-12-19"
 image: "images/strawberry_keychain.png"
 imageAlt: "A red and green handmade crochet strawberry keychain with a metal keyring"
 related:

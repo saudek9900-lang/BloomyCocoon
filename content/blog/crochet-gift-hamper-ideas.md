@@ -22,6 +22,8 @@ A single gift is lovely. A hamper says a little more: someone sat down, thought 
 
 This guide shares crochet gift hamper ideas for birthdays, anniversaries, new babies and small thank-you moments. Every hamper below is a real BloomyCocoon product with its starting price, and you can see all of them together on our [gift combos and hampers page](/crochet-gift-combos).
 
+Building a hamper for 14 February? Our [Valentine's Day Gifts](/valentines-day-gifts) page has romantic picks to add to your hamper.
+
 ## What goes into a crochet gift hamper
 
 A good hamper has a mix. Think of one piece to hold, one to display, one to carry, and one that carries a message. For example, a plushie to hold, a flower to display, a keychain to carry and a handwritten note card for the words.

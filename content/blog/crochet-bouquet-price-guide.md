@@ -19,6 +19,8 @@ products:
 
 If you are planning a crochet bouquet as a gift, the first question is usually simple: how much does it cost? This guide lists the prices of every bouquet and stem at BloomyCocoon, explains how our pricing works, and shows how to order, so you know what to expect before you send a message.
 
+If you are shopping ahead of 14 February, see our [Valentine's Day Gifts](/valentines-day-gifts) page for curated bouquet and gift picks.
+
 Every bouquet is crocheted by hand in Mampad, Malappuram, Kerala, and made to order. There is no ready stock waiting on a shelf, which is why we talk about "starting from" prices rather than fixed ones.
 
 ## Crochet bouquet prices at a glance
