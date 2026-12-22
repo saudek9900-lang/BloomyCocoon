@@ -262,14 +262,10 @@
     }
     </script>
     
-    <!-- Preconnect & Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ.woff2">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/l/font?kit=kJF1BvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzByHX9rA6RzaxHMPdY43zj-jCxv3fzvRNU22ZXGJpEpjC_1v-p_4MrImHCIJIZrDCvHOejbd5zrDAt684qwNWf_Mq0BOswaDhdHcv0SCfv0rtu0oocn_HoMHTSKhC5IbvuLoecojjqqbEQxQx43f5klH6V-cAjqS5NZxB3F1JF1T9_YgFKklPrcaEX9_oH3saxA8Hq_Y0e4cNOHMMRSD3XRfC6uAoFOC8&skey=b8dc2088854b122f&v=v385">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap">
-    
+    <!-- Self-hosted fonts (latin subset only, weights in use): no fonts.googleapis.com/fonts.gstatic.com round trip -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/inter-latin.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/playfair-display-latin.woff2">
+
     <!-- Build-time Tailwind and custom styles -->
     <link rel="preload" as="style" href="/styles.css">
     <link rel="stylesheet" href="/styles.css">
