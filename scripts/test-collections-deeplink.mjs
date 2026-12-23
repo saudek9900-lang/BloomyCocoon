@@ -52,9 +52,16 @@ try {
     check(await page.evaluate(() => typeof window.filterCollectionCategory === 'function' && typeof window.handleCollectionSearch === 'function'), 'category deep link: filter and search functions exist');
     const ids = await visible(page).catch(() => []);
     check(ids.length === byCat('plushies').length, `category deep link: shows only plushies (${ids.length} of ${byCat('plushies').length})`);
-    await page.click('#collection-product-grid .product-card:not([style*="display: none"]) [data-add-to-cart]').catch(() => {});
-    await page.waitForTimeout(300);
-    check(await page.evaluate(() => document.getElementById('sideCart')?.classList.contains('cart-visible')), 'category deep link: add to cart opens the cart drawer');
+    // Cards are one link now, with no add button (approved redesign): the first visible card
+    // must link to its own product page, and adding from that page opens the drawer.
+    const firstHref = await page.$eval('#collection-product-grid .product-card:not([style*="display: none"]) a.bc-card', (el) => new URL(el.href).pathname).catch(() => '');
+    check(/^\/products\/.+/.test(firstHref), `category deep link: the card is one link to the product page (${firstHref})`);
+    check((await page.$$('#collection-product-grid .product-card [data-add-to-cart]')).length === 0, 'category deep link: cards have no add button');
+    await page.goto(new URL(firstHref, page.url()).href, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(400);
+    await page.click('#detail-add-to-cart-btn');
+    await page.waitForTimeout(400);
+    check(await page.evaluate(() => document.getElementById('sideCart')?.classList.contains('cart-visible')), 'product page: add to cart opens the cart drawer');
     await ctx.close();
   }
 

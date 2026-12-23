@@ -14,9 +14,10 @@ import {
     getPairsWellWith,
     formatProductSize
 } from './src/route-content.mjs';
-import { getProductAltText, getMaterialBadge } from './src/product-cards.mjs';
+import { getProductAltText, getMaterialBadge, PRODUCT_CARD_SIZES } from './src/product-cards.mjs';
 import { hydrateOrderPlaceholders } from './src/order-steps.mjs';
 import { setIcon } from './src/icons.mjs';
+import { hydrateSiteFooter, syncFooterGroups } from './src/site-footer.mjs';
 
 /* BloomyCocoon Main Application Controller */
 
@@ -1144,12 +1145,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!whatsappFloat) return;
 
         let msg = "Hi BloomyCocoon, I would like to enquire about handmade crochet gifts and custom orders.";
-        let label = "WhatsApp Us";
+        let label = "Ask on WhatsApp";
 
         if (cart && cart.length > 0) {
             const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            msg = `Hi BloomyCocoon! 🌸 I have ${totalQty} handcrafted item${totalQty === 1 ? '' : 's'} in my basket and would like to confirm my order.`;
-            label = "Order via WhatsApp";
+            msg = `Hi BloomyCocoon! 🌸 I have ${totalQty} handcrafted item${totalQty === 1 ? '' : 's'} in my cart and would like to confirm my order.`;
+            label = "Order on WhatsApp";
         } else if (screenId === 'screen-collection') {
             if (activeFilterCategory && activeFilterCategory !== 'all') {
                 const catLabel = getCategoryLabel(activeFilterCategory);
@@ -1224,7 +1225,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (link.closest('footer')) return 'footer';
         if (link.closest('#site-header, #mobile-menu')) return 'header_nav';
         if (link.closest('#sideCart, #screen-cart')) return 'cart';
-        if (link.closest('#quick-look-modal, #screen-product-detail')) return 'product';
+        if (link.closest('#screen-product-detail')) return 'product';
         if (location.pathname.startsWith('/blog')) return 'blog';
         const screenId = link.closest('.screen')?.id || currentScreen;
         if (screenId === 'screen-custom-orders') return 'custom_order';
@@ -2544,32 +2545,8 @@ document.addEventListener('DOMContentLoaded', () => {
         bindNav('nav a[href*="contact"], nav a[href="#contact"], a:contains("Contact Us")', 'screen-contact', 'push');
     }
 
-    function setupPolicyFooterLinks() {
-        const policyLinks = [
-            ['Shipping & Delivery', '/shipping-delivery'],
-            ['Returns & Cancellations', '/returns-cancellations'],
-            ['Privacy Policy', '/privacy-policy'],
-            ['Order Terms', '/order-terms'],
-            ['Crochet Care', '/crochet-care'],
-            ['Workshops', '/workshops'],
-            ['Blog', '/blog']
-        ];
-
-        document.querySelectorAll('footer nav[aria-label="Footer navigation"]').forEach((footerNav) => {
-            if (footerNav.querySelector('[data-policy-footer-links]')) return;
-
-            const policyGroup = document.createElement('span');
-            policyGroup.dataset.policyFooterLinks = 'true';
-            policyGroup.className = 'contents';
-            policyGroup.innerHTML = policyLinks.map(([label, href]) => (
-                `<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="${href}">${label}</a>`
-            )).join('');
-            footerNav.append(policyGroup);
-        });
-    }
-
     // ----------------------------------------------------
-    // 4. INTERACTIVE SHOPPING BASKET
+    // 4. INTERACTIVE SHOPPING CART
     // ----------------------------------------------------
     const activeOverlays = [];
     const overlayStateMap = new WeakMap();
@@ -2721,9 +2698,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const whatsappFloat = document.getElementById('whatsapp-global-float');
         if (!whatsappFloat) return;
         const isCartOpen = document.getElementById('sideCart')?.classList.contains('cart-visible');
-        whatsappFloat.classList.toggle('whatsapp-hidden', isCartOpen || screenId === 'screen-custom-orders' || screenId === 'screen-cart');
-        whatsappFloat.classList.toggle('whatsapp-product-mobile-hide', screenId === 'screen-product-detail');
-        if (!isCartOpen && screenId !== 'screen-custom-orders' && screenId !== 'screen-cart') {
+        const hidden = Boolean(isCartOpen)
+            || screenId === 'screen-custom-orders'
+            || screenId === 'screen-cart'
+            || screenId === 'screen-product-detail';
+        whatsappFloat.classList.toggle('whatsapp-hidden', hidden);
+        document.getElementById('whatsapp-bar')?.classList.toggle('whatsapp-hidden', hidden);
+        if (!hidden) {
             updateContextualWhatsAppFloat(screenId);
         }
     }
@@ -3042,22 +3023,13 @@ document.addEventListener('DOMContentLoaded', () => {
             closeAllNavDropdowns({ restoreFocus: false });
         }
 
-        const qlBtn = e.target.closest?.('[data-quick-look]');
-        if (qlBtn) {
-            const productId = qlBtn.dataset.quickLook;
-            if (productId) window.openQuickLook?.(productId, qlBtn);
-            return;
-        }
-
         const addBtn = e.target.closest?.('[data-add-to-cart]');
         if (addBtn) {
             const productId = addBtn.dataset.addToCart;
             if (
-                addBtn.id !== 'modal-add-to-cart-btn' &&
                 addBtn.id !== 'detail-add-to-cart-btn' &&
                 addBtn.id !== 'detail-sticky-add-btn' &&
                 productId &&
-                productId !== 'modal' &&
                 productId !== 'detail' &&
                 productId !== 'sticky'
             ) {
@@ -3074,7 +3046,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const eventPath = typeof e.composedPath === 'function' ? e.composedPath() : [];
         const clickedInsideCart = eventPath.includes(sideCart) || sideCart.contains(e.target);
-        const cartControlSelector = '[aria-controls="sideCart"], [data-add-to-cart], #detail-add-to-cart-btn, #detail-sticky-add-btn, #modal-add-to-cart-btn';
+        const cartControlSelector = '[aria-controls="sideCart"], [data-add-to-cart], #detail-add-to-cart-btn, #detail-sticky-add-btn';
         const clickedCartControl = Boolean(
             e.target.closest?.(cartControlSelector) ||
             eventPath.some(el => el instanceof Element && el.matches?.(cartControlSelector))
@@ -3337,9 +3309,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         <a href="/products/${catalogItem.id}" class="block">
                             <img src="${escapeHTML(getThumbnailImage(img))}" alt="${escapeHTML(catalogItem.name)}" class="w-full h-32 sm:h-36 object-cover rounded-xl border border-outline-variant/15 group-hover:scale-105 transition-transform" width="200" height="150" loading="lazy">
                         </a>
-                        <button type="button" data-quick-look="${catalogItem.id}" class="quick-look-btn absolute bottom-2 right-2 w-11 h-11 min-w-[44px] min-h-[44px] p-0 rounded-full bg-white/90 hover:bg-white backdrop-blur-sm text-secondary border border-secondary/20 shadow-sm flex items-center justify-center focus-visible:opacity-100 transition-all cursor-pointer" aria-label="Quick look at ${escapeHTML(catalogItem.name)}">
-                            <svg class="icon text-[20px] leading-none" aria-hidden="true" focusable="false"><use href="#i-visibility"/></svg>
-                        </button>
                     </div>
                     <div>
                         <a href="/products/${catalogItem.id}" class="font-label-md text-xs sm:text-sm font-bold text-secondary hover:underline truncate block">${escapeHTML(catalogItem.name)}</a>
@@ -3350,7 +3319,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <button type="button" data-add-to-cart="${catalogItem.id}" aria-controls="sideCart" class="mt-3 w-full bg-secondary hover:bg-secondary/90 text-white text-xs font-semibold py-2 px-3 rounded-full flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-95 min-h-[44px]">
                         <svg class="icon text-[15px]" aria-hidden="true" focusable="false"><use href="#i-add"/></svg>
-                        <span>Add to Basket</span>
+                        <span>Add to cart</span>
                     </button>
                 </div>
             `;
@@ -3362,7 +3331,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="w-16 h-16 rounded-full bg-primary-container/70 flex items-center justify-center text-secondary">
                         <svg class="icon text-3xl" aria-hidden="true" focusable="false"><use href="#i-shopping_basket"/></svg>
                     </div>
-                    <h2 class="font-headline-sm text-xl text-primary font-bold">Your basket is waiting for blooms</h2>
+                    <h2 class="font-headline-sm text-xl text-primary font-bold">Your cart is waiting for blooms</h2>
                     <p class="font-body-md text-xs sm:text-sm text-on-surface-variant max-w-md leading-relaxed">Explore our slow-crafted bouquets, cute plushies, and keepsakes made with love in Mampad, Kerala.</p>
                     <a href="/collections" class="mt-2 inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-secondary text-white font-label-md text-xs hover:opacity-90 active:scale-95 transition-all shadow-sm min-h-[44px]">
                         <span>Browse Handmade Collection</span>
@@ -3374,7 +3343,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="flex items-center justify-between">
                         <div>
                             <h3 class="font-headline-sm text-base text-primary font-bold">You may like</h3>
-                            <p class="text-xs text-on-surface-variant">Tap to add directly to your basket</p>
+                            <p class="text-xs text-on-surface-variant">Tap to add directly to your cart</p>
                         </div>
                         <a href="/collections" class="text-xs font-semibold text-secondary hover:underline flex items-center gap-0.5">
                             <span>View All</span>
@@ -3550,16 +3519,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // Enable/Disable checkout buttons
+        // The dimmed look comes from .checkout-btn:disabled in styles.css.
         checkoutBtn.forEach(btn => {
-            if (totalQty > 0) {
-                btn.disabled = false;
-                btn.classList.remove('opacity-55', 'cursor-default');
-                btn.classList.add('hover:opacity-90');
-            } else {
-                btn.disabled = true;
-                btn.classList.add('opacity-55', 'cursor-default');
-                btn.classList.remove('hover:opacity-90');
-            }
+            btn.disabled = totalQty === 0;
         });
 
         // Sync notes inputs
@@ -3581,7 +3543,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <svg class="icon text-3xl" aria-hidden="true" focusable="false"><use href="#i-shopping_basket"/></svg>
                         </div>
                         <div>
-                            <p class="font-headline-sm text-lg text-secondary font-semibold">Your basket is waiting for blooms</p>
+                            <p class="font-headline-sm text-lg text-secondary font-semibold">Your cart is waiting for blooms</p>
                             <p class="font-body-md text-xs text-on-surface-variant max-w-[220px] mx-auto mt-1">Explore our slow-crafted bouquets, cute plushies, and gifts.</p>
                         </div>
                         <a href="/collections" onclick="setCartOpen(false)" class="mt-2 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-secondary text-white font-label-md text-xs hover:opacity-90 active:scale-95 transition-all shadow-sm min-h-[44px]">
@@ -4094,99 +4056,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // ----------------------------------------------------
-    // QUICK LOOK MODAL LOGIC
-    // ----------------------------------------------------
-    let currentModalProduct = null;
-
-    window.openQuickLook = function(productId, triggerEl = document.activeElement) {
-        const product = collectionProducts.find(item => item.id === productId);
-        if (!product) return;
-
-        currentModalProduct = product;
-        const modal = document.getElementById('quick-look-modal');
-        const dialog = document.getElementById('quick-look-dialog');
-        if (!modal) return;
-
-        document.getElementById('modal-product-name').textContent = product.name;
-        document.getElementById('modal-product-cat').textContent = getCategoryLabel(product.category);
-        document.getElementById('modal-product-price').textContent = `Starting from ${formatStartingPrice(product.startingPrice)}`;
-        document.getElementById('modal-product-desc').textContent = product.description;
-        
-        const imgEl = document.getElementById('modal-product-img');
-        if (imgEl) {
-            const quickLookPng = getProductImage(product);
-            imgEl.onerror = () => {
-                imgEl.onerror = null;
-                imgEl.src = quickLookPng;
-            };
-            imgEl.src = getWebpImagePath(quickLookPng);
-            imgEl.alt = getProductAltText(product);
-        }
-
-        const badgeEl = document.getElementById('modal-product-badge');
-        if (badgeEl) {
-            if (product.badge) {
-                badgeEl.textContent = product.badge;
-                badgeEl.classList.remove('hidden');
-            } else {
-                badgeEl.classList.add('hidden');
-            }
-        }
-
-        const addBtn = document.getElementById('modal-add-to-cart-btn');
-        if (addBtn) {
-            addBtn.onclick = (e) => {
-                if (e) e.stopPropagation();
-                const qlState = overlayStateMap.get(modal);
-                const originTrigger = qlState?.triggerEl || null;
-                closeQuickLook({ restoreFocus: false });
-                addToCart(product.id, product.name, product.category, product.startingPrice, getProductImage(product));
-                if (originTrigger instanceof HTMLElement && document.contains(originTrigger)) {
-                    lastCartTrigger = originTrigger;
-                    const scState = overlayStateMap.get(document.getElementById('sideCart'));
-                    if (scState) scState.triggerEl = originTrigger;
-                }
-            };
-        }
-
-        const whatsappBtn = document.getElementById('modal-whatsapp-inquire-btn');
-        if (whatsappBtn) {
-            whatsappBtn.onclick = () => {
-                const msg = `Hi BloomyCocoon! 🌸 I would like to inquire about the "${product.name}" (${formatStartingPrice(product.startingPrice)}). Can you share colour options and making time?`;
-                openWhatsAppMessage(msg);
-            };
-        }
-
-        modal.classList.remove('opacity-0', 'pointer-events-none');
-        modal.classList.add('opacity-100', 'pointer-events-auto');
-        if (dialog) {
-            dialog.classList.remove('scale-95');
-            dialog.classList.add('scale-100');
-        }
-        openAccessibleOverlay(modal, {
-            triggerEl,
-            initialFocusEl: document.getElementById('quick-look-close-btn') || dialog || modal,
-            onClose: window.closeQuickLook
-        });
-    };
-
-    window.closeQuickLook = function(arg) {
-        const restoreFocus = (arg && typeof arg === 'object' && 'restoreFocus' in arg) ? arg.restoreFocus !== false : true;
-        const modal = document.getElementById('quick-look-modal');
-        const dialog = document.getElementById('quick-look-dialog');
-        if (!modal) return;
-
-        modal.classList.add('opacity-0', 'pointer-events-none');
-        modal.classList.remove('opacity-100', 'pointer-events-auto');
-        if (dialog) {
-            dialog.classList.add('scale-95');
-            dialog.classList.remove('scale-100');
-        }
-        currentModalProduct = null;
-        closeAccessibleOverlay(modal, { restoreFocus });
-    };
-
-    // ----------------------------------------------------
     // 7. TOAST MESSENGER AND MICRO-INTERACTIONS
     // ----------------------------------------------------
     window.showToast = function(msg) {
@@ -4327,6 +4196,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     
+    // The header's search button is a plain link to /collections (so it works without
+    // JavaScript and for crawlers). It leaves this flag behind so the collection page puts the
+    // cursor in the search box, whether the page was reached in the SPA or loaded fresh.
+    const SEARCH_FOCUS_FLAG = 'bc-focus-search';
+    function flagSearchFocus() {
+        try { sessionStorage.setItem(SEARCH_FOCUS_FLAG, '1'); } catch (err) { /* storage can be blocked */ }
+    }
+    function takeSearchFocusFlag() {
+        try {
+            if (sessionStorage.getItem(SEARCH_FOCUS_FLAG) !== '1') return false;
+            sessionStorage.removeItem(SEARCH_FOCUS_FLAG);
+            return true;
+        } catch (err) {
+            return false;
+        }
+    }
+    document.addEventListener('click', (e) => {
+        if (e.target.closest?.('[data-focus-search]')) flagSearchFocus();
+    }, true);
+
     function applyCollectionFilterFromUrl() {
         if (currentScreen !== 'screen-collection' || !document.getElementById('collection-product-grid')) return;
         const urlParams = new URLSearchParams(window.location.search);
@@ -4344,6 +4233,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (searchInput) searchInput.value = searchQuery;
         const clearBtn = document.getElementById('collection-search-clear');
         if (clearBtn) clearBtn.classList.toggle('hidden', !searchQuery);
+        if (searchInput && takeSearchFocusFlag()) {
+            requestAnimationFrame(() => searchInput.focus({ preventScroll: false }));
+        }
 
         if (category) {
             const activeCategory = legacyFilterMap[category] || category;
@@ -4428,12 +4320,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return `/${clean.replace(/\.png$/i, '-social.jpg')}`;
     }
 
-    function getProductImageSizes(isFeatured) {
-        return isFeatured
-            ? '(min-width: 1200px) 728px, (min-width: 768px) 64vw, 92vw'
-            : '(min-width: 1200px) 352px, (min-width: 768px) 31vw, 46vw';
-    }
-
     function getProductCategoryIds(product) {
         return [product.category, ...(product.filterCategories || [])];
     }
@@ -4464,83 +4350,34 @@ document.addEventListener('DOMContentLoaded', () => {
         return `Starting from ${formatStartingPrice(product?.startingPrice)}`;
     }
 
-    function getProductCardMarkup(product) {
+    // The drawn product card. Mirror of getProductCardMarkup in src/product-cards.mjs:
+    // change both, so a page opened directly and the same page reached by tapping a link
+    // look the same.
+    function getProductCardMarkup(product, { withAddButton = false } = {}) {
         const image = getProductImage(product);
         const rawFallback = categoryFallbackImages[product.category] || categoryFallbackImages.default;
         const fallbackImage = rawFallback.startsWith('/') ? rawFallback : `/${rawFallback}`;
-        const badgeMarkup = product.badge ? `<span class="bg-[#fbd8d0] text-[#775d56] px-3 py-1 rounded-full font-label-md text-xs">${escapeHTML(product.badge)}</span>` : '';
         const filterCategories = getProductCategoryIds(product).join(' ');
-        const categoryLabel = getCategoryLabel(product.category);
         const productAlt = getProductAltText(product);
-
-        if (product.featured) {
-            const tagMarkup = product.tag ? `<span class="bg-tertiary text-on-tertiary px-4 py-1 rounded-full font-label-md text-sm">${escapeHTML(product.tag)}</span>` : '';
-            return `
-                <article data-product-id="${product.id}" data-category="${product.category}" data-filter-categories="${filterCategories}" class="col-span-2 md:col-span-8 group product-card relative overflow-hidden bg-primary-container rounded-xl soft-glow transition-all duration-500">
-                    <div class="relative h-[260px] md:h-[420px] overflow-hidden group/img">
-                        <a href="/products/${product.id}" class="block w-full h-full" aria-label="View ${escapeHTML(product.name)} details">
-                            <picture class="contents">
-                                <source srcset="${escapeHTML(getResponsiveWebpSrcset(image))}" sizes="${getProductImageSizes(true)}" type="image/webp">
-                                <img alt="${escapeHTML(productAlt)}" class="product-image w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105" src="${escapeHTML(image)}" data-fallback-src="${escapeHTML(fallbackImage)}" loading="lazy" decoding="async" width="800" height="500">
-                            </picture>
-                        </a>
-                        <button type="button" data-quick-look="${product.id}" class="quick-look-btn absolute bottom-3 right-3 z-10 min-w-[44px] min-h-[44px] px-3.5 py-2 rounded-full bg-white/90 hover:bg-white text-secondary border border-secondary/20 backdrop-blur-sm shadow-sm flex items-center justify-center gap-1.5 text-xs font-label-md focus-visible:opacity-100 transition-opacity cursor-pointer" aria-label="Quick look at ${escapeHTML(product.name)}">
-                            <svg class="icon text-[18px] leading-none" aria-hidden="true" focusable="false"><use href="#i-visibility"/></svg>
-                            <span>Quick Look</span>
-                        </button>
-                        <div class="absolute top-md right-md flex flex-col gap-2 items-end pointer-events-none">
-                            ${product.badge ? `<span class="bg-secondary text-on-secondary px-4 py-1 rounded-full font-label-md text-sm uppercase tracking-wider">${escapeHTML(product.badge)}</span>` : ''}
-                            ${tagMarkup}
-                        </div>
-                    </div>
-                    <div class="p-6 md:p-lg">
-                        <div class="flex justify-between items-end flex-wrap gap-4">
-                            <div class="max-w-xl">
-                                <span class="text-caption text-on-surface-variant font-label-md uppercase tracking-wide">${escapeHTML(categoryLabel)}</span>
-                                <h3 class="font-headline-md text-2xl md:text-headline-md text-secondary mb-xs"><a href="/products/${product.id}" class="hover:underline">${escapeHTML(product.name)}</a></h3>
-                                <p class="font-body-md text-on-surface-variant">${escapeHTML(product.description)}</p>
-                            </div>
-                            <div class="text-right">
-                                <span class="font-headline-sm text-secondary block font-bold tabular-nums">${formatCardPrice(product)}</span>
-                                <button type="button" data-add-to-cart="${product.id}" aria-controls="sideCart" aria-label="Add to Cart: ${escapeHTML(product.name)}" class="mt-base flex items-center gap-xs text-secondary font-label-md group/btn bg-white/70 hover:bg-secondary hover:text-white px-4 py-2 rounded-full transition-colors border border-secondary shadow-sm min-h-[44px]">
-                                    Add to Cart <svg class="icon" data-icon="add" aria-hidden="true" focusable="false"><use href="#i-add"/></svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            `;
-        }
+        const addButton = withAddButton
+            ? `
+                <button type="button" data-add-to-cart="${product.id}" aria-controls="sideCart" aria-label="Add ${escapeHTML(product.name)} to cart" class="bc-card-add">
+                    <svg class="bc-ico" aria-hidden="true" focusable="false"><use href="#i-bc_plus"/></svg>
+                </button>`
+            : '';
 
         return `
-            <article data-product-id="${product.id}" data-category="${product.category}" data-filter-categories="${filterCategories}" class="col-span-1 md:col-span-4 group product-card bg-surface-container-low rounded-xl soft-glow transition-all duration-500">
-                <div class="relative h-[180px] md:h-[260px] overflow-hidden rounded-t-xl bg-surface-container group/img">
-                    <a href="/products/${product.id}" class="block w-full h-full" aria-label="View ${escapeHTML(product.name)} details">
+            <article data-product-id="${product.id}" data-category="${product.category}" data-filter-categories="${filterCategories}" class="product-card bc-card-wrap">
+                <a class="bc-card" href="/products/${product.id}">
+                    <span class="bc-pic">
                         <picture class="contents">
-                            <source srcset="${escapeHTML(getResponsiveWebpSrcset(image))}" sizes="${getProductImageSizes(false)}" type="image/webp">
-                            <img alt="${escapeHTML(productAlt)}" class="product-image w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105" src="${escapeHTML(image)}" data-fallback-src="${escapeHTML(fallbackImage)}" loading="lazy" decoding="async" width="400" height="500">
+                            <source srcset="${escapeHTML(getResponsiveWebpSrcset(image))}" sizes="${PRODUCT_CARD_SIZES}" type="image/webp">
+                            <img alt="${escapeHTML(productAlt)}" class="product-image" src="${escapeHTML(image)}" data-fallback-src="${escapeHTML(fallbackImage)}" loading="lazy" decoding="async" width="400" height="440">
                         </picture>
-                    </a>
-                    <button type="button" data-quick-look="${product.id}" class="quick-look-btn absolute bottom-2 right-2 z-10 w-11 h-11 min-w-[44px] min-h-[44px] p-0 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-full bg-white/90 hover:bg-white text-secondary border border-secondary/20 backdrop-blur-sm shadow-sm flex items-center justify-center gap-1.5 text-xs font-label-md focus-visible:opacity-100 transition-opacity cursor-pointer" aria-label="Quick look at ${escapeHTML(product.name)}">
-                        <svg class="icon text-[20px] leading-none" aria-hidden="true" focusable="false"><use href="#i-visibility"/></svg>
-                        <span class="hidden sm:inline">Quick Look</span>
-                    </button>
-                    <div class="absolute top-base left-base pointer-events-none">
-                        ${badgeMarkup}
-                    </div>
-                </div>
-                <div class="p-md">
-                    <span class="text-caption text-on-surface-variant font-label-md uppercase tracking-wide">${escapeHTML(categoryLabel)}</span>
-                    <h3 class="font-headline-sm text-headline-sm text-secondary mb-xs"><a href="/products/${product.id}" class="hover:underline">${escapeHTML(product.name)}</a></h3>
-                    <p class="product-card-description text-caption text-on-surface-variant mb-sm">${escapeHTML(product.description)}</p>
-                    <div class="flex justify-between items-center gap-2 pt-1 border-t border-outline-variant/10 mt-2">
-                        <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">${formatCardPrice(product)}</span>
-                        <button type="button" data-add-to-cart="${product.id}" aria-controls="sideCart" aria-label="Add ${escapeHTML(product.name)} to cart" class="min-w-[44px] min-h-[44px] px-3 py-2 rounded-full border border-secondary flex items-center justify-center gap-1 text-secondary font-label-md text-xs hover:bg-secondary hover:text-white active:scale-95 transition-all shadow-sm">
-                            <svg class="icon text-[18px]" data-icon="add" aria-hidden="true" focusable="false"><use href="#i-add"/></svg>
-                            <span class="hidden sm:inline">Add</span>
-                        </button>
-                    </div>
-                </div>
+                    </span>
+                    <b>${escapeHTML(product.name)}</b>
+                    <span class="bc-price">${formatCardPrice(product)}</span>
+                </a>${addButton}
             </article>
         `;
     }
@@ -4583,7 +4420,7 @@ document.addEventListener('DOMContentLoaded', () => {
         applyCollectionFilterFromUrl();
     }
 
-    // Delegated document click handlers handle [data-add-to-cart] and [data-quick-look] across dynamic/filtered grids.
+    // Delegated document click handlers handle [data-add-to-cart] across dynamic/filtered grids.
     function setupProductCardAddToCartTriggers() {}
 
     function applyImageFallbacks(root = document) {
@@ -4665,7 +4502,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (collectionStickyBar) layoutObserver.observe(collectionStickyBar);
     }
     syncWhatsAppFloatVisibility(currentScreen);
-    setupPolicyFooterLinks();
+    hydrateSiteFooter();
+    window.addEventListener('resize', () => syncFooterGroups(), { passive: true });
     hydrateExternalConversionLinks();
     setupProductCardAddToCartTriggers();
     applyCollectionFilterFromUrl();

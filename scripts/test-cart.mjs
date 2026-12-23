@@ -22,6 +22,16 @@ async function waitUp() {
 const failures = [];
 const check = (ok, msg) => { if (!ok) failures.push(msg); console.log(`${ok ? 'PASS' : 'FAIL'}  ${msg}`); };
 
+// Product cards are one link now, with no add button (approved redesign), so the drawer is
+// filled from a product page's own add button instead.
+const ADD_FROM_PRODUCT = '/products/single-crochet-rose';
+async function addFromProductPage(page) {
+  await page.goto(`${BASE}${ADD_FROM_PRODUCT}`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(400);
+  await page.click('#detail-add-to-cart-btn');
+  await page.waitForTimeout(500);
+}
+
 const toastCoversButton = (page) => page.evaluate(() => {
   const t = document.querySelector('.toast.show');
   const b = document.querySelector('#sideCart .checkout-btn');
@@ -35,29 +45,46 @@ try {
   await waitUp();
   const browser = await chromium.launch();
 
+  {
+    const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    const page = await ctx.newPage();
+    await page.goto(`${BASE}/collections`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(400);
+    const card = await page.evaluate(() => {
+      const el = document.querySelector('#collection-product-grid .product-card');
+      if (!el) return null;
+      const link = el.querySelector('a.bc-card');
+      return {
+        hasLink: Boolean(link && /^\/products\//.test(new URL(link.href).pathname)),
+        addButtons: el.querySelectorAll('[data-add-to-cart]').length,
+        price: (el.querySelector('.bc-price')?.textContent || '').trim(),
+        hasDescription: Boolean(el.querySelector('.product-card-description')),
+      };
+    });
+    check(Boolean(card?.hasLink), 'collections card: the whole card is one link to the product page');
+    check(card?.addButtons === 0, 'collections card: no add button on the card');
+    check(/^Starting from /.test(card?.price || ''), `collections card: shows "Starting from ₹…" (${card?.price})`);
+    check(card?.hasDescription === false, 'collections card: no description');
+    await ctx.close();
+  }
+
   for (const width of [375, 768]) {
     const ctx = await browser.newContext({ viewport: { width, height: 812 } });
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await page.goto(`${BASE}/collections`, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(400);
-    await page.click('#collection-product-grid .product-card [data-add-to-cart]');
-    await page.waitForTimeout(500);
+    await addFromProductPage(page);
 
     if (width === 375) {
       check(await page.evaluate(() => document.getElementById('sideCart').classList.contains('cart-visible')), 'drawer opens after add to cart');
-      check(!(await toastCoversButton(page)), 'drawer: no toast covers the main "Continue on WhatsApp" button after add');
+      check(!(await toastCoversButton(page)), 'drawer: no toast covers the main "Send order on WhatsApp" button after add');
       const fp = await page.$eval('#sideCart a[aria-label="Open full cart page"]', (e) => Math.round(e.getBoundingClientRect().height));
       check(fp <= 48, `drawer: "Full Page" button does not wrap (height ${fp}px)`);
       await page.click('#sideCart [data-remove-btn]').catch(() => {});
       await page.waitForTimeout(400);
       check(!(await toastCoversButton(page)), 'drawer: no toast covers the main button after remove');
       // put an item back so the /cart checks below have something to measure
-      await page.goto(`${BASE}/collections`, { waitUntil: 'networkidle' });
-      await page.waitForTimeout(400);
-      await page.click('#collection-product-grid .product-card [data-add-to-cart]');
-      await page.waitForTimeout(500);
+      await addFromProductPage(page);
     }
 
     await page.goto(`${BASE}/cart`, { waitUntil: 'networkidle' });
