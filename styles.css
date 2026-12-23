@@ -1089,6 +1089,10 @@ button[onclick="navigateBack()"] span {
   cursor:pointer;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23725852' stroke-width='2.500'%3E%3Cpath d='M3 6l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 60%
 }
+.bc-finder .bc-select {
+  font-size:inherit!important;
+  line-height:1.3
+}
 .bc-two {
   display:grid;
   gap:32px
@@ -1693,6 +1697,11 @@ button[onclick="navigateBack()"] span {
     object-fit: cover;
     display: block;
 }
+/* Single Crochet Rose's photo is wide; recentre it on the square card crop so the flower
+   isn't cut off (same product, every card, every page). */
+[data-product-id="single-crochet-rose"] .bc-pic img {
+    object-position: 65% 50%;
+}
 .bc-card-add {
     position: absolute;
     right: 10px;
@@ -2178,23 +2187,23 @@ button[onclick="navigateBack()"] span {
 .bc-tile-accessories { background: #A8B5A2; }
 .bc-tile-decor { background: #DCCFC0; }
 .bc-tile-combos { background: #D9B8B0; }
-.bc-tile-img-bouquets { width: 58%; right: 2%; bottom: -16%; }
-.bc-tile-img-plushies { width: 82%; }
-.bc-tile-img-keychains { width: 44%; right: 6%; bottom: 3%; }
-.bc-tile-img-baby { width: 84%; }
-.bc-tile-img-accessories { width: 74%; right: 4%; bottom: 4%; }
-.bc-tile-img-decor { width: 27%; right: 10%; bottom: -27%; }
-.bc-tile-img-combos { width: 92%; right: -8%; bottom: -8%; }
+.bc-tile .bc-tile-img-bouquets { width: 58%; right: 2%; bottom: -16%; }
+.bc-tile .bc-tile-img-plushies { width: 82%; }
+.bc-tile .bc-tile-img-keychains { width: 44%; right: 6%; bottom: 3%; }
+.bc-tile .bc-tile-img-baby { width: 84%; }
+.bc-tile .bc-tile-img-accessories { width: 74%; right: 4%; bottom: 4%; }
+.bc-tile .bc-tile-img-decor { width: 27%; right: 10%; bottom: -27%; }
+.bc-tile .bc-tile-img-combos { width: 92%; right: -8%; bottom: -8%; }
 @media (min-width: 820px) {
     /* Home decor and gift combos are single cells on phone's 2-column grid, and widen to
        span 2 of the 4 desktop columns, filling the row under the tall bouquets tile. */
     .bc-tile-wide-desktop {
         grid-column: span 2;
     }
-    .bc-tile-img-bouquets { width: 88%; right: 4%; bottom: -10%; }
-    .bc-tile-img-keychains { bottom: -9%; }
-    .bc-tile-img-decor { width: 21%; right: 16%; bottom: -34%; }
-    .bc-tile-img-combos { width: 58%; right: -2%; bottom: -14%; }
+    .bc-tile .bc-tile-img-bouquets { width: 88%; right: 4%; bottom: -10%; }
+    .bc-tile .bc-tile-img-keychains { bottom: -9%; }
+    .bc-tile .bc-tile-img-decor { width: 21%; right: 16%; bottom: -34%; }
+    .bc-tile .bc-tile-img-combos { width: 58%; right: -2%; bottom: -14%; }
 }
 
 /* Gift finder --------------------------------------------------------- */
@@ -2209,6 +2218,7 @@ button[onclick="navigateBack()"] span {
 .bc-home-valentine {
     background: #4A342E;
     color: #F7F3EE;
+    margin-top: 76px;
 }
 .bc-home-valentine-img {
     width: 100%;
@@ -2264,4 +2274,139 @@ button[onclick="navigateBack()"] span {
 /* Made by sisters ------------------------------------------------------ */
 .bc-home-about-pic {
     aspect-ratio: 4 / 3;
+}
+
+/* Collections + category top blocks ------------------------------------ */
+.bc-cat-top {
+    position: relative;
+}
+.bc-cat-sage { background: #A8B5A2; color: #2A1611; }
+.bc-cat-beige { background: #DCCFC0; color: #2A1611; }
+.bc-cat-pink { background: #D9B8B0; color: #2A1611; }
+.bc-cat-deep { background: #4A342E; color: #F7F3EE; }
+.bc-cat-deep .bc-crumbs a { color: #F7F3EE; }
+.bc-cat-top-wrap {
+    padding-top: 22px;
+    padding-bottom: 34px;
+}
+.bc-cat-top-wrap.bc-cat-top-wrap-noimg {
+    padding-bottom: 36px;
+}
+.bc-cat-top-lead {
+    margin-top: 14px;
+    padding-right: 128px;
+}
+.bc-cat-top-media {
+    display: contents;
+}
+.bc-cat-top-pic {
+    position: absolute;
+    z-index: 2;
+}
+.bc-cat-top-pic-bouquets { width: 138px; right: 14px; bottom: -30px; }
+.bc-cat-top-pic-plushies { width: 148px; right: 10px; bottom: -26px; }
+.bc-cat-top-pic-keychains { width: 84px; right: 18px; bottom: -20px; }
+.bc-cat-top-pic-baby { width: 150px; right: 12px; bottom: -28px; }
+.bc-cat-top-pic-accessories { width: 132px; right: 16px; bottom: -24px; }
+.bc-cat-top-pic-decor { width: 54px; right: 20px; bottom: -10px; }
+.bc-cat-top-pic-combos { width: 150px; right: 10px; bottom: -30px; }
+@media (min-width: 820px) {
+    .bc-cat-top-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+        padding-top: 22px;
+        padding-bottom: 0;
+        gap: 24px;
+    }
+    .bc-cat-top-wrap.bc-cat-top-wrap-noimg {
+        display: block;
+        padding-bottom: 36px;
+    }
+    .bc-cat-top-lead {
+        margin-top: 16px;
+        padding-right: 0;
+    }
+    .bc-cat-top-media {
+        display: flex;
+        justify-content: center;
+        align-self: end;
+    }
+    .bc-cat-top-pic {
+        position: relative;
+        width: 64%;
+        max-width: 460px;
+        max-height: 480px;
+        object-fit: contain;
+        margin-bottom: -34px;
+    }
+}
+
+/* Category product grid + "show more" ----------------------------------- */
+.bc-cat-chips-row {
+    padding-top: 48px;
+    padding-bottom: 24px;
+}
+.bc-show-more-wrap {
+    text-align: center;
+    margin-top: 36px;
+}
+
+/* Pink "want something different" CTA, shared by every category page ---- */
+.bc-cat-cta {
+    background: #D9B8B0;
+    color: #2A1611;
+    margin-top: 72px;
+}
+.bc-cat-cta-wrap {
+    padding-top: 48px;
+    padding-bottom: 36px;
+}
+.bc-cat-cta-lead {
+    margin: 12px 0 22px;
+}
+
+/* Collections filter row: sticky under the header, like the old .collection-sticky-bar ---- */
+.bc-collection-filters {
+    position: sticky;
+    z-index: 40;
+    background: #F7F3EE;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+.bc-collection-search {
+    margin-bottom: 14px;
+}
+.bc-collection-sort-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+}
+.bc-collection-result-count {
+    font-size: 14px;
+    color: #725852;
+    white-space: nowrap;
+}
+.bc-icon-btn.hidden {
+    display: none;
+}
+.bc-chip-active.bc-chip-active {
+    background: #2A1611;
+    color: #F7F3EE;
+    border-color: #2A1611;
+}
+.bc-sort-select {
+    appearance: none;
+    font: 500 14px Inter, sans-serif;
+    color: #725852;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid #D9B8B0;
+    border-radius: 0;
+    padding: 0 22px 4px 0;
+    cursor: pointer;
+    min-height: 44px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23725852' stroke-width='2.500'%3E%3Cpath d='M3 6l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 50%;
 }

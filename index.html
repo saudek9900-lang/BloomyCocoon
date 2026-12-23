@@ -448,7 +448,7 @@
                     <div class="bc-wrap bc-two" style="padding-top: 40px; padding-bottom: 56px">
                         <img class="bc-home-valentine-img" src="/images/scene/gift-box.webp" srcset="/images/scene/gift-box-320.webp 320w, /images/scene/gift-box-480.webp 480w, /images/scene/gift-box-640.webp 640w, /images/scene/gift-box.webp 1200w" sizes="(min-width: 820px) 560px, 90vw" width="1200" height="1120" alt="Gift box with a crochet rose, a flower bouquet and two heart keychains" loading="lazy" decoding="async">
                         <div>
-                            <h2 class="bc-h2-xl">Order Valentine's gifts by 31 January 2027</h2>
+                            <h2 class="bc-h2-xl">Order Valentine's gifts by 31 January</h2>
                             <p class="bc-lead" style="margin: 16px 0 24px">Each one is made by hand and takes 1&ndash;2 weeks with delivery. Message us by 31 January 2027 so there is time to make yours for 14 February 2027.</p>
                             <a class="bc-btn bc-btn-light" href="/valentines-day-gifts">See Valentine's gifts</a>
                         </div>
@@ -517,91 +517,86 @@
         <!-- ==================================================== -->
         <!-- SCREEN 2: EXPANDED COLLECTION - BLOOMYCOCOON (UPDATED) -->
         <!-- ==================================================== -->
-        <section class="screen hidden" id="screen-collection">
-            <main class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg py-10 md:py-xl">
-                <!-- Back navigation button -->
-                <div class="mb-6 flex justify-start">
-                    <a href="/" data-nav-back class="flex items-center gap-2 text-secondary font-label-md hover:-translate-x-1 transition-transform duration-300">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg> Back to Home
-                    </a>
+        <section class="screen hidden bc" id="screen-collection">
+            <section class="bc-cat-top bc-cat-beige">
+                <div class="bc-wrap bc-cat-top-wrap bc-cat-top-wrap-noimg">
+                    <nav aria-label="Breadcrumb" class="bc-crumbs">
+                        <a href="/">Home</a><span class="bc-crumb-sep" aria-hidden="true">/</span><span>Handmade Collection</span>
+                    </nav>
+                    <h1>Handmade Crochet Gift Collection</h1>
+                    <p class="bc-lead bc-cat-top-lead" style="padding-right: 0">{{CATALOG_COUNT}} gifts from {{CATALOG_MIN_PRICE}}. Every one is made after you order, in the colours you choose.</p>
                 </div>
-                <!-- Title -->
-                <section class="mb-4 md:mb-8 text-center md:text-left">
-                    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-2 md:mb-md">Handmade Crochet Gift Collection</h1>
-                    <p class="font-headline-md text-lg md:text-xl text-secondary mb-2 md:mb-4">The Collection</p>
-                    <p class="font-body-lg text-sm md:text-body-lg text-on-surface-variant max-w-2xl leading-snug md:leading-relaxed">
-                        Explore BloomyCocoon’s handmade crochet collection — bouquets, plushies, keychains, baby gifts, accessories, home decor and gift combos crafted in Kerala and delivered across India. Add your favourites to cart, continue to WhatsApp, or start a <a class="text-secondary font-label-md hover:underline" href="/custom-order">custom order</a> for a more personal gift.
-                    </p>
-                    <p class="font-body-md text-xs md:text-base text-on-surface-variant mt-2 md:mt-md bg-surface-container-low border border-outline-variant/20 rounded-2xl px-3 py-2 md:px-4 md:py-3 inline-block">Starting from prices are a guide. Final quote, customisation, timeline and delivery are confirmed on WhatsApp before making begins. You can also check the <a class="text-secondary font-label-md hover:underline" href="/faq">FAQ</a>.</p>
-                </section>
+            </section>
+            <div class="bc-scallop" style="--c: #DCCFC0"></div>
 
-                <!-- Search & Filters category scroll -->
-                <section id="collection-sticky-bar" class="collection-sticky-bar mb-4 md:mb-lg sticky z-40 bg-background/95 backdrop-blur-sm py-1.5 md:py-2 -mx-4 px-4 sm:-mx-6 sm:px-6 md:-mx-lg md:px-lg border-b border-outline-variant/15 space-y-1.5 md:space-y-2">
-                    <div class="flex items-center gap-2">
-                    <div class="relative flex-1 max-w-md">
-                        <svg class="icon absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] pointer-events-none" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
-                        <input type="text" id="collection-search-input" oninput="handleCollectionSearch(this.value)" placeholder="Search roses, plushies, keychains, gifts..." class="w-full min-h-[44px] bg-surface-container-low border border-outline-variant/30 rounded-full pl-10 pr-10 py-2 text-base md:text-sm font-body-md text-on-surface placeholder:text-on-surface-variant/80 focus:ring-2 focus:ring-secondary/25 focus:border-secondary transition-all" aria-label="Search handmade crochet collection">
-                        <button id="collection-search-clear" onclick="clearCollectionSearch()" class="hidden absolute right-1 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full" aria-label="Clear search">
-                            <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+            <div id="collection-sticky-bar" class="collection-sticky-bar bc-collection-filters">
+                <div class="bc-wrap">
+                    <div class="bc-collection-search" style="position: relative">
+                        <label for="collection-search-input" class="sr-only">Search handmade crochet collection</label>
+                        <input type="text" id="collection-search-input" oninput="handleCollectionSearch(this.value)" placeholder="Search roses, plushies, keychains, gifts&hellip;" aria-label="Search handmade crochet collection" style="width: 100%; min-height: 52px; padding: 12px 48px 12px 16px; border: 1.5px solid #725852; border-radius: 14px; background: #fff; color: #2A1611; font: 400 16px Inter, sans-serif">
+                        <button type="button" id="collection-search-clear" onclick="clearCollectionSearch()" class="hidden bc-icon-btn" style="position: absolute; right: 2px; top: 50%; transform: translateY(-50%)" aria-label="Clear search">
+                            <svg class="bc-ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
                         </button>
                     </div>
-                    <label for="collection-sort" class="sr-only">Sort products</label>
-                    <select id="collection-sort" onchange="handleCollectionSort(this.value)" class="shrink-0 min-h-[44px] w-[8.75rem] sm:w-auto bg-surface-container-low border border-outline-variant/30 rounded-full pl-3 pr-8 py-2 text-xs sm:text-sm font-body-md text-on-surface focus:ring-2 focus:ring-secondary/25 focus:border-secondary">
-                        <option value="featured">Featured</option>
-                        <option value="price-asc">Price: low to high</option>
-                        <option value="price-desc">Price: high to low</option>
-                        <option value="name">Name: A to Z</option>
-                    </select>
+                    <div class="bc-chips" role="group" aria-label="Filter" data-collection-filters>
+                        <button type="button" onclick="filterCollectionCategory('all', this)" data-category-filter="all" class="bc-chip bc-chip-active" aria-pressed="true">All {{CATALOG_COUNT}}</button>
+                        <button type="button" onclick="filterCollectionCategory('bouquets', this)" data-category-filter="bouquets" class="bc-chip" aria-pressed="false">Bouquets</button>
+                        <button type="button" onclick="filterCollectionCategory('plushies', this)" data-category-filter="plushies" class="bc-chip" aria-pressed="false">Plushies</button>
+                        <button type="button" onclick="filterCollectionCategory('keychains', this)" data-category-filter="keychains" class="bc-chip" aria-pressed="false">Keychains</button>
+                        <button type="button" onclick="filterCollectionCategory('baby-gifts', this)" data-category-filter="baby-gifts" class="bc-chip" aria-pressed="false">Baby gifts</button>
+                        <button type="button" onclick="filterCollectionCategory('accessories', this)" data-category-filter="accessories" class="bc-chip" aria-pressed="false">Accessories</button>
+                        <button type="button" onclick="filterCollectionCategory('home-decor', this)" data-category-filter="home-decor" class="bc-chip" aria-pressed="false">Home decor</button>
+                        <button type="button" onclick="filterCollectionCategory('gift-combos', this)" data-category-filter="gift-combos" class="bc-chip" aria-pressed="false">Gift combos</button>
                     </div>
-                    <div class="flex gap-2 items-center overflow-x-auto no-scrollbar py-0 md:py-1" data-collection-filters>
-                        <button onclick="filterCollectionCategory('all', this)" data-category-filter="all" class="whitespace-nowrap px-5 py-2.5 rounded-full font-label-md text-sm bg-secondary text-on-secondary shadow-sm transition-all duration-200 min-h-[44px]">All Items</button>
-                        <button onclick="filterCollectionCategory('bouquets', this)" data-category-filter="bouquets" class="whitespace-nowrap px-5 py-2.5 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary/15 transition-all duration-200 font-label-md text-sm min-h-[44px]">Bouquets <svg aria-hidden="true" class="icon text-[16px] align-middle" focusable="false"><use href="#i-local_florist"/></svg></button>
-                        <button onclick="filterCollectionCategory('plushies', this)" data-category-filter="plushies" class="whitespace-nowrap px-5 py-2.5 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary/15 transition-all duration-200 font-label-md text-sm min-h-[44px]">Plushies <svg aria-hidden="true" class="icon text-[16px] align-middle" focusable="false"><use href="#i-toys"/></svg></button>
-                        <button onclick="filterCollectionCategory('keychains', this)" data-category-filter="keychains" class="whitespace-nowrap px-5 py-2.5 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary/15 transition-all duration-200 font-label-md text-sm min-h-[44px]">Keychains <svg aria-hidden="true" class="icon text-[16px] align-middle" focusable="false"><use href="#i-key"/></svg></button>
-                        <button onclick="filterCollectionCategory('baby-gifts', this)" data-category-filter="baby-gifts" class="whitespace-nowrap px-5 py-2.5 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary/15 transition-all duration-200 font-label-md text-sm min-h-[44px]">Baby Gifts <svg aria-hidden="true" class="icon text-[16px] align-middle" focusable="false"><use href="#i-child_care"/></svg></button>
-                        <button onclick="filterCollectionCategory('accessories', this)" data-category-filter="accessories" class="whitespace-nowrap px-5 py-2.5 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary/15 transition-all duration-200 font-label-md text-sm min-h-[44px]">Accessories <svg aria-hidden="true" class="icon text-[16px] align-middle" focusable="false"><use href="#i-shopping_bag"/></svg></button>
-                        <button onclick="filterCollectionCategory('home-decor', this)" data-category-filter="home-decor" class="whitespace-nowrap px-5 py-2.5 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary/15 transition-all duration-200 font-label-md text-sm min-h-[44px]">Home &amp; Decor <svg aria-hidden="true" class="icon text-[16px] align-middle" focusable="false"><use href="#i-home"/></svg></button>
-                        <button onclick="filterCollectionCategory('gift-combos', this)" data-category-filter="gift-combos" class="whitespace-nowrap px-5 py-2.5 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary/15 transition-all duration-200 font-label-md text-sm min-h-[44px]">Gift Combos <svg aria-hidden="true" class="icon text-[16px] align-middle" focusable="false"><use href="#i-redeem"/></svg></button>
-                    </div>
-                </section>
-
-                <section class="mb-4 md:mb-lg">
-                    <p id="collection-category-copy" class="font-body-md text-xs md:text-base text-on-surface-variant bg-surface-container-low border border-outline-variant/20 rounded-2xl px-3 py-2 md:px-4 md:py-3">
-                        Explore BloomyCocoon's handmade crochet collection — bouquets, plushies, keychains, baby gifts, accessories, home decor and gift combos crafted in Kerala and delivered across India. Add your favourites to cart and continue to WhatsApp to customise and finalize your order.
-                    </p>
-                </section>
-
-                <!-- Grid Products -->
-                <h2 class="sr-only">Handmade Collection Pieces</h2>
-                <div id="collection-product-grid" class="mobile-product-grid bc-grid bc-g4" aria-live="polite">
-                    <!-- Product cards are generated from collectionProducts in app.js to keep names, categories, images, descriptions, and Starting from prices consistent. -->
-                </div>
-
-                <!-- Empty Search / Filter State -->
-                <div id="collection-empty-state" class="hidden text-center py-16 px-4 bg-surface-container-low rounded-3xl border border-outline-variant/20 my-8 space-y-3">
-                    <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mx-auto text-secondary mb-2">
-                        <svg class="icon text-3xl" aria-hidden="true" focusable="false"><use href="#i-search_off"/></svg>
-                    </div>
-                    <h2 class="font-headline-sm text-xl md:text-headline-sm text-secondary font-semibold">No stitches matched your search</h2>
-                    <p id="collection-empty-query" class="hidden font-body-md text-on-surface text-sm md:text-base break-words"></p>
-                    <p class="font-body-md text-on-surface-variant max-w-md mx-auto text-sm md:text-base">
-                        Can't find what you're imagining? We love handcrafting custom pieces from inspiration photos and colour ideas.
-                    </p>
-                    <div class="pt-2 flex flex-wrap gap-2 justify-center">
-                        <button onclick="clearCollectionSearch()" class="px-5 py-2.5 min-h-[44px] rounded-full border border-secondary text-secondary font-label-md text-xs hover:bg-secondary/5 transition-colors">Clear Search</button>
-                        <a href="/custom-order" class="px-5 py-2.5 min-h-[44px] inline-flex items-center rounded-full bg-secondary text-white font-label-md text-xs hover:opacity-90 transition-opacity">Request Custom Item</a>
+                    <div class="bc-collection-sort-row">
+                        <label for="collection-sort" class="sr-only">Sort products</label>
+                        <select id="collection-sort" onchange="handleCollectionSort(this.value)" class="bc-sort-select" aria-label="Sort products">
+                            <option value="featured">Featured</option>
+                            <option value="price-asc">Price: low to high</option>
+                            <option value="price-desc">Price: high to low</option>
+                            <option value="name">Name: A to Z</option>
+                        </select>
+                        <span class="bc-collection-result-count" id="collection-result-count" aria-live="polite">{{CATALOG_COUNT}} gifts</span>
                     </div>
                 </div>
+            </div>
 
-                <!-- Explore More on Instagram banner -->
-                <section class="my-10 md:my-xl">
-                    <div class="bg-surface-container-low rounded-3xl p-lg border border-outline-variant/20 text-center space-y-md">
-                        <h2 class="font-headline-md text-2xl md:text-headline-md text-on-surface">Explore More on Instagram</h2>
-                        <p class="font-body-md text-on-surface-variant max-w-2xl mx-auto">See more of our handmade crochet creations, custom orders, behind-the-scenes moments, and latest updates on Instagram.</p>
-                        <a href="https://www.instagram.com/bloomy_cocoon_/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-secondary text-on-secondary px-7 py-3 rounded-full font-label-md hover:opacity-90 transition-opacity">View Instagram <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-open_in_new"/></svg></a>
+            <main>
+                <section class="bc-wrap" style="padding-top: 26px" aria-label="Gifts">
+                    <h2 class="sr-only">Handmade Collection Pieces</h2>
+                    <div id="collection-product-grid" class="mobile-product-grid bc-grid bc-g4" aria-live="polite">
+                        <!-- Product cards are generated from collectionProducts in app.js to keep names, categories, images, descriptions, and Starting from prices consistent. -->
+                    </div>
+
+                    <!-- Empty Search / Filter State -->
+                    <div id="collection-empty-state" class="hidden bc-finder-empty" style="text-align: center; padding: 40px 0">
+                        <h2 style="font-size: 22px">No stitches matched your search</h2>
+                        <p id="collection-empty-query" class="hidden" style="margin-top: 10px"></p>
+                        <p style="margin-top: 10px; max-width: 40em; margin-left: auto; margin-right: auto">Can't find what you're imagining? We love handcrafting custom pieces from inspiration photos and colour ideas.</p>
+                        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px">
+                            <button type="button" class="bc-btn" onclick="clearCollectionSearch()">Show all gifts</button>
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                                <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
+                                Ask on WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bc-show-more-wrap hidden" id="collection-show-more-wrap">
+                        <button type="button" class="bc-btn" id="collection-show-more-btn" onclick="showMoreCollectionGifts()">Show more gifts</button>
                     </div>
                 </section>
 
+                <section class="bc-wrap bc-sec">
+                    <p class="bc-prose" id="collection-category-copy">Explore BloomyCocoon's handmade crochet collection — bouquets, plushies, keychains, baby gifts, accessories, home decor and gift combos crafted in Kerala and delivered across India. Add your favourites to cart and continue to WhatsApp to customise and finalize your order.</p>
+                    <p class="bc-prose" style="margin-top: 16px">Starting from prices are a guide. Final quote, customisation, timeline and delivery are confirmed on WhatsApp before making begins, and you can start a <a href="/custom-order">custom order</a> for a more personal gift. You can also check the <a href="/faq">FAQ</a>.</p>
+                    <h2 class="sr-only">Explore More on Instagram</h2>
+                    <p class="bc-prose" style="margin-top: 16px">See more of our handmade crochet creations, custom orders and behind-the-scenes moments on <a href="https://www.instagram.com/bloomy_cocoon_/" target="_blank" rel="noopener">Instagram</a>.</p>
+                </section>
+
+                <section class="bc-wrap bc-sec">
+                    <div data-order-steps></div>
+                </section>
             </main>
 
             <!-- Footer -->
@@ -3574,100 +3569,75 @@
         <!-- ==================================================== -->
         <!-- SCREEN: CROCHET BOUQUETS -->
         <!-- ==================================================== -->
-        <section class="screen hidden" id="screen-crochet-bouquets">
-            <main class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg py-10 md:py-xl">
-                <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-                    <a href="/" data-nav-back class="flex items-center gap-2 text-secondary font-label-md hover:-translate-x-1 transition-transform duration-300">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg> Back to Home
-                    </a>
-                    <nav aria-label="Breadcrumb" class="text-xs text-on-surface-variant flex items-center flex-wrap gap-1.5">
-                        <a href="/" class="hover:text-secondary transition-colors">Home</a>
-                        <span class="text-outline-variant" aria-hidden="true">/</span>
-                        <a href="/collections" class="hover:text-secondary transition-colors">Handmade Collection</a>
-                        <span class="text-outline-variant" aria-hidden="true">/</span>
-                        <span class="text-on-surface font-semibold">Bouquets</span>
-                    </nav>
+        <section class="screen hidden bc" id="screen-crochet-bouquets">
+            <section class="bc-cat-top bc-cat-sage">
+                <div class="bc-wrap bc-cat-top-wrap">
+                    <div>
+                        <nav aria-label="Breadcrumb" class="bc-crumbs">
+                            <a href="/">Home</a><span class="bc-crumb-sep" aria-hidden="true">/</span><a href="/collections">Handmade Collection</a><span class="bc-crumb-sep" aria-hidden="true">/</span><span>Bouquets</span>
+                        </nav>
+                        <h1>Handmade Crochet Bouquets &amp; Stems</h1>
+                        <p class="bc-lead bc-cat-top-lead">Flowers that don't wilt, in the colours you choose. Starting from {{CATEGORY_MIN_PRICE:bouquets}}.</p>
+                    </div>
+                    <div class="bc-cat-top-media">
+                        <img class="bc-cat-top-pic bc-cat-top-pic-bouquets" src="/images/scene/single-rose.webp" srcset="/images/scene/single-rose-320.webp 320w, /images/scene/single-rose-480.webp 480w, /images/scene/single-rose.webp 595w" sizes="(min-width: 820px) 400px, 138px" width="595" height="477" alt="Single red crochet rose" fetchpriority="high" decoding="async">
+                    </div>
                 </div>
+            </section>
+            <div class="bc-scallop" style="--c: #A8B5A2"></div>
 
-                <section class="mb-10 md:mb-14 text-center md:text-left">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-secondary font-label-md text-xs uppercase tracking-wider mb-3">
-                        <svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-local_florist"/></svg> Handmade Blooms That Don't Wilt
-                    </span>
-                    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 leading-tight">
-                        Handmade Crochet <span class="italic font-normal">Bouquets &amp; Stems</span>
-                    </h1>
-                    <p class="font-body-lg text-base md:text-body-lg text-on-surface-variant max-w-3xl leading-relaxed mb-6">
-                        Explore handmade crochet bouquets of flowers that don't wilt and single flower stems stitched slowly in Kerala for anniversaries, birthdays, student desks, and small surprises. This category features Single Crochet Rose, Single Crochet Tulip, Single Sunflower Stem, Rose Bouquet, Tulip Bouquet, Sunflower Bouquet, Lily Bouquet, Lavender Bouquet, and Custom Premium Bouquet options starting from ₹149. Preferred flower colours and stem counts are confirmed directly on WhatsApp.
-                    </p>
-                    <div class="flex flex-wrap gap-3 justify-center md:justify-start">
-                        <a href="https://wa.me/919061174579" target="_blank" rel="noopener" class="bg-secondary text-white px-6 py-3 rounded-full font-label-md hover:opacity-90 transition-all flex items-center gap-2" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about a handmade crochet bouquet.">
-                            <span>Order Bouquet on WhatsApp</span>
-                            <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
-                        </a>
-                        <a href="/custom-order" class="bg-primary-container text-on-primary-container px-6 py-3 rounded-full font-label-md hover:bg-secondary/15 transition-all">
-                            Custom Bouquet Request
-                        </a>
+            <div class="bc-wrap bc-cat-chips-row">
+                <div class="bc-chips" role="group" aria-label="Filter" data-bouquet-filters>
+                    <button type="button" onclick="filterBouquetChip('all', this)" data-bouquet-filter="all" class="bc-chip bc-chip-active" aria-pressed="true">All {{CATEGORY_COUNT:bouquets}}</button>
+                    <button type="button" onclick="filterBouquetChip('single-stems', this)" data-bouquet-filter="single-stems" class="bc-chip" aria-pressed="false">Single stems</button>
+                    <button type="button" onclick="filterBouquetChip('bouquets', this)" data-bouquet-filter="bouquets" class="bc-chip" aria-pressed="false">Bouquets</button>
+                    <button type="button" onclick="filterBouquetChip('custom', this)" data-bouquet-filter="custom" class="bc-chip" aria-pressed="false">Custom</button>
+                </div>
+            </div>
+
+            <main>
+                <section class="bc-wrap" aria-label="Bouquets">
+                    <h2 class="sr-only">All Handmade Crochet Bouquets</h2>
+                    <div id="crochet-bouquets-product-grid" class="mobile-product-grid bc-grid bc-g3" aria-live="polite"></div>
+                </section>
+
+                <section class="bc-cat-cta">
+                    <div class="bc-wrap bc-cat-cta-wrap">
+                        <h2>Want different flowers?</h2>
+                        <p class="bc-lead bc-cat-cta-lead">Send us a photo or a colour idea. We'll tell you what we can make and the price.</p>
+                        <p>
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                                <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
+                                Ask on WhatsApp
+                            </a>
+                            &middot; <a href="/custom-order">Start a custom order</a>
+                        </p>
+                    </div>
+                </section>
+                <div class="bc-scallop" style="--c: #D9B8B0"></div>
+
+                <section class="bc-wrap bc-sec bc-two" style="align-items: start">
+                    <div>
+                        <h2>How much does a crochet bouquet cost?</h2>
+                        <p class="bc-prose" style="margin-top: 16px">Crochet bouquets at BloomyCocoon start from ₹149 for a single rose and go up to ₹1,499 for the Custom Premium Bouquet. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
+                        <a href="/blog/crochet-bouquet-price-guide" style="display: inline-flex; align-items: center; min-height: 48px; font-weight: 600">Read the bouquet price guide</a>
+                        <h2 style="margin-top: 28px">Why handmade costs more</h2>
+                        <p class="bc-prose" style="margin-top: 16px">A crochet bouquet is stitched one flower at a time, by hand, and only after you place your order. That slow, made-to-order work is what you are paying for, and it is why our prices are "Starting from" and confirmed with you on WhatsApp.</p>
+                    </div>
+                    <div>
+                        <details class="faq-details" open><summary><span>Can I choose the flower type and colour?</span></summary><p>Yes — stem counts, flower varieties and colours are confirmed with you directly on WhatsApp before making begins.</p></details>
+                        <details class="faq-details"><summary><span>How long does a bouquet take to arrive?</span></summary><p>Bouquets are made and delivered in 1–2 weeks. For anniversary gifting, we recommend ordering at least 12–14 days ahead.</p></details>
+                        <details class="faq-details"><summary><span>What if my bouquet arrives damaged?</span></summary><p>Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.</p></details>
+                        <details class="faq-details"><summary><span>Do crochet bouquets come in standard sizes?</span></summary><p>The size shown on each product page is the size for that bouquet. Any change to stem count or size is agreed with you on WhatsApp.</p></details>
                     </div>
                 </section>
 
-                <section class="mb-14">
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="font-headline-md text-2xl text-primary">All Handmade Crochet Bouquets</h2>
-                        <span class="text-caption text-on-surface-variant">Confirmed on WhatsApp</span>
-                    </div>
-                    <div id="crochet-bouquets-product-grid" class="mobile-product-grid bc-grid bc-g3" aria-live="polite">
-                    </div>
-                </section>
-            
-                <section class="mb-10 max-w-3xl" data-category-answer="bouquets">
-                    <h2 class="font-headline-md text-2xl text-primary mb-3">How much does a crochet bouquet cost?</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed">Crochet bouquets at BloomyCocoon start from ₹149 for a single rose and go up to ₹1,499 for the Custom Premium Bouquet. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
-                </section>
-
-                <section class="mb-10 max-w-3xl">
-                    <h2 class="font-headline-md text-2xl text-primary mb-3">Why handmade costs more</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed">A crochet bouquet is stitched one flower at a time, by hand, and only after you place your order. That slow, made-to-order work is what you are paying for, and it is why our prices are "Starting from" and confirmed with you on WhatsApp. <a href="/blog/crochet-bouquet-price-guide" class="text-secondary font-semibold hover:underline">See the full bouquet price guide</a>.</p>
-                </section>
-
-                <section class="mb-14">
-                    <h2 class="font-headline-md text-2xl text-primary mb-4">Choosing a Crochet Bouquet</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed max-w-3xl mb-6">Choosing a crochet bouquet starts with the occasion and the colours you love. Every bouquet is handmade to order in Mampad, Malappuram, Kerala, with stem counts, flower colours and wrapping style confirmed directly on WhatsApp — there are no standard sizes, so each one is made to what you ask for. Prices shown are Starting from; your final quote, size and delivery charge are confirmed on WhatsApp before making begins. Bouquets are made and delivered in 1–2 weeks, with progress photos shared before dispatch. For anniversaries, order at least 12–14 days ahead.</p>
-                    <div class="space-y-3 max-w-3xl mb-6">
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>Can I choose the flower type and colour?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Yes — stem counts, flower varieties and colours are confirmed with you directly on WhatsApp before making begins.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>Do crochet bouquets come in standard sizes?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">No, there are no standard sizes. Your bouquet's size and stem count are confirmed on WhatsApp to match your request.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>How long does a bouquet take to arrive?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Bouquets are made and delivered in 1–2 weeks. For anniversary gifting, we recommend ordering at least 12–14 days ahead.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>What if my bouquet arrives damaged?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.</p>
-                        </details>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2 gap-y-1 text-sm">
-                        <span class="text-on-surface-variant">Read more: <a href="/blog/crochet-bouquet-vs-fresh-flowers" class="text-secondary font-label-md hover:underline">Crochet Bouquet vs Fresh Flowers: Which Makes a Better Gift?</a> &middot; <a href="/blog/valentines-day-crochet-gift-ideas" class="text-secondary font-label-md hover:underline">Valentine's Day Crochet Gift Ideas</a></span>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2 gap-y-1 text-sm mt-1.5">
-                        <span class="text-on-surface-variant">Shopping for: <a href="/anniversary-gifts" class="text-secondary font-label-md hover:underline">Anniversary Gifts</a> &middot; <a href="/return-gifts" class="text-secondary font-label-md hover:underline">Return Gifts</a></span>
-                    </div>
+                <section class="bc-wrap bc-sec">
+                    <h2>Choosing a Crochet Bouquet</h2>
+                    <p class="bc-prose" style="margin-top: 16px">Choosing a crochet bouquet starts with the occasion and the colours you love. Every bouquet is handmade to order in Mampad, Malappuram, Kerala, with stem counts, flower colours and wrapping style confirmed directly on WhatsApp. Prices shown are Starting from; your final quote, size and delivery charge are confirmed on WhatsApp before making begins. Bouquets are made and delivered in 1–2 weeks, with a photo of the finished gift sent for your approval before dispatch. For anniversaries, order at least 12–14 days ahead.</p>
+                    <p class="bc-prose" style="margin-top: 16px">Explore handmade crochet bouquets of flowers that don't wilt and single flower stems stitched slowly in Kerala for anniversaries, birthdays, student desks, and small surprises. This category features Single Crochet Rose, Single Crochet Tulip, Single Sunflower Stem, Rose Bouquet, Tulip Bouquet, Sunflower Bouquet, Lily Bouquet, Lavender Bouquet, and Custom Premium Bouquet options starting from ₹149. Preferred flower colours and stem counts are confirmed directly on WhatsApp.</p>
+                    <p style="margin-top: 16px; font-size: 14px">Read more: <a href="/blog/crochet-bouquet-vs-fresh-flowers">Crochet Bouquet vs Fresh Flowers: Which Makes a Better Gift?</a> &middot; <a href="/blog/valentines-day-crochet-gift-ideas">Valentine's Day Crochet Gift Ideas</a></p>
+                    <p style="margin-top: 6px; font-size: 14px">Shopping for: <a href="/anniversary-gifts">Anniversary Gifts</a> &middot; <a href="/return-gifts">Return Gifts</a></p>
                 </section>
             </main>
             <footer data-site-footer></footer>
@@ -3676,95 +3646,63 @@
         <!-- ==================================================== -->
         <!-- SCREEN: CROCHET PLUSHIES -->
         <!-- ==================================================== -->
-        <section class="screen hidden" id="screen-crochet-plushies">
-            <main class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg py-10 md:py-xl">
-                <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-                    <a href="/" data-nav-back class="flex items-center gap-2 text-secondary font-label-md hover:-translate-x-1 transition-transform duration-300">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg> Back to Home
-                    </a>
-                    <nav aria-label="Breadcrumb" class="text-xs text-on-surface-variant flex items-center flex-wrap gap-1.5">
-                        <a href="/" class="hover:text-secondary transition-colors">Home</a>
-                        <span class="text-outline-variant" aria-hidden="true">/</span>
-                        <a href="/collections" class="hover:text-secondary transition-colors">Handmade Collection</a>
-                        <span class="text-outline-variant" aria-hidden="true">/</span>
-                        <span class="text-on-surface font-semibold">Plushies</span>
-                    </nav>
+        <section class="screen hidden bc" id="screen-crochet-plushies">
+            <section class="bc-cat-top bc-cat-beige">
+                <div class="bc-wrap bc-cat-top-wrap">
+                    <div>
+                        <nav aria-label="Breadcrumb" class="bc-crumbs">
+                            <a href="/">Home</a><span class="bc-crumb-sep" aria-hidden="true">/</span><a href="/collections">Handmade Collection</a><span class="bc-crumb-sep" aria-hidden="true">/</span><span>Plushies</span>
+                        </nav>
+                        <h1>Handmade Crochet Plushies</h1>
+                        <p class="bc-lead bc-cat-top-lead">Soft amigurumi keepsakes in the colours you choose. Starting from {{CATEGORY_MIN_PRICE:plushies}}.</p>
+                    </div>
+                    <div class="bc-cat-top-media">
+                        <img class="bc-cat-top-pic bc-cat-top-pic-plushies" src="/images/scene/octopus-plushie.webp" srcset="/images/scene/octopus-plushie-320.webp 320w, /images/scene/octopus-plushie-480.webp 480w, /images/scene/octopus-plushie-640.webp 640w, /images/scene/octopus-plushie.webp 681w" sizes="(min-width: 820px) 400px, 148px" width="681" height="518" alt="Purple crochet octopus plushie" fetchpriority="high" decoding="async">
+                    </div>
                 </div>
+            </section>
+            <div class="bc-scallop" style="--c: #DCCFC0"></div>
 
-                <section class="mb-10 md:mb-14 text-center md:text-left">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-secondary font-label-md text-xs uppercase tracking-wider mb-3">
-                        <svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-toys"/></svg> Soft Amigurumi Keepsakes
-                    </span>
-                    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 leading-tight">
-                        Handmade Crochet <span class="italic font-normal">Plushies</span>
-                    </h1>
-                    <p class="font-body-lg text-base md:text-body-lg text-on-surface-variant max-w-3xl leading-relaxed mb-6">
-                        Discover soft handmade crochet plushies stitched with cozy yarn for birthday gifts, student desks, shelves, and baby keepsakes. Our collection includes Mini Pocket Plushies, Mini Teddy Plushie, Bunny Plushie, Cat Plushie, Duck, Bee, Frog, Penguin, Dinosaur, Octopus, and made-to-order Custom Animal Plushie designs starting from ₹299. Custom yarn colours and details are confirmed personally on WhatsApp.
-                    </p>
-                    <div class="flex flex-wrap gap-3 justify-center md:justify-start">
-                        <a href="https://wa.me/919061174579" target="_blank" rel="noopener" class="bg-secondary text-white px-6 py-3 rounded-full font-label-md hover:opacity-90 transition-all flex items-center gap-2" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about handmade crochet plushies.">
-                            <span>Order Plushie on WhatsApp</span>
-                            <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
-                        </a>
-                        <a href="/custom-order" class="bg-primary-container text-on-primary-container px-6 py-3 rounded-full font-label-md hover:bg-secondary/15 transition-all">
-                            Custom Plushie Request
-                        </a>
+            <main>
+                <section class="bc-wrap" style="padding-top: 48px" aria-label="Plushies">
+                    <h2 class="sr-only">All Handmade Crochet Plushies</h2>
+                    <div id="crochet-plushies-product-grid" class="mobile-product-grid bc-grid bc-g3" aria-live="polite"></div>
+                </section>
+
+                <section class="bc-cat-cta">
+                    <div class="bc-wrap bc-cat-cta-wrap">
+                        <h2>Want a different character?</h2>
+                        <p class="bc-lead bc-cat-cta-lead">Send us a photo or an idea for the plushie. We'll tell you what we can make and the price.</p>
+                        <p>
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                                <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
+                                Ask on WhatsApp
+                            </a>
+                            &middot; <a href="/custom-order">Start a custom order</a>
+                        </p>
+                    </div>
+                </section>
+                <div class="bc-scallop" style="--c: #D9B8B0"></div>
+
+                <section class="bc-wrap bc-sec bc-two" style="align-items: start">
+                    <div>
+                        <h2>How much does a crochet plushie cost?</h2>
+                        <p class="bc-prose" style="margin-top: 16px">Crochet plushies at BloomyCocoon start from ₹299 for the Mini Pocket Plushies and go up to ₹699 for the Custom Animal Plushie. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
+                    </div>
+                    <div>
+                        <details class="faq-details" open><summary><span>Can I pick the plushie's colours?</span></summary><p>Yes, colours and small details are confirmed directly with you on WhatsApp before making begins.</p></details>
+                        <details class="faq-details"><summary><span>How do I care for a crochet plushie?</span></summary><p>Spot clean gently and air dry in the shade to keep it looking its best.</p></details>
+                        <details class="faq-details"><summary><span>Is there a note card or gift add-on available?</span></summary><p>Yes — a handwritten note card can be added at checkout.</p></details>
+                        <details class="faq-details"><summary><span>What if the plushie arrives damaged?</span></summary><p>Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.</p></details>
                     </div>
                 </section>
 
-                <section class="mb-14">
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="font-headline-md text-2xl text-primary">All Handmade Crochet Plushies</h2>
-                        <span class="text-caption text-on-surface-variant">Confirmed on WhatsApp</span>
-                    </div>
-                    <div id="crochet-plushies-product-grid" class="mobile-product-grid bc-grid bc-g3" aria-live="polite">
-                    </div>
-                </section>
-            
-                <section class="mb-10 max-w-3xl" data-category-answer="plushies">
-                    <h2 class="font-headline-md text-2xl text-primary mb-3">How much does a crochet plushie cost?</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed">Crochet plushies at BloomyCocoon start from ₹299 for the Mini Pocket Plushies and go up to ₹699 for the Custom Animal Plushie. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
-                </section>
-
-                <section class="mb-14">
-                    <h2 class="font-headline-md text-2xl text-primary mb-4">Choosing a Crochet Plushie</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed max-w-3xl mb-6">Choosing a crochet plushie is about picking the character and the colours that feel right. Every plushie is handmade to order in Mampad, Malappuram, Kerala, with yarn colours and small details confirmed on WhatsApp — there are no standard sizes, so sizing is agreed with you directly. Prices are Starting from, with the final quote and delivery charge confirmed on WhatsApp. Plushies are made and delivered in 1–2 weeks, with photos shared for your approval before dispatch, and gentle spot-clean, shade-dried care keeps them soft for years.</p>
-                    <div class="space-y-3 max-w-3xl mb-6">
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>Can I pick the plushie's colours?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Yes, colours and small details are confirmed directly with you on WhatsApp before making begins.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>How do I care for a crochet plushie?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Spot clean gently and air dry in the shade to keep it looking its best.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>Is there a note card or gift add-on available?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Yes — a handwritten note card can be added at checkout.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>What if the plushie arrives damaged?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.</p>
-                        </details>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2 gap-y-1 text-sm">
-                        <span class="text-on-surface-variant">Read more: <a href="/blog/what-is-amigurumi-crochet-plushies-guide" class="text-secondary font-label-md hover:underline">What Is Amigurumi? Meaning, Examples &amp; Handmade Gift Ideas</a> &middot; <a href="/blog/crochet-vs-knitting-difference" class="text-secondary font-label-md hover:underline">Crochet vs Knitting: What's the Difference?</a></span>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2 gap-y-1 text-sm mt-1.5">
-                        <span class="text-on-surface-variant">Shopping for: <a href="/birthday-gifts" class="text-secondary font-label-md hover:underline">Birthday Gifts</a></span>
-                    </div>
+                <section class="bc-wrap bc-sec">
+                    <h2>Choosing a Crochet Plushie</h2>
+                    <p class="bc-prose" style="margin-top: 16px">Choosing a crochet plushie is about picking the character and the colours that feel right. Every plushie is handmade to order in Mampad, Malappuram, Kerala, with yarn colours and small details confirmed on WhatsApp. The size shown on each product page is the size for that plushie; any change is agreed with you on WhatsApp. Prices are Starting from, with the final quote and delivery charge confirmed on WhatsApp. Plushies are made and delivered in 1–2 weeks, with photos shared for your approval before dispatch, and gentle spot-clean, shade-dried care keeps them soft for years.</p>
+                    <p class="bc-prose" style="margin-top: 16px">Discover soft handmade crochet plushies stitched with cozy yarn for birthday gifts, student desks, shelves, and baby keepsakes. Our collection includes Mini Pocket Plushies, Mini Teddy Plushie, Bunny Plushie, Cat Plushie, Duck, Bee, Frog, Penguin, Dinosaur, Octopus, and made-to-order Custom Animal Plushie designs starting from ₹299. Custom yarn colours and details are confirmed personally on WhatsApp.</p>
+                    <p style="margin-top: 16px; font-size: 14px">Read more: <a href="/blog/what-is-amigurumi-crochet-plushies-guide">What Is Amigurumi? Meaning, Examples &amp; Handmade Gift Ideas</a> &middot; <a href="/blog/crochet-vs-knitting-difference">Crochet vs Knitting: What's the Difference?</a></p>
+                    <p style="margin-top: 6px; font-size: 14px">Shopping for: <a href="/birthday-gifts">Birthday Gifts</a></p>
                 </section>
             </main>
             <footer data-site-footer></footer>
@@ -3773,95 +3711,63 @@
         <!-- ==================================================== -->
         <!-- SCREEN: CROCHET KEYCHAINS -->
         <!-- ==================================================== -->
-        <section class="screen hidden" id="screen-crochet-keychains">
-            <main class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg py-10 md:py-xl">
-                <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-                    <a href="/" data-nav-back class="flex items-center gap-2 text-secondary font-label-md hover:-translate-x-1 transition-transform duration-300">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg> Back to Home
-                    </a>
-                    <nav aria-label="Breadcrumb" class="text-xs text-on-surface-variant flex items-center flex-wrap gap-1.5">
-                        <a href="/" class="hover:text-secondary transition-colors">Home</a>
-                        <span class="text-outline-variant" aria-hidden="true">/</span>
-                        <a href="/collections" class="hover:text-secondary transition-colors">Handmade Collection</a>
-                        <span class="text-outline-variant" aria-hidden="true">/</span>
-                        <span class="text-on-surface font-semibold">Keychains</span>
-                    </nav>
+        <section class="screen hidden bc" id="screen-crochet-keychains">
+            <section class="bc-cat-top bc-cat-deep">
+                <div class="bc-wrap bc-cat-top-wrap">
+                    <div>
+                        <nav aria-label="Breadcrumb" class="bc-crumbs">
+                            <a href="/">Home</a><span class="bc-crumb-sep" aria-hidden="true">/</span><a href="/collections">Handmade Collection</a><span class="bc-crumb-sep" aria-hidden="true">/</span><span>Keychains</span>
+                        </nav>
+                        <h1>Handmade Crochet Keychains &amp; Charms</h1>
+                        <p class="bc-lead bc-cat-top-lead">Everyday bag and gift charms in the colours you choose. Starting from {{CATEGORY_MIN_PRICE:keychains}}.</p>
+                    </div>
+                    <div class="bc-cat-top-media">
+                        <img class="bc-cat-top-pic bc-cat-top-pic-keychains" src="/images/scene/duck-keychain.webp" srcset="/images/scene/duck-keychain.webp 319w" sizes="(min-width: 820px) 300px, 84px" width="319" height="582" alt="Yellow crochet duck keychain" fetchpriority="high" decoding="async">
+                    </div>
                 </div>
+            </section>
+            <div class="bc-scallop" style="--c: #4A342E"></div>
 
-                <section class="mb-10 md:mb-14 text-center md:text-left">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-secondary font-label-md text-xs uppercase tracking-wider mb-3">
-                        <svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-key"/></svg> Everyday Bag &amp; Gift Charms
-                    </span>
-                    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 leading-tight">
-                        Handmade Crochet <span class="italic font-normal">Keychains &amp; Charms</span>
-                    </h1>
-                    <p class="font-body-lg text-base md:text-body-lg text-on-surface-variant max-w-3xl leading-relaxed mb-6">
-                        Brighten everyday keys, backpacks, bags, and hampers with soft handmade crochet keychains stitched from yarn in Mampad, Kerala. Browse Heart, Flower, Mushroom, Strawberry, Teddy, Bunny, Cat, Duck, Initial Letter, Couple Keychain Set, and Custom Character Keychain pieces starting from ₹149. Share your favourite yarn shades on WhatsApp before crafting begins.
-                    </p>
-                    <div class="flex flex-wrap gap-3 justify-center md:justify-start">
-                        <a href="https://wa.me/919061174579" target="_blank" rel="noopener" class="bg-secondary text-white px-6 py-3 rounded-full font-label-md hover:opacity-90 transition-all flex items-center gap-2" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about handmade crochet keychains.">
-                            <span>Order Keychains on WhatsApp</span>
-                            <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
-                        </a>
-                        <a href="/custom-order" class="bg-primary-container text-on-primary-container px-6 py-3 rounded-full font-label-md hover:bg-secondary/15 transition-all">
-                            Custom Keychain Request
-                        </a>
+            <main>
+                <section class="bc-wrap" style="padding-top: 48px" aria-label="Keychains">
+                    <h2 class="sr-only">All Handmade Crochet Keychains</h2>
+                    <div id="crochet-keychains-product-grid" class="mobile-product-grid bc-grid bc-g3" aria-live="polite"></div>
+                </section>
+
+                <section class="bc-cat-cta">
+                    <div class="bc-wrap bc-cat-cta-wrap">
+                        <h2>Want a different design?</h2>
+                        <p class="bc-lead bc-cat-cta-lead">Send us a photo or a colour idea for your keychain. We'll tell you what we can make and the price.</p>
+                        <p>
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                                <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
+                                Ask on WhatsApp
+                            </a>
+                            &middot; <a href="/custom-order">Start a custom order</a>
+                        </p>
+                    </div>
+                </section>
+                <div class="bc-scallop" style="--c: #D9B8B0"></div>
+
+                <section class="bc-wrap bc-sec bc-two" style="align-items: start">
+                    <div>
+                        <h2>How much does a crochet keychain cost?</h2>
+                        <p class="bc-prose" style="margin-top: 16px">Crochet keychains at BloomyCocoon start from ₹149 for the heart and flower keychains and go up to ₹399 for the Couple Keychain Set. For a matching pair, see our <a href="/products/couple-keychain-set">couple crochet keychains</a>. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
+                    </div>
+                    <div>
+                        <details class="faq-details" open><summary><span>Can keychains be personalised with names or initials?</span></summary><p>Yes, names and personalisation details are confirmed directly on WhatsApp.</p></details>
+                        <details class="faq-details"><summary><span>Are crochet keychains good for return gifts or party favours?</span></summary><p>Yes, many customers order them as birthday and return gifts — quantity and colours are confirmed on WhatsApp.</p></details>
+                        <details class="faq-details"><summary><span>How soon will my keychains arrive?</span></summary><p>They are made and delivered in 1–2 weeks, with the delivery charge confirmed on WhatsApp.</p></details>
+                        <details class="faq-details"><summary><span>What if a keychain arrives damaged?</span></summary><p>Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.</p></details>
                     </div>
                 </section>
 
-                <section class="mb-14">
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="font-headline-md text-2xl text-primary">All Handmade Crochet Keychains</h2>
-                        <span class="text-caption text-on-surface-variant">Confirmed on WhatsApp</span>
-                    </div>
-                    <div id="crochet-keychains-product-grid" class="mobile-product-grid bc-grid bc-g3" aria-live="polite">
-                    </div>
-                </section>
-            
-                <section class="mb-10 max-w-3xl" data-category-answer="keychains">
-                    <h2 class="font-headline-md text-2xl text-primary mb-3">How much does a crochet keychain cost?</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed">Crochet keychains at BloomyCocoon start from ₹149 for the heart and flower keychains and go up to ₹399 for the Couple Keychain Set. For a matching pair, see our <a href="/products/couple-keychain-set" class="text-secondary font-semibold hover:underline">couple crochet keychains</a>. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
-                </section>
-
-                <section class="mb-14">
-                    <h2 class="font-headline-md text-2xl text-primary mb-4">Choosing a Crochet Keychain</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed max-w-3xl mb-6">Choosing a crochet keychain is easy once you know the occasion — birthday favours, couple keychains or small return gifts. Each one is handmade to order in Mampad, Malappuram, Kerala, with colours and personalisation details confirmed on WhatsApp. Prices are Starting from; the final quote and delivery charge across Kerala and India are confirmed on WhatsApp before making begins. Keychains are made and delivered in 1–2 weeks, with photos shared before dispatch. Yarn choice varies by preference, so every keychain is a little one-of-a-kind keepsake.</p>
-                    <div class="space-y-3 max-w-3xl mb-6">
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>Can keychains be personalised with names or initials?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Yes, names and personalisation details are confirmed directly on WhatsApp.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>Are crochet keychains good for return gifts or party favours?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Yes, many customers order them as birthday and return gifts — quantity and colours are confirmed on WhatsApp.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>How soon will my keychains arrive?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">They are made and delivered in 1–2 weeks, with the delivery charge confirmed on WhatsApp.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>What if a keychain arrives damaged?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.</p>
-                        </details>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2 gap-y-1 text-sm">
-                        <span class="text-on-surface-variant">Read more: <a href="/blog/crochet-gift-ideas-christmas-new-year" class="text-secondary font-label-md hover:underline">Crochet Gift Ideas for Christmas and New Year</a> &middot; <a href="/blog/crochet-vs-knitting-difference" class="text-secondary font-label-md hover:underline">Crochet vs Knitting: What's the Difference?</a></span>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2 gap-y-1 text-sm mt-1.5">
-                        <span class="text-on-surface-variant">Shopping for: <a href="/return-gifts" class="text-secondary font-label-md hover:underline">Return Gifts</a> &middot; <a href="/anniversary-gifts" class="text-secondary font-label-md hover:underline">Anniversary Gifts</a></span>
-                    </div>
+                <section class="bc-wrap bc-sec">
+                    <h2>Choosing a Crochet Keychain</h2>
+                    <p class="bc-prose" style="margin-top: 16px">Choosing a crochet keychain is easy once you know the occasion — birthday favours, couple keychains or small return gifts. Each one is handmade to order in Mampad, Malappuram, Kerala, with colours and personalisation details confirmed on WhatsApp. Prices are Starting from; the final quote and delivery charge across Kerala and India are confirmed on WhatsApp before making begins. Keychains are made and delivered in 1–2 weeks, with photos shared before dispatch. Yarn choice varies by preference, so every keychain is a little one-of-a-kind keepsake.</p>
+                    <p class="bc-prose" style="margin-top: 16px">Brighten everyday keys, backpacks, bags, and hampers with soft handmade crochet keychains stitched from yarn in Mampad, Kerala. Browse Heart, Flower, Mushroom, Strawberry, Teddy, Bunny, Cat, Duck, Initial Letter, Couple Keychain Set, and Custom Character Keychain pieces starting from ₹149. Share your favourite yarn shades on WhatsApp before crafting begins.</p>
+                    <p style="margin-top: 16px; font-size: 14px">Read more: <a href="/blog/crochet-gift-ideas-christmas-new-year">Crochet Gift Ideas for Christmas and New Year</a> &middot; <a href="/blog/crochet-vs-knitting-difference">Crochet vs Knitting: What's the Difference?</a></p>
+                    <p style="margin-top: 6px; font-size: 14px">Shopping for: <a href="/return-gifts">Return Gifts</a> &middot; <a href="/anniversary-gifts">Anniversary Gifts</a></p>
                 </section>
             </main>
             <footer data-site-footer></footer>
@@ -3870,95 +3776,63 @@
         <!-- ==================================================== -->
         <!-- SCREEN: CROCHET BABY GIFTS -->
         <!-- ==================================================== -->
-        <section class="screen hidden" id="screen-crochet-baby-gifts">
-            <main class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg py-10 md:py-xl">
-                <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-                    <a href="/" data-nav-back class="flex items-center gap-2 text-secondary font-label-md hover:-translate-x-1 transition-transform duration-300">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg> Back to Home
-                    </a>
-                    <nav aria-label="Breadcrumb" class="text-xs text-on-surface-variant flex items-center flex-wrap gap-1.5">
-                        <a href="/" class="hover:text-secondary transition-colors">Home</a>
-                        <span class="text-outline-variant" aria-hidden="true">/</span>
-                        <a href="/collections" class="hover:text-secondary transition-colors">Handmade Collection</a>
-                        <span class="text-outline-variant" aria-hidden="true">/</span>
-                        <span class="text-on-surface font-semibold">Baby Gifts</span>
-                    </nav>
+        <section class="screen hidden bc" id="screen-crochet-baby-gifts">
+            <section class="bc-cat-top bc-cat-pink">
+                <div class="bc-wrap bc-cat-top-wrap">
+                    <div>
+                        <nav aria-label="Breadcrumb" class="bc-crumbs">
+                            <a href="/">Home</a><span class="bc-crumb-sep" aria-hidden="true">/</span><a href="/collections">Handmade Collection</a><span class="bc-crumb-sep" aria-hidden="true">/</span><span>Baby Gifts</span>
+                        </nav>
+                        <h1>Handmade Crochet Baby Gifts</h1>
+                        <p class="bc-lead bc-cat-top-lead">Gentle newborn keepsakes in the colours you choose. Starting from {{CATEGORY_MIN_PRICE:baby-gifts}}.</p>
+                    </div>
+                    <div class="bc-cat-top-media">
+                        <img class="bc-cat-top-pic bc-cat-top-pic-baby" src="/images/scene/baby-booties.webp" srcset="/images/scene/baby-booties-320.webp 320w, /images/scene/baby-booties-480.webp 480w, /images/scene/baby-booties-640.webp 640w, /images/scene/baby-booties.webp 936w" sizes="(min-width: 820px) 400px, 150px" width="936" height="743" alt="Crochet baby booties" fetchpriority="high" decoding="async">
+                    </div>
                 </div>
+            </section>
+            <div class="bc-scallop" style="--c: #D9B8B0"></div>
 
-                <section class="mb-10 md:mb-14 text-center md:text-left">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-secondary font-label-md text-xs uppercase tracking-wider mb-3">
-                        <svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-child_friendly"/></svg> Gentle Newborn Keepsakes
-                    </span>
-                    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 leading-tight">
-                        Handmade Crochet <span class="italic font-normal">Baby Gifts</span>
-                    </h1>
-                    <p class="font-body-lg text-base md:text-body-lg text-on-surface-variant max-w-3xl leading-relaxed mb-6">
-                        Celebrate newborn arrivals, baby showers, and nursery milestones with soft handmade crochet baby keepsakes stitched in gentle shades. Explore Baby Booties, Baby Cap, Baby Mittens, Baby Booties + Cap Set, Baby Rattle, Baby Name Garland, Baby Bunny Plushie, Baby Bear Plushie, Baby Shower Mini Set, and Newborn Gift Hamper starting from ₹299. Colours, custom names, and baby set options are confirmed on WhatsApp.
-                    </p>
-                    <div class="flex flex-wrap gap-3 justify-center md:justify-start">
-                        <a href="https://wa.me/919061174579" target="_blank" rel="noopener" class="bg-secondary text-white px-6 py-3 rounded-full font-label-md hover:opacity-90 transition-all flex items-center gap-2" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about handmade crochet baby gifts.">
-                            <span>Order Baby Gifts on WhatsApp</span>
-                            <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
-                        </a>
-                        <a href="/custom-order" class="bg-primary-container text-on-primary-container px-6 py-3 rounded-full font-label-md hover:bg-secondary/15 transition-all">
-                            Custom Baby Set Request
-                        </a>
+            <main>
+                <section class="bc-wrap" style="padding-top: 48px" aria-label="Baby gifts">
+                    <h2 class="sr-only">All Handmade Crochet Baby Gifts</h2>
+                    <div id="crochet-baby-gifts-product-grid" class="mobile-product-grid bc-grid bc-g3" aria-live="polite"></div>
+                </section>
+
+                <section class="bc-cat-cta">
+                    <div class="bc-wrap bc-cat-cta-wrap">
+                        <h2>Want different colours?</h2>
+                        <p class="bc-lead bc-cat-cta-lead">Send us a photo or a colour idea for the baby gift. We'll tell you what we can make and the price.</p>
+                        <p>
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                                <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
+                                Ask on WhatsApp
+                            </a>
+                            &middot; <a href="/custom-order">Start a custom order</a>
+                        </p>
+                    </div>
+                </section>
+                <div class="bc-scallop" style="--c: #D9B8B0"></div>
+
+                <section class="bc-wrap bc-sec bc-two" style="align-items: start">
+                    <div>
+                        <h2>How much does a crochet baby gift cost?</h2>
+                        <p class="bc-prose" style="margin-top: 16px">Crochet baby gifts at BloomyCocoon start from ₹299 for Baby Mittens and go up to ₹1,999 for the Newborn Gift Hamper. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
+                    </div>
+                    <div>
+                        <details class="faq-details" open><summary><span>Can I add the baby's name to the gift?</span></summary><p>Yes, names and personalisation are confirmed on WhatsApp before making begins.</p></details>
+                        <details class="faq-details"><summary><span>Are sizes available for newborns and older babies?</span></summary><p>The size shown on each product page is the size for that piece. Any change is agreed with you on WhatsApp.</p></details>
+                        <details class="faq-details"><summary><span>How do I look after a crochet baby gift?</span></summary><p>Spot clean gently and air dry in the shade.</p></details>
+                        <details class="faq-details"><summary><span>What if the gift arrives damaged?</span></summary><p>Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.</p></details>
                     </div>
                 </section>
 
-                <section class="mb-14">
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="font-headline-md text-2xl text-primary">All Handmade Crochet Baby Gifts</h2>
-                        <span class="text-caption text-on-surface-variant">Confirmed on WhatsApp</span>
-                    </div>
-                    <div id="crochet-baby-gifts-product-grid" class="mobile-product-grid bc-grid bc-g3" aria-live="polite">
-                    </div>
-                </section>
-            
-                <section class="mb-10 max-w-3xl" data-category-answer="baby-gifts">
-                    <h2 class="font-headline-md text-2xl text-primary mb-3">How much does a crochet baby gift cost?</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed">Crochet baby gifts at BloomyCocoon start from ₹299 for Baby Mittens and go up to ₹1,999 for the Newborn Gift Hamper. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
-                </section>
-
-                <section class="mb-14">
-                    <h2 class="font-headline-md text-2xl text-primary mb-4">Choosing a Crochet Baby Gift</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed max-w-3xl mb-6">Choosing a baby crochet gift usually comes down to the moment — a baby shower, a naming day or a soft first keepsake. Every piece is handmade to order in Mampad, Malappuram, Kerala, with colours, names and sizing confirmed directly on WhatsApp, since there are no standard sizes. Prices are Starting from, with the final quote and delivery charge confirmed on WhatsApp. These gifts are made and delivered in 1–2 weeks, with photos shared for your approval before dispatch, and gentle spot-clean, shade-dried care keeps them soft.</p>
-                    <div class="space-y-3 max-w-3xl mb-6">
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>Can I add the baby's name to the gift?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Yes, names and personalisation are confirmed on WhatsApp before making begins.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>Are sizes available for newborns and older babies?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">There are no standard sizes — sizing is confirmed with you on WhatsApp.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>How do I look after a crochet baby gift?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Spot clean gently and air dry in the shade.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>What if the gift arrives damaged?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.</p>
-                        </details>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2 gap-y-1 text-sm">
-                        <span class="text-on-surface-variant">Read more: <a href="/blog/crochet-gift-ideas-christmas-new-year" class="text-secondary font-label-md hover:underline">Crochet Gift Ideas for Christmas and New Year</a> &middot; <a href="/blog/crochet-vs-knitting-difference" class="text-secondary font-label-md hover:underline">Crochet vs Knitting: What's the Difference?</a></span>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2 gap-y-1 text-sm mt-1.5">
-                        <span class="text-on-surface-variant">Shopping for: <a href="/baby-shower-gifts" class="text-secondary font-label-md hover:underline">Baby Shower Gifts</a></span>
-                    </div>
+                <section class="bc-wrap bc-sec">
+                    <h2>Choosing a Crochet Baby Gift</h2>
+                    <p class="bc-prose" style="margin-top: 16px">Choosing a baby crochet gift usually comes down to the moment — a baby shower, a naming day or a soft first keepsake. Every piece is handmade to order in Mampad, Malappuram, Kerala, with colours and names confirmed directly on WhatsApp. The size shown on each product page is the size for that piece; any change is agreed with you on WhatsApp. Prices are Starting from, with the final quote and delivery charge confirmed on WhatsApp. These gifts are made and delivered in 1–2 weeks, with photos shared for your approval before dispatch, and gentle spot-clean, shade-dried care keeps them soft.</p>
+                    <p class="bc-prose" style="margin-top: 16px">Celebrate newborn arrivals, baby showers, and nursery milestones with soft handmade crochet baby keepsakes stitched in gentle shades. Explore Baby Booties, Baby Cap, Baby Mittens, Baby Booties + Cap Set, Baby Rattle, Baby Name Garland, Baby Bunny Plushie, Baby Bear Plushie, Baby Shower Mini Set, and Newborn Gift Hamper starting from ₹299. Colours, custom names, and baby set options are confirmed on WhatsApp.</p>
+                    <p style="margin-top: 16px; font-size: 14px">Read more: <a href="/blog/crochet-gift-ideas-christmas-new-year">Crochet Gift Ideas for Christmas and New Year</a> &middot; <a href="/blog/crochet-vs-knitting-difference">Crochet vs Knitting: What's the Difference?</a></p>
+                    <p style="margin-top: 6px; font-size: 14px">Shopping for: <a href="/baby-shower-gifts">Baby Shower Gifts</a></p>
                 </section>
             </main>
             <footer data-site-footer></footer>
@@ -3967,95 +3841,63 @@
         <!-- ==================================================== -->
         <!-- SCREEN: CROCHET ACCESSORIES -->
         <!-- ==================================================== -->
-        <section class="screen hidden" id="screen-crochet-accessories">
-            <main class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg py-10 md:py-xl">
-                <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-                    <a href="/" data-nav-back class="flex items-center gap-2 text-secondary font-label-md hover:-translate-x-1 transition-transform duration-300">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg> Back to Home
-                    </a>
-                    <nav aria-label="Breadcrumb" class="text-xs text-on-surface-variant flex items-center flex-wrap gap-1.5">
-                        <a href="/" class="hover:text-secondary transition-colors">Home</a>
-                        <span class="text-outline-variant" aria-hidden="true">/</span>
-                        <a href="/collections" class="hover:text-secondary transition-colors">Handmade Collection</a>
-                        <span class="text-outline-variant" aria-hidden="true">/</span>
-                        <span class="text-on-surface font-semibold">Accessories</span>
-                    </nav>
+        <section class="screen hidden bc" id="screen-crochet-accessories">
+            <section class="bc-cat-top bc-cat-sage">
+                <div class="bc-wrap bc-cat-top-wrap">
+                    <div>
+                        <nav aria-label="Breadcrumb" class="bc-crumbs">
+                            <a href="/">Home</a><span class="bc-crumb-sep" aria-hidden="true">/</span><a href="/collections">Handmade Collection</a><span class="bc-crumb-sep" aria-hidden="true">/</span><span>Accessories</span>
+                        </nav>
+                        <h1>Handmade Crochet Accessories</h1>
+                        <p class="bc-lead bc-cat-top-lead">Cosy everyday styling in the colours you choose. Starting from {{CATEGORY_MIN_PRICE:accessories}}.</p>
+                    </div>
+                    <div class="bc-cat-top-media">
+                        <img class="bc-cat-top-pic bc-cat-top-pic-accessories" src="/images/scene/bow-clip.webp" srcset="/images/scene/bow-clip-320.webp 320w, /images/scene/bow-clip-480.webp 480w, /images/scene/bow-clip.webp 503w" sizes="(min-width: 820px) 400px, 132px" width="503" height="410" alt="Pink crochet bow clip" fetchpriority="high" decoding="async">
+                    </div>
                 </div>
+            </section>
+            <div class="bc-scallop" style="--c: #A8B5A2"></div>
 
-                <section class="mb-10 md:mb-14 text-center md:text-left">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-secondary font-label-md text-xs uppercase tracking-wider mb-3">
-                        <svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-style"/></svg> Cozy Everyday Styling
-                    </span>
-                    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 leading-tight">
-                        Handmade Crochet <span class="italic font-normal">Accessories</span>
-                    </h1>
-                    <p class="font-body-lg text-base md:text-body-lg text-on-surface-variant max-w-3xl leading-relaxed mb-6">
-                        Style daily outfits, bags, and thoughtful return gift boxes with handmade crochet accessories stitched from soft yarn. Browse Crochet Bow Clip, Crochet Scrunchie, Crochet Hair Band, Flower Brooch, Crochet Bracelet, Crochet Earrings, Bag Charm, Phone Charm, Crochet Coin Pouch, Crochet Phone Sleeve, and Crochet Tote Bag designs starting from ₹149. Choose your preferred yarn shades on WhatsApp before crafting.
-                    </p>
-                    <div class="flex flex-wrap gap-3 justify-center md:justify-start">
-                        <a href="https://wa.me/919061174579" target="_blank" rel="noopener" class="bg-secondary text-white px-6 py-3 rounded-full font-label-md hover:opacity-90 transition-all flex items-center gap-2" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about handmade crochet accessories.">
-                            <span>Order Accessories on WhatsApp</span>
-                            <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
-                        </a>
-                        <a href="/custom-order" class="bg-primary-container text-on-primary-container px-6 py-3 rounded-full font-label-md hover:bg-secondary/15 transition-all">
-                            Custom Shade Request
-                        </a>
+            <main>
+                <section class="bc-wrap" style="padding-top: 48px" aria-label="Accessories">
+                    <h2 class="sr-only">All Handmade Crochet Accessories</h2>
+                    <div id="crochet-accessories-product-grid" class="mobile-product-grid bc-grid bc-g3" aria-live="polite"></div>
+                </section>
+
+                <section class="bc-cat-cta">
+                    <div class="bc-wrap bc-cat-cta-wrap">
+                        <h2>Want a different colour?</h2>
+                        <p class="bc-lead bc-cat-cta-lead">Send us a photo or a colour idea for your accessory. We'll tell you what we can make and the price.</p>
+                        <p>
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                                <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
+                                Ask on WhatsApp
+                            </a>
+                            &middot; <a href="/custom-order">Start a custom order</a>
+                        </p>
+                    </div>
+                </section>
+                <div class="bc-scallop" style="--c: #D9B8B0"></div>
+
+                <section class="bc-wrap bc-sec bc-two" style="align-items: start">
+                    <div>
+                        <h2>How much does a crochet accessory cost?</h2>
+                        <p class="bc-prose" style="margin-top: 16px">Crochet accessories at BloomyCocoon start from ₹149 for pieces like the bow clip, scrunchie and bracelet, and go up to ₹799 for the Crochet Tote Bag. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
+                    </div>
+                    <div>
+                        <details class="faq-details" open><summary><span>Can I choose the colour of my accessory?</span></summary><p>Yes, shade and small details are confirmed directly on WhatsApp.</p></details>
+                        <details class="faq-details"><summary><span>Are crochet accessories good as small or return gifts?</span></summary><p>Yes, they're popular as return gifts — quantity and colours are confirmed on WhatsApp.</p></details>
+                        <details class="faq-details"><summary><span>How long will my order take?</span></summary><p>Accessories are made and delivered in 1–2 weeks.</p></details>
+                        <details class="faq-details"><summary><span>What if my order arrives damaged?</span></summary><p>Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.</p></details>
                     </div>
                 </section>
 
-                <section class="mb-14">
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="font-headline-md text-2xl text-primary">All Handmade Crochet Accessories</h2>
-                        <span class="text-caption text-on-surface-variant">Confirmed on WhatsApp</span>
-                    </div>
-                    <div id="crochet-accessories-product-grid" class="mobile-product-grid bc-grid bc-g3" aria-live="polite">
-                    </div>
-                </section>
-            
-                <section class="mb-10 max-w-3xl" data-category-answer="accessories">
-                    <h2 class="font-headline-md text-2xl text-primary mb-3">How much does a crochet accessory cost?</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed">Crochet accessories at BloomyCocoon start from ₹149 for pieces like the bow clip, scrunchie and bracelet, and go up to ₹799 for the Crochet Tote Bag. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
-                </section>
-
-                <section class="mb-14">
-                    <h2 class="font-headline-md text-2xl text-primary mb-4">Choosing a Crochet Accessory</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed max-w-3xl mb-6">Choosing a crochet accessory is about matching it to everyday style or a small surprise gift. Each scrunchie, hairband, bracelet or charm is handmade to order in Mampad, Malappuram, Kerala, with shade and small details confirmed on WhatsApp. Prices are Starting from; the final quote and delivery charge across Kerala and India are confirmed on WhatsApp before making begins. Accessories are made and delivered in 1–2 weeks, with photos shared before dispatch. Yarn varies by preference, so colours are never limited to one brand or type.</p>
-                    <div class="space-y-3 max-w-3xl mb-6">
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>Can I choose the colour of my accessory?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Yes, shade and small details are confirmed directly on WhatsApp.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>Are crochet accessories good as small or return gifts?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Yes, they're popular as return gifts — quantity and colours are confirmed on WhatsApp.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>How long will my order take?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Accessories are made and delivered in 1–2 weeks.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>What if my order arrives damaged?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.</p>
-                        </details>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2 gap-y-1 text-sm">
-                        <span class="text-on-surface-variant">Read more: <a href="/blog/valentines-day-crochet-gift-ideas" class="text-secondary font-label-md hover:underline">Valentine's Day Crochet Gift Ideas</a> &middot; <a href="/blog/crochet-vs-knitting-difference" class="text-secondary font-label-md hover:underline">Crochet vs Knitting: What's the Difference?</a></span>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2 gap-y-1 text-sm mt-1.5">
-                        <span class="text-on-surface-variant">Shopping for: <a href="/return-gifts" class="text-secondary font-label-md hover:underline">Return Gifts</a></span>
-                    </div>
+                <section class="bc-wrap bc-sec">
+                    <h2>Choosing a Crochet Accessory</h2>
+                    <p class="bc-prose" style="margin-top: 16px">Choosing a crochet accessory is about matching it to everyday style or a small surprise gift. Each scrunchie, hairband, bracelet or charm is handmade to order in Mampad, Malappuram, Kerala, with shade and small details confirmed on WhatsApp. Prices are Starting from; the final quote and delivery charge across Kerala and India are confirmed on WhatsApp before making begins. Accessories are made and delivered in 1–2 weeks, with photos shared before dispatch. Yarn varies by preference, so colours are never limited to one brand or type.</p>
+                    <p class="bc-prose" style="margin-top: 16px">Style daily outfits, bags, and thoughtful return gift boxes with handmade crochet accessories stitched from soft yarn. Browse Crochet Bow Clip, Crochet Scrunchie, Crochet Hair Band, Flower Brooch, Crochet Bracelet, Crochet Earrings, Bag Charm, Phone Charm, Crochet Coin Pouch, Crochet Phone Sleeve, and Crochet Tote Bag designs starting from ₹149. Choose your preferred yarn shades on WhatsApp before crafting.</p>
+                    <p style="margin-top: 16px; font-size: 14px">Read more: <a href="/blog/valentines-day-crochet-gift-ideas">Valentine's Day Crochet Gift Ideas</a> &middot; <a href="/blog/crochet-vs-knitting-difference">Crochet vs Knitting: What's the Difference?</a></p>
+                    <p style="margin-top: 6px; font-size: 14px">Shopping for: <a href="/return-gifts">Return Gifts</a></p>
                 </section>
             </main>
             <footer data-site-footer></footer>
@@ -4064,95 +3906,63 @@
         <!-- ==================================================== -->
         <!-- SCREEN: CROCHET HOME & DECOR -->
         <!-- ==================================================== -->
-        <section class="screen hidden" id="screen-crochet-home-decor">
-            <main class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg py-10 md:py-xl">
-                <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-                    <a href="/" data-nav-back class="flex items-center gap-2 text-secondary font-label-md hover:-translate-x-1 transition-transform duration-300">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg> Back to Home
-                    </a>
-                    <nav aria-label="Breadcrumb" class="text-xs text-on-surface-variant flex items-center flex-wrap gap-1.5">
-                        <a href="/" class="hover:text-secondary transition-colors">Home</a>
-                        <span class="text-outline-variant" aria-hidden="true">/</span>
-                        <a href="/collections" class="hover:text-secondary transition-colors">Handmade Collection</a>
-                        <span class="text-outline-variant" aria-hidden="true">/</span>
-                        <span class="text-on-surface font-semibold">Home &amp; Decor</span>
-                    </nav>
+        <section class="screen hidden bc" id="screen-crochet-home-decor">
+            <section class="bc-cat-top bc-cat-beige">
+                <div class="bc-wrap bc-cat-top-wrap">
+                    <div>
+                        <nav aria-label="Breadcrumb" class="bc-crumbs">
+                            <a href="/">Home</a><span class="bc-crumb-sep" aria-hidden="true">/</span><a href="/collections">Handmade Collection</a><span class="bc-crumb-sep" aria-hidden="true">/</span><span>Home &amp; Decor</span>
+                        </nav>
+                        <h1>Handmade Crochet Home &amp; Decor</h1>
+                        <p class="bc-lead bc-cat-top-lead">Warm handmade corners in the colours you choose. Starting from {{CATEGORY_MIN_PRICE:home-decor}}.</p>
+                    </div>
+                    <div class="bc-cat-top-media">
+                        <img class="bc-cat-top-pic bc-cat-top-pic-decor" src="/images/scene/door-hanging.webp" srcset="/images/scene/door-hanging.webp 238w" sizes="(min-width: 820px) 300px, 54px" width="238" height="939" alt="Crochet door hanging" fetchpriority="high" decoding="async">
+                    </div>
                 </div>
+            </section>
+            <div class="bc-scallop" style="--c: #DCCFC0"></div>
 
-                <section class="mb-10 md:mb-14 text-center md:text-left">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-secondary font-label-md text-xs uppercase tracking-wider mb-3">
-                        <svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-home"/></svg> Warm Handmade Corners
-                    </span>
-                    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 leading-tight">
-                        Handmade Crochet <span class="italic font-normal">Home &amp; Decor</span>
-                    </h1>
-                    <p class="font-body-lg text-base md:text-body-lg text-on-surface-variant max-w-3xl leading-relaxed mb-6">
-                        Warm up desks, coffee tables, windows, nurseries, and walls with handmade crochet home decor crafted in Mampad, Kerala. Explore Crochet Coaster, Mini Flower Pot, Car Hanging Charm, Crochet Garland, Table Decor Piece, Door Hanging, Custom Name Decor, Crochet Cushion Cover, Crochet Plant Holder, and Wall Hanging pieces starting from ₹149. Personalise yarn palettes and decor requests directly on WhatsApp.
-                    </p>
-                    <div class="flex flex-wrap gap-3 justify-center md:justify-start">
-                        <a href="https://wa.me/919061174579" target="_blank" rel="noopener" class="bg-secondary text-white px-6 py-3 rounded-full font-label-md hover:opacity-90 transition-all flex items-center gap-2" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about handmade crochet home decor.">
-                            <span>Order Decor on WhatsApp</span>
-                            <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
-                        </a>
-                        <a href="/custom-order" class="bg-primary-container text-on-primary-container px-6 py-3 rounded-full font-label-md hover:bg-secondary/15 transition-all">
-                            Custom Decor Request
-                        </a>
+            <main>
+                <section class="bc-wrap" style="padding-top: 48px" aria-label="Home and decor">
+                    <h2 class="sr-only">All Handmade Crochet Home &amp; Decor</h2>
+                    <div id="crochet-home-decor-product-grid" class="mobile-product-grid bc-grid bc-g3" aria-live="polite"></div>
+                </section>
+
+                <section class="bc-cat-cta">
+                    <div class="bc-wrap bc-cat-cta-wrap">
+                        <h2>Want a different piece?</h2>
+                        <p class="bc-lead bc-cat-cta-lead">Send us a photo or an idea for your space. We'll tell you what we can make and the price.</p>
+                        <p>
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                                <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
+                                Ask on WhatsApp
+                            </a>
+                            &middot; <a href="/custom-order">Start a custom order</a>
+                        </p>
+                    </div>
+                </section>
+                <div class="bc-scallop" style="--c: #D9B8B0"></div>
+
+                <section class="bc-wrap bc-sec bc-two" style="align-items: start">
+                    <div>
+                        <h2>How much does crochet home decor cost?</h2>
+                        <p class="bc-prose" style="margin-top: 16px">Crochet home decor at BloomyCocoon starts from ₹149 for the Crochet Coaster and goes up to ₹999 for Custom Name Decor. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
+                    </div>
+                    <div>
+                        <details class="faq-details" open><summary><span>Can I customise the colours to match my home?</span></summary><p>Yes, colours and details are confirmed directly on WhatsApp.</p></details>
+                        <details class="faq-details"><summary><span>Do home decor pieces come in fixed sizes?</span></summary><p>The size shown on each product page is the size for that piece. Any change is agreed with you on WhatsApp.</p></details>
+                        <details class="faq-details"><summary><span>How do I clean a crochet home decor piece?</span></summary><p>Spot clean gently and air dry in the shade.</p></details>
+                        <details class="faq-details"><summary><span>What if my order arrives damaged?</span></summary><p>Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.</p></details>
                     </div>
                 </section>
 
-                <section class="mb-14">
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="font-headline-md text-2xl text-primary">All Handmade Crochet Home &amp; Decor</h2>
-                        <span class="text-caption text-on-surface-variant">Confirmed on WhatsApp</span>
-                    </div>
-                    <div id="crochet-home-decor-product-grid" class="mobile-product-grid bc-grid bc-g3" aria-live="polite">
-                    </div>
-                </section>
-            
-                <section class="mb-10 max-w-3xl" data-category-answer="home-decor">
-                    <h2 class="font-headline-md text-2xl text-primary mb-3">How much does crochet home decor cost?</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed">Crochet home decor at BloomyCocoon starts from ₹149 for the Crochet Coaster and goes up to ₹999 for Custom Name Decor. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
-                </section>
-
-                <section class="mb-14">
-                    <h2 class="font-headline-md text-2xl text-primary mb-4">Choosing a Crochet Home Decor Piece</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed max-w-3xl mb-6">Choosing a crochet home decor piece starts with the space it's for — a shelf, a wall or a cosy corner. Each coaster set, wall hanging, garland or plant holder is handmade to order in Mampad, Malappuram, Kerala, with colours and custom details confirmed on WhatsApp. Prices are Starting from, with the final quote, size and delivery charge confirmed on WhatsApp before making begins. Pieces are made and delivered in 1–2 weeks, with photos shared for approval before dispatch. Gentle spot-clean, shade-dried care keeps the detailing looking fresh.</p>
-                    <div class="space-y-3 max-w-3xl mb-6">
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>Can I customise the colours to match my home?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Yes, colours and details are confirmed directly on WhatsApp.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>Do home decor pieces come in fixed sizes?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">No, there are no standard sizes — size is confirmed with you on WhatsApp.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>How do I clean a crochet home decor piece?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Spot clean gently and air dry in the shade.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>What if my order arrives damaged?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.</p>
-                        </details>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2 gap-y-1 text-sm">
-                        <span class="text-on-surface-variant">Read more: <a href="/blog/crochet-gift-ideas-christmas-new-year" class="text-secondary font-label-md hover:underline">Crochet Gift Ideas for Christmas and New Year</a> &middot; <a href="/blog/crochet-vs-knitting-difference" class="text-secondary font-label-md hover:underline">Crochet vs Knitting: What's the Difference?</a></span>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2 gap-y-1 text-sm mt-1.5">
-                        <span class="text-on-surface-variant">Shopping for: <a href="/return-gifts" class="text-secondary font-label-md hover:underline">Return Gifts</a></span>
-                    </div>
+                <section class="bc-wrap bc-sec">
+                    <h2>Choosing a Crochet Home Decor Piece</h2>
+                    <p class="bc-prose" style="margin-top: 16px">Choosing a crochet home decor piece starts with the space it's for — a shelf, a wall or a cosy corner. Each coaster set, wall hanging, garland or plant holder is handmade to order in Mampad, Malappuram, Kerala, with colours and custom details confirmed on WhatsApp. Prices are Starting from, with the final quote, size and delivery charge confirmed on WhatsApp before making begins. Pieces are made and delivered in 1–2 weeks, with photos shared for approval before dispatch. Gentle spot-clean, shade-dried care keeps the detailing looking fresh.</p>
+                    <p class="bc-prose" style="margin-top: 16px">Warm up desks, coffee tables, windows, nurseries, and walls with handmade crochet home decor crafted in Mampad, Kerala. Explore Crochet Coaster, Mini Flower Pot, Car Hanging Charm, Crochet Garland, Table Decor Piece, Door Hanging, Custom Name Decor, Crochet Cushion Cover, Crochet Plant Holder, and Wall Hanging pieces starting from ₹149. Personalise yarn palettes and decor requests directly on WhatsApp.</p>
+                    <p style="margin-top: 16px; font-size: 14px">Read more: <a href="/blog/crochet-gift-ideas-christmas-new-year">Crochet Gift Ideas for Christmas and New Year</a> &middot; <a href="/blog/crochet-vs-knitting-difference">Crochet vs Knitting: What's the Difference?</a></p>
+                    <p style="margin-top: 6px; font-size: 14px">Shopping for: <a href="/return-gifts">Return Gifts</a></p>
                 </section>
             </main>
             <footer data-site-footer></footer>
@@ -4161,95 +3971,63 @@
         <!-- ==================================================== -->
         <!-- SCREEN: CROCHET GIFT COMBOS -->
         <!-- ==================================================== -->
-        <section class="screen hidden" id="screen-crochet-gift-combos">
-            <main class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg py-10 md:py-xl">
-                <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-                    <a href="/" data-nav-back class="flex items-center gap-2 text-secondary font-label-md hover:-translate-x-1 transition-transform duration-300">
-                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg> Back to Home
-                    </a>
-                    <nav aria-label="Breadcrumb" class="text-xs text-on-surface-variant flex items-center flex-wrap gap-1.5">
-                        <a href="/" class="hover:text-secondary transition-colors">Home</a>
-                        <span class="text-outline-variant" aria-hidden="true">/</span>
-                        <a href="/collections" class="hover:text-secondary transition-colors">Handmade Collection</a>
-                        <span class="text-outline-variant" aria-hidden="true">/</span>
-                        <span class="text-on-surface font-semibold">Gift Combos</span>
-                    </nav>
+        <section class="screen hidden bc" id="screen-crochet-gift-combos">
+            <section class="bc-cat-top bc-cat-pink">
+                <div class="bc-wrap bc-cat-top-wrap">
+                    <div>
+                        <nav aria-label="Breadcrumb" class="bc-crumbs">
+                            <a href="/">Home</a><span class="bc-crumb-sep" aria-hidden="true">/</span><a href="/collections">Handmade Collection</a><span class="bc-crumb-sep" aria-hidden="true">/</span><span>Gift Combos</span>
+                        </nav>
+                        <h1>Handmade Crochet Gift Combos &amp; Hampers</h1>
+                        <p class="bc-lead bc-cat-top-lead">Curated gift boxes and hampers in the colours you choose. Starting from {{CATEGORY_MIN_PRICE:gift-combos}}.</p>
+                    </div>
+                    <div class="bc-cat-top-media">
+                        <img class="bc-cat-top-pic bc-cat-top-pic-combos" src="/images/scene/gift-hamper.webp" srcset="/images/scene/gift-hamper-320.webp 320w, /images/scene/gift-hamper-480.webp 480w, /images/scene/gift-hamper-640.webp 640w, /images/scene/gift-hamper.webp 980w" sizes="(min-width: 820px) 400px, 150px" width="980" height="864" alt="Crochet gift hamper with flowers and keepsakes" fetchpriority="high" decoding="async">
+                    </div>
                 </div>
+            </section>
+            <div class="bc-scallop" style="--c: #D9B8B0"></div>
 
-                <section class="mb-10 md:mb-14 text-center md:text-left">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-secondary font-label-md text-xs uppercase tracking-wider mb-3">
-                        <svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-featured_seasonal_and_gifts"/></svg> Curated Gift Boxes &amp; Hampers
-                    </span>
-                    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 leading-tight">
-                        Handmade Crochet <span class="italic font-normal">Gift Combos &amp; Hampers</span>
-                    </h1>
-                    <p class="font-body-lg text-base md:text-body-lg text-on-surface-variant max-w-3xl leading-relaxed mb-6">
-                        Make birthdays, anniversaries, couple surprises, and baby celebrations effortless with coordinated handmade crochet gift combos. Choose from Keychain + Flower Combo, Mini Bouquet + Note Card, Plushie + Flower Combo, Birthday Mini Gift Box, Couple Keychain Combo, Couple Bouquet Combo, Baby Gift Combo, Anniversary Gift Box, and Custom Crochet Hamper starting from ₹399. Mix keepsakes, flower colours and notes on WhatsApp.
-                    </p>
-                    <div class="flex flex-wrap gap-3 justify-center md:justify-start">
-                        <a href="https://wa.me/919061174579" target="_blank" rel="noopener" class="bg-secondary text-white px-6 py-3 rounded-full font-label-md hover:opacity-90 transition-all flex items-center gap-2" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about a handmade crochet gift combo.">
-                            <span>Order Combo on WhatsApp</span>
-                            <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>
-                        </a>
-                        <a href="/custom-order" class="bg-primary-container text-on-primary-container px-6 py-3 rounded-full font-label-md hover:bg-secondary/15 transition-all">
-                            Build Custom Hamper
-                        </a>
+            <main>
+                <section class="bc-wrap" style="padding-top: 48px" aria-label="Gift combos">
+                    <h2 class="sr-only">All Handmade Crochet Gift Combos</h2>
+                    <div id="crochet-gift-combos-product-grid" class="mobile-product-grid bc-grid bc-g3" aria-live="polite"></div>
+                </section>
+
+                <section class="bc-cat-cta">
+                    <div class="bc-wrap bc-cat-cta-wrap">
+                        <h2>Want a different mix?</h2>
+                        <p class="bc-lead bc-cat-cta-lead">Send us a photo or an idea for your combo. We'll tell you what we can make and the price.</p>
+                        <p>
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                                <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
+                                Ask on WhatsApp
+                            </a>
+                            &middot; <a href="/custom-order">Start a custom order</a>
+                        </p>
+                    </div>
+                </section>
+                <div class="bc-scallop" style="--c: #D9B8B0"></div>
+
+                <section class="bc-wrap bc-sec bc-two" style="align-items: start">
+                    <div>
+                        <h2>How much does a crochet gift combo cost?</h2>
+                        <p class="bc-prose" style="margin-top: 16px">Crochet gift combos at BloomyCocoon start from ₹399 for the Keychain + Flower Combo and go up to ₹1,999 for the Custom Crochet Hamper. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
+                    </div>
+                    <div>
+                        <details class="faq-details" open><summary><span>Can I mix and match items in a combo?</span></summary><p>Yes, the mix of items and colours is confirmed directly with you on WhatsApp.</p></details>
+                        <details class="faq-details"><summary><span>Can I add a note card?</span></summary><p>Yes, a handwritten note card can be added as a gift add-on.</p></details>
+                        <details class="faq-details"><summary><span>How soon can I expect a gift combo?</span></summary><p>Combos are made and delivered in 1–2 weeks. For anniversary gifting, order at least 12–14 days ahead.</p></details>
+                        <details class="faq-details"><summary><span>What if a combo arrives damaged?</span></summary><p>Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.</p></details>
                     </div>
                 </section>
 
-                <section class="mb-14">
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="font-headline-md text-2xl text-primary">All Handmade Crochet Gift Combos</h2>
-                        <span class="text-caption text-on-surface-variant">Confirmed on WhatsApp</span>
-                    </div>
-                    <div id="crochet-gift-combos-product-grid" class="mobile-product-grid bc-grid bc-g3" aria-live="polite">
-                    </div>
-                </section>
-            
-                <section class="mb-10 max-w-3xl" data-category-answer="gift-combos">
-                    <h2 class="font-headline-md text-2xl text-primary mb-3">How much does a crochet gift combo cost?</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed">Crochet gift combos at BloomyCocoon start from ₹399 for the Keychain + Flower Combo and go up to ₹1,999 for the Custom Crochet Hamper. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
-                </section>
-
-                <section class="mb-14">
-                    <h2 class="font-headline-md text-2xl text-primary mb-4">Choosing a Crochet Gift Combo</h2>
-                    <p class="font-body-md text-on-surface-variant leading-relaxed max-w-3xl mb-6">Choosing a gift combo is the easy way to bring a few keepsakes together — a bouquet with a keychain, or a plushie with a note card. Every combo is handmade to order in Mampad, Malappuram, Kerala, with the mix, colours and personalisation confirmed on WhatsApp. Prices are Starting from; the final quote and delivery charge across Kerala and India are confirmed on WhatsApp before making begins. Combos are made and delivered in 1–2 weeks, with photos shared before dispatch, and a note card can be added too.</p>
-                    <div class="space-y-3 max-w-3xl mb-6">
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>Can I mix and match items in a combo?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Yes, the mix of items and colours is confirmed directly with you on WhatsApp.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>Can I add a note card?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Yes, a handwritten note card can be added as a gift add-on.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>How soon can I expect a gift combo?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Combos are made and delivered in 1–2 weeks. For anniversary gifting, order at least 12–14 days ahead.</p>
-                        </details>
-                        <details class="category-qa-item group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>What if a combo arrives damaged?</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.</p>
-                        </details>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2 gap-y-1 text-sm">
-                        <span class="text-on-surface-variant">Read more: <a href="/blog/crochet-gift-ideas-christmas-new-year" class="text-secondary font-label-md hover:underline">Crochet Gift Ideas for Christmas and New Year</a> &middot; <a href="/blog/valentines-day-crochet-gift-ideas" class="text-secondary font-label-md hover:underline">Valentine's Day Crochet Gift Ideas</a></span>
-                    </div>
-                    <div class="flex flex-wrap gap-x-2 gap-y-1 text-sm mt-1.5">
-                        <span class="text-on-surface-variant">Shopping for: <a href="/anniversary-gifts" class="text-secondary font-label-md hover:underline">Anniversary Gifts</a> &middot; <a href="/birthday-gifts" class="text-secondary font-label-md hover:underline">Birthday Gifts</a></span>
-                    </div>
+                <section class="bc-wrap bc-sec">
+                    <h2>Choosing a Crochet Gift Combo</h2>
+                    <p class="bc-prose" style="margin-top: 16px">Choosing a gift combo is the easy way to bring a few keepsakes together — a bouquet with a keychain, or a plushie with a note card. Every combo is handmade to order in Mampad, Malappuram, Kerala, with the mix, colours and personalisation confirmed on WhatsApp. Prices are Starting from; the final quote and delivery charge across Kerala and India are confirmed on WhatsApp before making begins. Combos are made and delivered in 1–2 weeks, with photos shared before dispatch, and a note card can be added too.</p>
+                    <p class="bc-prose" style="margin-top: 16px">Make birthdays, anniversaries, couple surprises, and baby celebrations effortless with coordinated handmade crochet gift combos. Choose from Keychain + Flower Combo, Mini Bouquet + Note Card, Plushie + Flower Combo, Birthday Mini Gift Box, Couple Keychain Combo, Couple Bouquet Combo, Baby Gift Combo, Anniversary Gift Box, and Custom Crochet Hamper starting from ₹399. Mix keepsakes, flower colours and notes on WhatsApp.</p>
+                    <p style="margin-top: 16px; font-size: 14px">Read more: <a href="/blog/crochet-gift-ideas-christmas-new-year">Crochet Gift Ideas for Christmas and New Year</a> &middot; <a href="/blog/valentines-day-crochet-gift-ideas">Valentine's Day Crochet Gift Ideas</a></p>
+                    <p style="margin-top: 6px; font-size: 14px">Shopping for: <a href="/anniversary-gifts">Anniversary Gifts</a> &middot; <a href="/birthday-gifts">Birthday Gifts</a></p>
                 </section>
             </main>
             <footer data-site-footer></footer>
