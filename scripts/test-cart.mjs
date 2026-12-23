@@ -96,7 +96,7 @@ try {
         home: h(root.querySelector('#cart-breadcrumbs a[href="/"]')),
         collection: h(root.querySelector('#cart-breadcrumbs a[href="/collections"]')),
         cont: h([...root.querySelectorAll('a')].find((a) => a.textContent.includes('Continue Shopping'))),
-        product: h(root.querySelector('.cart-page-item-card a.font-headline-sm')),
+        product: h(root.querySelector('.cart-page-item-card .cart-item-name')),
         note: h(root.querySelector('input[data-item-note]')),
         addonRows: [...root.querySelectorAll('.gift-addon-item label')].map((l) => h(l)),
       };
@@ -110,11 +110,11 @@ try {
     if (width === 375) {
       check(await page.evaluate(() => document.getElementById('whatsapp-global-float').classList.contains('whatsapp-hidden')), '/cart: floating WhatsApp button is hidden');
       const adv = await page.$$eval('#screen-cart .cart-advance-amount', (els) => els.map((e) => e.textContent.trim()));
-      check(adv.length > 0 && adv.every((t) => t.startsWith('approx. ')), `/cart: advance amount is labelled approx. (${adv.join(',')})`);
+      check(adv.length > 0 && adv.every((t) => t.startsWith('about ')), `/cart: advance amount is labelled "about" (${adv.join(',')})`);
       const txt = await page.innerText('#screen-cart');
-      check(/About 50% advance\. Exact amount confirmed on WhatsApp\./.test(txt), '/cart: estimate wording is shown');
+      check(/You pay nothing now\. We confirm the final price first\./.test(txt), '/cart: "you pay nothing now" wording is shown');
       const msg = await page.evaluate(() => window.buildCartWhatsAppMessage());
-      check(/approx\. ₹/.test(msg) && /estimates/.test(msg), 'WhatsApp message labels advance and balance as approx.');
+      check(/50% advance \(to start crafting\), after we confirm: ₹/.test(msg) && /50% balance, before dispatch: ₹/.test(msg), 'WhatsApp message states the advance and balance amounts');
     }
     check(errors.length === 0, `cart @${width}: no script errors`);
     await ctx.close();
@@ -130,7 +130,10 @@ try {
     const txt = (await page.innerText('#screen-cart')).replace(/Anniversary Gifts/g, '');
     check(!/Popular|Bestseller|Pocket Love|Anniversary/.test(txt), 'empty cart: no Popular / Bestseller style claims');
     check(/You may like/.test(txt), 'empty cart: heading is "You may like"');
-    check((await page.$$('#screen-cart [data-add-to-cart]')).length === 4, 'empty cart: 4 picks from the catalog');
+    // Step 6 (24 Dec 2026): "Small gifts to add" is a second, separate fixed grid, hidden by
+    // CSS (not removed from the DOM) while the cart is empty - scope to "You may like" only.
+    check((await page.$$('#cart-empty-picks-grid [data-add-to-cart]')).length === 4, 'empty cart: 4 picks from the catalog');
+    check(!(await page.isVisible('#cart-small-gifts-section')), 'empty cart: "Small gifts to add" stays hidden until there is an order');
     await ctx.close();
   }
 

@@ -1222,6 +1222,41 @@ button[onclick="navigateBack()"] span {
   padding:18px 20px;
   white-space:pre-line
 }
+/* Custom order toggle buttons, step 6 (24 Dec 2026): the "what should we make" pills and the
+   colour swatches, both plain aria-pressed toggles. ---- */
+.bc-type-pill {
+  min-height:54px;
+  border-radius:16px;
+  border:2px solid #2A1611;
+  font:600 16px Inter,sans-serif;
+  cursor:pointer;
+  background:transparent;
+  color:#2A1611
+}
+.bc-type-pill[aria-pressed="true"] {
+  background:#2A1611;
+  color:#F7F3EE
+}
+.bc-swatch {
+  width:44px;
+  height:44px;
+  flex:none;
+  border-radius:50%;
+  border:3px solid #F7F3EE;
+  outline:1px solid #A08C82;
+  cursor:pointer
+}
+.bc-swatch[aria-pressed="true"] {
+  outline:3px solid #2A1611
+}
+/* The "Your message to us" panel stays in view while scrolling, desktop only (design-pack/
+   prompts/step-6-order-pages.md); on phones it just sits in normal flow below the form. */
+@media (min-width: 820px) {
+  .bc-custom-message-box {
+    position: sticky;
+    top: 90px;
+  }
+}
 .bc-prose {
   max-width:42em
 }
@@ -1722,6 +1757,18 @@ button[onclick="navigateBack()"] span {
 .bc-card-add:hover {
     background: #2A1611;
     color: #F7F3EE;
+}
+
+/* Cart page item name, step 6 (24 Dec 2026): a 44px tap target that still reads as plain bold
+   text next to the price on the same row (design-pack/pages/cart.html). ---- */
+.cart-item-name {
+    font-weight: 600;
+    text-decoration: none;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: -10px 0;
 }
 
 /* Order steps ------------------------------------------------------- */

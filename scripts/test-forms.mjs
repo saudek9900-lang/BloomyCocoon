@@ -62,24 +62,68 @@ try {
     check(errors.length === 0, `custom order @${width}: no script errors`);
     check(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `custom order @${width}: no horizontal scroll`);
     if (width === 375) {
-      // step 1 -> 3
-      await page.click('#step-card-1 button:has-text("Bouquet")').catch(() => {});
-      await page.evaluate(() => window.nextOrderStep && window.nextOrderStep());
-      await page.waitForTimeout(300);
-      const swatches = await page.$$eval('.color-swatch-btn', (els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+      const swatches = await page.$$eval('#custom-color-swatches .bc-swatch', (els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
       check(swatches.length === 6 && swatches.every((h) => h >= 44), `custom order: colour swatches are 44px tall (${swatches.join(',')})`);
-      await page.evaluate(() => window.nextOrderStep && window.nextOrderStep());
-      await page.waitForTimeout(300);
-      check((await page.textContent('#step-card-3')).includes('send reference photos in the WhatsApp chat'), 'custom order: reference photo line is shown');
-      await page.fill('#order-name', 'Test');
-      await page.click('#step-card-3 button:has-text("Order on WhatsApp")');
-      const opened = await page.evaluate(() => window.__opened);
-      check(opened.length === 1 && opened[0].url.includes('wa.me'), 'custom order: WhatsApp opens immediately from the tap (no delay)');
+
+      // Missing name: the tap is blocked, an error shows under the field, and focus moves there.
+      await page.click('#custom-order-send-btn');
+      await page.waitForTimeout(200);
+      check((await page.textContent('#order-name-error') || '').includes('name'), 'custom order: missing-name error is shown');
+      check((await page.evaluate(() => document.activeElement.id)) === 'order-name', 'custom order: focus moves to the name field on a missing name');
+
+      // A past date: also blocked, with its own error and focus.
+      await page.fill('#order-name', 'Asha');
+      await page.fill('#custom-needed-by', '2020-01-01');
+      await page.click('#custom-order-send-btn');
+      await page.waitForTimeout(200);
+      check((await page.textContent('#custom-needed-by-error') || '').includes('today or later'), 'custom order: past-date error is shown');
+      check((await page.evaluate(() => document.activeElement.id)) === 'custom-needed-by', 'custom order: focus moves to the date field on a past date');
+
+      // Every field answered: the preview is the exact drawn message, line for line.
+      await page.click('#custom-type-pills button:has-text("Bouquet")');
+      await page.click('#custom-color-swatches [aria-label="Blush Pink"]');
+      await page.fill('#custom-needed-by', '2027-02-14');
+      await page.selectOption('#custom-occasion', 'Birthday');
+      await page.fill('#custom-notes', 'a bunny holding a sunflower');
+      await page.fill('#order-name', 'Asha');
+      await page.waitForTimeout(200);
+      const expectedMessage = [
+        'Hi BloomyCocoon, I would like a custom order.',
+        'Gift: Bouquet',
+        'Colours: Blush Pink',
+        'Occasion: Birthday',
+        'Needed by: 14 February 2027',
+        'Idea: a bunny holding a sunflower',
+        'Name: Asha',
+      ].join('\n');
+      const preview = await page.textContent('#custom-order-preview');
+      check(preview === expectedMessage, `custom order: preview is the exact message (${JSON.stringify(preview)})`);
+
+      // Tapping Send opens WhatsApp immediately (it is a plain <a>, not a delayed window.open).
+      const [popup] = await Promise.all([
+        page.waitForEvent('popup', { timeout: 3000 }).catch(() => null),
+        page.click('#custom-order-send-btn'),
+      ]);
+      // wa.me redirects straight to api.whatsapp.com (which form-encodes with "+" for spaces,
+      // not "%20"), so by the time the popup event fires its url has moved past the wa.me
+      // domain and needs "+" turned back into a space before decoding.
+      const popupText = popup ? decodeURIComponent(popup.url().replace(/\+/g, ' ')) : '';
+      check(Boolean(popup) && /wa\.me|whatsapp\.com/.test(popup.url()) && popupText.includes('Name: Asha'), `custom order: WhatsApp opens immediately from the tap, with the message (${popup ? popup.url() : 'no popup'})`);
+      if (popup) await popup.close();
+
       const success = await page.textContent('#custom-order-success');
       check(/Your request is ready/.test(success) && /Tap Send in WhatsApp to share it with us/.test(success), 'custom order: success wording is the approved one');
-      check(!/submitted|Hand-Stitched/i.test(await page.content().then((c) => c.replace(/custom_order_submit|submitCustomRequest/g, ''))), 'custom order: no "submitted" wording left');
-      check((await page.getAttribute('#custom-order-wa-link', 'href')).includes('text='), 'custom order: fallback WhatsApp link carries the message');
-      check(!(await page.content()).includes('Custom Build'), 'custom order: no "Custom Build" label');
+      check((await page.inputValue('#order-name')) === 'Asha', 'custom order: the form stays filled in above the success note');
+      check((await page.getAttribute('#custom-order-wa-link', 'href') || '').includes('text='), 'custom order: fallback WhatsApp link carries the message');
+      check(!/submitted|Hand-Stitched|Custom Build/i.test(await page.content()), 'custom order: no leftover step-builder wording');
+
+      // The send button stays reachable: still on screen once it gets keyboard focus.
+      await page.evaluate(() => document.getElementById('custom-order-send-btn').focus());
+      const btnBox = await page.evaluate(() => {
+        const r = document.getElementById('custom-order-send-btn').getBoundingClientRect();
+        return { top: r.top, bottom: r.bottom, viewport: innerHeight };
+      });
+      check(btnBox.top >= 0 && btnBox.bottom <= btnBox.viewport, `custom order: send button is on screen when focused (top ${btnBox.top}, bottom ${btnBox.bottom}, viewport ${btnBox.viewport})`);
     }
     await ctx.close();
   }

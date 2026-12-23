@@ -35,7 +35,7 @@ import {
 } from '../src/product-cards.mjs';
 import { getSizeDiagramSvg } from '../src/product-size-diagram.mjs';
 import { PHOTO_COLOUR, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from '../src/product-colours.mjs';
-import { renderCollectionProductsHtml, getResponsiveWebpSrcset } from '../src/product-cards-build.mjs';
+import { renderCollectionProductsHtml, getResponsiveWebpSrcset, getProductCardMarkup } from '../src/product-cards-build.mjs';
 import { generateSitemapXml, generateLlmsFullTxt } from '../src/sitemap-generator.mjs';
 import { generateGoogleMerchantXml } from '../src/merchant-feed-generator.mjs';
 import { fillOrderPlaceholders } from '../src/order-steps.mjs';
@@ -143,6 +143,22 @@ function injectPreRenderedProducts(html) {
     const gridPattern = new RegExp(`(<div\\b[^>]*\\bid=["']${gridId}["'][^>]*>)([\\s\\S]*?)(<\\/div>)`, 'i');
     if (gridPattern.test(next)) {
       next = next.replace(gridPattern, `$1\n${categoryHtml}\n$3`);
+    }
+  }
+
+  // /cart's two fixed grids (step 6, 24 Dec 2026): "You may like" (the empty-cart fallback,
+  // same products as app.js's renderPageEmptyCart) and "Small gifts to add" (same products as
+  // its small-gifts fill in renderCart). Both are JS-rendered at runtime regardless, but the
+  // static build should carry the same cards and links, not an empty grid.
+  for (const [gridId, ids] of Object.entries({
+    'cart-empty-picks-grid': ['single-crochet-rose', 'bunny-plushie', 'strawberry-keychain', 'couple-bouquet-combo'],
+    'cart-small-gifts-grid': ['heart-keychain', 'crochet-bow-clip', 'crochet-bracelet', 'strawberry-keychain'],
+  })) {
+    const picks = ids.map((id) => catalog.find((p) => p.id === id)).filter(Boolean);
+    const picksHtml = picks.map((p) => getProductCardMarkup(p, { withAddButton: true })).join('\n');
+    const gridPattern = new RegExp(`(<div\\b[^>]*\\bid=["']${gridId}["'][^>]*>)([\\s\\S]*?)(<\\/div>)`, 'i');
+    if (gridPattern.test(next)) {
+      next = next.replace(gridPattern, `$1\n${picksHtml}\n$3`);
     }
   }
 

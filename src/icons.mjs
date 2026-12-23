@@ -105,8 +105,9 @@ function hasIcon(name) {
 // trimIconSpriteToUsed below) must always carry these even when none of them appear as a literal
 // <use> in that page's own markup. scripts/test-icons.mjs checks this list against app.js.
 export const DYNAMIC_ICON_NAMES = [
-  'add', 'add_shopping_cart', 'arrow_forward', 'auto_awesome', 'bc_plus', 'bc_whatsapp', 'check', 'delete',
-  'done', 'edit_note', 'expand_more', 'palette', 'redeem', 'shopping_basket', 'spa', 'verified', 'visibility',
+  'add', 'add_shopping_cart', 'arrow_forward', 'auto_awesome', 'bc_minus', 'bc_plus', 'bc_whatsapp', 'check',
+  'delete', 'done', 'edit_note', 'expand_more', 'palette', 'redeem', 'shopping_basket', 'spa', 'verified',
+  'visibility',
 ].sort();
 
 // Markup for one icon. It points at a <symbol> in the sprite that index.html carries.
