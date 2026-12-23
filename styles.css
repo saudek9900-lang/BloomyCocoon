@@ -209,7 +209,6 @@ button:disabled:focus-visible {
     min-height: 100vh;
     overflow-x: hidden;
     overflow-x: clip;
-    padding-top: var(--header-height); /* Buffer for measured global fixed header */
 }
 
 .collection-sticky-bar {
@@ -528,9 +527,8 @@ body:has(#screen-custom-orders.active) #whatsapp-bar {
     display: none !important;
 }
 
-/* WhatsApp button. The look (green pill, 54px) comes from .bc-btn.bc-btn-wa; #whatsapp-bar
-   below places it: a full-width bar at the bottom on phones, a small button bottom right on
-   desktop. No pulsing dot, no shadow. */
+/* WhatsApp button. The colours come from .bc-btn.bc-btn-wa; #whatsapp-bar below places and
+   sizes it: a round icon button on phones, a small pill on desktop, both bottom right. */
 .whatsapp-float.whatsapp-hidden {
     display: none;
 }
@@ -541,7 +539,7 @@ html {
     overflow-x: clip;
     width: 100%;
     scroll-padding-top: calc(var(--header-height) + var(--sticky-filter-height, 0px) + 16px);
-    scroll-padding-bottom: 96px;
+    scroll-padding-bottom: 80px;
 }
 
 .cart-badge,
@@ -869,9 +867,9 @@ button[onclick="navigateBack()"] span {
     font-size: 12px;
 }
 
-/* Room at the bottom of every page for the sticky Add to Cart bar and the floating WhatsApp button */
+/* Room at the bottom of the product page for the sticky Add to Cart bar */
 @media (max-width: 767px) {
-    footer[class] { padding-bottom: calc(5rem + env(safe-area-inset-bottom)) !important; }
+    body:has(#screen-product-detail.active) footer[class] { padding-bottom: calc(5rem + env(safe-area-inset-bottom)) !important; }
 }
 
 /* P3-15: footer link tap targets (44px tall) on phones and touch devices; same look. */
@@ -1594,6 +1592,10 @@ button[onclick="navigateBack()"] span {
 .bc-foot a:hover {
     color: #DCCFC0;
 }
+/* One-line links stay 44px; wrapped ones keep the same space between them. */
+.bc-foot .bc-foot-links a {
+    padding-block: 10px;
+}
 @media (min-width: 820px) {
     .bc-foot-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1601,41 +1603,73 @@ button[onclick="navigateBack()"] span {
     }
 }
 
-/* WhatsApp bar ------------------------------------------------------ */
+/* WhatsApp button --------------------------------------------------- */
 #whatsapp-bar {
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    right: calc(16px + env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
     z-index: 40;
-    background: #F7F3EE;
-    border-top: 1.5px solid #DCCFC0;
-    padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
 }
 #whatsapp-bar .whatsapp-float {
-    width: 100%;
+    width: 52px;
+    height: 52px;
+    min-height: 52px;
+    padding: 0;
+    border-radius: 26px;
 }
+#whatsapp-bar .bc-ico {
+    width: 24px;
+    height: 24px;
+}
+#whatsapp-bar .whatsapp-float.whatsapp-hidden,
 #whatsapp-bar.whatsapp-hidden {
     display: none;
 }
-/* Space under the footer so the bar covers nothing. */
-body {
-    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+#whatsapp-bar .whatsapp-label-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+/* Keep the last footer lines clear of the round button. */
+@media (max-width: 819px) {
+    .bc-foot .bc-foot-inner {
+        padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    }
+    .bc-foot .bc-foot-meta {
+        padding-right: 64px;
+    }
+    .bc-foot .bc-foot-grid + .bc-foot-meta {
+        margin-top: 16px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(247, 243, 238, .25);
+    }
 }
 @media (min-width: 820px) {
     #whatsapp-bar {
-        left: auto;
         right: 24px;
         bottom: 24px;
-        padding: 0;
-        background: none;
-        border: 0;
     }
     #whatsapp-bar .whatsapp-float {
         width: auto;
+        height: 46px;
+        min-height: 46px;
+        padding: 0 20px;
+        border-radius: 23px;
+        font-size: 15px;
     }
-    body {
-        padding-bottom: 0;
+    #whatsapp-bar .bc-ico {
+        width: 20px;
+        height: 20px;
+    }
+    #whatsapp-bar .whatsapp-label-text {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
     }
 }
 .bc-ico-20 {
