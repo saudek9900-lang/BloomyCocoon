@@ -19,6 +19,8 @@ import {
   getPairsWellWith,
   getGiftPicksForOccasion,
   formatProductSize,
+  getGiftFinderMatches,
+  HOME_MORE_GIFTS_IDS,
 } from '../src/route-content.mjs';
 import {
   getProductImage,
@@ -729,18 +731,55 @@ async function writeProductHtml(baseHtml, product, catalog) {
   await writeFile(path.join(outputDir, 'index.html'), trimIconSpriteToUsed(finalHtml));
 }
 
-// {{FROM_PRICE:product-id}} in index.html copy becomes "₹<startingPrice>" from src/catalog.json,
-// so prices written into page copy never drift from the catalog. An unknown or hidden id fails the build.
-function fillCatalogPrices(html) {
-  return html.replace(/\{\{FROM_PRICE:([a-z0-9-]+)\}\}/g, (_, id) => {
-    const product = catalog.find((p) => p.id === id);
-    if (!product) throw new Error(`index.html uses {{FROM_PRICE:${id}}} but no visible catalog product has that id`);
-    return `₹${Number(product.startingPrice).toLocaleString('en-IN')}`;
-  });
+// {{FROM_PRICE:product-id}} becomes "₹<startingPrice>", {{CATEGORY_COUNT:category-id}} becomes
+// the number of visible products in that category, and {{CATALOG_COUNT}} becomes the total
+// number of visible products - all from src/catalog.json, so prices and gift counts written
+// into page copy never drift from the catalog. An unknown or hidden id fails the build.
+function fillCatalogPlaceholders(html) {
+  return html
+    .replace(/\{\{FROM_PRICE:([a-z0-9-]+)\}\}/g, (_, id) => {
+      const product = catalog.find((p) => p.id === id);
+      if (!product) throw new Error(`index.html uses {{FROM_PRICE:${id}}} but no visible catalog product has that id`);
+      return `₹${Number(product.startingPrice).toLocaleString('en-IN')}`;
+    })
+    .replace(/\{\{CATEGORY_COUNT:([a-z0-9-]+)\}\}/g, (_, categoryId) => {
+      const count = catalog.filter((p) => p.category === categoryId).length;
+      if (count === 0) throw new Error(`index.html uses {{CATEGORY_COUNT:${categoryId}}} but no visible catalog product has that category`);
+      return String(count);
+    })
+    .replace(/\{\{CATALOG_COUNT\}\}/g, () => String(catalog.length));
 }
 
-const rawBaseHtml = fillCatalogPrices(restoreFaqFocusOutline(await readFile(INDEX_PATH, 'utf8')));
-const baseHtml = fillOrderPlaceholders(injectPreRenderedProducts(rawBaseHtml));
+// Home page gift finder (step 3): the default state ("my partner", "at any price") rendered
+// into the static HTML, so the page never ships empty and never jumps when app.js hydrates it.
+function injectHomeGiftFinder(html) {
+  const defaultMatches = getGiftFinderMatches('partner', 99999, catalog);
+  return replaceOne(
+    html,
+    /(<div\b[^>]*\bid=["']gift-finder-grid["'][^>]*>)([\s\S]*?)(<\/div>)/i,
+    `$1\n${renderCollectionProductsHtml(defaultMatches)}\n$3`,
+    'gift finder default grid',
+  );
+}
+
+// Home page "More gifts": plain cards for the pre-redesign home page's product links that are
+// not in any of the new sections (step-3-home.md item 5).
+function injectHomeMoreGifts(html) {
+  const moreGifts = HOME_MORE_GIFTS_IDS.map((id) => {
+    const product = catalog.find((p) => p.id === id);
+    if (!product) throw new Error(`HOME_MORE_GIFTS_IDS has "${id}" but no visible catalog product has that id`);
+    return product;
+  });
+  return replaceOne(
+    html,
+    /(<div\b[^>]*\bid=["']home-more-gifts-grid["'][^>]*>)([\s\S]*?)(<\/div>)/i,
+    `$1\n${renderCollectionProductsHtml(moreGifts)}\n$3`,
+    'home more-gifts grid',
+  );
+}
+
+const rawBaseHtml = fillCatalogPlaceholders(restoreFaqFocusOutline(await readFile(INDEX_PATH, 'utf8')));
+const baseHtml = injectHomeMoreGifts(injectHomeGiftFinder(fillOrderPlaceholders(injectPreRenderedProducts(rawBaseHtml))));
 await writeFile(
   INDEX_PATH,
   trimIconSpriteToUsed(

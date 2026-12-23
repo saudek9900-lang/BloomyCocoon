@@ -1,4 +1,5 @@
 import { isFixedPrice, getGalleryItems } from './product-cards.mjs';
+import { WHATSAPP_URL } from './site-footer.mjs';
 
 export const SITE_ORIGIN = 'https://www.bloomycocoon.com';
 export const CANONICAL_URL = `${SITE_ORIGIN}/`;
@@ -731,6 +732,54 @@ export function getPairsWellWith(productId, catalog) {
     picked.push(candidate);
   }
   return picked.length === 2 ? picked : [];
+}
+
+// Home page gift finder (step 3, design-pack/prompts/step-3-home.md). Each list is a fixed,
+// hand-picked order; a budget only ever narrows it down, it never reorders it.
+export const GIFT_FINDER_LISTS = {
+  partner: ['single-crochet-rose', 'couple-keychain-combo', 'lily-bouquet', 'heart-keychain', 'couple-keychain-set', 'anniversary-gift-box'],
+  baby: ['baby-booties', 'newborn-gift-hamper', 'baby-rattle', 'baby-cap', 'custom-name-decor'],
+  friend: ['sunflower-bouquet', 'mini-pocket-plushies', 'initial-letter-keychain', 'strawberry-keychain', 'crochet-bow-clip', 'octopus-plushie', 'flower-brooch'],
+  home: ['door-hanging', 'custom-name-decor', 'crochet-cushion-cover', 'crochet-garland', 'wall-hanging'],
+};
+
+export const GIFT_FINDER_WHO_LABELS = { partner: 'my partner', baby: 'a baby', friend: 'a friend', home: 'a home' };
+export const GIFT_FINDER_BUDGET_LABELS = { 99999: 'at any price', 199: 'under ₹200', 499: 'under ₹500', 999: 'under ₹1,000' };
+
+// The first 4 catalog products from that list whose starting price fits the budget, in list
+// order. Fewer than 4 may fit; none fitting is a real, expected outcome (the caller shows the
+// "nothing at that price yet" message instead).
+export function getGiftFinderMatches(who, budgetMax, catalog) {
+  const ids = GIFT_FINDER_LISTS[who] || [];
+  const matches = [];
+  for (const id of ids) {
+    const product = catalog.find((p) => p.id === id);
+    if (!product || product.startingPrice > budgetMax) continue;
+    matches.push(product);
+    if (matches.length === 4) break;
+  }
+  return matches;
+}
+
+// Home page redesign (step 3): products the pre-redesign home page linked to that are not
+// in any of the new sections (hero, category tiles, the gift finder's default 4, Valentine's,
+// Kerala, custom order, about). Shown as one last "More gifts" row of plain cards so none of
+// these links are dropped from the page.
+export const HOME_MORE_GIFTS_IDS = [
+  'rose-bouquet',
+  'bunny-plushie',
+  'strawberry-keychain',
+  'baby-booties-cap-set',
+  'crochet-tote-bag',
+  'crochet-plant-holder',
+  'couple-bouquet-combo',
+];
+
+export function buildGiftFinderWhatsAppUrl(who, budgetMax) {
+  const whoLabel = GIFT_FINDER_WHO_LABELS[who] || 'someone';
+  const budgetLabel = GIFT_FINDER_BUDGET_LABELS[budgetMax] || 'at any price';
+  const message = `Hi BloomyCocoon, I'm looking for a gift for ${whoLabel}, ${budgetLabel}. Can you suggest something?`;
+  return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
 }
 
 // 37 real catalog products the owner's Search Console data flagged as not yet

@@ -12,7 +12,10 @@ import {
     CATEGORY_PRODUCT_FAQS,
     getCategoryFaqHeading,
     getPairsWellWith,
-    formatProductSize
+    formatProductSize,
+    getGiftFinderMatches,
+    buildGiftFinderWhatsAppUrl,
+    HOME_MORE_GIFTS_IDS
 } from './src/route-content.mjs';
 import { getProductAltText, CATEGORY_SINGULAR, PRODUCT_CARD_SIZES } from './src/product-cards.mjs';
 import { getSizeDiagramSvg } from './src/product-size-diagram.mjs';
@@ -4346,6 +4349,63 @@ document.addEventListener('DOMContentLoaded', () => {
         applyCollectionFilterFromUrl();
     }
 
+    // Home page "More gifts" (step 3): the pre-redesign home page's product links that are
+    // not in any of the new sections. Static and never changes, so it only fills once.
+    function renderHomeMoreGifts() {
+        const grid = document.getElementById('home-more-gifts-grid');
+        if (!grid) return;
+        if (grid.children.length === 0) {
+            grid.innerHTML = HOME_MORE_GIFTS_IDS
+                .map(id => collectionProducts.find(p => p.id === id))
+                .filter(Boolean)
+                .map(getProductCardMarkup)
+                .join('');
+        }
+        applyImageFallbacks(grid);
+    }
+
+    // Home page gift finder (step 3): re-renders the 4 cards (or the "nothing at that price"
+    // message) whenever either field changes. The default state is already in the static HTML,
+    // so this only touches the DOM on an actual change.
+    function renderGiftFinder() {
+        const grid = document.getElementById('gift-finder-grid');
+        const whoEl = document.getElementById('gift-finder-who');
+        const budgetEl = document.getElementById('gift-finder-budget');
+        if (!grid || !whoEl || !budgetEl) return;
+        const who = whoEl.value;
+        const budget = Number(budgetEl.value);
+        const matches = getGiftFinderMatches(who, budget, collectionProducts);
+        if (matches.length > 0) {
+            grid.innerHTML = matches.map(getProductCardMarkup).join('');
+            applyImageFallbacks(grid);
+        } else {
+            grid.innerHTML = `
+                <div class="bc-finder-empty">
+                    <p>Nothing at that price yet. Tell us your budget and we'll suggest something.</p>
+                    <a class="bc-btn bc-btn-wa" href="${escapeHTML(buildGiftFinderWhatsAppUrl(who, budget))}" target="_blank" rel="noopener">
+                        <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
+                        <span>Ask on WhatsApp</span>
+                    </a>
+                </div>`;
+        }
+    }
+
+    function setupGiftFinder() {
+        const whoEl = document.getElementById('gift-finder-who');
+        const budgetEl = document.getElementById('gift-finder-budget');
+        const grid = document.getElementById('gift-finder-grid');
+        if (!whoEl || !budgetEl || !grid) return;
+        // The build writes the default 4 cards into the static HTML; this only fills the grid
+        // itself when that did not happen (running the unbuilt app in dev).
+        if (grid.children.length === 0) renderGiftFinder();
+        const onChange = () => {
+            renderGiftFinder();
+            trackEvent('gift_finder', { who: whoEl.value, budget: budgetEl.value });
+        };
+        whoEl.addEventListener('change', onChange);
+        budgetEl.addEventListener('change', onChange);
+    }
+
     // Delegated document click handlers handle [data-add-to-cart] across dynamic/filtered grids.
     function setupProductCardAddToCartTriggers() {}
 
@@ -4489,4 +4549,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (CATEGORY_PAGES[currentScreen]) {
         renderCategoryLandingGrid(currentScreen);
     }
+    if (currentScreen === 'screen-home') {
+        renderHomeMoreGifts();
+    }
+    setupGiftFinder();
 });
