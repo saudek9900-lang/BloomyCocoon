@@ -100,12 +100,12 @@ function hasIcon(name) {
 }
 
 // Icon names app.js inserts via HTML template strings (toasts, the "Added to Cart" flash, the
-// sideCart/quick-look markup) rather than ones already sitting in a page's server-rendered HTML.
+// sideCart markup) rather than ones already sitting in a page's server-rendered HTML.
 // app.js is one shared bundle loaded on every page, so a page's trimmed sprite (see
 // trimIconSpriteToUsed below) must always carry these even when none of them appear as a literal
 // <use> in that page's own markup. scripts/test-icons.mjs checks this list against app.js.
 export const DYNAMIC_ICON_NAMES = [
-  'add', 'add_shopping_cart', 'arrow_forward', 'auto_awesome', 'check', 'delete',
+  'add', 'add_shopping_cart', 'arrow_forward', 'auto_awesome', 'bc_plus', 'check', 'delete',
   'done', 'edit_note', 'expand_more', 'palette', 'redeem', 'shopping_basket', 'spa', 'verified', 'visibility',
 ].sort();
 

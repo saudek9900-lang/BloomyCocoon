@@ -1,16 +1,15 @@
 // Single source of truth for the "How ordering works" steps, the cart drawer line and the product trust strip.
 // Used at build time (scripts/generate-route-html.mjs) and at runtime (app.js) so the wording never drifts.
 
+// The four drawn steps. Each one has a title and a line.
 export const ORDER_STEPS = [
-  { icon: 'shopping_bag', text: 'Add your gifts to the cart.' },
-  { icon: 'chat', text: 'Send your order to us on WhatsApp.' },
-  { icon: 'receipt_long', text: 'We confirm the final price, delivery charge and date with you.' },
-  { icon: 'account_balance_wallet', text: 'Pay a 50% advance by UPI or Google Pay.' },
-  { icon: 'photo_camera', text: 'We send you a photo of your finished gift to approve.' },
-  { icon: 'local_shipping', text: 'Pay the balance, and we dispatch your gift.' },
+  { title: 'Message us', text: 'Tell us the gift, your colours and the date you need it.' },
+  { title: 'We confirm everything', text: 'You get the final price and delivery charge, then pay a 50% advance by UPI or Google Pay.' },
+  { title: 'We make it by hand', text: 'When it is finished, we send you a photo.' },
+  { title: 'You approve it', text: 'Pay the balance and we dispatch your gift.' },
 ];
 
-export const ORDER_STEPS_HEADING = 'How ordering works';
+export const ORDER_STEPS_HEADING = 'Four steps, all on WhatsApp';
 
 export const ORDER_DRAWER_LINE = 'About 50% advance. Exact amount confirmed on WhatsApp. You approve a photo before paying the rest.';
 
@@ -29,15 +28,9 @@ function escapeText(str) {
 
 export function getOrderStepsHtml({ heading = true } = {}) {
   const items = ORDER_STEPS.map((step, index) => `
-      <li class="flex items-start gap-3 rounded-2xl bg-surface-container-low border border-outline-variant/15 p-4">
-        <span class="w-9 h-9 shrink-0 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-md text-sm font-bold" aria-hidden="true">${index + 1}</span>
-        <span class="flex items-start gap-2 pt-1.5 font-body-md text-sm md:text-base text-on-surface">
-          <svg class="icon text-secondary text-[20px] shrink-0" aria-hidden="true" focusable="false"><use href="#i-${step.icon}"/></svg>
-          <span>${escapeText(step.text)}</span>
-        </span>
-      </li>`).join('');
-  return `${heading ? `<h2 class="font-headline-md text-2xl text-center mb-6 text-primary">${escapeText(ORDER_STEPS_HEADING)}</h2>` : ''}
-    <ol class="order-steps-list grid grid-cols-1 md:grid-cols-2 gap-3 list-none p-0 m-0">${items}
+      <li><i aria-hidden="true">${index + 1}</i><h3>${escapeText(step.title)}</h3><p>${escapeText(step.text)}</p></li>`).join('');
+  return `${heading ? `<h2 class="bc-order-steps-heading">${escapeText(ORDER_STEPS_HEADING)}</h2>` : ''}
+    <ol class="order-steps-list bc-steps">${items}
     </ol>`;
 }
 

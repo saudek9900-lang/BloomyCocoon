@@ -31,7 +31,7 @@ for (const f of sourceFiles) {
 unknown.size ? fail(`unknown icons in source: ${[...unknown].join(', ')}`) : pass('every icon name in source is in src/icons.mjs');
 
 // 4. app.js inserts icons via HTML template strings at runtime (toasts, cart-button flash, the
-// sideCart/quick-look markup). A page's built-time trimmed sprite (src/icons.mjs,
+// sideCart markup). A page's built-time trimmed sprite (src/icons.mjs,
 // trimIconSpriteToUsed) always keeps DYNAMIC_ICON_NAMES regardless of that page's own markup, so
 // that list must cover every such icon app.js can actually insert.
 const appJsHtml = readFileSync(path.join(ROOT, 'app.js'), 'utf8');
