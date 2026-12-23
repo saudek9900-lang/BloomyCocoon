@@ -8,7 +8,6 @@
 // (npm run dev), so the unbuilt app shows a footer too.
 
 export const WHATSAPP_URL = 'https://wa.me/919061174579';
-export const WHATSAPP_DISPLAY = '+91 90611 74579';
 export const INSTAGRAM_URL = 'https://www.instagram.com/bloomy_cocoon_/';
 export const INSTAGRAM_HANDLE = '@bloomy_cocoon_';
 export const WHATSAPP_FOOTER_MESSAGE = 'Hi BloomyCocoon, I would like to enquire about your handmade crochet gifts.';
@@ -98,7 +97,7 @@ export function getSiteFooterHtml({ guidePosts = [] } = {}) {
                         <p>Handmade crochet gifts from Mampad, Malappuram, Kerala.<br>Delivered across India.</p>
                     </div>
                     <div class="bc-foot-grid">${FOOTER_GROUPS.map(groupHtml).join('')}${guides}</div>
-                    <p class="bc-foot-meta">WhatsApp <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" data-whatsapp-message="${escapeHtml(WHATSAPP_FOOTER_MESSAGE)}">${escapeHtml(WHATSAPP_DISPLAY)}</a> &nbsp; Instagram <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener">${escapeHtml(INSTAGRAM_HANDLE)}</a></p>
+                    <p class="bc-foot-meta">Instagram <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener">${escapeHtml(INSTAGRAM_HANDLE)}</a></p>
                     <p class="bc-foot-meta">&copy; 2026 BloomyCocoon. Crafted for your moments.</p>
                 </div>
             </footer>`;

@@ -1,8 +1,10 @@
 // Guard for the custom-order and contact flows: WhatsApp opens from the tap itself, honest wording, no email field,
-// 44px swatches, floating button label matches its aria-label, no horizontal scroll.
+// 44px swatches, floating button label matches its aria-label, no horizontal scroll,
+// and the WhatsApp number is never written out (only inside wa.me links and JSON-LD).
 // Usage: npm run build && npm run test:forms   (needs Playwright; Chromium must be installed)
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -33,6 +35,22 @@ async function open(browser, path, width = 375) {
   await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(400);
   return { page, errors, ctx };
+}
+
+// The WhatsApp number is never shown as text, alt text or label.
+{
+  const files = readdirSync('dist', { recursive: true })
+    .filter((f) => f.endsWith('.html') || /(^|\/)llms[^/]*\.txt$/.test(f))
+    .map((f) => `dist/${f}`)
+    .concat('public/llms.txt', 'public/llms-full.txt');
+  const shown = files.filter((f) => {
+    const text = readFileSync(f, 'utf8')
+      .replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, '')
+      .replace(/https:\/\/wa\.me\/[^"'\s<)]*/g, '')
+      .replace(/&nbsp;|&#160;/g, ' ');
+    return /90611[\s-]*74579/.test(text);
+  });
+  check(files.length > 50 && shown.length === 0, `WhatsApp number is not written out in ${files.length} built pages and llms files${shown.length ? ` (found in ${shown.slice(0, 5).join(', ')})` : ''}`);
 }
 
 try {
