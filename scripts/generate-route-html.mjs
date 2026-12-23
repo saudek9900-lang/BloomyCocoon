@@ -24,6 +24,7 @@ import {
   getFeaturedOrderedCatalog,
   VALENTINES_FOR_HER_IDS,
   VALENTINES_FOR_COUPLES_IDS,
+  VALENTINES_FOR_HIM_IDS,
 } from '../src/route-content.mjs';
 import {
   getProductImage,
@@ -90,11 +91,13 @@ function injectPreRenderedProducts(html) {
   }
   let next = html.replace(pattern, `$1\n${preRenderedProductsHtml}\n$3`);
 
-  // Valentine's "For her" / "For couples" card grids (step 5, 23 Dec 2026) - a one-off, since
-  // only this occasion page splits its products into drawn groups instead of one flat grid.
+  // Valentine's "For her" / "For couples" / "For him" card grids (step 5, 23 Dec 2026; "For him"
+  // added step 6, 24 Dec 2026) - a one-off, since only this occasion page splits its products
+  // into drawn groups instead of one flat grid.
   for (const [gridId, ids] of Object.entries({
     'valentines-for-her-grid': VALENTINES_FOR_HER_IDS,
     'valentines-for-couples-grid': VALENTINES_FOR_COUPLES_IDS,
+    'valentines-for-him-grid': VALENTINES_FOR_HIM_IDS,
   })) {
     const groupCatalog = ids.map((id) => catalog.find((p) => p.id === id)).filter(Boolean);
     const groupHtml = renderCollectionProductsHtml(groupCatalog);
