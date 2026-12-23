@@ -539,38 +539,17 @@ body.cart-open {
     transform: translateY(0);
 }
 
-/* WhatsApp Floating Button */
-.whatsapp-float {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    background-color: var(--color-tertiary);
-    color: white;
-    border-radius: 9999px;
-    box-shadow: 0 8px 30px rgba(86, 98, 82, 0.25);
-    z-index: 40;
-    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, box-shadow 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    opacity: 1;
+body:has(#screen-product-detail.active) #whatsapp-bar,
+body:has(#screen-cart.active) #whatsapp-bar,
+body:has(#screen-custom-orders.active) #whatsapp-bar {
+    display: none !important;
 }
 
-.whatsapp-float:hover {
-    transform: translateY(-4px) scale(1.03);
-    background-color: #485345; /* Darker sage */
-    box-shadow: 0 12px 40px rgba(86, 98, 82, 0.35);
-}
-
-.whatsapp-float:active {
-    transform: translateY(-1px) scale(0.98);
-}
-
+/* WhatsApp button. The look (green pill, 54px) comes from .bc-btn.bc-btn-wa; #whatsapp-bar
+   below places it: a full-width bar at the bottom on phones, a small button bottom right on
+   desktop. No pulsing dot, no shadow. */
 .whatsapp-float.whatsapp-hidden {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(20px) scale(0.9);
+    display: none;
 }
 
 /* Base HTML overflow protection during active layout transitions */
@@ -636,10 +615,6 @@ button[onclick="navigateBack()"] span {
 @media (max-width: 767px) {
     :root { --header-height: 66px; }
     input, textarea, select { font-size: 16px !important; }
-    body:has(#screen-product-detail.active) #whatsapp-global-float,
-    #whatsapp-global-float.whatsapp-product-mobile-hide {
-        display: none !important;
-    }
     #sideCart {
         width: min(100vw, 24rem) !important;
         padding: 14px !important;
@@ -905,7 +880,6 @@ button[onclick="navigateBack()"] span {
     #app-viewport summary { min-height: 44px; }
     #quick-look-close-btn { min-width: 44px; min-height: 44px; }
     #modal-add-to-cart-btn { min-height: 44px; }
-    .whatsapp-float { min-width: 44px; min-height: 44px; }
 }
 
 /* Text: nothing below 12px (cart count badges excepted) */
@@ -1575,4 +1549,106 @@ button[onclick="navigateBack()"] span {
 }
 .bc-menu-panel a:last-child {
     border-bottom: 0;
+}
+
+/* Footer ------------------------------------------------------------ */
+.bc-foot {
+    background: #4A342E;
+    color: #F7F3EE;
+    margin-top: 84px;
+}
+.bc-foot .bc-scallop {
+    /* 1px overlap, so no thin cream line shows at device scale 1.5 or 2.625 */
+    margin-bottom: -1px;
+}
+.bc-foot-inner {
+    padding-top: 44px;
+    padding-bottom: 40px;
+}
+.bc-foot-top {
+    margin-bottom: 30px;
+}
+.bc-foot-top p {
+    margin-top: 10px;
+}
+.bc-foot-logo.bc-foot-logo {
+    display: inline-flex;
+    min-height: 0;
+    text-decoration: none;
+}
+.bc-foot-wordmark {
+    font-size: 40px;
+    color: #F7F3EE;
+}
+.bc-foot .bc-foot-links {
+    padding-bottom: 14px;
+}
+.bc-foot summary {
+    color: #F7F3EE;
+}
+.bc-foot-meta {
+    margin-top: 26px;
+    font-size: 15px;
+}
+.bc-foot-meta + .bc-foot-meta {
+    margin-top: 8px;
+}
+.bc-foot-meta a.bc-foot-meta-link,
+.bc-foot-meta a {
+    display: inline;
+    min-height: 0;
+    color: #F7F3EE;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.bc-foot a:hover {
+    color: #DCCFC0;
+}
+@media (min-width: 820px) {
+    .bc-foot-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 32px;
+    }
+}
+
+/* WhatsApp bar ------------------------------------------------------ */
+#whatsapp-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: #F7F3EE;
+    border-top: 1.5px solid #DCCFC0;
+    padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+}
+#whatsapp-bar .whatsapp-float {
+    width: 100%;
+}
+#whatsapp-bar.whatsapp-hidden {
+    display: none;
+}
+/* Space under the footer so the bar covers nothing. */
+body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+@media (min-width: 820px) {
+    #whatsapp-bar {
+        left: auto;
+        right: 24px;
+        bottom: 24px;
+        padding: 0;
+        background: none;
+        border: 0;
+    }
+    #whatsapp-bar .whatsapp-float {
+        width: auto;
+    }
+    body {
+        padding-bottom: 0;
+    }
+}
+.bc-ico-20 {
+    width: 20px;
+    height: 20px;
 }

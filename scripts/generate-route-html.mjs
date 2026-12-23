@@ -31,7 +31,8 @@ import {
 } from '../src/product-cards.mjs';
 import { generateSitemapXml, generateLlmsFullTxt } from '../src/sitemap-generator.mjs';
 import { generateGoogleMerchantXml } from '../src/merchant-feed-generator.mjs';
-import { fillOrderPlaceholders, WHATSAPP_DISPLAY_NUMBER } from '../src/order-steps.mjs';
+import { fillOrderPlaceholders } from '../src/order-steps.mjs';
+import { getSiteFooterHtml } from '../src/site-footer.mjs';
 import { getAllBlogPosts, generateBlogIndexHtml, generateBlogPostHtml } from '../src/blog-engine.mjs';
 import { trimIconSpriteToUsed } from '../src/icons.mjs';
 
@@ -671,62 +672,9 @@ ${slidesHtml}
   return next;
 }
 
-// Newest blog posts (max 6) for the footer "Gift guides" list; new posts in content/blog appear automatically.
-const footerGuidePosts = (await getAllBlogPosts()).slice(0, 6);
-const footerGuidesHtml = footerGuidePosts.length > 0 ? `
-                    <nav class="flex flex-col items-center gap-2 mb-md" aria-label="Gift guides">
-                        <p class="font-label-md text-on-surface font-semibold">Gift guides</p>
-                        <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-${footerGuidePosts.map((post) => `                            <li><a class="font-body-md text-sm text-on-surface-variant hover:text-secondary transition-colors" href="/blog/${post.slug}">${escapeFooterText(post.title)}</a></li>`).join('\n')}
-                        </ul>
-                    </nav>` : '';
-
-const footerKeralaHtml = `
-                    <nav class="flex flex-col items-center gap-2 mb-md" aria-label="Kerala gifting">
-                        <p class="font-label-md text-on-surface font-semibold">Kerala gifting</p>
-                        <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-                            <li><a class="font-body-md text-sm text-on-surface-variant hover:text-secondary transition-colors" href="/send-gifts-to-kerala">Send Gifts to Kerala</a></li>
-                            <li><a class="font-body-md text-sm text-on-surface-variant hover:text-secondary transition-colors" href="/crochet-gifts-kerala">Crochet Gifts in Kerala</a></li>
-                        </ul>
-                    </nav>`;
-
-function escapeFooterText(str) {
-  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-const UNIFIED_FOOTER_HTML = `<footer class="bg-surface-container py-10 md:py-xl mt-10 md:mt-xl border-t border-outline-variant/10">
-                <div class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg flex flex-col items-center gap-base text-center">
-                    <a data-nav-logo class="nav-logo cursor-pointer flex items-center justify-center gap-0 mb-sm" href="/">
-                        <span class="font-display-lg text-[36px] md:text-[38px] tracking-tight text-secondary font-serif">
-                            <span class="italic font-normal">Bloomy</span><span class="font-bold">Cocoon</span>
-                        </span>
-                    </a>
-                    <p class="font-body-md text-on-surface-variant max-w-2xl">BloomyCocoon — handmade crochet gifts from Mampad, Malappuram, Kerala. Delivering across Kerala and India.</p>
-                    <nav class="flex flex-wrap justify-center gap-6 md:gap-lg my-md" aria-label="Footer navigation">
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/">Home</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/collections">Handmade Collection</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/custom-order">Custom Orders</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/anniversary-gifts">Anniversary Gifts</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/birthday-gifts">Birthday Gifts</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/baby-shower-gifts">Baby Shower Gifts</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/return-gifts">Return Gifts</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/about">About Us</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/faq">FAQ</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/contact">Contact Us</a>
-                        <a data-policy-footer-links class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/shipping-delivery">Shipping &amp; Delivery</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/returns-cancellations">Returns &amp; Cancellations</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/privacy-policy">Privacy Policy</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/order-terms">Order Terms</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/crochet-care">Crochet Care</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/workshops">Workshops</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/blog">Blog</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" target="_blank" rel="noopener" href="https://www.instagram.com/bloomy_cocoon_/">Instagram</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" target="_blank" rel="noopener" href="https://wa.me/919061174579" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about your handmade crochet gifts.">WhatsApp</a>
-                    </nav>${footerGuidesHtml}${footerKeralaHtml}
-                    <p class="font-body-md text-sm text-on-surface-variant">WhatsApp: <a class="hover:text-secondary transition-colors font-semibold" target="_blank" rel="noopener" href="https://wa.me/919061174579" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about your handmade crochet gifts.">${WHATSAPP_DISPLAY_NUMBER}</a></p>
-                    <p class="font-caption text-caption text-on-surface-variant">© 2026 BloomyCocoon. Crafted for your moments.</p>
-                </div>
-            </footer>`;
+// The one site footer (src/site-footer.mjs). "Gift guides" lists the newest posts, so a new
+// post in content/blog appears in the footer of every page without another edit here.
+const UNIFIED_FOOTER_HTML = getSiteFooterHtml({ guidePosts: (await getAllBlogPosts()).slice(0, 6).map(({ slug, title }) => ({ slug, title })) });
 
 function ensureUnifiedFooter(html) {
   return html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi, UNIFIED_FOOTER_HTML);

@@ -17,6 +17,7 @@ import {
 import { getProductAltText, getMaterialBadge } from './src/product-cards.mjs';
 import { hydrateOrderPlaceholders } from './src/order-steps.mjs';
 import { setIcon } from './src/icons.mjs';
+import { hydrateSiteFooter, syncFooterGroups } from './src/site-footer.mjs';
 
 /* BloomyCocoon Main Application Controller */
 
@@ -1144,12 +1145,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!whatsappFloat) return;
 
         let msg = "Hi BloomyCocoon, I would like to enquire about handmade crochet gifts and custom orders.";
-        let label = "WhatsApp Us";
+        let label = "Ask on WhatsApp";
 
         if (cart && cart.length > 0) {
             const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            msg = `Hi BloomyCocoon! 🌸 I have ${totalQty} handcrafted item${totalQty === 1 ? '' : 's'} in my basket and would like to confirm my order.`;
-            label = "Order via WhatsApp";
+            msg = `Hi BloomyCocoon! 🌸 I have ${totalQty} handcrafted item${totalQty === 1 ? '' : 's'} in my cart and would like to confirm my order.`;
+            label = "Order on WhatsApp";
         } else if (screenId === 'screen-collection') {
             if (activeFilterCategory && activeFilterCategory !== 'all') {
                 const catLabel = getCategoryLabel(activeFilterCategory);
@@ -2544,30 +2545,6 @@ document.addEventListener('DOMContentLoaded', () => {
         bindNav('nav a[href*="contact"], nav a[href="#contact"], a:contains("Contact Us")', 'screen-contact', 'push');
     }
 
-    function setupPolicyFooterLinks() {
-        const policyLinks = [
-            ['Shipping & Delivery', '/shipping-delivery'],
-            ['Returns & Cancellations', '/returns-cancellations'],
-            ['Privacy Policy', '/privacy-policy'],
-            ['Order Terms', '/order-terms'],
-            ['Crochet Care', '/crochet-care'],
-            ['Workshops', '/workshops'],
-            ['Blog', '/blog']
-        ];
-
-        document.querySelectorAll('footer nav[aria-label="Footer navigation"]').forEach((footerNav) => {
-            if (footerNav.querySelector('[data-policy-footer-links]')) return;
-
-            const policyGroup = document.createElement('span');
-            policyGroup.dataset.policyFooterLinks = 'true';
-            policyGroup.className = 'contents';
-            policyGroup.innerHTML = policyLinks.map(([label, href]) => (
-                `<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="${href}">${label}</a>`
-            )).join('');
-            footerNav.append(policyGroup);
-        });
-    }
-
     // ----------------------------------------------------
     // 4. INTERACTIVE SHOPPING BASKET
     // ----------------------------------------------------
@@ -2721,9 +2698,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const whatsappFloat = document.getElementById('whatsapp-global-float');
         if (!whatsappFloat) return;
         const isCartOpen = document.getElementById('sideCart')?.classList.contains('cart-visible');
-        whatsappFloat.classList.toggle('whatsapp-hidden', isCartOpen || screenId === 'screen-custom-orders' || screenId === 'screen-cart');
-        whatsappFloat.classList.toggle('whatsapp-product-mobile-hide', screenId === 'screen-product-detail');
-        if (!isCartOpen && screenId !== 'screen-custom-orders' && screenId !== 'screen-cart') {
+        const hidden = Boolean(isCartOpen)
+            || screenId === 'screen-custom-orders'
+            || screenId === 'screen-cart'
+            || screenId === 'screen-product-detail';
+        whatsappFloat.classList.toggle('whatsapp-hidden', hidden);
+        document.getElementById('whatsapp-bar')?.classList.toggle('whatsapp-hidden', hidden);
+        if (!hidden) {
             updateContextualWhatsAppFloat(screenId);
         }
     }
@@ -4688,7 +4669,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (collectionStickyBar) layoutObserver.observe(collectionStickyBar);
     }
     syncWhatsAppFloatVisibility(currentScreen);
-    setupPolicyFooterLinks();
+    hydrateSiteFooter();
+    window.addEventListener('resize', () => syncFooterGroups(), { passive: true });
     hydrateExternalConversionLinks();
     setupProductCardAddToCartTriggers();
     applyCollectionFilterFromUrl();
