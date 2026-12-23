@@ -3,7 +3,8 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { marked } from 'marked';
 import { ROUTE_SCHEMA_ID, getGiftPicks, getCategoryIdFromPath } from './route-content.mjs';
-import { getProductCardMarkup, formatStartingPrice } from './product-cards.mjs';
+import { formatStartingPrice } from './product-cards.mjs';
+import { getProductCardMarkup } from './product-cards-build.mjs';
 
 const SITE_ORIGIN = 'https://www.bloomycocoon.com';
 

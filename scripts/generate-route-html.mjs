@@ -21,14 +21,13 @@ import {
   formatProductSize,
 } from '../src/route-content.mjs';
 import {
-  renderCollectionProductsHtml,
   getProductImage,
-  getResponsiveWebpSrcset,
   getProductAltText,
   getGalleryItems,
   isFixedPrice,
   getMaterialBadge,
 } from '../src/product-cards.mjs';
+import { renderCollectionProductsHtml, getResponsiveWebpSrcset } from '../src/product-cards-build.mjs';
 import { generateSitemapXml, generateLlmsFullTxt } from '../src/sitemap-generator.mjs';
 import { generateGoogleMerchantXml } from '../src/merchant-feed-generator.mjs';
 import { fillOrderPlaceholders } from '../src/order-steps.mjs';
