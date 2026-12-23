@@ -76,8 +76,26 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | P9-2 | CTR titles: price guide + baby pages (L7) | seo/p9-2-ctr-titles | MERGED (#93) | P9-1 |
 | P9-3 | Page-2 pushes: UAE to Kerala + couple keychains (L7) | seo/p9-3-page2-pushes | MERGED (#94) | P9-2 |
 | P9-1b | Valentine's content follow-up (L7) | seo/p9-1b-valentines-content | MERGED (#95) | P9-1 |
+| R1 | Redesign: colours, header, footer, shared parts | ui/r1-foundation | OPEN | - |
+| R2 | Redesign: product page | ui/r2-product | NOT STARTED | R1 |
+| R3 | Redesign: home | ui/r3-home | NOT STARTED | R1 |
+| R4 | Redesign: category pages | ui/r4-categories | NOT STARTED | R2 |
+| R5 | Redesign: occasion and Kerala pages | ui/r5-occasions | NOT STARTED | R4 |
+| R6 | Redesign: order pages (cart, custom order, contact) | ui/r6-order-pages | NOT STARTED | R1 |
+| R7 | Redesign: the rest and final check | ui/r7-rest | NOT STARTED | R2, R3, R4, R5, R6 |
 
 Image tasks (P5) always come last, and only when Saud has uploaded the images.
+
+## Redesign (approved 23 Dec 2026)
+Saud approved a full visual redesign on 23 December 2026. While it runs, these rules win over anything older in this file.
+- All redesign work goes into the branch `redesign`, never into `main`. Merging `redesign` into `main` is the launch, and only Saud decides when. Claude Code never merges anything into `main` during the redesign.
+- Step branches come from `redesign` and their pull requests use base `redesign`. Claude Code merges its own step PR into `redesign` by the "Merging" rules below, with `redesign` in place of `main`.
+- The spec is `design-pack/README.md` (not committed). Read it in full before every redesign step. Where it differs from this file, the design pack wins.
+- The steps are R1 to R7, one per session: R1 foundation, R2 product, R3 home, R4 category pages, R5 occasion and Kerala pages, R6 order pages, R7 the rest and final check. They are in the task queue above.
+- New brand block colours are allowed: `brand-pink` #D9B8B0, `brand-sage` #A8B5A2, `brand-beige` #DCCFC0, `brand-deep` #4A342E, `brand-green` #075E54, `brand-green-dark` #054A42. No existing colour name is renamed or removed; the surface and container values change to the cream palette (#F7F3EE and friends) in both `tailwind.config.js` and `styles.css`.
+- Pictures with a transparent background in `public/images/scene/` are allowed, and are listed in `src/scenes.mjs`.
+- Classes starting with `bc-` and the `.bc` wrapper come from the approved design. `.bc` goes on the header, the footer and each rebuilt page, never on `<body>`.
+- Everything in "Ground rules" below still holds, including: no invented facts, UK spelling, one H1, one canonical, one footer, valid JSON-LD, same URLs, titles, descriptions and canonicals.
 
 ## Parallel lanes (Saud runs one chat per lane)
 | Lane | Tasks, in order | Model |
@@ -141,6 +159,7 @@ Rules for parallel chats:
 ## Git rules (override anything in older prompts)
 - Prompts were first written for another tool. Where they say "Do not push", it means: push ONLY the task branch.
 - Never push directly to main. Never force-push. Never delete branches. Merge only through a pull request, by the "Merging" rules below.
+- While the redesign runs, never merge anything into `main`. Redesign step PRs have base `redesign`.
 - One commit per task step, clear messages. Open one PR per prompt, to main, with the PR title from the queue.
 - End every session with the final report the prompt asks for, plus the PR link.
 - If anything is unclear or needs data that was not given: STOP and ask Saud. Do not guess.
@@ -166,6 +185,6 @@ Do NOT merge when anything above is false, when the PR is not yours, or when you
 - og:image, twitter:image and the Merchant feed image_link stay PNG.
 - Keep existing page URLs, canonicals and redirects. /cart and /workshops stay noindex; /cart stays out of the sitemap.
 - Every built page: exactly one H1, one canonical, one footer, valid JSON-LD. No shippingDetails, aggregateRating or review in JSON-LD.
-- Do not rename or redefine Tailwind color tokens. Fonts stay Playfair Display + Inter.
+- Do not rename or remove Tailwind color tokens. During the redesign their values may change and the `brand-*` names may be added, as listed in "Redesign (approved 23 Dec 2026)". Fonts stay Playfair Display + Inter.
 - Do not commit Faceless/, product-data/, .env files, dist/ or screenshots.
 - Replies to Saud: short, direct, bullets. He is on his phone.
