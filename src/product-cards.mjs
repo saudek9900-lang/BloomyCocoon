@@ -87,7 +87,7 @@ export function getProductCategoryIds(product) {
   return [product.category, ...(product.filterCategories || [])];
 }
 
-const CATEGORY_SINGULAR = {
+export const CATEGORY_SINGULAR = {
   bouquets: 'bouquet',
   plushies: 'plushie',
   keychains: 'keychain',
