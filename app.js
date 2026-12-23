@@ -14,7 +14,9 @@ import {
     getPairsWellWith,
     formatProductSize
 } from './src/route-content.mjs';
-import { getProductAltText, getMaterialBadge, PRODUCT_CARD_SIZES } from './src/product-cards.mjs';
+import { getProductAltText, CATEGORY_SINGULAR, PRODUCT_CARD_SIZES } from './src/product-cards.mjs';
+import { getSizeDiagramSvg } from './src/product-size-diagram.mjs';
+import { PHOTO_COLOUR, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from './src/product-colours.mjs';
 import { hydrateOrderPlaceholders } from './src/order-steps.mjs';
 import { setIcon } from './src/icons.mjs';
 import { hydrateSiteFooter, syncFooterGroups } from './src/site-footer.mjs';
@@ -1559,17 +1561,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let detailCurrentProduct = null;
     let detailGalleryItems = [];
     let detailGalleryIndex = 0;
-    let detailSelectedQty = 1;
+    let detailSelectedColour = PHOTO_COLOUR;
     let detailSelectedAddons = {
         card: false
-    };
-
-    window.changeProductDetailQty = function(delta) {
-        detailSelectedQty = Math.max(1, Math.min(20, detailSelectedQty + delta));
-        const qtyVal = document.getElementById('detail-qty-val');
-        if (qtyVal) qtyVal.textContent = String(detailSelectedQty);
-        updateProductDetailActionLabels();
-        updateProductDetailWhatsAppLinks();
     };
 
     window.updateProductDetailAddons = function() {
@@ -1577,49 +1571,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
         detailSelectedAddons.card = Boolean(cardCheckbox?.checked);
 
-        updateProductDetailActionLabels();
         updateProductDetailWhatsAppLinks();
     };
 
-    function updateProductDetailActionLabels() {
-        if (!detailCurrentProduct) return;
-        const basePrice = Number(detailCurrentProduct.startingPrice) || 149;
-        let addonsCost = 0;
-        if (detailSelectedAddons.card) addonsCost += 49;
-
-        const totalEst = (basePrice * detailSelectedQty) + addonsCost;
-        
-        const addBtnText = document.getElementById('detail-add-to-cart-text');
-        if (addBtnText) {
-            addBtnText.textContent = detailSelectedQty > 1 ? `Add ${detailSelectedQty} to Cart • ₹${totalEst}` : (addonsCost > 0 ? `Add to Cart • ₹${totalEst}` : `Add to Cart`);
-        }
-
-        const stickyPrice = document.getElementById('detail-sticky-price');
-        if (stickyPrice) {
-            const basePriceText = `Starting from ₹${basePrice}`;
-            stickyPrice.textContent = detailSelectedQty > 1 || addonsCost > 0 ? `Total: ₹${totalEst}` : basePriceText;
-        }
+    // The seven round colour choices. Picking one updates the name next to "Colours:",
+    // the preview of the message and both order buttons.
+    function setupProductColours(product) {
+        const wrap = document.getElementById('detail-colours');
+        if (!wrap) return;
+        wrap.innerHTML = getColourSwatchesHtml(getThumbnailImage(getProductImage(product)), PHOTO_COLOUR);
+        wrap.querySelectorAll('[data-colour]').forEach((btn) => {
+            btn.onclick = () => {
+                detailSelectedColour = btn.getAttribute('data-colour');
+                wrap.querySelectorAll('[data-colour]').forEach((other) => {
+                    other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+                });
+                const nameEl = document.getElementById('detail-colour-name');
+                if (nameEl) nameEl.textContent = detailSelectedColour;
+                updateProductDetailWhatsAppLinks();
+            };
+        });
     }
 
+    // One message for the preview bubble and for both order buttons.
     function updateProductDetailWhatsAppLinks() {
         if (!detailCurrentProduct) return;
-        const basePrice = Number(detailCurrentProduct.startingPrice) || 149;
-        let addonsCost = 0;
-        const addonsList = [];
-        if (detailSelectedAddons.card) {
-            addonsCost += 49;
-            addonsList.push('Calligraphy Note Card (+₹49)');
-        }
+        const options = {
+            name: detailCurrentProduct.name,
+            price: Number(detailCurrentProduct.startingPrice) || 149,
+            colour: detailSelectedColour,
+            noteCard: detailSelectedAddons.card
+        };
+        const preview = document.getElementById('detail-wa-preview');
+        if (preview) preview.textContent = buildProductWhatsAppMessage(options);
 
-        const totalEst = (basePrice * detailSelectedQty) + addonsCost;
-        let message = `Hi BloomyCocoon, I would like to order ${detailSelectedQty > 1 ? `${detailSelectedQty}x ` : ''}${detailCurrentProduct.name} (Starting from ₹${basePrice}${detailSelectedQty > 1 ? ' each' : ''}).`;
-        if (addonsList.length > 0) {
-            message += `\nAdd-ons: ${addonsList.join(', ')}.`;
-            message += `\nEstimated starting total: ₹${totalEst}.`;
-        }
-        message += `\nWhat colours and custom options are available?`;
-
-        const waUrl = `https://wa.me/919061174579?text=${encodeURIComponent(message)}`;
+        const waUrl = buildProductWhatsAppUrl(options);
         const mainWaBtn = document.getElementById('detail-whatsapp-btn');
         if (mainWaBtn) mainWaBtn.href = waUrl;
         const stickyWaBtn = document.getElementById('detail-sticky-wa-btn');
@@ -1628,8 +1614,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.handleDetailAddToCart = function() {
         if (!detailCurrentProduct) return;
-        
-        // Add to cart with quantity
+
+        // One of each. The quantity control lives in the cart now, not on this page.
         addToCart(
             detailCurrentProduct.id,
             detailCurrentProduct.name,
@@ -1638,46 +1624,32 @@ document.addEventListener('DOMContentLoaded', () => {
             getProductImage(detailCurrentProduct),
             detailCurrentProduct.badge,
             detailCurrentProduct.description,
-            detailSelectedQty
+            1
         );
 
-        // If any gifting addons were selected, enable them in the cart
+        // The chosen colour travels with the item as its note, unless it is the photo's own.
+        const cartItem = cart.find((item) => item.id === detailCurrentProduct.id);
+        if (cartItem && detailSelectedColour !== PHOTO_COLOUR) {
+            const colourNote = `Colours: ${detailSelectedColour}`;
+            if (!cartItem.itemNote || /^Colours: /.test(cartItem.itemNote)) {
+                cartItem.itemNote = colourNote;
+                saveCartToStorage();
+            }
+        }
+
+        // If the note card was ticked, turn it on in the cart too
         if (detailSelectedAddons.card && cartGiftAddons.card) {
             cartGiftAddons.card.enabled = true;
         }
-        if (detailSelectedAddons.card) {
-            renderCart();
-        }
+        renderCart();
 
         // Tactile microinteraction confirmation on button
-        const addBtn = document.getElementById('detail-add-to-cart-btn');
         const addBtnText = document.getElementById('detail-add-to-cart-text');
         if (addBtnText) {
-            addBtnText.textContent = 'Added to Cart ✓';
-            if (addBtn) addBtn.classList.add('bg-tertiary');
+            addBtnText.textContent = 'Added to cart ✓';
             setTimeout(() => {
-                updateProductDetailActionLabels();
-                if (addBtn) addBtn.classList.remove('bg-tertiary');
+                addBtnText.textContent = 'Add to cart';
             }, 1500);
-        }
-
-        const stickyAddBtn = document.getElementById('detail-sticky-add-btn');
-        if (stickyAddBtn) {
-            const stickyIcon = document.getElementById('detail-sticky-add-icon');
-            const stickyText = document.getElementById('detail-sticky-add-text');
-            if (stickyIcon && stickyText) {
-                setIcon(stickyIcon, 'check');
-                stickyText.textContent = 'Added to Cart';
-                setTimeout(() => {
-                    setIcon(stickyIcon, 'add_shopping_cart');
-                    stickyText.textContent = 'Add to Cart';
-                }, 1500);
-            } else {
-                stickyAddBtn.innerHTML = `<svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Added to Cart</span>`;
-                setTimeout(() => {
-                    stickyAddBtn.innerHTML = `<svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-add_shopping_cart"/></svg><span>Add to Cart</span>`;
-                }, 1500);
-            }
         }
     };
 
@@ -1762,11 +1734,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const pictureIdAttr = i === 0 ? ' id="detail-product-picture"' : '';
             const imgIdAttr = i === 0 ? ' id="detail-product-img"' : '';
             const loadingAttrs = i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
-            return `<div class="snap-start shrink-0 w-full h-full" data-gallery-slide="${i}">
-                        <picture${pictureIdAttr} class="contents">
-                            <source srcset="${escapeHTML(srcset)}" sizes="(min-width: 768px) 50vw, 92vw" type="image/webp">
-                            <img${imgIdAttr} src="${escapeHTML(webpFull)}" alt="${escapeHTML(item.alt)}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" width="600" height="450" ${loadingAttrs} decoding="async">
-                        </picture>
+            return `<div class="bc-gallery-slide" data-gallery-slide="${i}">
+                        <button type="button" class="bc-gallery-zoom" onclick="openProductLightbox(undefined, undefined, this)" aria-label="See this photo larger">
+                            <picture${pictureIdAttr} class="contents">
+                                <source srcset="${escapeHTML(srcset)}" sizes="(min-width: 820px) 50vw, 100vw" type="image/webp">
+                                <img${imgIdAttr} src="${escapeHTML(webpFull)}" alt="${escapeHTML(item.alt)}" width="600" height="450" ${loadingAttrs} decoding="async">
+                            </picture>
+                        </button>
                     </div>`;
         }).join('');
         track.scrollLeft = 0;
@@ -1774,7 +1748,6 @@ document.addEventListener('DOMContentLoaded', () => {
         [prevBtn, nextBtn].forEach((btn) => {
             if (!btn) return;
             btn.classList.toggle('hidden', !hasGallery);
-            btn.classList.toggle('flex', hasGallery);
         });
         if (countEl) {
             countEl.classList.toggle('hidden', !hasGallery);
@@ -1786,8 +1759,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (thumbsEl) {
                 thumbsEl.querySelectorAll('[data-gallery-thumb]').forEach((btn) => {
                     const isActive = Number(btn.getAttribute('data-gallery-thumb')) === index;
-                    btn.classList.toggle('border-secondary', isActive);
-                    btn.classList.toggle('border-transparent', !isActive);
                     btn.setAttribute('aria-current', isActive ? 'true' : 'false');
                 });
             }
@@ -1804,15 +1775,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (hasGallery) {
                 thumbsEl.innerHTML = items.map((item, i) => {
                     const thumbSrc = getThumbnailImage(item.image);
-                    return `<button type="button" class="gallery-thumb-btn rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-secondary' : 'border-transparent'} aspect-square bg-primary-container" data-gallery-thumb="${i}" aria-label="Show photo ${i + 1} of ${items.length}" aria-current="${i === 0 ? 'true' : 'false'}"><img src="${escapeHTML(thumbSrc)}" alt="" width="80" height="80" loading="lazy" decoding="async" class="w-full h-full object-cover"></button>`;
+                    return `<button type="button" class="bc-gallery-thumb" data-gallery-thumb="${i}" aria-label="Show photo ${i + 1} of ${items.length}" aria-current="${i === 0 ? 'true' : 'false'}"><img src="${escapeHTML(thumbSrc)}" alt="" width="80" height="80" loading="lazy" decoding="async"></button>`;
                 }).join('');
-                thumbsEl.className = 'grid grid-cols-6 gap-2';
+                thumbsEl.className = 'bc-gallery-thumbs';
                 thumbsEl.querySelectorAll('[data-gallery-thumb]').forEach((btn) => {
                     btn.onclick = () => goToSlide(Number(btn.getAttribute('data-gallery-thumb')));
                 });
             } else {
                 thumbsEl.innerHTML = '';
-                thumbsEl.className = 'hidden';
+                thumbsEl.className = 'bc-gallery-thumbs hidden';
             }
         }
 
@@ -1838,14 +1809,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         detailCurrentProduct = product;
         trackProductView(product);
-        detailSelectedQty = 1;
+        detailSelectedColour = PHOTO_COLOUR;
         detailSelectedAddons = { card: false };
 
-        // Reset quantity & checkboxes
-        const qtyVal = document.getElementById('detail-qty-val');
-        if (qtyVal) qtyVal.textContent = '1';
+        // Reset the note card tick and the colour name
         const cardBox = document.getElementById('detail-addon-card');
         if (cardBox) cardBox.checked = false;
+        const colourNameEl = document.getElementById('detail-colour-name');
+        if (colourNameEl) colourNameEl.textContent = PHOTO_COLOUR;
+        setupProductColours(product);
 
         const catLabel = getCategoryLabel(product.category);
         const breadcrumbCat = document.getElementById('detail-breadcrumb-cat');
@@ -1870,19 +1842,6 @@ document.addEventListener('DOMContentLoaded', () => {
             lightboxImg.alt = `${product.name} - Handcrafted crochet stitch detail`;
         }
 
-        const badgeEl = document.getElementById('detail-product-badge');
-        if (badgeEl) {
-            if (product.badge) {
-                badgeEl.textContent = product.badge;
-                badgeEl.classList.remove('hidden');
-            } else {
-                badgeEl.classList.add('hidden');
-            }
-        }
-
-        const catEl = document.getElementById('detail-product-category');
-        if (catEl) catEl.textContent = catLabel;
-
         const nameEl = document.getElementById('detail-product-name');
         if (nameEl) nameEl.textContent = product.name;
 
@@ -1890,24 +1849,28 @@ document.addEventListener('DOMContentLoaded', () => {
         const safePrice = Number(product.startingPrice) || 149;
         if (priceEl) priceEl.textContent = `Starting from ₹${safePrice}`;
 
-        const fixedPriceNoteEl = document.getElementById('detail-fixed-price-note');
-        if (fixedPriceNoteEl) fixedPriceNoteEl.classList.toggle('hidden', !isFixedPrice(product));
-
-        const materialBadge = getMaterialBadge(product);
-        const materialBadgeTextEl = document.getElementById('detail-badge-material');
-        if (materialBadgeTextEl) materialBadgeTextEl.textContent = materialBadge.text;
-        const materialBadgeIconEl = document.getElementById('detail-badge-material-icon');
-        if (materialBadgeIconEl) setIcon(materialBadgeIconEl, materialBadge.icon);
-
+        // "How big is it?": the drawing, then the size as text.
+        const sizeBlockEl = document.getElementById('detail-size-block');
+        const sizeCardEl = document.getElementById('detail-size-card');
         const sizeEl = document.getElementById('detail-product-size');
-        if (sizeEl) {
-            const sizeText = formatProductSize(product);
-            sizeEl.innerHTML = sizeText
-                ? `<span class="font-semibold text-on-surface">${escapeHTML(sizeText)}</span> — size and details are confirmed on WhatsApp when ordering.`
-                : '';
-            sizeEl.classList.toggle('hidden', !sizeText);
-        }
+        const sizeSvg = getSizeDiagramSvg(product);
+        const sizeText = formatProductSize(product);
+        if (sizeCardEl) sizeCardEl.innerHTML = sizeSvg || '';
+        if (sizeEl) sizeEl.textContent = sizeText ? `${sizeText}. Any change is agreed with you on WhatsApp.` : '';
+        if (sizeBlockEl) sizeBlockEl.classList.toggle('hidden', !sizeSvg);
 
+        // "About this <category>": the short description, then the long text (static pages
+        // get the long text from content/products/<id>.md at build time).
+        const aboutHeadingEl = document.getElementById('detail-about-heading');
+        if (aboutHeadingEl) aboutHeadingEl.textContent = `About this ${CATEGORY_SINGULAR[product.category] || 'gift'}`;
+        // The long text comes from content/products/<id>.md and is only in the static page the
+        // build wrote (data-about-for says whose it is). Tapping through to another product
+        // drops it rather than leaving the wrong product's text behind.
+        const aboutBodyEl = document.getElementById('detail-about-body');
+        if (aboutBodyEl && aboutBodyEl.dataset.aboutFor !== product.id) {
+            aboutBodyEl.innerHTML = '<p id="detail-product-desc"></p>';
+            aboutBodyEl.dataset.aboutFor = product.id;
+        }
         const descEl = document.getElementById('detail-product-desc');
         if (descEl) descEl.textContent = product.description || 'Handcrafted to order with premium yarn.';
 
@@ -1915,7 +1878,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (occasionLinksEl) {
             const matchingOccasions = getMatchingOccasions(product.id);
             occasionLinksEl.innerHTML = matchingOccasions.length > 0
-                ? `Also a great fit for: ${matchingOccasions.map(o => `<a href="${escapeHTML(o.path)}" class="text-secondary font-semibold hover:underline">${escapeHTML(o.label)}</a>`).join(' &middot; ')}`
+                ? `Also a great fit for: ${matchingOccasions.map(o => `<a href="${escapeHTML(o.path)}">${escapeHTML(o.label)}</a>`).join(' &middot; ')}`
                 : '';
         }
 
@@ -1926,14 +1889,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (faqAccordionEl) {
             const categoryFaqs = CATEGORY_PRODUCT_FAQS[product.category] || [];
             faqAccordionEl.innerHTML = categoryFaqs.map(([question, answer]) => `
-                        <details class="faq-details group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>${escapeHTML(question)}</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">
-                                ${escapeHTML(answer)}
-                            </p>
+                        <details class="faq-details">
+                            <summary><span>${escapeHTML(question)}</span></summary>
+                            <p>${escapeHTML(answer)}</p>
                         </details>`).join('');
         }
         const faqHeadingEl = document.getElementById('detail-faq-heading');
@@ -1943,26 +1901,20 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pairsWithEl) {
             const pairsWith = getPairsWellWith(product.id, collectionProducts);
             pairsWithEl.innerHTML = pairsWith.length === 2
-                ? `Pairs well with: ${pairsWith.map(p => `<a href="/products/${escapeHTML(p.id)}" class="text-secondary font-semibold hover:underline">${escapeHTML(p.name)}</a>`).join(' &middot; ')}`
+                ? `Pairs well with: ${pairsWith.map(p => `<a href="/products/${escapeHTML(p.id)}">${escapeHTML(p.name)}</a>`).join(' &middot; ')}`
                 : '';
         }
 
         const addBtn = document.getElementById('detail-add-to-cart-btn');
         if (addBtn) addBtn.setAttribute('data-add-to-cart', product.id);
 
-        // Sticky bar sync
-        const stickyImg = document.getElementById('detail-sticky-img');
-        if (stickyImg) {
-            stickyImg.src = getThumbnailImage(imagePath);
-            stickyImg.alt = product.name;
-        }
+        // Phone order bar
         const stickyName = document.getElementById('detail-sticky-name');
         if (stickyName) stickyName.textContent = product.name;
 
         const stickyPrice = document.getElementById('detail-sticky-price');
-        if (stickyPrice) stickyPrice.textContent = `Starting from ₹${safePrice}`;
+        if (stickyPrice) stickyPrice.textContent = `From ₹${safePrice}`;
 
-        updateProductDetailActionLabels();
         updateProductDetailWhatsAppLinks();
 
         // Related items
@@ -3004,10 +2956,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const productId = addBtn.dataset.addToCart;
             if (
                 addBtn.id !== 'detail-add-to-cart-btn' &&
-                addBtn.id !== 'detail-sticky-add-btn' &&
                 productId &&
-                productId !== 'detail' &&
-                productId !== 'sticky'
+                productId !== 'detail'
             ) {
                 const product = collectionProducts.find(item => item.id === productId);
                 if (product) {
@@ -3022,7 +2972,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const eventPath = typeof e.composedPath === 'function' ? e.composedPath() : [];
         const clickedInsideCart = eventPath.includes(sideCart) || sideCart.contains(e.target);
-        const cartControlSelector = '[aria-controls="sideCart"], [data-add-to-cart], #detail-add-to-cart-btn, #detail-sticky-add-btn';
+        const cartControlSelector = '[aria-controls="sideCart"], [data-add-to-cart], #detail-add-to-cart-btn';
         const clickedCartControl = Boolean(
             e.target.closest?.(cartControlSelector) ||
             eventPath.some(el => el instanceof Element && el.matches?.(cartControlSelector))

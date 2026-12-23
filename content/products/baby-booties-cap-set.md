@@ -2,6 +2,6 @@ The Baby Booties + Cap Set is a coordinated baby set with booties and a cap, mad
 
 It is a ready-made answer to the question of what to bring to a baby shower, and it is listed on our baby shower gifts page. It suits newborn hampers and family gifting.
 
-Shades are confirmed with you on WhatsApp before making begins, and sizing is confirmed with you too, since there are no standard sizes. A handwritten note card can be added to complete the gift.
+Shades are confirmed with you on WhatsApp before making begins. The size shown on this page is the size for this set, and any change is agreed with you on WhatsApp. A handwritten note card can be added to complete the gift.
 
 Gentle handling preserves its shape, finishing and small details. Store it somewhere clean and dry, and message us if you want advice on cleaning.
