@@ -365,418 +365,148 @@
         <!-- ==================================================== -->
         <!-- SCREEN 1: HOME - BLOOMYCOCOON -->
         <!-- ==================================================== -->
-        <section class="screen active" id="screen-home">
+        <section class="screen active bc" id="screen-home">
             <main>
-                <!-- Hero section -->
-                <section class="mobile-hero relative min-h-[820px] flex items-center overflow-hidden pt-12 md:pt-0">
-                    <div class="absolute inset-0 crochet-texture pointer-events-none"></div>
-                    <div class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg w-full grid grid-cols-1 md:grid-cols-12 items-center gap-gutter relative z-10">
-                        <div class="md:col-span-6 space-y-md">
-                            <div class="inline-flex items-center gap-2 bg-tertiary-container text-on-tertiary-container px-4 py-1.5 rounded-full font-label-md text-label-md">
-                                <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-auto_awesome"/></svg>
-                                Soft handmade gifting
-                            </div>
-                            <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-background leading-tight">
-                                Thoughtful crochet gifts, <span class="text-secondary italic">made slowly</span><br>
-                                for moments that stay.
-                            </h1>
-                            <p class="text-base md:text-body-lg font-body-lg text-on-surface-variant max-w-md">
-                                BloomyCocoon is a handmade crochet gifting brand from Mampad, Malappuram, Kerala, creating crochet bouquets, plushies, keychains, baby gifts and custom crochet gifts for Kerala and India. Browse the collection or start your order on WhatsApp when you are ready.
-                            </p>
-                            <div class="flex flex-wrap gap-md pt-base">
-                                <a href="/custom-order" class="bg-secondary text-on-secondary px-8 py-4 rounded-full font-label-md text-label-md soft-glow hover:translate-y-[-2px] transition-all duration-300 inline-flex items-center justify-center">Start Custom Order</a>
-                                <a href="/collections" class="border border-secondary text-secondary px-8 py-4 rounded-full font-label-md text-label-md hover:bg-secondary/5 transition-all duration-300 inline-flex items-center justify-center">Explore Collection</a>
+                <!-- Top: pink block, heading, buttons, bouquet picture -->
+                <section class="bc-home-hero">
+                    <div class="bc-wrap bc-two bc-home-hero-grid">
+                        <div>
+                            <h1 class="bc-h1-home">Handmade crochet gifts from Kerala</h1>
+                            <p class="bc-lead" style="margin: 18px 0 24px">Flowers that don't wilt, plushies, keychains and baby gifts. Pick one, choose your colours, and we make it for you.</p>
+                            <div class="bc-row">
+                                <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                                    <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
+                                    Ask on WhatsApp
+                                </a>
+                                <a class="bc-btn" href="/collections">Shop gifts</a>
                             </div>
                         </div>
-                        <div class="mobile-hero-media md:col-span-6 mt-lg md:mt-0 relative h-[260px] md:h-[600px]">
-                            <div class="absolute inset-0 bg-secondary-fixed-dim/20 rounded-[4rem] -rotate-3 translate-x-4"></div>
-                            <picture class="contents"><source srcset="/assets/hero_crochet_scene-DkLWzVp4-320.webp 320w, /assets/hero_crochet_scene-DkLWzVp4-480.webp 480w, /assets/hero_crochet_scene-DkLWzVp4-640.webp 640w, /assets/hero_crochet_scene-DkLWzVp4.webp 1024w" sizes="(min-width: 1200px) 540px, (min-width: 768px) 50vw, min(82vw, 320px)" type="image/webp"><img alt="Handmade crochet gifts arranged by BloomyCocoon" class="w-full h-full object-cover rounded-[4rem] shadow-2xl relative z-10" src="/assets/hero_crochet_scene-DkLWzVp4.webp" fetchpriority="high" width="600" height="600" decoding="async"></picture>
+                        <div class="bc-home-hero-media">
+                            <img src="/images/scene/tulip-bouquet.webp" srcset="/images/scene/tulip-bouquet-320.webp 320w, /images/scene/tulip-bouquet-480.webp 480w, /images/scene/tulip-bouquet-640.webp 640w, /images/scene/tulip-bouquet.webp 1080w" sizes="(min-width: 820px) 45vw, 86vw" width="1080" height="1180" alt="Bouquet of crochet tulips in yellow, peach and lilac, wrapped in cream paper" fetchpriority="high" decoding="async">
                         </div>
                     </div>
-                </section>
-                <!-- Explore Our World Section -->
-                <section class="py-12 md:py-xl bg-surface-container-low">
-                    <div class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg">
-                        <div class="flex justify-between items-end mb-lg">
-                            <div class="space-y-base">
-                                <h2 class="font-headline-md text-2xl md:text-headline-md text-on-surface">Explore Our World</h2>
-                                <p class="text-body-md font-body-md text-on-surface-variant">Find the perfect handmade gift category</p>
-                            </div>
-                            <a class="text-secondary font-label-md flex items-center gap-base group whitespace-nowrap shrink-0 min-h-[44px]" href="/collections">
-                                View All <svg class="icon group-hover:translate-x-1 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-                            </a>
-                        </div>
-                        <div class="explore-category-grid grid grid-cols-2 lg:grid-cols-4 gap-sm md:gap-md">
-                            <a href="/crochet-bouquets" class="explore-category-card relative group overflow-hidden rounded-2xl md:rounded-3xl bg-surface h-36 sm:h-44 md:h-56">
-                                <picture class="contents"><source srcset="/assets/mixed_luxury_bouquet-4RArEmw5-320.webp 320w, /assets/mixed_luxury_bouquet-4RArEmw5-480.webp 480w, /assets/mixed_luxury_bouquet-4RArEmw5-640.webp 640w, /assets/mixed_luxury_bouquet-4RArEmw5.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 1024px) 25vw, 46vw" type="image/webp"><img alt="Handmade crochet bouquet for gifting in Kerala" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/assets/mixed_luxury_bouquet-4RArEmw5.png" loading="lazy" width="420" height="320" decoding="async"></picture><div class="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent flex items-end p-sm md:p-lg"><span class="bg-white/90 backdrop-blur-sm px-3 md:px-4 py-2 rounded-full font-label-md text-label-md text-on-surface">Bouquets</span></div>
-                            </a>
-                            <a href="/crochet-plushies" class="explore-category-card relative group overflow-hidden rounded-2xl md:rounded-3xl bg-surface h-36 sm:h-44 md:h-56"><picture class="contents"><source srcset="/assets/crochet_cat_plushie-D8o8Ou8x-320.webp 320w, /assets/crochet_cat_plushie-D8o8Ou8x-480.webp 480w, /assets/crochet_cat_plushie-D8o8Ou8x-640.webp 640w, /assets/crochet_cat_plushie-D8o8Ou8x.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 1024px) 25vw, 46vw" type="image/webp"><img alt="Crochet plushies handmade gift by BloomyCocoon" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/assets/crochet_cat_plushie-D8o8Ou8x.png" loading="lazy" width="420" height="320" decoding="async"></picture><div class="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent flex items-end p-sm md:p-lg"><span class="bg-white/90 backdrop-blur-sm px-3 md:px-4 py-2 rounded-full font-label-md text-label-md text-on-surface">Plushies</span></div></a>
-                            <a href="/crochet-keychains" class="explore-category-card relative group overflow-hidden rounded-2xl md:rounded-3xl bg-surface h-36 sm:h-44 md:h-56"><picture class="contents"><source srcset="/assets/strawberry_keychain-B9ySgrER-320.webp 320w, /assets/strawberry_keychain-B9ySgrER-480.webp 480w, /assets/strawberry_keychain-B9ySgrER-640.webp 640w, /assets/strawberry_keychain-B9ySgrER.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 1024px) 25vw, 46vw" type="image/webp"><img alt="Handmade crochet keychain for small gifts in India" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/assets/strawberry_keychain-B9ySgrER.png" loading="lazy" width="420" height="320" decoding="async"></picture><div class="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent flex items-end p-sm md:p-lg"><span class="bg-white/90 backdrop-blur-sm px-3 md:px-4 py-2 rounded-full font-label-md text-label-md text-on-surface">Keychains</span></div></a>
-                            <a href="/crochet-baby-gifts" class="explore-category-card relative group overflow-hidden rounded-2xl md:rounded-3xl bg-surface h-36 sm:h-44 md:h-56"><picture class="contents"><source srcset="/assets/crochet_bunny_plush-D5VpjWGt-320.webp 320w, /assets/crochet_bunny_plush-D5VpjWGt-480.webp 480w, /assets/crochet_bunny_plush-D5VpjWGt-640.webp 640w, /assets/crochet_bunny_plush-D5VpjWGt.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 1024px) 25vw, 46vw" type="image/webp"><img alt="Baby crochet gift handmade in Kerala" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/assets/crochet_bunny_plush-D5VpjWGt.png" loading="lazy" width="420" height="320" decoding="async"></picture><div class="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent flex items-end p-sm md:p-lg"><span class="bg-white/90 backdrop-blur-sm px-3 md:px-4 py-2 rounded-full font-label-md text-label-md text-on-surface">Baby Gifts</span></div></a>
-                            <a href="/crochet-accessories" class="explore-category-card relative group overflow-hidden rounded-2xl md:rounded-3xl bg-surface h-36 sm:h-44 md:h-56"><picture class="contents"><source srcset="/assets/crochet_tote_bag-BWS2Scgr-320.webp 320w, /assets/crochet_tote_bag-BWS2Scgr-480.webp 480w, /assets/crochet_tote_bag-BWS2Scgr-640.webp 640w, /assets/crochet_tote_bag-BWS2Scgr.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 1024px) 25vw, 46vw" type="image/webp"><img alt="Handmade crochet accessory by BloomyCocoon" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/assets/crochet_tote_bag-BWS2Scgr.png" loading="lazy" width="420" height="320" decoding="async"></picture><div class="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent flex items-end p-sm md:p-lg"><span class="bg-white/90 backdrop-blur-sm px-3 md:px-4 py-2 rounded-full font-label-md text-label-md text-on-surface">Accessories</span></div></a>
-                            <a href="/crochet-home-decor" class="explore-category-card relative group overflow-hidden rounded-2xl md:rounded-3xl bg-surface h-36 sm:h-44 md:h-56"><picture class="contents"><source srcset="/assets/crochet_wall_hanging-Caqc-O6s-320.webp 320w, /assets/crochet_wall_hanging-Caqc-O6s-480.webp 480w, /assets/crochet_wall_hanging-Caqc-O6s-640.webp 640w, /assets/crochet_wall_hanging-Caqc-O6s.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 1024px) 25vw, 46vw" type="image/webp"><img alt="Crochet home decor piece by BloomyCocoon" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/assets/crochet_wall_hanging-Caqc-O6s.png" loading="lazy" width="420" height="320" decoding="async"></picture><div class="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent flex items-end p-sm md:p-lg"><span class="bg-white/90 backdrop-blur-sm px-3 md:px-4 py-2 rounded-full font-label-md text-label-md text-on-surface">Home &amp; Decor</span></div></a>
-                            <a href="/crochet-gift-combos" class="explore-category-card relative group overflow-hidden rounded-2xl md:rounded-3xl bg-surface h-36 sm:h-44 md:h-56"><picture class="contents"><source srcset="/assets/hero_crochet_scene-DkLWzVp4-320.webp 320w, /assets/hero_crochet_scene-DkLWzVp4-480.webp 480w, /assets/hero_crochet_scene-DkLWzVp4-640.webp 640w, /assets/hero_crochet_scene-DkLWzVp4.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 1024px) 25vw, 46vw" type="image/webp"><img alt="Handmade crochet gift combo for birthdays and anniversaries" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/assets/hero_crochet_scene-DkLWzVp4.png" loading="lazy" width="420" height="320" decoding="async"></picture><div class="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent flex items-end p-sm md:p-lg"><span class="bg-white/90 backdrop-blur-sm px-3 md:px-4 py-2 rounded-full font-label-md text-label-md text-on-surface">Gift Combos</span></div></a>
-                            <a href="/workshops" class="explore-category-card relative group overflow-hidden rounded-2xl md:rounded-3xl bg-surface h-36 sm:h-44 md:h-56">
-                                <picture class="contents">
-                                    <source srcset="/assets/about_process-CA2IMdmF-320.webp 320w, /assets/about_process-CA2IMdmF-480.webp 480w, /assets/about_process-CA2IMdmF-640.webp 640w, /assets/about_process-CA2IMdmF.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 1024px) 25vw, 46vw" type="image/webp">
-                                    <img alt="Handmade crochet workshops at BloomyCocoon" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/assets/about_process-CA2IMdmF.png" loading="lazy" width="420" height="320" decoding="async">
-                                </picture>
-                                <div class="absolute inset-0 bg-gradient-to-t from-secondary/85 via-secondary/30 to-transparent flex flex-col justify-between p-sm md:p-lg">
-                                    <div class="flex justify-end">
-                                        <span class="bg-secondary text-white text-[10px] sm:text-xs px-2.5 py-1 rounded-full font-label-md font-semibold shadow-sm">Coming soon</span>
-                                    </div>
-                                    <div class="flex items-center justify-between">
-                                        <span class="bg-white/90 backdrop-blur-sm px-3 md:px-4 py-2 rounded-full font-label-md text-label-md text-on-surface inline-flex items-center gap-1.5 shadow-sm">
-                                            <svg class="icon text-[18px] text-secondary" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg>
-                                            <span>Workshops</span>
-                                        </span>
-                                        <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-secondary group-hover:translate-x-0.5 transition-transform shadow-sm" aria-hidden="true">
-                                            <svg class="icon text-xs sm:text-sm" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-                                        </span>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <p class="font-body-md text-on-surface-variant mt-lg max-w-3xl">
-                            Explore <a class="text-secondary font-label-md hover:underline" href="/collections">handmade crochet gifts</a> for birthdays, anniversaries, couple surprises, student gifts, baby showers and keepsake moments. BloomyCocoon makes crochet bouquet gifts of flowers that don't wilt, plushies, keychains, accessories, home decor and <a class="text-secondary font-label-md hover:underline" href="/custom-order">custom crochet gifts</a> from Mampad, Malappuram, Kerala, with delivery across Kerala and India.
-                        </p>
-                    </div>
+                    <div class="bc-scallop-up"></div>
                 </section>
 
-                <!-- Popular Products -->
-                <section class="py-12 md:py-xl bg-background">
-                    <div class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg">
-                        <div class="flex justify-between items-end mb-lg gap-4">
-                            <div class="space-y-base">
-                                <h2 class="font-headline-md text-2xl md:text-headline-md text-on-surface">Popular Products</h2>
-                                <p class="text-body-md font-body-md text-on-surface-variant">Handmade favourites across bouquets, plushies, keychains, baby gifts and gift combos</p>
-                            </div>
-                            <a class="text-secondary font-label-md flex items-center gap-base group whitespace-nowrap min-h-[44px]" href="/collections">
-                                View All <svg class="icon group-hover:translate-x-1 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-                            </a>
-                        </div>
-                        <div class="mobile-product-grid grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-gutter">
-                            <article class="group product-card bg-surface-container-low rounded-xl soft-glow transition-all duration-500 flex flex-col justify-between">
-                                <div class="relative h-[180px] md:h-[220px] overflow-hidden rounded-t-xl bg-surface-container group/img">
-                                    <a href="/products/rose-bouquet" class="block w-full h-full" aria-label="View Rose Bouquet details">
-                                        <picture class="contents">
-                                            <source srcset="/images/crochet_rose_bouquet_rose-bouquet-320.webp 320w, /images/crochet_rose_bouquet_rose-bouquet-480.webp 480w, /images/crochet_rose_bouquet_rose-bouquet-640.webp 640w, /images/crochet_rose_bouquet_rose-bouquet.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 768px) 25vw, 46vw" type="image/webp">
-                                            <img alt="Rose Bouquet - Handmade crochet bouquet for gifting in Kerala" class="product-image w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105" src="/images/crochet_rose_bouquet_rose-bouquet.png" loading="lazy" width="400" height="500" decoding="async">
-                                        </picture>
-                                    </a>
-                                    <div class="absolute top-base left-base pointer-events-none">
-                                        <span class="bg-[#fbd8d0] text-[#775d56] px-3 py-1 rounded-full font-label-md text-xs">Made with Love</span>
-                                    </div>
-                                </div>
-                                <div class="p-md flex-1 flex flex-col justify-between">
-                                    <div>
-                                        <span class="text-caption text-on-surface-variant font-label-md uppercase tracking-wide">Bouquets</span>
-                                        <h3 class="font-headline-sm text-headline-sm text-secondary mb-xs"><a href="/products/rose-bouquet" class="hover:underline">Rose Bouquet</a></h3>
-                                    </div>
-                                    <div class="pt-2 border-t border-outline-variant/10 mt-2">
-                                        <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">Starting from ₹799</span>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="group product-card bg-surface-container-low rounded-xl soft-glow transition-all duration-500 flex flex-col justify-between">
-                                <div class="relative h-[180px] md:h-[220px] overflow-hidden rounded-t-xl bg-surface-container group/img">
-                                    <a href="/products/single-crochet-rose" class="block w-full h-full" aria-label="View Single Crochet Rose details">
-                                        <picture class="contents">
-                                            <source srcset="/images/crochet_rose_bouquet_single-crochet-rose-landscape-320.webp 320w, /images/crochet_rose_bouquet_single-crochet-rose-landscape-480.webp 480w, /images/crochet_rose_bouquet_single-crochet-rose-landscape-640.webp 640w, /images/crochet_rose_bouquet_single-crochet-rose-landscape.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 768px) 25vw, 46vw" type="image/webp">
-                                            <img alt="Single Crochet Rose - Handmade crochet bouquet for gifting in Kerala" class="product-image w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105" src="/images/crochet_rose_bouquet_single-crochet-rose-landscape.png" loading="lazy" width="400" height="500" decoding="async">
-                                        </picture>
-                                    </a>
-                                    <div class="absolute top-base left-base pointer-events-none">
-                                        <span class="bg-[#fbd8d0] text-[#775d56] px-3 py-1 rounded-full font-label-md text-xs">Single Stem</span>
-                                    </div>
-                                </div>
-                                <div class="p-md flex-1 flex flex-col justify-between">
-                                    <div>
-                                        <span class="text-caption text-on-surface-variant font-label-md uppercase tracking-wide">Bouquets</span>
-                                        <h3 class="font-headline-sm text-headline-sm text-secondary mb-xs"><a href="/products/single-crochet-rose" class="hover:underline">Single Crochet Rose</a></h3>
-                                    </div>
-                                    <div class="pt-2 border-t border-outline-variant/10 mt-2">
-                                        <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">Starting from ₹149</span>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="group product-card bg-surface-container-low rounded-xl soft-glow transition-all duration-500 flex flex-col justify-between">
-                                <div class="relative h-[180px] md:h-[220px] overflow-hidden rounded-t-xl bg-surface-container group/img">
-                                    <a href="/products/bunny-plushie" class="block w-full h-full" aria-label="View Bunny Plushie details">
-                                        <picture class="contents">
-                                            <source srcset="/images/crochet_bunny_plush_bunny-plushie-320.webp 320w, /images/crochet_bunny_plush_bunny-plushie-480.webp 480w, /images/crochet_bunny_plush_bunny-plushie-640.webp 640w, /images/crochet_bunny_plush_bunny-plushie.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 768px) 25vw, 46vw" type="image/webp">
-                                            <img alt="Bunny Plushie - Crochet plushie handmade gift by BloomyCocoon" class="product-image w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105" src="/images/crochet_bunny_plush_bunny-plushie.png" loading="lazy" width="400" height="500" decoding="async">
-                                        </picture>
-                                    </a>
-                                    <div class="absolute top-base left-base pointer-events-none">
-                                        <span class="bg-[#fbd8d0] text-[#775d56] px-3 py-1 rounded-full font-label-md text-xs">Gift Favourite</span>
-                                    </div>
-                                </div>
-                                <div class="p-md flex-1 flex flex-col justify-between">
-                                    <div>
-                                        <span class="text-caption text-on-surface-variant font-label-md uppercase tracking-wide">Plushies</span>
-                                        <h3 class="font-headline-sm text-headline-sm text-secondary mb-xs"><a href="/products/bunny-plushie" class="hover:underline">Bunny Plushie</a></h3>
-                                    </div>
-                                    <div class="pt-2 border-t border-outline-variant/10 mt-2">
-                                        <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">Starting from ₹499</span>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="group product-card bg-surface-container-low rounded-xl soft-glow transition-all duration-500 flex flex-col justify-between">
-                                <div class="relative h-[180px] md:h-[220px] overflow-hidden rounded-t-xl bg-surface-container group/img">
-                                    <a href="/products/strawberry-keychain" class="block w-full h-full" aria-label="View Strawberry Keychain details">
-                                        <picture class="contents">
-                                            <source srcset="/images/strawberry_keychain_strawberry-keychain-320.webp 320w, /images/strawberry_keychain_strawberry-keychain-480.webp 480w, /images/strawberry_keychain_strawberry-keychain-640.webp 640w, /images/strawberry_keychain_strawberry-keychain.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 768px) 25vw, 46vw" type="image/webp">
-                                            <img alt="Strawberry Keychain - Handmade crochet keychain for small gifts in India" class="product-image w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105" src="/images/strawberry_keychain_strawberry-keychain.png" loading="lazy" width="400" height="500" decoding="async">
-                                        </picture>
-                                    </a>
-                                    <div class="absolute top-base left-base pointer-events-none">
-                                        <span class="bg-[#fbd8d0] text-[#775d56] px-3 py-1 rounded-full font-label-md text-xs">Kept Favourite</span>
-                                    </div>
-                                </div>
-                                <div class="p-md flex-1 flex flex-col justify-between">
-                                    <div>
-                                        <span class="text-caption text-on-surface-variant font-label-md uppercase tracking-wide">Keychains</span>
-                                        <h3 class="font-headline-sm text-headline-sm text-secondary mb-xs"><a href="/products/strawberry-keychain" class="hover:underline">Strawberry Keychain</a></h3>
-                                    </div>
-                                    <div class="pt-2 border-t border-outline-variant/10 mt-2">
-                                        <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">Starting from ₹199</span>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="group product-card bg-surface-container-low rounded-xl soft-glow transition-all duration-500 flex flex-col justify-between">
-                                <div class="relative h-[180px] md:h-[220px] overflow-hidden rounded-t-xl bg-surface-container group/img">
-                                    <a href="/products/baby-booties-cap-set" class="block w-full h-full" aria-label="View Baby Booties + Cap Set details">
-                                        <picture class="contents">
-                                            <source srcset="/images/crochet_bunny_plush_baby-booties-cap-set-320.webp 320w, /images/crochet_bunny_plush_baby-booties-cap-set-480.webp 480w, /images/crochet_bunny_plush_baby-booties-cap-set-640.webp 640w, /images/crochet_bunny_plush_baby-booties-cap-set.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 768px) 25vw, 46vw" type="image/webp">
-                                            <img alt="Baby Booties + Cap Set - Baby crochet gift handmade in Kerala" class="product-image w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105" src="/images/crochet_bunny_plush_baby-booties-cap-set.png" loading="lazy" width="400" height="500" decoding="async">
-                                        </picture>
-                                    </a>
-                                    <div class="absolute top-base left-base pointer-events-none">
-                                        <span class="bg-[#fbd8d0] text-[#775d56] px-3 py-1 rounded-full font-label-md text-xs">Set</span>
-                                    </div>
-                                </div>
-                                <div class="p-md flex-1 flex flex-col justify-between">
-                                    <div>
-                                        <span class="text-caption text-on-surface-variant font-label-md uppercase tracking-wide">Baby Gifts</span>
-                                        <h3 class="font-headline-sm text-headline-sm text-secondary mb-xs"><a href="/products/baby-booties-cap-set" class="hover:underline">Baby Booties + Cap Set</a></h3>
-                                    </div>
-                                    <div class="pt-2 border-t border-outline-variant/10 mt-2">
-                                        <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">Starting from ₹799</span>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="group product-card bg-surface-container-low rounded-xl soft-glow transition-all duration-500 flex flex-col justify-between">
-                                <div class="relative h-[180px] md:h-[220px] overflow-hidden rounded-t-xl bg-surface-container group/img">
-                                    <a href="/products/crochet-tote-bag" class="block w-full h-full" aria-label="View Crochet Tote Bag details">
-                                        <picture class="contents">
-                                            <source srcset="/images/crochet_tote_bag_crochet-tote-bag-320.webp 320w, /images/crochet_tote_bag_crochet-tote-bag-480.webp 480w, /images/crochet_tote_bag_crochet-tote-bag-640.webp 640w, /images/crochet_tote_bag_crochet-tote-bag.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 768px) 25vw, 46vw" type="image/webp">
-                                            <img alt="Crochet Tote Bag - Handmade crochet accessory by BloomyCocoon" class="product-image w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105" src="/images/crochet_tote_bag_crochet-tote-bag.png" loading="lazy" width="400" height="500" decoding="async">
-                                        </picture>
-                                    </a>
-                                    <div class="absolute top-base left-base pointer-events-none">
-                                        <span class="bg-[#fbd8d0] text-[#775d56] px-3 py-1 rounded-full font-label-md text-xs">Kept Favourite</span>
-                                    </div>
-                                </div>
-                                <div class="p-md flex-1 flex flex-col justify-between">
-                                    <div>
-                                        <span class="text-caption text-on-surface-variant font-label-md uppercase tracking-wide">Accessories</span>
-                                        <h3 class="font-headline-sm text-headline-sm text-secondary mb-xs"><a href="/products/crochet-tote-bag" class="hover:underline">Crochet Tote Bag</a></h3>
-                                    </div>
-                                    <div class="pt-2 border-t border-outline-variant/10 mt-2">
-                                        <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">Starting from ₹799</span>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="group product-card bg-surface-container-low rounded-xl soft-glow transition-all duration-500 flex flex-col justify-between">
-                                <div class="relative h-[180px] md:h-[220px] overflow-hidden rounded-t-xl bg-surface-container group/img">
-                                    <a href="/products/crochet-plant-holder" class="block w-full h-full" aria-label="View Crochet Plant Holder details">
-                                        <picture class="contents">
-                                            <source srcset="/images/crochet_plant_holder_crochet-plant-holder-320.webp 320w, /images/crochet_plant_holder_crochet-plant-holder-480.webp 480w, /images/crochet_plant_holder_crochet-plant-holder-640.webp 640w, /images/crochet_plant_holder_crochet-plant-holder.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 768px) 25vw, 46vw" type="image/webp">
-                                            <img alt="Crochet Plant Holder - Crochet home decor piece by BloomyCocoon" class="product-image w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105" src="/images/crochet_plant_holder_crochet-plant-holder.png" loading="lazy" width="400" height="500" decoding="async">
-                                        </picture>
-                                    </a>
-                                    <div class="absolute top-base left-base pointer-events-none">
-                                        <span class="bg-[#fbd8d0] text-[#775d56] px-3 py-1 rounded-full font-label-md text-xs">Kept Favourite</span>
-                                    </div>
-                                </div>
-                                <div class="p-md flex-1 flex flex-col justify-between">
-                                    <div>
-                                        <span class="text-caption text-on-surface-variant font-label-md uppercase tracking-wide">Home &amp; Decor</span>
-                                        <h3 class="font-headline-sm text-headline-sm text-secondary mb-xs"><a href="/products/crochet-plant-holder" class="hover:underline">Crochet Plant Holder</a></h3>
-                                    </div>
-                                    <div class="pt-2 border-t border-outline-variant/10 mt-2">
-                                        <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">Starting from ₹499</span>
-                                    </div>
-                                </div>
-                            </article>
-
-                            <article class="group product-card bg-surface-container-low rounded-xl soft-glow transition-all duration-500 flex flex-col justify-between">
-                                <div class="relative h-[180px] md:h-[220px] overflow-hidden rounded-t-xl bg-surface-container group/img">
-                                    <a href="/products/couple-bouquet-combo" class="block w-full h-full" aria-label="View Couple Bouquet Combo details">
-                                        <picture class="contents">
-                                            <source srcset="/images/mixed_luxury_bouquet_couple-bouquet-combo-320.webp 320w, /images/mixed_luxury_bouquet_couple-bouquet-combo-480.webp 480w, /images/mixed_luxury_bouquet_couple-bouquet-combo-640.webp 640w, /images/mixed_luxury_bouquet_couple-bouquet-combo.webp 1024w" sizes="(min-width: 1200px) 258px, (min-width: 768px) 25vw, 46vw" type="image/webp">
-                                            <img alt="Couple Bouquet Combo - Handmade crochet gift combo for birthdays and anniversaries" class="product-image w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105" src="/images/mixed_luxury_bouquet_couple-bouquet-combo.png" loading="lazy" width="400" height="500" decoding="async">
-                                        </picture>
-                                    </a>
-                                </div>
-                                <div class="p-md flex-1 flex flex-col justify-between">
-                                    <div>
-                                        <span class="text-caption text-on-surface-variant font-label-md uppercase tracking-wide">Gift Combos</span>
-                                        <h3 class="font-headline-sm text-headline-sm text-secondary mb-xs"><a href="/products/couple-bouquet-combo" class="hover:underline">Couple Bouquet Combo</a></h3>
-                                    </div>
-                                    <div class="pt-2 border-t border-outline-variant/10 mt-2">
-                                        <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">Starting from ₹1,199</span>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- How to Order -->
-                <section id="how-ordering-works" class="py-12 md:py-xl bg-surface">
-                    <div class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg">
-                        <div class="max-w-2xl mb-lg">
-                            <h2 class="font-headline-md text-2xl md:text-headline-md text-on-surface mb-base">How to Order</h2>
-                            <p class="font-body-md text-on-surface-variant">A simple Cart to WhatsApp flow, with personal confirmation, a final quote, and order details checked before anything is handmade.</p>
-                        </div>
-                        <div data-order-steps="no-heading"></div>
-                        <p class="font-caption text-on-surface-variant text-center mt-lg">Colours, size and names are customised on WhatsApp &middot; Delivery across Kerala and India &middot; Starting from prices, with final quote confirmed before making begins.</p>
-                    </div>
-                </section>
-
-                
-                <!-- Curated Gifting by Occasion -->
-                <section class="py-12 md:py-xl max-w-container-max mx-auto px-4 sm:px-6 md:px-lg">
-                    <div class="text-center max-w-2xl mx-auto mb-10">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-secondary font-label-md text-xs uppercase tracking-wider mb-3">
-                            <svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-celebration"/></svg> Handcrafted For Every Milestone
-                        </span>
-                        <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary">Gifting by <span class="italic font-normal">Occasion</span></h2>
-                        <p class="mt-3 font-body-lg text-base md:text-body-lg text-on-surface-variant">Find the perfect keepsake for anniversaries, birthdays, new arrivals, and celebration favors.</p>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                        <a href="/valentines-day-gifts" class="group bg-surface-container-low rounded-2xl p-6 border border-outline-variant/15 hover:border-secondary/30 transition-all hover:shadow-md flex flex-col justify-between">
-                            <div>
-                                <span aria-hidden="true" class="w-12 h-12 rounded-full bg-[#ffd6e0] text-[#8e2440] flex items-center justify-center mb-4"><svg class="icon text-2xl" aria-hidden="true" focusable="false"><use href="#i-favorite"/></svg></span>
-                                <h3 class="font-headline-sm text-lg text-primary group-hover:text-secondary transition-colors">Valentine's Day Gifts</h3>
-                                <p class="mt-2 font-caption text-on-surface-variant leading-relaxed">Rose bouquets, couple keychains and gift boxes for 14 February.</p>
-                            </div>
-                            <span class="inline-flex items-center gap-1 text-secondary font-label-md text-xs mt-4 pt-3 border-t border-outline-variant/10">
-                                Explore Valentine's Day <svg class="icon text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-                            </span>
+                <!-- Seven category blocks -->
+                <section class="bc-wrap" style="padding-top: 40px" aria-label="Shop by type">
+                    <div class="bc-tiles">
+                        <a class="bc-tile bc-tile-2 bc-tile-tall bc-tile-bouquets" href="/crochet-bouquets">
+                            <b>Bouquets</b><span>{{CATEGORY_COUNT:bouquets}} gifts</span>
+                            <img class="bc-tile-img-bouquets" src="/images/scene/premium-bouquet.webp" srcset="/images/scene/premium-bouquet-320.webp 320w, /images/scene/premium-bouquet-480.webp 480w, /images/scene/premium-bouquet-640.webp 640w, /images/scene/premium-bouquet.webp 789w" sizes="220px" width="789" height="888" alt="" loading="lazy" decoding="async">
                         </a>
-                        <a href="/anniversary-gifts" class="group bg-surface-container-low rounded-2xl p-6 border border-outline-variant/15 hover:border-secondary/30 transition-all hover:shadow-md flex flex-col justify-between">
-                            <div>
-                                <span aria-hidden="true" class="w-12 h-12 rounded-full bg-[#fbd8d0] text-[#59413b] flex items-center justify-center mb-4"><svg class="icon text-2xl" aria-hidden="true" focusable="false"><use href="#i-favorite"/></svg></span>
-                                <h3 class="font-headline-sm text-lg text-primary group-hover:text-secondary transition-colors">Anniversary Gifts</h3>
-                                <p class="mt-2 font-caption text-on-surface-variant leading-relaxed">Handmade flower bouquets, couple plushies, and keepsake boxes.</p>
-                            </div>
-                            <span class="inline-flex items-center gap-1 text-secondary font-label-md text-xs mt-4 pt-3 border-t border-outline-variant/10">
-                                Explore Anniversary <svg class="icon text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-                            </span>
+                        <a class="bc-tile bc-tile-plushies" href="/crochet-plushies">
+                            <b>Plushies</b><span>{{CATEGORY_COUNT:plushies}} gifts</span>
+                            <img class="bc-tile-img-plushies" src="/images/scene/octopus-plushie.webp" srcset="/images/scene/octopus-plushie-320.webp 320w, /images/scene/octopus-plushie-480.webp 480w, /images/scene/octopus-plushie-640.webp 640w, /images/scene/octopus-plushie.webp 681w" sizes="180px" width="681" height="518" alt="" loading="lazy" decoding="async">
                         </a>
-                        <a href="/birthday-gifts" class="group bg-surface-container-low rounded-2xl p-6 border border-outline-variant/15 hover:border-secondary/30 transition-all hover:shadow-md flex flex-col justify-between">
-                            <div>
-                                <span aria-hidden="true" class="w-12 h-12 rounded-full bg-[#ffe0b2] text-[#9a3412] flex items-center justify-center mb-4"><svg class="icon text-2xl" aria-hidden="true" focusable="false"><use href="#i-cake"/></svg></span>
-                                <h3 class="font-headline-sm text-lg text-primary group-hover:text-secondary transition-colors">Birthday Gifts</h3>
-                                <p class="mt-2 font-caption text-on-surface-variant leading-relaxed">Cheerful mini gift boxes, custom character plushies, and note-card combos.</p>
-                            </div>
-                            <span class="inline-flex items-center gap-1 text-secondary font-label-md text-xs mt-4 pt-3 border-t border-outline-variant/10">
-                                Explore Birthday <svg class="icon text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-                            </span>
+                        <a class="bc-tile bc-tile-keychains" href="/crochet-keychains">
+                            <b>Keychains</b><span>{{CATEGORY_COUNT:keychains}} gifts</span>
+                            <img class="bc-tile-img-keychains" src="/images/scene/duck-keychain.webp" srcset="/images/scene/duck-keychain.webp 319w" sizes="150px" width="319" height="582" alt="" loading="lazy" decoding="async">
                         </a>
-                        <a href="/baby-shower-gifts" class="group bg-surface-container-low rounded-2xl p-6 border border-outline-variant/15 hover:border-secondary/30 transition-all hover:shadow-md flex flex-col justify-between">
-                            <div>
-                                <span aria-hidden="true" class="w-12 h-12 rounded-full bg-[#e1f5fe] text-[#035388] flex items-center justify-center mb-4"><svg class="icon text-2xl" aria-hidden="true" focusable="false"><use href="#i-child_care"/></svg></span>
-                                <h3 class="font-headline-sm text-lg text-primary group-hover:text-secondary transition-colors">Baby Shower Gifts</h3>
-                                <p class="mt-2 font-caption text-on-surface-variant leading-relaxed">Booties, caps, rattles, name garlands, and newborn hampers.</p>
-                            </div>
-                            <span class="inline-flex items-center gap-1 text-secondary font-label-md text-xs mt-4 pt-3 border-t border-outline-variant/10">
-                                Explore Baby Shower <svg class="icon text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-                            </span>
+                        <a class="bc-tile bc-tile-baby" href="/crochet-baby-gifts">
+                            <b>Baby gifts</b><span>{{CATEGORY_COUNT:baby-gifts}} gifts</span>
+                            <img class="bc-tile-img-baby" src="/images/scene/baby-booties.webp" srcset="/images/scene/baby-booties-320.webp 320w, /images/scene/baby-booties-480.webp 480w, /images/scene/baby-booties-640.webp 640w, /images/scene/baby-booties.webp 936w" sizes="220px" width="936" height="743" alt="" loading="lazy" decoding="async">
                         </a>
-                        <a href="/return-gifts" class="group bg-surface-container-low rounded-2xl p-6 border border-outline-variant/15 hover:border-secondary/30 transition-all hover:shadow-md flex flex-col justify-between">
-                            <div>
-                                <span aria-hidden="true" class="w-12 h-12 rounded-full bg-[#e8f5e9] text-[#1b5e20] flex items-center justify-center mb-4"><svg class="icon text-2xl" aria-hidden="true" focusable="false"><use href="#i-redeem"/></svg></span>
-                                <h3 class="font-headline-sm text-lg text-primary group-hover:text-secondary transition-colors">Return Gifts &amp; Favors</h3>
-                                <p class="mt-2 font-caption text-on-surface-variant leading-relaxed">Affordable handmade keychains, single stems, and favors starting from ₹149.</p>
-                            </div>
-                            <span class="inline-flex items-center gap-1 text-secondary font-label-md text-xs mt-4 pt-3 border-t border-outline-variant/10">
-                                Explore Return Gifts <svg class="icon text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-                            </span>
+                        <a class="bc-tile bc-tile-accessories" href="/crochet-accessories">
+                            <b>Accessories</b><span>{{CATEGORY_COUNT:accessories}} gifts</span>
+                            <img class="bc-tile-img-accessories" src="/images/scene/bow-clip.webp" srcset="/images/scene/bow-clip-320.webp 320w, /images/scene/bow-clip-480.webp 480w, /images/scene/bow-clip.webp 503w" sizes="200px" width="503" height="410" alt="" loading="lazy" decoding="async">
+                        </a>
+                        <a class="bc-tile bc-tile-decor bc-tile-wide-desktop" href="/crochet-home-decor">
+                            <b>Home decor</b><span>{{CATEGORY_COUNT:home-decor}} gifts</span>
+                            <img class="bc-tile-img-decor" src="/images/scene/door-hanging.webp" srcset="/images/scene/door-hanging.webp 238w" sizes="130px" width="238" height="939" alt="" loading="lazy" decoding="async">
+                        </a>
+                        <a class="bc-tile bc-tile-combos bc-tile-wide-desktop" href="/crochet-gift-combos">
+                            <b>Gift combos</b><span>{{CATEGORY_COUNT:gift-combos}} gifts</span>
+                            <img class="bc-tile-img-combos" src="/images/scene/gift-hamper.webp" srcset="/images/scene/gift-hamper-320.webp 320w, /images/scene/gift-hamper-480.webp 480w, /images/scene/gift-hamper-640.webp 640w, /images/scene/gift-hamper.webp 980w" sizes="260px" width="980" height="864" alt="" loading="lazy" decoding="async">
                         </a>
                     </div>
-                    <p class="mt-6 font-body-md text-on-surface-variant text-center md:text-left">Planning ahead for Valentine's Day? Read our <a class="text-secondary font-label-md hover:underline" href="/blog/valentines-day-crochet-gift-ideas">Valentine's Day crochet gift ideas</a>.</p>
                 </section>
 
-                <!-- Custom Crochet Highlight -->
-                <section class="py-12 md:py-xl max-w-container-max mx-auto px-4 sm:px-6 md:px-lg">
-                    <div class="mobile-feature-panel grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-lg items-center bg-surface-container-low rounded-3xl overflow-hidden p-md border border-outline-variant/15 soft-glow">
-                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] w-full">
-                            <picture class="contents"><source srcset="/assets/about_process-CA2IMdmF-320.webp 320w, /assets/about_process-CA2IMdmF-480.webp 480w, /assets/about_process-CA2IMdmF-640.webp 640w, /assets/about_process-CA2IMdmF.webp 1024w" sizes="(min-width: 768px) 50vw, 100vw" type="image/webp"><img class="w-full h-full object-cover" src="/assets/about_process-CA2IMdmF.png" alt="Handmade crochet process at BloomyCocoon in Kerala" loading="lazy" width="400" height="500" decoding="async"></picture>
+                <!-- Gift finder -->
+                <section class="bc-wrap bc-sec">
+                    <h2 class="bc-finder">I need a gift for
+                        <select class="bc-select" id="gift-finder-who" aria-label="Who the gift is for">
+                            <option value="partner">my partner</option>
+                            <option value="baby">a baby</option>
+                            <option value="friend">a friend</option>
+                            <option value="home">a home</option>
+                        </select>
+                        <select class="bc-select" id="gift-finder-budget" aria-label="Budget">
+                            <option value="99999">at any price</option>
+                            <option value="199">under &#8377;200</option>
+                            <option value="499">under &#8377;500</option>
+                            <option value="999">under &#8377;1,000</option>
+                        </select>
+                    </h2>
+                    <div class="bc-grid bc-g4" id="gift-finder-grid" style="margin-top: 26px" aria-live="polite"></div>
+                    <a class="bc-btn" href="/collections" style="margin-top: 30px">See all {{CATALOG_COUNT}} gifts</a>
+                </section>
+
+                <!-- Valentine's block -->
+                <section class="bc-home-valentine">
+                    <div class="bc-scallop" style="--c: #F7F3EE"></div>
+                    <div class="bc-wrap bc-two" style="padding-top: 40px; padding-bottom: 56px">
+                        <img class="bc-home-valentine-img" src="/images/scene/gift-box.webp" srcset="/images/scene/gift-box-320.webp 320w, /images/scene/gift-box-480.webp 480w, /images/scene/gift-box-640.webp 640w, /images/scene/gift-box.webp 1200w" sizes="(min-width: 820px) 560px, 90vw" width="1200" height="1120" alt="Gift box with a crochet rose, a flower bouquet and two heart keychains" loading="lazy" decoding="async">
+                        <div>
+                            <h2 class="bc-h2-xl">Order Valentine's gifts by 31 January 2027</h2>
+                            <p class="bc-lead" style="margin: 16px 0 24px">Each one is made by hand and takes 1&ndash;2 weeks with delivery. Message us by 31 January 2027 so there is time to make yours for 14 February 2027.</p>
+                            <a class="bc-btn bc-btn-light" href="/valentines-day-gifts">See Valentine's gifts</a>
                         </div>
-                        <div class="p-4 space-y-md">
-                            <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-secondary leading-tight">Made Specially for <span class="italic font-normal">Your Moments</span></h2>
-                            <p class="font-body-lg text-base md:text-body-lg text-on-surface-variant max-w-xl">Some gifts deserve to be personal. Share your idea with us, and we'll help turn it into a soft handmade crochet creation for birthdays, anniversaries, baby gifts, couple surprises or quiet keepsake moments.</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm pt-xs">
-                                <div class="bg-white/55 rounded-xl p-sm border border-outline-variant/10">
-                                    <svg class="icon text-secondary mb-xs" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg>
-                                    <p class="font-label-md text-label-md text-on-surface">Colours</p>
-                                </div>
-                                <div class="bg-white/55 rounded-xl p-sm border border-outline-variant/10">
-                                    <svg class="icon text-secondary mb-xs" aria-hidden="true" focusable="false"><use href="#i-straighten"/></svg>
-                                    <p class="font-label-md text-label-md text-on-surface">Size</p>
-                                </div>
-                                <div class="bg-white/55 rounded-xl p-sm border border-outline-variant/10">
-                                    <svg class="icon text-secondary mb-xs" aria-hidden="true" focusable="false"><use href="#i-redeem"/></svg>
-                                    <p class="font-label-md text-label-md text-on-surface">Gift Details</p>
-                                </div>
-                            </div>
-                            <div class="pt-base">
-                                <a href="/custom-order" data-navigate-custom-order class="inline-block bg-secondary text-on-secondary px-8 py-3 rounded-full font-label-md hover:opacity-90 transition-all">Start a Custom Request</a>
-                            </div>
+                    </div>
+                </section>
+                <div class="bc-scallop" style="--c: #4A342E"></div>
+
+                <!-- Four steps -->
+                <section class="bc-wrap bc-sec" id="how-ordering-works">
+                    <div data-order-steps></div>
+                </section>
+
+                <!-- Send to Kerala + custom order -->
+                <section class="bc-sec">
+                    <div class="bc-half">
+                        <div class="bc-home-kerala">
+                            <h2>Far from home? Send a gift to Kerala</h2>
+                            <p class="bc-lead" style="margin: 14px 0 22px">Message us from any number, including a Gulf number. We make it and deliver it to your family.</p>
+                            <div><a class="bc-btn" href="/send-gifts-to-kerala">How it works</a></div>
+                            <img class="bc-home-kerala-img" src="/images/scene/newborn-hamper.webp" srcset="/images/scene/newborn-hamper-320.webp 320w, /images/scene/newborn-hamper-480.webp 480w, /images/scene/newborn-hamper-640.webp 640w, /images/scene/newborn-hamper.webp 1200w" sizes="(min-width: 820px) 440px, 90vw" width="1200" height="1056" alt="Newborn gift hamper with a crochet cap, booties and bunny" loading="lazy" decoding="async">
+                        </div>
+                        <div class="bc-home-custom">
+                            <img class="bc-home-custom-img" src="/images/scene/name-hanging.webp" srcset="/images/scene/name-hanging-320.webp 320w, /images/scene/name-hanging-480.webp 480w, /images/scene/name-hanging-640.webp 640w, /images/scene/name-hanging.webp 815w" sizes="(min-width: 820px) 400px, 90vw" width="815" height="726" alt="Crochet name hanging that spells RIA, with flowers" loading="lazy" decoding="async">
+                            <h2>Something only for them</h2>
+                            <p class="bc-lead" style="margin: 14px 0 22px">A name, their favourite colours, a flower that means something. Tell us your idea.</p>
+                            <div><a class="bc-btn" href="/custom-order">Start a custom order</a></div>
                         </div>
                     </div>
                 </section>
 
-                <!-- Our Story -->
-                <section class="py-12 md:py-xl bg-primary-container">
-                    <div class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-lg items-center">
-                        <div class="md:col-span-5">
-                            <h2 class="font-headline-md text-2xl md:text-headline-md text-primary mb-base">Our Story</h2>
-                            <p class="font-body-lg text-base md:text-body-lg text-on-surface-variant leading-relaxed">BloomyCocoon is a homegrown crochet studio shaped by patient hands, soft yarn, and the belief that handmade gifts carry a warmth that goes beyond the occasion.</p>
-                            <a href="/about" class="inline-flex items-center gap-base mt-md text-secondary font-label-md border-b border-secondary/30 pb-xs hover:border-secondary transition-all">Read our story <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg></a>
-                        </div>
-                        <div class="md:col-span-7 grid grid-cols-2 gap-sm">
-                            <picture class="block w-full max-w-full rounded-2xl aspect-[4/5] overflow-hidden shadow-sm justify-self-center"><source srcset="/assets/yarn_storage-DXIsgwW5-320.webp 320w, /assets/yarn_storage-DXIsgwW5-480.webp 480w, /assets/yarn_storage-DXIsgwW5-640.webp 640w, /assets/yarn_storage-DXIsgwW5.webp 1024w" sizes="(min-width: 768px) 28vw, 50vw" type="image/webp"><img class="w-full h-full object-cover" src="/assets/yarn_storage-DXIsgwW5.png" alt="Warm yarn storage for BloomyCocoon crochet pieces" loading="lazy" width="400" height="500" decoding="async"></picture>
-                            <picture class="block w-full max-w-full rounded-2xl aspect-[4/5] overflow-hidden shadow-sm translate-y-6 justify-self-center"><source srcset="/assets/contact_workspace-CFzbKRkz-320.webp 320w, /assets/contact_workspace-CFzbKRkz-480.webp 480w, /assets/contact_workspace-CFzbKRkz-640.webp 640w, /assets/contact_workspace-CFzbKRkz.webp 1024w" sizes="(min-width: 768px) 28vw, 50vw" type="image/webp"><img class="w-full h-full object-cover" src="/assets/contact_workspace-CFzbKRkz.png" alt="Cozy BloomyCocoon crochet workspace" loading="lazy" width="400" height="500" decoding="async"></picture>
-                        </div>
+                <!-- Made by sisters -->
+                <section class="bc-wrap bc-sec bc-two">
+                    <span class="bc-pic bc-home-about-pic">
+                        <picture>
+                            <source srcset="/assets/about_process-CA2IMdmF-320.webp 320w, /assets/about_process-CA2IMdmF-480.webp 480w, /assets/about_process-CA2IMdmF-640.webp 640w, /assets/about_process-CA2IMdmF.webp 1024w" sizes="(min-width: 820px) 46vw, 90vw" type="image/webp">
+                            <img src="/assets/about_process-CA2IMdmF.png" alt="Handmade crochet process at BloomyCocoon in Kerala" loading="lazy" width="400" height="500" decoding="async">
+                        </picture>
+                    </span>
+                    <div>
+                        <h2>Made by sisters, at home in Mampad</h2>
+                        <p class="bc-lead" style="margin: 14px 0 22px">There is no factory and no shelf of ready stock. The person who reads your message is the person who makes your gift.</p>
+                        <a class="bc-btn" href="/about">Our story</a>
                     </div>
                 </section>
 
-                <!-- Instagram -->
-                <section class="py-12 md:py-xl px-4 sm:px-6 md:px-lg overflow-hidden">
-                    <div class="max-w-container-max mx-auto flex flex-col items-center gap-6 md:gap-lg">
-                        <div class="w-full max-w-2xl text-center">
-                            <h2 class="font-headline-md text-2xl md:text-headline-md mb-base">Follow Our Handmade Journey</h2>
-                            <p class="font-body-lg text-base md:text-body-lg text-on-surface-variant mb-lg">See behind-the-scenes stitches, new crochet drops, and custom pieces before they become gifts.</p>
-                            <a class="inline-flex items-center gap-base font-label-md text-label-md text-secondary border-b-2 border-secondary/30 pb-xs hover:border-secondary transition-all" href="https://www.instagram.com/bloomy_cocoon_/" target="_blank" rel="noopener">
-                                Find us on Instagram <svg class="icon text-sm" aria-hidden="true" focusable="false"><use href="#i-north_east"/></svg>
-                            </a>
-                        </div>
-                        <div class="w-full max-w-2xl grid grid-cols-2 gap-sm pt-base">
-                            <picture class="block w-full max-w-full rounded-xl aspect-square overflow-hidden shadow-sm -rotate-2 hover:rotate-0 transition-transform duration-500 justify-self-center"><source srcset="/assets/crochet_plant_holder-gPx4r98w-320.webp 320w, /assets/crochet_plant_holder-gPx4r98w-480.webp 480w, /assets/crochet_plant_holder-gPx4r98w-640.webp 640w, /assets/crochet_plant_holder-gPx4r98w.webp 1024w" sizes="(min-width: 768px) 320px, 46vw" type="image/webp"><img class="w-full h-full object-cover" src="/assets/crochet_plant_holder-gPx4r98w.png" alt="Crochet home decor piece by BloomyCocoon" loading="lazy" width="400" height="400" decoding="async"></picture>
-                            <picture class="block w-full max-w-full rounded-xl aspect-square overflow-hidden shadow-sm translate-y-4 rotate-2 hover:rotate-0 transition-transform duration-500 justify-self-center"><source srcset="/assets/crochet_cushion_cover-BtWQq08C-320.webp 320w, /assets/crochet_cushion_cover-BtWQq08C-480.webp 480w, /assets/crochet_cushion_cover-BtWQq08C-640.webp 640w, /assets/crochet_cushion_cover-BtWQq08C.webp 1024w" sizes="(min-width: 768px) 320px, 46vw" type="image/webp"><img class="w-full h-full object-cover" src="/assets/crochet_cushion_cover-BtWQq08C.png" alt="Handmade crochet cushion cover for cozy home decor" loading="lazy" width="400" height="400" decoding="async"></picture>
-                        </div>
+                <!-- More gifts, occasions and a few links the new sections above don't carry -->
+                <section class="bc-wrap bc-sec">
+                    <p class="bc-prose">Explore <a href="/collections">handmade crochet gifts</a> for birthdays, anniversaries, couple surprises, student gifts, baby showers and keepsake moments. BloomyCocoon makes crochet bouquet gifts of flowers that don't wilt, plushies, keychains, accessories, home decor and <a href="/custom-order">custom crochet gifts</a> from Mampad, Malappuram, Kerala, with delivery across Kerala and India.</p>
+                    <div class="bc-chips" style="margin-top: 20px" aria-label="Gifts by occasion">
+                        <a class="bc-chip" href="/valentines-day-gifts">Valentine's Day</a>
+                        <a class="bc-chip" href="/anniversary-gifts">Anniversary</a>
+                        <a class="bc-chip" href="/birthday-gifts">Birthday</a>
+                        <a class="bc-chip" href="/baby-shower-gifts">Baby Shower</a>
+                        <a class="bc-chip" href="/return-gifts">Return Gifts</a>
                     </div>
+                    <p class="bc-prose" style="margin-top: 20px">Planning ahead for Valentine's Day? Read our <a href="/blog/valentines-day-crochet-gift-ideas">Valentine's Day crochet gift ideas</a>. We are also planning crochet <a href="/workshops">workshops</a>, and post behind-the-scenes stitches on <a href="https://www.instagram.com/bloomy_cocoon_/" target="_blank" rel="noopener">Instagram</a>.</p>
+                    <h2 class="bc-related-heading" style="margin-top: 40px">More gifts</h2>
+                    <div class="bc-grid bc-g4" id="home-more-gifts-grid" aria-live="polite"></div>
                 </section>
             </main>
             <!-- Footer -->
