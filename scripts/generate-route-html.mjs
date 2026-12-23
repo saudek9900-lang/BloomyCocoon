@@ -21,6 +21,7 @@ import {
   formatProductSize,
   getGiftFinderMatches,
   HOME_MORE_GIFTS_IDS,
+  getFeaturedOrderedCatalog,
 } from '../src/route-content.mjs';
 import {
   getProductImage,
@@ -50,7 +51,7 @@ const fullCatalog = JSON.parse(await readFile(CATALOG_PATH, 'utf8'));
 // which read from `catalog` below. Their old /products/{id} URL instead 301s to its category page
 // (npm run redirects:sync writes that into vercel.json); see scripts/sync-hidden-redirects.mjs.
 const catalog = fullCatalog.filter((p) => !p.hidden);
-const preRenderedProductsHtml = renderCollectionProductsHtml(catalog);
+const preRenderedProductsHtml = renderCollectionProductsHtml(getFeaturedOrderedCatalog(catalog));
 
 const OCCASION_GRID_MAP = {
   'screen-anniversary-gifts': 'anniversary-product-grid',
@@ -111,7 +112,15 @@ function injectPreRenderedProducts(html) {
     const categoryId = CATEGORY_PAGES[screenId];
     if (!categoryId) continue;
     const categoryCatalog = catalog.filter((p) => p.category === categoryId);
-    const categoryHtml = renderCollectionProductsHtml(categoryCatalog);
+    let categoryHtml = renderCollectionProductsHtml(categoryCatalog);
+    // Bouquets step 5 fix (23 Dec 2026): the last card, Custom Premium Bouquet, shows full-width
+    // on phones, as drawn. app.js's renderCategoryLandingGrid does the same thing at runtime.
+    if (screenId === 'screen-crochet-bouquets') {
+      categoryHtml = categoryHtml.replace(
+        /(<article data-product-id="custom-premium-bouquet"[^>]*\bclass=")/,
+        '$1bc-wide ',
+      );
+    }
     const gridPattern = new RegExp(`(<div\\b[^>]*\\bid=["']${gridId}["'][^>]*>)([\\s\\S]*?)(<\\/div>)`, 'i');
     if (gridPattern.test(next)) {
       next = next.replace(gridPattern, `$1\n${categoryHtml}\n$3`);

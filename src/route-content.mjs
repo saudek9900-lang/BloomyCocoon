@@ -775,6 +775,41 @@ export const HOME_MORE_GIFTS_IDS = [
   'couple-bouquet-combo',
 ];
 
+// /collections "Featured" order (step 5 fix, 23 Dec 2026): these 16 show first, in this order,
+// then every other visible product in catalog.json's own order. Used at build time
+// (scripts/generate-route-html.mjs, for the pre-rendered card order) and at run time
+// (app.js's "featured" sort comparator), so a page opened directly and the same page reached by
+// tapping a link show gifts in the same order. Never reorders src/catalog.json itself.
+export const COLLECTION_FEATURED_FIRST_IDS = [
+  'tulip-bouquet',
+  'octopus-plushie',
+  'duck-keychain',
+  'newborn-gift-hamper',
+  'crochet-bow-clip',
+  'crochet-garland',
+  'anniversary-gift-box',
+  'sunflower-bouquet',
+  'mini-pocket-plushies',
+  'initial-letter-keychain',
+  'baby-booties',
+  'flower-brooch',
+  'door-hanging',
+  'couple-keychain-combo',
+  'lily-bouquet',
+  'penguin-plushie',
+];
+
+// Reorders a catalog array so the COLLECTION_FEATURED_FIRST_IDS come first, in that order, then
+// every other product keeps its original relative order.
+export function getFeaturedOrderedCatalog(catalog) {
+  const first = COLLECTION_FEATURED_FIRST_IDS
+    .map((id) => catalog.find((p) => p.id === id))
+    .filter(Boolean);
+  const firstIds = new Set(first.map((p) => p.id));
+  const rest = catalog.filter((p) => !firstIds.has(p.id));
+  return [...first, ...rest];
+}
+
 export function buildGiftFinderWhatsAppUrl(who, budgetMax) {
   const whoLabel = GIFT_FINDER_WHO_LABELS[who] || 'someone';
   const budgetLabel = GIFT_FINDER_BUDGET_LABELS[budgetMax] || 'at any price';

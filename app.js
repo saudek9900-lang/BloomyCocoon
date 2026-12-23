@@ -15,7 +15,8 @@ import {
     formatProductSize,
     getGiftFinderMatches,
     buildGiftFinderWhatsAppUrl,
-    HOME_MORE_GIFTS_IDS
+    HOME_MORE_GIFTS_IDS,
+    COLLECTION_FEATURED_FIRST_IDS
 } from './src/route-content.mjs';
 import { getProductAltText, CATEGORY_SINGULAR, PRODUCT_CARD_SIZES } from './src/product-cards.mjs';
 import { getSizeDiagramSvg } from './src/product-size-diagram.mjs';
@@ -3857,6 +3858,23 @@ document.addEventListener('DOMContentLoaded', () => {
         copyEl.textContent = categoryDescriptions[activeCategory] || categoryDescriptions.all;
     }
 
+    // Step 5 fix (23 Dec 2026): scroll the results into view when a chip is tapped while the top
+    // of the grid is above the screen (behind the header + sticky chips row), so the visitor
+    // isn't left looking at an empty strip below the chips. Only the inline chip onclick handlers
+    // pass { scroll: true } - never on page open, a URL-driven filter, or "Show all gifts".
+    function scrollToCollectionResultsIfNeeded() {
+        const productGrid = document.querySelector('#collection-product-grid');
+        if (!productGrid) return;
+        const root = document.documentElement;
+        const offset = (parseFloat(getComputedStyle(root).getPropertyValue('--header-height')) || 0)
+            + (parseFloat(getComputedStyle(root).getPropertyValue('--sticky-filter-height')) || 0);
+        const rect = productGrid.getBoundingClientRect();
+        if (rect.top < offset) {
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: window.scrollY + rect.top - offset, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+    }
+
     window.filterCollectionCategory = function(category, buttonEl, options = {}) {
         const activeCategory = legacyFilterMap[category] || category;
         activeFilterCategory = activeCategory;
@@ -3881,6 +3899,8 @@ document.addEventListener('DOMContentLoaded', () => {
             updateBrowserRoute('screen-collection', 'replace', buildCollectionSearch());
             syncScreenMetadata('screen-collection');
         }
+
+        if (options.scroll) scrollToCollectionResultsIfNeeded();
     };
 
     function buildCollectionSearch() {
@@ -3908,8 +3928,16 @@ document.addEventListener('DOMContentLoaded', () => {
         cards.forEach((card, index) => { if (card.dataset.origIndex === undefined) card.dataset.origIndex = String(index); });
         const info = (card) => collectionProducts.find(item => item.id === card.getAttribute('data-product-id')) || {};
         const original = (card) => Number(card.dataset.origIndex);
+        // Step 5 fix (23 Dec 2026): COLLECTION_FEATURED_FIRST_IDS show first, in that order, then
+        // everything else keeps its catalog.json order (the same ordering generate-route-html.mjs
+        // bakes into the static HTML via getFeaturedOrderedCatalog).
+        const featuredPriority = (card) => {
+            const id = card.getAttribute('data-product-id');
+            const index = COLLECTION_FEATURED_FIRST_IDS.indexOf(id);
+            return index === -1 ? COLLECTION_FEATURED_FIRST_IDS.length + original(card) : index;
+        };
         const compare = {
-            featured: (x, y) => original(x) - original(y),
+            featured: (x, y) => featuredPriority(x) - featuredPriority(y),
             'price-asc': (x, y) => (info(x).startingPrice - info(y).startingPrice) || original(x) - original(y),
             'price-desc': (x, y) => (info(y).startingPrice - info(x).startingPrice) || original(x) - original(y),
             name: (x, y) => String(info(x).name || '').localeCompare(String(info(y).name || '')) || original(x) - original(y)
@@ -3969,11 +3997,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (emptyState) {
             emptyState.classList.toggle('hidden', visibleCount > 0);
+            const shown = activeSearchQuery.trim();
             const searched = document.getElementById('collection-empty-query');
             if (searched) {
-                const shown = activeSearchQuery.trim();
                 searched.textContent = shown ? `Nothing matched \u201c${shown}\u201d.` : '';
                 searched.classList.toggle('hidden', !shown);
+            }
+            const emptyWaBtn = document.getElementById('collection-empty-wa-btn');
+            if (emptyWaBtn) {
+                const message = shown
+                    ? `Hi BloomyCocoon, I would like to enquire about handmade crochet gifts. I searched for "${shown}".`
+                    : 'Hi BloomyCocoon, I would like to enquire about handmade crochet gifts.';
+                emptyWaBtn.setAttribute('data-whatsapp-message', message);
+                emptyWaBtn.href = buildWhatsAppUrl(message);
             }
         }
     }
@@ -4000,14 +4036,17 @@ document.addEventListener('DOMContentLoaded', () => {
         syncCollectionUrl({ immediate: true });
     };
 
+    // "Show all gifts" in the no-results block calls this too, so it must also drop back to
+    // the "All" category chip and update the address bar, not just clear the search text.
     window.clearCollectionSearch = function() {
         activeSearchQuery = '';
         const input = document.getElementById('collection-search-input');
         if (input) input.value = '';
         const clearBtn = document.getElementById('collection-search-clear');
         if (clearBtn) clearBtn.classList.add('hidden');
-        applyCombinedCollectionFilters();
-        syncCollectionUrl({ immediate: true });
+        const root = getCollectionFilterRoot();
+        const allBtn = root ? root.querySelector('button[data-category-filter="all"]') : undefined;
+        filterCollectionCategory('all', allBtn, { silent: true });
     };
 
     // ----------------------------------------------------
@@ -4360,6 +4399,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 .filter(product => product.category === categoryId)
                 .map(getProductCardMarkup)
                 .join('');
+        }
+        // Bouquets step 5 fix (23 Dec 2026): same full-width last card as generate-route-html.mjs.
+        if (screenId === 'screen-crochet-bouquets') {
+            const wideCard = grid.querySelector('[data-product-id="custom-premium-bouquet"]');
+            if (wideCard) wideCard.classList.add('bc-wide');
         }
         applyImageFallbacks(grid);
     }

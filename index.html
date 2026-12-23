@@ -374,7 +374,7 @@
                             <h1 class="bc-h1-home">Handmade crochet gifts from Kerala</h1>
                             <p class="bc-lead" style="margin: 18px 0 24px">Flowers that don't wilt, plushies, keychains and baby gifts. Pick one, choose your colours, and we make it for you.</p>
                             <div class="bc-row">
-                                <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                                <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579" target="_blank" rel="noopener" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about handmade crochet gifts.">
                                     <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
                                     Ask on WhatsApp
                                 </a>
@@ -529,35 +529,41 @@
             </section>
             <div class="bc-scallop" style="--c: #DCCFC0"></div>
 
+            <div class="bc-wrap bc-collection-search-wrap">
+                <div class="bc-collection-search" style="position: relative">
+                    <label for="collection-search-input" class="sr-only">Search handmade crochet collection</label>
+                    <input type="text" id="collection-search-input" oninput="handleCollectionSearch(this.value)" placeholder="Search roses, plushies, keychains, gifts&hellip;" aria-label="Search handmade crochet collection" style="width: 100%; min-height: 52px; padding: 12px 48px 12px 16px; border: 1.5px solid #725852; border-radius: 14px; background: #fff; color: #2A1611; font: 400 16px Inter, sans-serif">
+                    <button type="button" id="collection-search-clear" onclick="clearCollectionSearch()" class="hidden bc-icon-btn" style="position: absolute; right: 2px; top: 50%; transform: translateY(-50%)" aria-label="Clear search">
+                        <svg class="bc-ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+                    </button>
+                </div>
+            </div>
+
             <div id="collection-sticky-bar" class="collection-sticky-bar bc-collection-filters">
                 <div class="bc-wrap">
-                    <div class="bc-collection-search" style="position: relative">
-                        <label for="collection-search-input" class="sr-only">Search handmade crochet collection</label>
-                        <input type="text" id="collection-search-input" oninput="handleCollectionSearch(this.value)" placeholder="Search roses, plushies, keychains, gifts&hellip;" aria-label="Search handmade crochet collection" style="width: 100%; min-height: 52px; padding: 12px 48px 12px 16px; border: 1.5px solid #725852; border-radius: 14px; background: #fff; color: #2A1611; font: 400 16px Inter, sans-serif">
-                        <button type="button" id="collection-search-clear" onclick="clearCollectionSearch()" class="hidden bc-icon-btn" style="position: absolute; right: 2px; top: 50%; transform: translateY(-50%)" aria-label="Clear search">
-                            <svg class="bc-ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
-                        </button>
-                    </div>
                     <div class="bc-chips" role="group" aria-label="Filter" data-collection-filters>
-                        <button type="button" onclick="filterCollectionCategory('all', this)" data-category-filter="all" class="bc-chip bc-chip-active" aria-pressed="true">All {{CATALOG_COUNT}}</button>
-                        <button type="button" onclick="filterCollectionCategory('bouquets', this)" data-category-filter="bouquets" class="bc-chip" aria-pressed="false">Bouquets</button>
-                        <button type="button" onclick="filterCollectionCategory('plushies', this)" data-category-filter="plushies" class="bc-chip" aria-pressed="false">Plushies</button>
-                        <button type="button" onclick="filterCollectionCategory('keychains', this)" data-category-filter="keychains" class="bc-chip" aria-pressed="false">Keychains</button>
-                        <button type="button" onclick="filterCollectionCategory('baby-gifts', this)" data-category-filter="baby-gifts" class="bc-chip" aria-pressed="false">Baby gifts</button>
-                        <button type="button" onclick="filterCollectionCategory('accessories', this)" data-category-filter="accessories" class="bc-chip" aria-pressed="false">Accessories</button>
-                        <button type="button" onclick="filterCollectionCategory('home-decor', this)" data-category-filter="home-decor" class="bc-chip" aria-pressed="false">Home decor</button>
-                        <button type="button" onclick="filterCollectionCategory('gift-combos', this)" data-category-filter="gift-combos" class="bc-chip" aria-pressed="false">Gift combos</button>
+                        <button type="button" onclick="filterCollectionCategory('all', this, {scroll: true})" data-category-filter="all" class="bc-chip bc-chip-active" aria-pressed="true">All {{CATALOG_COUNT}}</button>
+                        <button type="button" onclick="filterCollectionCategory('bouquets', this, {scroll: true})" data-category-filter="bouquets" class="bc-chip" aria-pressed="false">Bouquets</button>
+                        <button type="button" onclick="filterCollectionCategory('plushies', this, {scroll: true})" data-category-filter="plushies" class="bc-chip" aria-pressed="false">Plushies</button>
+                        <button type="button" onclick="filterCollectionCategory('keychains', this, {scroll: true})" data-category-filter="keychains" class="bc-chip" aria-pressed="false">Keychains</button>
+                        <button type="button" onclick="filterCollectionCategory('baby-gifts', this, {scroll: true})" data-category-filter="baby-gifts" class="bc-chip" aria-pressed="false">Baby gifts</button>
+                        <button type="button" onclick="filterCollectionCategory('accessories', this, {scroll: true})" data-category-filter="accessories" class="bc-chip" aria-pressed="false">Accessories</button>
+                        <button type="button" onclick="filterCollectionCategory('home-decor', this, {scroll: true})" data-category-filter="home-decor" class="bc-chip" aria-pressed="false">Home decor</button>
+                        <button type="button" onclick="filterCollectionCategory('gift-combos', this, {scroll: true})" data-category-filter="gift-combos" class="bc-chip" aria-pressed="false">Gift combos</button>
                     </div>
-                    <div class="bc-collection-sort-row">
-                        <label for="collection-sort" class="sr-only">Sort products</label>
-                        <select id="collection-sort" onchange="handleCollectionSort(this.value)" class="bc-sort-select" aria-label="Sort products">
-                            <option value="featured">Featured</option>
-                            <option value="price-asc">Price: low to high</option>
-                            <option value="price-desc">Price: high to low</option>
-                            <option value="name">Name: A to Z</option>
-                        </select>
-                        <span class="bc-collection-result-count" id="collection-result-count" aria-live="polite">{{CATALOG_COUNT}} gifts</span>
-                    </div>
+                </div>
+            </div>
+
+            <div class="bc-wrap bc-collection-sort-wrap">
+                <div class="bc-collection-sort-row">
+                    <label for="collection-sort" class="sr-only">Sort products</label>
+                    <select id="collection-sort" onchange="handleCollectionSort(this.value)" class="bc-sort-select" aria-label="Sort products">
+                        <option value="featured">Featured</option>
+                        <option value="price-asc">Price: low to high</option>
+                        <option value="price-desc">Price: high to low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                    <span class="bc-collection-result-count" id="collection-result-count" aria-live="polite">{{CATALOG_COUNT}} gifts</span>
                 </div>
             </div>
 
@@ -575,7 +581,7 @@
                         <p style="margin-top: 10px; max-width: 40em; margin-left: auto; margin-right: auto">Can't find what you're imagining? We love handcrafting custom pieces from inspiration photos and colour ideas.</p>
                         <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px">
                             <button type="button" class="bc-btn" onclick="clearCollectionSearch()">Show all gifts</button>
-                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                            <a id="collection-empty-wa-btn" class="bc-btn bc-btn-wa" href="https://wa.me/919061174579" target="_blank" rel="noopener" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about handmade crochet gifts.">
                                 <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
                                 Ask on WhatsApp
                             </a>
@@ -3605,13 +3611,13 @@
                     <div class="bc-wrap bc-cat-cta-wrap">
                         <h2>Want different flowers?</h2>
                         <p class="bc-lead bc-cat-cta-lead">Send us a photo or a colour idea. We'll tell you what we can make and the price.</p>
-                        <p>
-                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                        <div class="bc-row">
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579" target="_blank" rel="noopener" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about a handmade crochet bouquet.">
                                 <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
                                 Ask on WhatsApp
                             </a>
-                            &middot; <a href="/custom-order">Start a custom order</a>
-                        </p>
+                            <a class="bc-btn" href="/custom-order">Start a custom order</a>
+                        </div>
                     </div>
                 </section>
                 <div class="bc-scallop" style="--c: #D9B8B0"></div>
@@ -3620,7 +3626,7 @@
                     <div>
                         <h2>How much does a crochet bouquet cost?</h2>
                         <p class="bc-prose" style="margin-top: 16px">Crochet bouquets at BloomyCocoon start from ₹149 for a single rose and go up to ₹1,499 for the Custom Premium Bouquet. These are starting prices: the final price and delivery charge are confirmed on WhatsApp before we start making your gift, and each piece is made and delivered in 1–2 weeks.</p>
-                        <a href="/blog/crochet-bouquet-price-guide" style="display: inline-flex; align-items: center; min-height: 48px; font-weight: 600">Read the bouquet price guide</a>
+                        <a href="/blog/crochet-bouquet-price-guide" style="display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration: underline">Read the bouquet price guide</a>
                         <h2 style="margin-top: 28px">Why handmade costs more</h2>
                         <p class="bc-prose" style="margin-top: 16px">A crochet bouquet is stitched one flower at a time, by hand, and only after you place your order. That slow, made-to-order work is what you are paying for, and it is why our prices are "Starting from" and confirmed with you on WhatsApp.</p>
                     </div>
@@ -3673,13 +3679,13 @@
                     <div class="bc-wrap bc-cat-cta-wrap">
                         <h2>Want a different character?</h2>
                         <p class="bc-lead bc-cat-cta-lead">Send us a photo or an idea for the plushie. We'll tell you what we can make and the price.</p>
-                        <p>
-                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                        <div class="bc-row">
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579" target="_blank" rel="noopener" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about handmade crochet plushies.">
                                 <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
                                 Ask on WhatsApp
                             </a>
-                            &middot; <a href="/custom-order">Start a custom order</a>
-                        </p>
+                            <a class="bc-btn" href="/custom-order">Start a custom order</a>
+                        </div>
                     </div>
                 </section>
                 <div class="bc-scallop" style="--c: #D9B8B0"></div>
@@ -3738,13 +3744,13 @@
                     <div class="bc-wrap bc-cat-cta-wrap">
                         <h2>Want a different design?</h2>
                         <p class="bc-lead bc-cat-cta-lead">Send us a photo or a colour idea for your keychain. We'll tell you what we can make and the price.</p>
-                        <p>
-                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                        <div class="bc-row">
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579" target="_blank" rel="noopener" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about handmade crochet keychains.">
                                 <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
                                 Ask on WhatsApp
                             </a>
-                            &middot; <a href="/custom-order">Start a custom order</a>
-                        </p>
+                            <a class="bc-btn" href="/custom-order">Start a custom order</a>
+                        </div>
                     </div>
                 </section>
                 <div class="bc-scallop" style="--c: #D9B8B0"></div>
@@ -3803,13 +3809,13 @@
                     <div class="bc-wrap bc-cat-cta-wrap">
                         <h2>Want different colours?</h2>
                         <p class="bc-lead bc-cat-cta-lead">Send us a photo or a colour idea for the baby gift. We'll tell you what we can make and the price.</p>
-                        <p>
-                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                        <div class="bc-row">
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579" target="_blank" rel="noopener" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about handmade crochet baby gifts.">
                                 <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
                                 Ask on WhatsApp
                             </a>
-                            &middot; <a href="/custom-order">Start a custom order</a>
-                        </p>
+                            <a class="bc-btn" href="/custom-order">Start a custom order</a>
+                        </div>
                     </div>
                 </section>
                 <div class="bc-scallop" style="--c: #D9B8B0"></div>
@@ -3868,13 +3874,13 @@
                     <div class="bc-wrap bc-cat-cta-wrap">
                         <h2>Want a different colour?</h2>
                         <p class="bc-lead bc-cat-cta-lead">Send us a photo or a colour idea for your accessory. We'll tell you what we can make and the price.</p>
-                        <p>
-                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                        <div class="bc-row">
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579" target="_blank" rel="noopener" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about handmade crochet accessories.">
                                 <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
                                 Ask on WhatsApp
                             </a>
-                            &middot; <a href="/custom-order">Start a custom order</a>
-                        </p>
+                            <a class="bc-btn" href="/custom-order">Start a custom order</a>
+                        </div>
                     </div>
                 </section>
                 <div class="bc-scallop" style="--c: #D9B8B0"></div>
@@ -3933,13 +3939,13 @@
                     <div class="bc-wrap bc-cat-cta-wrap">
                         <h2>Want a different piece?</h2>
                         <p class="bc-lead bc-cat-cta-lead">Send us a photo or an idea for your space. We'll tell you what we can make and the price.</p>
-                        <p>
-                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                        <div class="bc-row">
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579" target="_blank" rel="noopener" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about handmade crochet home decor.">
                                 <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
                                 Ask on WhatsApp
                             </a>
-                            &middot; <a href="/custom-order">Start a custom order</a>
-                        </p>
+                            <a class="bc-btn" href="/custom-order">Start a custom order</a>
+                        </div>
                     </div>
                 </section>
                 <div class="bc-scallop" style="--c: #D9B8B0"></div>
@@ -3998,13 +4004,13 @@
                     <div class="bc-wrap bc-cat-cta-wrap">
                         <h2>Want a different mix?</h2>
                         <p class="bc-lead bc-cat-cta-lead">Send us a photo or an idea for your combo. We'll tell you what we can make and the price.</p>
-                        <p>
-                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579">
+                        <div class="bc-row">
+                            <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579" target="_blank" rel="noopener" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about a handmade crochet gift combo.">
                                 <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
                                 Ask on WhatsApp
                             </a>
-                            &middot; <a href="/custom-order">Start a custom order</a>
-                        </p>
+                            <a class="bc-btn" href="/custom-order">Start a custom order</a>
+                        </div>
                     </div>
                 </section>
                 <div class="bc-scallop" style="--c: #D9B8B0"></div>

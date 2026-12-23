@@ -2294,7 +2294,9 @@ button[onclick="navigateBack()"] span {
 }
 .bc-cat-top-lead {
     margin-top: 14px;
-    padding-right: 128px;
+    /* 176px clears the widest top picture (baby/combos, 150px wide, right: 10-12px) plus a gap,
+       so the lead text never touches the picture at 360-390px (step 5 fix, 23 Dec 2026). */
+    padding-right: 176px;
 }
 .bc-cat-top-media {
     display: contents;
@@ -2366,7 +2368,8 @@ button[onclick="navigateBack()"] span {
     margin: 12px 0 22px;
 }
 
-/* Collections filter row: sticky under the header, like the old .collection-sticky-bar ---- */
+/* Collections filter row: only the chips stay sticky under the header (step 5 fix, 23 Dec 2026).
+   Search sits above it and the sort row below it, both scrolling away normally. ---- */
 .bc-collection-filters {
     position: sticky;
     z-index: 40;
@@ -2374,8 +2377,12 @@ button[onclick="navigateBack()"] span {
     padding-top: 12px;
     padding-bottom: 12px;
 }
-.bc-collection-search {
-    margin-bottom: 14px;
+.bc-collection-search-wrap {
+    padding-top: 22px;
+    padding-bottom: 14px;
+}
+.bc-collection-sort-wrap {
+    padding-top: 14px;
 }
 .bc-collection-sort-row {
     display: flex;
