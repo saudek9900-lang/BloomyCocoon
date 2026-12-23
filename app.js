@@ -3835,8 +3835,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // ----------------------------------------------------
     const categoryToggleBaseClass = "hidden";
     const categoryToggleActiveClass = "hidden";
-    const categoryButtonBaseClass = "whitespace-nowrap px-5 py-2.5 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary/15 transition-all duration-200 font-label-md text-sm";
-    const categoryButtonActiveClass = "whitespace-nowrap px-5 py-2.5 rounded-full font-label-md text-sm bg-secondary text-on-secondary shadow-sm transition-all duration-200";
+    const categoryButtonBaseClass = "bc-chip";
+    const categoryButtonActiveClass = "bc-chip bc-chip-active";
 
     function getCollectionFilterRoot(sourceEl) {
         return (sourceEl && sourceEl.closest('[data-collection-filters]')) || document.querySelector('#screen-collection [data-collection-filters]');
@@ -3865,11 +3865,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const root = getCollectionFilterRoot(buttonEl);
         if (root) {
             root.querySelectorAll('button[data-category-filter]').forEach(btn => {
-                if (btn.dataset.categoryFilter === activeCategory) {
-                    btn.className = categoryButtonActiveClass;
-                } else {
-                    btn.className = categoryButtonBaseClass;
-                }
+                const isActive = btn.dataset.categoryFilter === activeCategory;
+                btn.className = isActive ? categoryButtonActiveClass : categoryButtonBaseClass;
+                btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
             });
         }
 
@@ -3921,6 +3919,18 @@ document.addEventListener('DOMContentLoaded', () => {
         sorted.forEach(card => productGrid.appendChild(card));
     }
 
+    // Step 4: /collections shows 16 gifts first, then "Show more gifts" reveals the rest. Every
+    // card stays in the HTML either way (for Google), and the cap never applies once a category
+    // filter or a search query narrows the results - those always show every match.
+    const COLLECTION_INITIAL_VISIBLE = 16;
+    let collectionShowAllGifts = false;
+
+    function updateCollectionResultCount(shown, total) {
+        const el = document.getElementById('collection-result-count');
+        if (!el) return;
+        el.textContent = shown < total ? `${shown} of ${total} gifts` : `${shown} gift${shown === 1 ? '' : 's'}`;
+    }
+
     function applyCombinedCollectionFilters() {
         const productGrid = document.querySelector('#collection-product-grid');
         const emptyState = document.getElementById('collection-empty-state');
@@ -3928,23 +3938,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
         sortCollectionCards(productGrid);
 
-        let visibleCount = 0;
         const query = activeSearchQuery.toLowerCase().trim();
+        const noFilterActive = activeFilterCategory === 'all' && !query;
+        const capApplies = noFilterActive && !collectionShowAllGifts;
+
+        let matchCount = 0;
+        let visibleCount = 0;
 
         productGrid.querySelectorAll('.product-card').forEach(card => {
             const filterCategories = (card.getAttribute('data-filter-categories') || card.getAttribute('data-category') || '').split(/\s+/);
             const matchesCategory = (activeFilterCategory === 'all' || filterCategories.includes(activeFilterCategory));
-            
+
             const cardText = (card.textContent || '').toLowerCase();
             const matchesQuery = !query || cardText.includes(query);
 
             if (matchesCategory && matchesQuery) {
-                card.style.display = '';
-                visibleCount++;
+                matchCount++;
+                const withinCap = capApplies && matchCount > COLLECTION_INITIAL_VISIBLE;
+                card.style.display = withinCap ? 'none' : '';
+                if (!withinCap) visibleCount++;
             } else {
                 card.style.display = 'none';
             }
         });
+
+        const showMoreWrap = document.getElementById('collection-show-more-wrap');
+        if (showMoreWrap) showMoreWrap.classList.toggle('hidden', !(capApplies && matchCount > COLLECTION_INITIAL_VISIBLE));
+
+        updateCollectionResultCount(visibleCount, matchCount);
 
         if (emptyState) {
             emptyState.classList.toggle('hidden', visibleCount > 0);
@@ -3956,6 +3977,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
+
+    window.showMoreCollectionGifts = function() {
+        collectionShowAllGifts = true;
+        applyCombinedCollectionFilters();
+    };
 
     window.handleCollectionSearch = function(query) {
         activeSearchQuery = query || '';
@@ -4152,6 +4178,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const searchQuery = (urlParams.get('q') || urlParams.get('search') || '').trim().slice(0, 80);
         const sortParam = urlParams.get('sort');
         const toggle = document.querySelector('#screen-collection [data-category-filter-toggle]');
+        collectionShowAllGifts = false;
 
         // Set search and sort state first, so the URL rewrite done by filterCollectionCategory keeps them.
         activeSortOrder = COLLECTION_SORTS.includes(sortParam) ? sortParam : 'featured';
@@ -4336,6 +4363,33 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         applyImageFallbacks(grid);
     }
+
+    // Step 4: the bouquets category page is the only one with filter chips (single stems,
+    // bouquets, custom). The 9 bouquets split by id rather than a catalog.json field, since it
+    // is only ever used here.
+    const BOUQUET_SINGLE_STEM_IDS = ['single-crochet-rose', 'single-crochet-tulip', 'single-sunflower-stem'];
+    const BOUQUET_CUSTOM_IDS = ['custom-premium-bouquet'];
+    window.filterBouquetChip = function(group, buttonEl) {
+        const grid = document.getElementById('crochet-bouquets-product-grid');
+        if (!grid) return;
+        const root = buttonEl ? buttonEl.closest('[data-bouquet-filters]') : null;
+        if (root) {
+            root.querySelectorAll('button[data-bouquet-filter]').forEach(btn => {
+                const isActive = btn.dataset.bouquetFilter === group;
+                btn.className = isActive ? categoryButtonActiveClass : categoryButtonBaseClass;
+                btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+        }
+        grid.querySelectorAll('.product-card').forEach(card => {
+            const id = card.getAttribute('data-product-id');
+            let matches;
+            if (group === 'single-stems') matches = BOUQUET_SINGLE_STEM_IDS.includes(id);
+            else if (group === 'custom') matches = BOUQUET_CUSTOM_IDS.includes(id);
+            else if (group === 'bouquets') matches = !BOUQUET_SINGLE_STEM_IDS.includes(id) && !BOUQUET_CUSTOM_IDS.includes(id);
+            else matches = true;
+            card.style.display = matches ? '' : 'none';
+        });
+    };
 
     function renderCollectionProducts() {
         const productGrid = document.querySelector('#collection-product-grid');

@@ -731,10 +731,11 @@ async function writeProductHtml(baseHtml, product, catalog) {
   await writeFile(path.join(outputDir, 'index.html'), trimIconSpriteToUsed(finalHtml));
 }
 
-// {{FROM_PRICE:product-id}} becomes "₹<startingPrice>", {{CATEGORY_COUNT:category-id}} becomes
-// the number of visible products in that category, and {{CATALOG_COUNT}} becomes the total
-// number of visible products - all from src/catalog.json, so prices and gift counts written
-// into page copy never drift from the catalog. An unknown or hidden id fails the build.
+// {{FROM_PRICE:product-id}} becomes "₹<startingPrice>", {{CATEGORY_COUNT:category-id}} and
+// {{CATEGORY_MIN_PRICE:category-id}} become that category's visible product count and lowest
+// starting price, {{CATALOG_COUNT}} and {{CATALOG_MIN_PRICE}} are the same across the whole
+// catalog - all from src/catalog.json, so prices and gift counts written into page copy never
+// drift from the catalog. An unknown or hidden id fails the build.
 function fillCatalogPlaceholders(html) {
   return html
     .replace(/\{\{FROM_PRICE:([a-z0-9-]+)\}\}/g, (_, id) => {
@@ -747,6 +748,12 @@ function fillCatalogPlaceholders(html) {
       if (count === 0) throw new Error(`index.html uses {{CATEGORY_COUNT:${categoryId}}} but no visible catalog product has that category`);
       return String(count);
     })
+    .replace(/\{\{CATEGORY_MIN_PRICE:([a-z0-9-]+)\}\}/g, (_, categoryId) => {
+      const prices = catalog.filter((p) => p.category === categoryId).map((p) => Number(p.startingPrice));
+      if (prices.length === 0) throw new Error(`index.html uses {{CATEGORY_MIN_PRICE:${categoryId}}} but no visible catalog product has that category`);
+      return `₹${Math.min(...prices).toLocaleString('en-IN')}`;
+    })
+    .replace(/\{\{CATALOG_MIN_PRICE\}\}/g, () => `₹${Math.min(...catalog.map((p) => Number(p.startingPrice))).toLocaleString('en-IN')}`)
     .replace(/\{\{CATALOG_COUNT\}\}/g, () => String(catalog.length));
 }
 

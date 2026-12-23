@@ -85,10 +85,18 @@ try {
     await ctx.close();
   }
 
-  // 4. plain /collections still works and sort + URL state sync
+  // 4. plain /collections shows 16 first, "Show more gifts" reveals the rest, then sort + URL state sync
   {
     const { page, errors, ctx } = await open(browser, '/collections');
     check(errors.length === 0, 'plain /collections: no script errors');
+    const capped = await visible(page).catch(() => []);
+    check(capped.length === 16, `plain /collections: shows 16 gifts first (${capped.length})`);
+    const showMoreVisible = await page.isVisible('#collection-show-more-wrap').catch(() => false);
+    check(showMoreVisible, '"Show more gifts" button is shown when capped');
+    await page.click('#collection-show-more-btn');
+    await page.waitForTimeout(200);
+    const expanded = await visible(page).catch(() => []);
+    check(expanded.length === catalog.length, `Show more gifts: reveals every gift (${expanded.length} of ${catalog.length})`);
     await page.selectOption('#collection-sort', 'price-asc').catch(() => {});
     await page.waitForTimeout(200);
     const ids = await visible(page).catch(() => []);
