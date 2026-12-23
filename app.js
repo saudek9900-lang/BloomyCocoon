@@ -1878,7 +1878,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (occasionLinksEl) {
             const matchingOccasions = getMatchingOccasions(product.id);
             occasionLinksEl.innerHTML = matchingOccasions.length > 0
-                ? `Also a great fit for: ${matchingOccasions.map(o => `<a href="${escapeHTML(o.path)}">${escapeHTML(o.label)}</a>`).join(' &middot; ')}`
+                ? `<span class="bc-links-label">Also a great fit for</span><div class="bc-chip-row">${matchingOccasions.map(o => `<a class="bc-chip" href="${escapeHTML(o.path)}">${escapeHTML(o.label)}</a>`).join('')}</div>`
                 : '';
         }
 
@@ -1901,7 +1901,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pairsWithEl) {
             const pairsWith = getPairsWellWith(product.id, collectionProducts);
             pairsWithEl.innerHTML = pairsWith.length === 2
-                ? `Pairs well with: ${pairsWith.map(p => `<a href="/products/${escapeHTML(p.id)}">${escapeHTML(p.name)}</a>`).join(' &middot; ')}`
+                ? `<span class="bc-links-label">Pairs well with</span><div class="bc-chip-row">${pairsWith.map(p => `<a class="bc-chip" href="/products/${escapeHTML(p.id)}">${escapeHTML(p.name)}</a>`).join('')}</div>`
                 : '';
         }
 

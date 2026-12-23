@@ -653,7 +653,7 @@ function injectProductDetail(html, product, catalog) {
   // 13b. Matching occasion page links
   const matchingOccasions = getMatchingOccasions(product.id);
   const occasionLinksHtml = matchingOccasions.length > 0
-    ? `Also a great fit for: ${matchingOccasions.map((o) => `<a href="${escapeHtml(o.path)}">${escapeHtml(o.label)}</a>`).join(' &middot; ')}`
+    ? `<span class="bc-links-label">Also a great fit for</span><div class="bc-chip-row">${matchingOccasions.map((o) => `<a class="bc-chip" href="${escapeHtml(o.path)}">${escapeHtml(o.label)}</a>`).join('')}</div>`
     : '';
   next = replaceOne(
     next,
@@ -666,7 +666,7 @@ function injectProductDetail(html, product, catalog) {
   // one of the 4 cards in the related-products grid below.
   const pairsWith = getPairsWellWith(product.id, catalog);
   const pairsHtml = pairsWith.length === 2
-    ? `Pairs well with: ${pairsWith.map((p) => `<a href="/products/${escapeHtml(p.id)}">${escapeHtml(p.name)}</a>`).join(' &middot; ')}`
+    ? `<span class="bc-links-label">Pairs well with</span><div class="bc-chip-row">${pairsWith.map((p) => `<a class="bc-chip" href="/products/${escapeHtml(p.id)}">${escapeHtml(p.name)}</a>`).join('')}</div>`
     : '';
   next = replaceOne(
     next,
@@ -706,11 +706,14 @@ function insertProductSchema(html, product, baseHtml) {
 
 function injectHomeHeroPreload(html) {
   const heroMatch = html.match(
-    /<picture\b[^>]*>\s*<source\b[^>]*\bsrcset=["']([^"']*hero_crochet_scene[^"']*)["'][^>]*\bsizes=["']([^"']+)["'][^>]*>\s*<img\b[^>]*\bfetchpriority=["']high["']/i
+    /<img\b[^>]*\bsrc=["']\/images\/scene\/tulip-bouquet\.webp["'][^>]*>/i
   );
   if (!heroMatch) return html;
-  const [, heroSrcset, heroSizes] = heroMatch;
-  const preloadTag = `    <link rel="preload" as="image" imagesrcset="${escapeHtml(heroSrcset)}" imagesizes="${escapeHtml(heroSizes)}" fetchpriority="high">`;
+  const tag = heroMatch[0];
+  const srcsetMatch = tag.match(/\bsrcset=["']([^"']*)["']/i);
+  const sizesMatch = tag.match(/\bsizes=["']([^"']*)["']/i);
+  if (!srcsetMatch || !sizesMatch) return html;
+  const preloadTag = `    <link rel="preload" as="image" imagesrcset="${escapeHtml(srcsetMatch[1])}" imagesizes="${escapeHtml(sizesMatch[1])}" fetchpriority="high">`;
   return replaceOne(html, /<\/head>/i, `${preloadTag}\n</head>`, 'closing head tag for hero preload');
 }
 

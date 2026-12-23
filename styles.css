@@ -860,6 +860,12 @@ button[onclick="navigateBack()"] span {
     #app-viewport summary { min-height: 44px; }
     #modal-add-to-cart-btn { min-height: 44px; }
 }
+/* The approved redesign's fold-out and question rows (.bc summary) are drawn 60px tall at
+   every width. The P3-21 rule above predates the redesign and would otherwise squash them to
+   44px on phones. */
+#app-viewport .bc summary {
+    min-height: 60px;
+}
 
 /* Text: nothing below 12px (cart count badges excepted) */
 .text-\[10px\]:not(.cart-badge):not(.min-w-\[18px\]),
@@ -914,7 +920,7 @@ button[onclick="navigateBack()"] span {
 :where(.bc) * {
   box-sizing:border-box
 }
-.bc h1,.bc h2,.bc h3,.bc p,.bc ol,.bc ul {
+:where(.bc) :where(h1,h2,h3,p,ol,ul) {
   margin:0;
   padding:0
 }
@@ -1804,6 +1810,16 @@ button[onclick="navigateBack()"] span {
 .bc-crumb-current {
     color: #725852;
 }
+/* On phones the product name repeats right above itself in the H1, so the last crumb is
+   dropped from view (kept in the HTML for the breadcrumb schema and for desktop). */
+@media (max-width: 819px) {
+    /* The separator right before the current crumb: every crumb (sep included) is a <span>,
+       so it is the second-to-last span child, not :last-of-type (that's the name itself). */
+    #detail-breadcrumbs span:nth-last-of-type(2),
+    #detail-breadcrumb-name {
+        display: none;
+    }
+}
 
 /* Gallery ---------------------------------------------------------- */
 .bc-gallery {
@@ -2025,17 +2041,16 @@ button[onclick="navigateBack()"] span {
 .bc-rows #detail-about-body > p + p {
     padding-top: 0;
 }
-/* `.bc h2` zeroes every heading margin, so these need the extra class to win. */
-.bc .bc-faq-heading {
+.bc-faq-heading {
     margin-bottom: 20px;
 }
-.bc .bc-related-heading {
+.bc-related-heading {
     margin-bottom: 26px;
 }
-.bc .bc-order-steps-heading {
+.bc-order-steps-heading {
     margin-bottom: 32px;
 }
-.bc #detail-size-block h2 {
+#detail-size-block h2 {
     margin-bottom: 0;
 }
 .bc-links-line {
@@ -2052,6 +2067,23 @@ button[onclick="navigateBack()"] span {
         align-items: center;
         min-height: 44px;
     }
+}
+/* "Pairs well with" and "Also a great fit for": a label, then every link as its own chip
+   that wraps onto its own line instead of running into a dot-separated paragraph. */
+.bc-links-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.bc-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.bc-links-line .bc-chip {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
 }
 
 /* Phone order bar -------------------------------------------------- */
@@ -2110,4 +2142,126 @@ button[onclick="navigateBack()"] span {
     .bc-product-rows {
         align-items: start;
     }
+}
+
+/* ------------------------------------------------------------------ */
+/* Redesign step 3: the home page (home.html, phone and desktop).       */
+/* One responsive page built from the two drawings.                     */
+/* ------------------------------------------------------------------ */
+
+/* Top: pink block, heading, buttons, bouquet picture -------------- */
+.bc-home-hero {
+    position: relative;
+    overflow: hidden;
+    background: #D9B8B0;
+}
+.bc-home-hero-grid {
+    padding-top: 34px;
+    gap: 20px;
+}
+.bc-home-hero-media {
+    text-align: center;
+}
+.bc-home-hero-media img {
+    width: 86%;
+    max-width: 580px;
+    display: inline-block;
+    vertical-align: bottom;
+    margin-bottom: -6px;
+}
+
+/* Seven category tiles ---------------------------------------------- */
+.bc-tile-bouquets { background: #A8B5A2; }
+.bc-tile-plushies { background: #DCCFC0; }
+.bc-tile-keychains { background: #4A342E; color: #F7F3EE; }
+.bc-tile-baby { background: #D9B8B0; }
+.bc-tile-accessories { background: #A8B5A2; }
+.bc-tile-decor { background: #DCCFC0; }
+.bc-tile-combos { background: #D9B8B0; }
+.bc-tile-img-bouquets { width: 58%; right: 2%; bottom: -16%; }
+.bc-tile-img-plushies { width: 82%; }
+.bc-tile-img-keychains { width: 44%; right: 6%; bottom: 3%; }
+.bc-tile-img-baby { width: 84%; }
+.bc-tile-img-accessories { width: 74%; right: 4%; bottom: 4%; }
+.bc-tile-img-decor { width: 27%; right: 10%; bottom: -27%; }
+.bc-tile-img-combos { width: 92%; right: -8%; bottom: -8%; }
+@media (min-width: 820px) {
+    /* Home decor and gift combos are single cells on phone's 2-column grid, and widen to
+       span 2 of the 4 desktop columns, filling the row under the tall bouquets tile. */
+    .bc-tile-wide-desktop {
+        grid-column: span 2;
+    }
+    .bc-tile-img-bouquets { width: 88%; right: 4%; bottom: -10%; }
+    .bc-tile-img-keychains { bottom: -9%; }
+    .bc-tile-img-decor { width: 21%; right: 16%; bottom: -34%; }
+    .bc-tile-img-combos { width: 58%; right: -2%; bottom: -14%; }
+}
+
+/* Gift finder --------------------------------------------------------- */
+.bc-finder-empty {
+    grid-column: 1 / -1;
+}
+.bc-finder-empty p {
+    margin-bottom: 16px;
+}
+
+/* Valentine's block --------------------------------------------------- */
+.bc-home-valentine {
+    background: #4A342E;
+    color: #F7F3EE;
+}
+.bc-home-valentine-img {
+    width: 100%;
+    max-width: 560px;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Send to Kerala / custom order split ---------------------------------- */
+.bc-half {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+.bc-home-kerala {
+    background: #A8B5A2;
+    padding: 48px 20px 0;
+    display: flex;
+    flex-direction: column;
+}
+.bc-home-custom {
+    background: #DCCFC0;
+    padding: 0 20px 48px;
+    display: flex;
+    flex-direction: column;
+}
+.bc-home-kerala-img {
+    width: 90%;
+    max-width: 440px;
+    margin: 30px auto -20px;
+    display: block;
+}
+.bc-home-custom-img {
+    width: 90%;
+    max-width: 400px;
+    margin: 0 auto 34px;
+    display: block;
+}
+.bc-home-custom h2 {
+    margin-top: auto;
+}
+@media (min-width: 820px) {
+    .bc-half {
+        grid-template-columns: 1fr 1fr;
+    }
+    .bc-home-kerala {
+        padding: 48px 48px 0;
+    }
+    .bc-home-custom {
+        padding: 0 48px 48px;
+    }
+}
+
+/* Made by sisters ------------------------------------------------------ */
+.bc-home-about-pic {
+    aspect-ratio: 4 / 3;
 }
