@@ -2310,7 +2310,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Handle deep-linking on page load
     normalizeLegacyHashRoute();
     const initialScreen = getScreenIdFromPath(window.location.pathname) || currentScreen || 'screen-home';
-    window.history.replaceState({ screenId: initialScreen, targetPath: window.location.pathname }, '', getRouteForScreen(initialScreen, window.location.search, window.location.pathname));
+    // Keep the fragment, or the browser never jumps to a linked section.
+    window.history.replaceState({ screenId: initialScreen, targetPath: window.location.pathname }, '', getRouteForScreen(initialScreen, window.location.search, window.location.pathname) + window.location.hash);
     syncScreenMetadata(initialScreen, window.location.pathname);
     syncNavigationUI();
     if (initialScreen !== currentScreen && document.getElementById(initialScreen)) {
@@ -2501,31 +2502,6 @@ document.addEventListener('DOMContentLoaded', () => {
         // Logo links go Home with push_back
         bindNav('[data-nav-logo], .nav-logo, header div.font-display-lg-mobile a, nav div.font-display-lg-mobile a, nav a:contains("BloomyCocoon")', 'screen-home', 'push_back');
         
-        // Ensure manual binders for logos because exact selectors are nested
-        document.querySelectorAll('a, div').forEach(el => {
-            const text = el.innerText.trim();
-            if (text === 'BloomyCocoon') {
-                el.style.cursor = 'pointer';
-                el.addEventListener('click', (e) => {
-                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
-                    if (!document.getElementById('screen-home')) {
-                        if (el.tagName === 'A' && el.getAttribute('href')) return;
-                        window.location.href = '/';
-                        return;
-                    }
-                    e.preventDefault();
-                    if (currentScreen !== 'screen-home') {
-                        navigateTo('screen-home', 'push_back');
-                        setTimeout(() => {
-                            window.scrollTo({ top: 0, behavior: 'instant' });
-                        }, 460);
-                    } else {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }
-                });
-            }
-        });
-
         // Collection navigation
         bindNav('nav a[href*="collection"], nav a[href="#collection"], a:contains("Handmade Collection"), a:contains("Collection")', 'screen-collection', 'push');
         bindNav('a:contains("Explore Collection"), button:contains("Explore Collection"), a:contains("View Collections"), button:contains("View Collections"), a:contains("View All")', 'screen-collection', 'push');
@@ -4503,7 +4479,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     syncWhatsAppFloatVisibility(currentScreen);
     hydrateSiteFooter();
-    window.addEventListener('resize', () => syncFooterGroups(), { passive: true });
+    window.matchMedia('(min-width: 820px)').addEventListener('change', () => syncFooterGroups());
     hydrateExternalConversionLinks();
     setupProductCardAddToCartTriggers();
     applyCollectionFilterFromUrl();
