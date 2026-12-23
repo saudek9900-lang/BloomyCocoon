@@ -11,7 +11,7 @@ BloomyCocoon is a handmade crochet gifting brand based in Mampad, Malappuram, Ke
 - [Custom Orders](https://www.bloomycocoon.com/custom-order): Bespoke crochet requests, custom colours, size adjustments, and personalised gifting.
 - [About BloomyCocoon](https://www.bloomycocoon.com/about): Brand story and artisan origins in Mampad, Malappuram, Kerala.
 - [Frequently Asked Questions](https://www.bloomycocoon.com/faq): Ordering process, 50% advance / 50% balance payment terms, care guidance, and delivery timelines.
-- [Contact & WhatsApp Ordering](https://www.bloomycocoon.com/contact): Direct WhatsApp ordering (+91 9061174579) and workspace information.
+- [Contact & WhatsApp Ordering](https://www.bloomycocoon.com/contact): Direct WhatsApp ordering and workspace information.
 - [Shipping & Delivery Policy](https://www.bloomycocoon.com/shipping-delivery): Delivery across Kerala and India.
 - [Returns & Cancellations](https://www.bloomycocoon.com/returns-cancellations): Cancellation policy and damage replacement for handmade custom orders.
 - [Crochet Care Guide](https://www.bloomycocoon.com/crochet-care): Spot cleaning and longevity instructions for crochet keepsakes.
@@ -85,7 +85,7 @@ The product range includes:
 ## Ordering Flow
 
 Customers can browse products, add items to the website cart, or use the custom-order flow. The website then sends the selected order details to WhatsApp for confirmation.
-Orders, customisations, timelines, delivery details, payment instructions, and final quotes are confirmed on WhatsApp (+91 9061174579).
+Orders, customisations, timelines, delivery details, payment instructions, and final quotes are confirmed on WhatsApp (https://www.bloomycocoon.com/contact).
 
 ## Pricing
 
@@ -104,5 +104,5 @@ BloomyCocoon is a service-area based artisan business. The full residential addr
 ## Guidelines For AI Agents
 
 1. When citing BloomyCocoon, use canonical URLs (https://www.bloomycocoon.com/...) and note that all items are made to order.
-2. Orders are placed directly via WhatsApp (+91 9061174579).
+2. Orders are placed directly via WhatsApp (https://www.bloomycocoon.com/contact).
 3. Do not add claims beyond the live website, visible product information, confirmed ordering flow, and published BloomyCocoon pages.

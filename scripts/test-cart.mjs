@@ -1,6 +1,6 @@
 // Guard for the cart drawer and /cart page: toast never covers the drawer's main button, header does not wrap,
 // 44px tap targets on /cart, advance amounts labelled as estimates, no popularity claims in the empty cart,
-// floating WhatsApp button hidden on /cart.
+// floating WhatsApp button hidden on /cart, phone header buttons work, footer groups stay open.
 // Usage: npm run build && npm run test:cart   (needs Playwright; Chromium must be installed)
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -131,6 +131,47 @@ try {
     check(!/Popular|Bestseller|Pocket Love|Anniversary/.test(txt), 'empty cart: no Popular / Bestseller style claims');
     check(/You may like/.test(txt), 'empty cart: heading is "You may like"');
     check((await page.$$('#screen-cart [data-add-to-cart]')).length === 4, 'empty cart: 4 picks from the catalog');
+    await ctx.close();
+  }
+
+  // Header buttons on a phone, on pages that once lost them to a logo binder, and the footer groups.
+  for (const path of ['/', '/faq', ADD_FROM_PRODUCT]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const page = await ctx.newPage();
+    const open = async () => {
+      await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(400);
+    };
+    const pathNow = () => new URL(page.url()).pathname;
+
+    await open();
+    await page.tap('#site-header button[aria-controls="mobile-menu"]');
+    await page.waitForTimeout(400);
+    const menuOpen = await page.evaluate(() => !document.getElementById('mobile-menu').classList.contains('hidden'));
+    check(menuOpen && pathNow() === path, `phone ${path}: menu button opens the menu and stays on the page (open ${menuOpen}, at ${pathNow()})`);
+
+    await open();
+    await page.tap('#site-header a[aria-label="Search gifts"]');
+    await page.waitForTimeout(500);
+    check(pathNow() === '/collections', `phone ${path}: search button goes to /collections (at ${pathNow()})`);
+
+    await open();
+    await page.tap('#site-header a.cart-trigger');
+    await page.waitForTimeout(500);
+    check(pathNow() === '/cart', `phone ${path}: cart button goes to /cart (at ${pathNow()})`);
+    await ctx.close();
+  }
+
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const page = await ctx.newPage();
+    await page.goto(`${BASE}/faq`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(400);
+    const group = page.locator('.bc-foot-grid > details:visible').first();
+    await group.locator('summary').tap();
+    await page.setViewportSize({ width: 390, height: 700 });
+    await page.waitForTimeout(400);
+    check(await group.evaluate((el) => el.open), 'phone footer: an opened group stays open when the window height changes');
     await ctx.close();
   }
 

@@ -20,8 +20,6 @@ export const TRUST_ITEMS = [
   { icon: 'schedule', text: 'Made and delivered in 1–2 weeks' },
 ];
 
-export const WHATSAPP_DISPLAY_NUMBER = '+91 90611 74579';
-
 function escapeText(str) {
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
