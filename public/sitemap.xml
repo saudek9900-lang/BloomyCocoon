@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.bloomycocoon.com/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/collections</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -25,7 +25,7 @@
       <image:title>Single Crochet Tulip - Handmade Crochet bouquets</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/single-sunflower-stem-1.webp</image:loc>
+      <image:loc>https://www.bloomycocoon.com/images/crochet_sunflower_bouquet_single-sunflower-stem.webp</image:loc>
       <image:title>Single Sunflower Stem - Handmade Crochet bouquets</image:title>
     </image:image>
     <image:image>
@@ -39,14 +39,6 @@
     <image:image>
       <image:loc>https://www.bloomycocoon.com/images/crochet_lavender_bouquet_lavender-bouquet.webp</image:loc>
       <image:title>Lavender Bouquet - Handmade Crochet bouquets</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_sunflower_bouquet_sunflower-bouquet.webp</image:loc>
-      <image:title>Sunflower Bouquet - Handmade Crochet bouquets</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_lily_bouquet_lily-bouquet.webp</image:loc>
-      <image:title>Lily Bouquet - Handmade Crochet bouquets</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.bloomycocoon.com/images/mixed_luxury_bouquet_custom-premium-bouquet.webp</image:loc>
@@ -145,7 +137,7 @@
       <image:title>Baby Booties - Handmade Crochet baby-gifts</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/baby-cap-1.webp</image:loc>
+      <image:loc>https://www.bloomycocoon.com/images/crochet_headband_baby-cap.webp</image:loc>
       <image:title>Baby Cap - Handmade Crochet baby-gifts</image:title>
     </image:image>
     <image:image>
@@ -303,7 +295,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/crochet-bouquets</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -315,7 +307,7 @@
       <image:title>Single Crochet Tulip - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/single-sunflower-stem-1.webp</image:loc>
+      <image:loc>https://www.bloomycocoon.com/images/crochet_sunflower_bouquet_single-sunflower-stem.webp</image:loc>
       <image:title>Single Sunflower Stem - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
@@ -331,21 +323,13 @@
       <image:title>Lavender Bouquet - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_sunflower_bouquet_sunflower-bouquet.webp</image:loc>
-      <image:title>Sunflower Bouquet - Handmade Crochet Gift</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_lily_bouquet_lily-bouquet.webp</image:loc>
-      <image:title>Lily Bouquet - Handmade Crochet Gift</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://www.bloomycocoon.com/images/mixed_luxury_bouquet_custom-premium-bouquet.webp</image:loc>
       <image:title>Custom Premium Bouquet - Handmade Crochet Gift</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/crochet-plushies</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -395,7 +379,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/crochet-keychains</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -445,7 +429,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/crochet-baby-gifts</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -453,7 +437,7 @@
       <image:title>Baby Booties - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/baby-cap-1.webp</image:loc>
+      <image:loc>https://www.bloomycocoon.com/images/crochet_headband_baby-cap.webp</image:loc>
       <image:title>Baby Cap - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
@@ -491,7 +475,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/crochet-accessories</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -541,7 +525,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/crochet-home-decor</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -587,7 +571,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/crochet-gift-combos</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -629,7 +613,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/anniversary-gifts</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -643,10 +627,6 @@
     <image:image>
       <image:loc>https://www.bloomycocoon.com/images/crochet_lavender_bouquet_lavender-bouquet.webp</image:loc>
       <image:title>Lavender Bouquet - Handmade Crochet Gift</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_lily_bouquet_lily-bouquet.webp</image:loc>
-      <image:title>Lily Bouquet - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.bloomycocoon.com/images/mixed_luxury_bouquet_custom-premium-bouquet.webp</image:loc>
@@ -679,7 +659,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/valentines-day-gifts</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -703,14 +683,6 @@
       <image:title>Couple Keychain Set - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_flower_brooch.webp</image:loc>
-      <image:title>Flower Brooch - Handmade Crochet Gift</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_bracelet_earrings.webp</image:loc>
-      <image:title>Crochet Bracelet - Handmade Crochet Gift</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://www.bloomycocoon.com/images/crochet_rose_bouquet_mini-bouquet-note-card.webp</image:loc>
       <image:title>Mini Bouquet + Note Card - Handmade Crochet Gift</image:title>
     </image:image>
@@ -719,13 +691,21 @@
       <image:title>Plushie + Flower Combo - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://www.bloomycocoon.com/images/heart_keychain_couple-keychain-combo.webp</image:loc>
+      <image:title>Couple Keychain Combo - Handmade Crochet Gift</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://www.bloomycocoon.com/images/mixed_luxury_bouquet_couple-bouquet-combo.webp</image:loc>
       <image:title>Couple Bouquet Combo - Handmade Crochet Gift</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.bloomycocoon.com/images/mixed_luxury_bouquet_anniversary-gift-box.webp</image:loc>
+      <image:title>Anniversary Gift Box - Handmade Crochet Gift</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/send-gifts-to-kerala</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -771,7 +751,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/crochet-gifts-kerala</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -817,7 +797,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/eid-gifts</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -863,16 +843,12 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/vishu-gifts</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://www.bloomycocoon.com/images/crochet_rose_bouquet_rose-bouquet.webp</image:loc>
       <image:title>Rose Bouquet - Handmade Crochet Gift</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/doily_table_decor_crochet-coaster.webp</image:loc>
-      <image:title>Crochet Coaster - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.bloomycocoon.com/images/crochet_mini_flower_pot.webp</image:loc>
@@ -883,12 +859,16 @@
       <image:title>Table Decor Piece - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
+      <image:loc>https://www.bloomycocoon.com/images/crochet_wall_hanging_door-hanging.webp</image:loc>
+      <image:title>Door Hanging - Handmade Crochet Gift</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://www.bloomycocoon.com/images/crochet_cushion_cover_crochet-cushion-cover.webp</image:loc>
       <image:title>Crochet Cushion Cover - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_plant_holder_crochet-plant-holder.webp</image:loc>
-      <image:title>Crochet Plant Holder - Handmade Crochet Gift</image:title>
+      <image:loc>https://www.bloomycocoon.com/images/crochet_wall_hanging_wall-hanging.webp</image:loc>
+      <image:title>Wall Hanging - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.bloomycocoon.com/images/crochet_keychain_flower_combo.webp</image:loc>
@@ -909,7 +889,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/mothers-day-gifts</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -955,7 +935,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/diwali-gifts</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1001,7 +981,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/onam-gifts</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1047,7 +1027,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/raksha-bandhan-gifts</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1093,7 +1073,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/friendship-day-gifts</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1139,7 +1119,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/fathers-day-gifts</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1185,16 +1165,12 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/birthday-gifts</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/single-sunflower-stem-1.webp</image:loc>
+      <image:loc>https://www.bloomycocoon.com/images/crochet_sunflower_bouquet_single-sunflower-stem.webp</image:loc>
       <image:title>Single Sunflower Stem - Handmade Crochet Gift</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_sunflower_bouquet_sunflower-bouquet.webp</image:loc>
-      <image:title>Sunflower Bouquet - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.bloomycocoon.com/images/cozy_bear_plushie_mini-teddy-plushie.webp</image:loc>
@@ -1239,7 +1215,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/baby-shower-gifts</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1247,7 +1223,7 @@
       <image:title>Baby Booties - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/baby-cap-1.webp</image:loc>
+      <image:loc>https://www.bloomycocoon.com/images/crochet_headband_baby-cap.webp</image:loc>
       <image:title>Baby Cap - Handmade Crochet Gift</image:title>
     </image:image>
     <image:image>
@@ -1289,7 +1265,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/return-gifts</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1339,13 +1315,13 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/custom-order</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/about</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -1355,13 +1331,13 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/faq</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/contact</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -1371,37 +1347,37 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/shipping-delivery</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/returns-cancellations</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/privacy-policy</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/order-terms</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/crochet-care</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/single-crochet-rose</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1411,7 +1387,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/single-crochet-tulip</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1421,17 +1397,17 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/single-sunflower-stem</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/single-sunflower-stem-1.webp</image:loc>
+      <image:loc>https://www.bloomycocoon.com/images/crochet_sunflower_bouquet_single-sunflower-stem.webp</image:loc>
       <image:title>Single Sunflower Stem - Handmade Crochet Gift</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/rose-bouquet</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1441,7 +1417,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/tulip-bouquet</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1451,7 +1427,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/lavender-bouquet</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1460,28 +1436,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.bloomycocoon.com/products/sunflower-bouquet</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-    <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_sunflower_bouquet_sunflower-bouquet.webp</image:loc>
-      <image:title>Sunflower Bouquet - Handmade Crochet Gift</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.bloomycocoon.com/products/lily-bouquet</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-    <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_lily_bouquet_lily-bouquet.webp</image:loc>
-      <image:title>Lily Bouquet - Handmade Crochet Gift</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://www.bloomycocoon.com/products/custom-premium-bouquet</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1491,7 +1447,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/mini-teddy-plushie</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1501,7 +1457,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/bunny-plushie</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1511,7 +1467,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/cat-plushie</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1521,7 +1477,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/duck-plushie</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1531,7 +1487,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/bee-plushie</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1541,7 +1497,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/frog-plushie</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1551,7 +1507,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/penguin-plushie</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1561,7 +1517,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/dinosaur-plushie</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1571,7 +1527,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/octopus-plushie</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1581,7 +1537,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/custom-animal-plushie</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1591,7 +1547,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/mini-pocket-plushies</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1601,7 +1557,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/heart-keychain</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1611,7 +1567,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/flower-keychain</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1621,7 +1577,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/mushroom-keychain</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1631,7 +1587,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/teddy-keychain</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1641,7 +1597,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/bunny-keychain</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1651,7 +1607,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/cat-keychain</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1661,7 +1617,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/duck-keychain</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1671,7 +1627,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/initial-letter-keychain</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1681,7 +1637,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/couple-keychain-set</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1691,7 +1647,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/custom-character-keychain</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1701,7 +1657,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/strawberry-keychain</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1711,7 +1667,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/baby-booties</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1721,17 +1677,17 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/baby-cap</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/baby-cap-1.webp</image:loc>
+      <image:loc>https://www.bloomycocoon.com/images/crochet_headband_baby-cap.webp</image:loc>
       <image:title>Baby Cap - Handmade Crochet Gift</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/baby-mittens</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1741,7 +1697,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/baby-booties-cap-set</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1751,7 +1707,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/baby-rattle</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1761,7 +1717,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/baby-name-garland</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1771,7 +1727,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/baby-bunny-plushie</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1781,7 +1737,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/baby-bear-plushie</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1791,7 +1747,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/baby-shower-mini-set</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1801,7 +1757,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/newborn-gift-hamper</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1811,7 +1767,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/crochet-bow-clip</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1821,7 +1777,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/crochet-scrunchie</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1831,7 +1787,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/crochet-hair-band</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1841,7 +1797,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/flower-brooch</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1851,7 +1807,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/crochet-bracelet</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1861,7 +1817,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/crochet-earrings</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1871,7 +1827,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/bag-charm</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1881,7 +1837,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/phone-charm</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1891,7 +1847,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/crochet-coin-pouch</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1901,7 +1857,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/crochet-phone-sleeve</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1911,7 +1867,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/crochet-tote-bag</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1921,7 +1877,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/crochet-coaster</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1931,7 +1887,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/mini-flower-pot</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1941,7 +1897,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/car-hanging-charm</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1951,7 +1907,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/crochet-garland</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1961,7 +1917,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/table-decor-piece</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1971,7 +1927,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/door-hanging</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1981,7 +1937,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/custom-name-decor</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -1991,7 +1947,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/crochet-cushion-cover</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -2001,7 +1957,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/crochet-plant-holder</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -2011,7 +1967,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/wall-hanging</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -2021,7 +1977,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/keychain-flower-combo</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -2031,7 +1987,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/mini-bouquet-note-card</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -2041,7 +1997,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/plushie-flower-combo</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -2051,7 +2007,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/birthday-mini-gift-box</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -2061,7 +2017,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/couple-keychain-combo</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -2071,7 +2027,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/couple-bouquet-combo</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -2081,7 +2037,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/baby-gift-combo</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -2091,7 +2047,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/anniversary-gift-box</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -2101,7 +2057,7 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/products/custom-crochet-hamper</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -2111,39 +2067,9 @@
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/blog</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://www.bloomycocoon.com/blog/crochet-gift-hamper-ideas</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
-    <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/hero_crochet_scene_custom-crochet-hamper.webp</image:loc>
-      <image:title>Crochet Gift Hamper Ideas for Every Occasion</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.bloomycocoon.com/blog/crochet-keychain-gift-guide</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
-    <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_couple_keychains.webp</image:loc>
-      <image:title>Crochet Keychain Gift Guide: Prices From ₹149</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.bloomycocoon.com/blog/handmade-crochet-gifts-for-newborn-baby</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
-    <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_bunny_plush_baby-booties-cap-set.webp</image:loc>
-      <image:title>Handmade Gifts for a Newborn Baby: Crochet Ideas</image:title>
-    </image:image>
   </url>
   <url>
     <loc>https://www.bloomycocoon.com/blog/crochet-bouquet-price-guide</loc>
@@ -2151,8 +2077,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
     <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_rose_bouquet_single-crochet-rose-landscape.webp</image:loc>
-      <image:title>Crochet Bouquet Price in India: From ₹149</image:title>
+      <image:loc>https://www.bloomycocoon.com/images/mixed_luxury_bouquet.webp</image:loc>
+      <image:title>Crochet Bouquet Price Guide (India)</image:title>
     </image:image>
   </url>
   <url>
@@ -2171,8 +2097,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
     <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_plushie_flower_combo.webp</image:loc>
-      <image:title>Send a Handmade Gift to Kerala from the UAE or Saudi Arabia</image:title>
+      <image:loc>https://www.bloomycocoon.com/images/mixed_luxury_bouquet.webp</image:loc>
+      <image:title>How to Send a Handmade Gift to Kerala from the UAE or Saudi Arabia</image:title>
     </image:image>
   </url>
   <url>
@@ -2181,7 +2107,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
     <image:image>
-      <image:loc>https://www.bloomycocoon.com/images/crochet_tulip_bouquet_single-crochet-tulip-landscape.webp</image:loc>
+      <image:loc>https://www.bloomycocoon.com/images/mixed_luxury_bouquet.webp</image:loc>
       <image:title>Crochet Bouquet vs Fresh Flowers: Which Makes a Better Gift?</image:title>
     </image:image>
   </url>
@@ -2222,7 +2148,7 @@
     <priority>0.70</priority>
     <image:image>
       <image:loc>https://www.bloomycocoon.com/images/crochet_bunny_plush.webp</image:loc>
-      <image:title>What Is Amigurumi? Handmade Crochet Plushies, From ₹299</image:title>
+      <image:title>What Is Amigurumi? Meaning, Examples &amp; Handmade Gift Ideas</image:title>
     </image:image>
   </url>
 </urlset>
