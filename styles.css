@@ -655,7 +655,6 @@ button[onclick="navigateBack()"] span {
     #cart-customer-note {
         min-height: 54px;
     }
-    #mobile-menu a { min-height: 44px; display: flex; align-items: center; }
     [data-collection-filters] { min-width: 0; }
     [data-category-filter-list] { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
     [data-category-filter],
@@ -680,8 +679,6 @@ button[onclick="navigateBack()"] span {
         min-width: 44px !important;
         min-height: 44px !important;
     }
-    nav > div { padding-top: 12px !important; padding-bottom: 12px !important; }
-    nav .text-headline-sm { font-size: 21px !important; }
     .text-display-lg-mobile { font-size: 30px !important; line-height: 1.08 !important; letter-spacing: 0 !important; }
     .text-headline-sm { font-size: 17px !important; line-height: 1.25 !important; }
     .text-body-md, .text-body-lg { font-size: 15px !important; line-height: 1.5 !important; }
@@ -1408,4 +1405,174 @@ button[onclick="navigateBack()"] span {
   .bc-finder.bc-finder {
     font-size:56px
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Redesign parts that are shared by every page: header, menu panel,    */
+/* footer, WhatsApp bar, product card, cart panel.                      */
+/* ------------------------------------------------------------------ */
+
+/* Header ------------------------------------------------------------ */
+.bc-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #F7F3EE;
+}
+.bc-header-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 66px;
+}
+.bc-header-side {
+    display: flex;
+    align-items: center;
+}
+.bc-header-start {
+    margin-left: -12px;
+}
+.bc-header-start .bc-icon-btn + .bc-icon-btn {
+    margin-left: -6px;
+}
+.bc-header-end {
+    justify-content: flex-end;
+    margin-right: -12px;
+}
+.bc-ico {
+    width: 22px;
+    height: 22px;
+}
+.bc-ico-26 {
+    width: 26px;
+    height: 26px;
+}
+.bc-logo {
+    text-decoration: none;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.bc-logo-text {
+    font-family: 'Playfair Display', 'Playfair Display Fallback', serif;
+    font-size: 25px;
+    line-height: 1.1;
+    color: #725852;
+    white-space: nowrap;
+}
+.bc-logo-i {
+    font-style: italic;
+    font-weight: 400;
+}
+.bc-logo-b {
+    font-weight: 700;
+}
+.bc-cart {
+    position: relative;
+}
+.bc-cart-badge {
+    position: absolute;
+    top: 4px;
+    right: 2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #4A342E;
+    color: #F7F3EE;
+    font: 700 11px/18px Inter, 'Inter Fallback', sans-serif;
+    text-align: center;
+    pointer-events: none;
+}
+.bc-nav {
+    gap: 26px;
+    font-weight: 500;
+    white-space: nowrap;
+    align-items: center;
+}
+.bc-nav-item {
+    position: relative;
+}
+.bc-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    text-decoration: none;
+    color: #2A1611;
+    font: 500 16px Inter, 'Inter Fallback', sans-serif;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+.bc-nav-link:hover {
+    color: #725852;
+}
+.bc-nav-panel {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    min-width: 15rem;
+    max-width: calc(100vw - 2rem);
+    padding: 12px;
+    border: 1.5px solid #DCCFC0;
+    border-radius: 22px;
+    background: #F7F3EE;
+}
+.bc-nav-panel-wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 25rem;
+}
+.bc-nav-panel-all {
+    grid-column: 1 / -1;
+    font-weight: 600;
+    border-bottom: 1.5px solid #DCCFC0;
+    margin-bottom: 6px;
+}
+.bc-nav-panel-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #2A1611;
+    font: 400 15px Inter, 'Inter Fallback', sans-serif;
+}
+.bc-nav-panel-link:hover {
+    background: #EAE0D5;
+    color: #2A1611;
+}
+.bc-nav-panel.hidden {
+    display: none;
+}
+
+/* Phone menu panel -------------------------------------------------- */
+.bc-menu-panel {
+    background: #D9B8B0;
+    color: #2A1611;
+    padding: 6px 20px 22px;
+    max-height: calc(100dvh - 66px);
+    overflow-y: auto;
+}
+.bc-menu-panel.hidden {
+    display: none;
+}
+.bc-menu-panel a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    color: #2A1611;
+    text-decoration: none;
+    font: 600 18px Inter, 'Inter Fallback', sans-serif;
+    border-bottom: 1.5px solid rgba(42, 22, 17, .2);
+}
+.bc-menu-panel a:last-child {
+    border-bottom: 0;
 }

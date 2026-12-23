@@ -4327,6 +4327,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     
+    // The header's search button is a plain link to /collections (so it works without
+    // JavaScript and for crawlers). It leaves this flag behind so the collection page puts the
+    // cursor in the search box, whether the page was reached in the SPA or loaded fresh.
+    const SEARCH_FOCUS_FLAG = 'bc-focus-search';
+    function flagSearchFocus() {
+        try { sessionStorage.setItem(SEARCH_FOCUS_FLAG, '1'); } catch (err) { /* storage can be blocked */ }
+    }
+    function takeSearchFocusFlag() {
+        try {
+            if (sessionStorage.getItem(SEARCH_FOCUS_FLAG) !== '1') return false;
+            sessionStorage.removeItem(SEARCH_FOCUS_FLAG);
+            return true;
+        } catch (err) {
+            return false;
+        }
+    }
+    document.addEventListener('click', (e) => {
+        if (e.target.closest?.('[data-focus-search]')) flagSearchFocus();
+    }, true);
+
     function applyCollectionFilterFromUrl() {
         if (currentScreen !== 'screen-collection' || !document.getElementById('collection-product-grid')) return;
         const urlParams = new URLSearchParams(window.location.search);
@@ -4344,6 +4364,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (searchInput) searchInput.value = searchQuery;
         const clearBtn = document.getElementById('collection-search-clear');
         if (clearBtn) clearBtn.classList.toggle('hidden', !searchQuery);
+        if (searchInput && takeSearchFocusFlag()) {
+            requestAnimationFrame(() => searchInput.focus({ preventScroll: false }));
+        }
 
         if (category) {
             const activeCategory = legacyFilterMap[category] || category;
