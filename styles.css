@@ -2312,6 +2312,16 @@ button[onclick="navigateBack()"] span {
 .bc-cat-top-pic-accessories { width: 132px; right: 16px; bottom: -24px; }
 .bc-cat-top-pic-decor { width: 54px; right: 20px; bottom: -10px; }
 .bc-cat-top-pic-combos { width: 150px; right: 10px; bottom: -30px; }
+/* Step 5 (23 Dec 2026): occasion and Kerala page top pictures, named by scene picture rather
+   than page, since several occasion pages share one picture (design-pack/README.md's table). */
+.bc-cat-top-pic-giftbox { width: 140px; right: 12px; bottom: -28px; }
+.bc-cat-top-pic-gifthamper { width: 150px; right: 10px; bottom: -30px; }
+.bc-cat-top-pic-newbornhamper { width: 150px; right: 12px; bottom: -30px; }
+.bc-cat-top-pic-namehanging { width: 145px; right: 14px; bottom: -28px; }
+.bc-cat-top-pic-duckkeychain { width: 84px; right: 18px; bottom: -20px; }
+.bc-cat-top-pic-premiumbouquet { width: 110px; right: 16px; bottom: -24px; }
+.bc-cat-top-pic-pocketplushies { width: 155px; right: 10px; bottom: -26px; }
+.bc-cat-top-pic-tulipbouquet { width: 130px; right: 14px; bottom: -26px; }
 @media (min-width: 820px) {
     .bc-cat-top-wrap {
         display: grid;
@@ -2366,6 +2376,31 @@ button[onclick="navigateBack()"] span {
 }
 .bc-cat-cta-lead {
     margin: 12px 0 22px;
+}
+
+/* Return-gift packs (step 5, 23 Dec 2026): no drawn template for this, so a plain card in the
+   same look as the rest of the design (cream page, thin line, rounded corners). ---- */
+.bc-pack-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.bc-pack-card {
+    border: 1.5px solid rgba(42, 22, 17, 0.15);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.bc-pack-card .bc-btn {
+    margin-top: 14px;
+}
+@media (min-width: 820px) {
+    .bc-pack-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
 }
 
 /* Collections filter row: only the chips stay sticky under the header (step 5 fix, 23 Dec 2026).

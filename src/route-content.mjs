@@ -482,6 +482,26 @@ export const OCCASION_PRODUCTS = {
   ],
 };
 
+// Valentine's Day groups (step 5, 23 Dec 2026): "For her" and "For couples" show as drawn card
+// grids; "For him" (just the Heart Keychain) stays as plain text below, since the drawing has no
+// group for it. These are the same products the page's old "for her / for him / for couples"
+// text lists named, not OCCASION_PRODUCTS (which still drives the Gift Picks exclude-list below).
+export const VALENTINES_FOR_HER_IDS = [
+  'rose-bouquet',
+  'custom-premium-bouquet',
+  'mini-bouquet-note-card',
+  'single-crochet-rose',
+  'crochet-bracelet',
+  'flower-brooch',
+  'plushie-flower-combo',
+];
+export const VALENTINES_FOR_COUPLES_IDS = [
+  'couple-keychain-set',
+  'couple-keychain-combo',
+  'couple-bouquet-combo',
+];
+export const VALENTINES_FOR_HIM_IDS = ['heart-keychain'];
+
 export const CATEGORY_PAGES = {
   'screen-crochet-bouquets': 'bouquets',
   'screen-crochet-plushies': 'plushies',

@@ -22,6 +22,8 @@ import {
   getGiftFinderMatches,
   HOME_MORE_GIFTS_IDS,
   getFeaturedOrderedCatalog,
+  VALENTINES_FOR_HER_IDS,
+  VALENTINES_FOR_COUPLES_IDS,
 } from '../src/route-content.mjs';
 import {
   getProductImage,
@@ -87,6 +89,20 @@ function injectPreRenderedProducts(html) {
     throw new Error('Could not find #collection-product-grid in HTML.');
   }
   let next = html.replace(pattern, `$1\n${preRenderedProductsHtml}\n$3`);
+
+  // Valentine's "For her" / "For couples" card grids (step 5, 23 Dec 2026) - a one-off, since
+  // only this occasion page splits its products into drawn groups instead of one flat grid.
+  for (const [gridId, ids] of Object.entries({
+    'valentines-for-her-grid': VALENTINES_FOR_HER_IDS,
+    'valentines-for-couples-grid': VALENTINES_FOR_COUPLES_IDS,
+  })) {
+    const groupCatalog = ids.map((id) => catalog.find((p) => p.id === id)).filter(Boolean);
+    const groupHtml = renderCollectionProductsHtml(groupCatalog);
+    const groupPattern = new RegExp(`(<div\\b[^>]*\\bid=["']${gridId}["'][^>]*>)([\\s\\S]*?)(<\\/div>)`, 'i');
+    if (groupPattern.test(next)) {
+      next = next.replace(groupPattern, `$1\n${groupHtml}\n$3`);
+    }
+  }
 
   for (const [screenId, gridId] of Object.entries(OCCASION_GRID_MAP)) {
     const productIds = OCCASION_PRODUCTS[screenId];
