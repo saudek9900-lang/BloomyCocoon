@@ -1152,6 +1152,7 @@ button[onclick="navigateBack()"] span {
   align-items:center;
   gap:12px;
   min-height:60px;
+  padding:12px 0;
   font-weight:600;
   cursor:pointer;
   list-style:none
@@ -1220,6 +1221,41 @@ button[onclick="navigateBack()"] span {
   border-radius:20px 20px 20px 4px;
   padding:18px 20px;
   white-space:pre-line
+}
+/* Custom order toggle buttons, step 6 (24 Dec 2026): the "what should we make" pills and the
+   colour swatches, both plain aria-pressed toggles. ---- */
+.bc-type-pill {
+  min-height:54px;
+  border-radius:16px;
+  border:2px solid #2A1611;
+  font:600 16px Inter,sans-serif;
+  cursor:pointer;
+  background:transparent;
+  color:#2A1611
+}
+.bc-type-pill[aria-pressed="true"] {
+  background:#2A1611;
+  color:#F7F3EE
+}
+.bc-swatch {
+  width:44px;
+  height:44px;
+  flex:none;
+  border-radius:50%;
+  border:3px solid #F7F3EE;
+  outline:1px solid #A08C82;
+  cursor:pointer
+}
+.bc-swatch[aria-pressed="true"] {
+  outline:3px solid #2A1611
+}
+/* The "Your message to us" panel stays in view while scrolling, desktop only (design-pack/
+   prompts/step-6-order-pages.md); on phones it just sits in normal flow below the form. */
+@media (min-width: 820px) {
+  .bc-custom-message-box {
+    position: sticky;
+    top: 90px;
+  }
 }
 .bc-prose {
   max-width:42em
@@ -1721,6 +1757,18 @@ button[onclick="navigateBack()"] span {
 .bc-card-add:hover {
     background: #2A1611;
     color: #F7F3EE;
+}
+
+/* Cart page item name, step 6 (24 Dec 2026): a 44px tap target that still reads as plain bold
+   text next to the price on the same row (design-pack/pages/cart.html). ---- */
+.cart-item-name {
+    font-weight: 600;
+    text-decoration: none;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: -10px 0;
 }
 
 /* Order steps ------------------------------------------------------- */
@@ -2354,6 +2402,47 @@ button[onclick="navigateBack()"] span {
     }
 }
 
+/* Step 6 fix (24 Dec 2026): on occasion and Kerala pages, the top block's picture used to be a
+   small image absolutely pinned to the top-right corner (the .bc-cat-top-pic-* widths/right/bottom
+   above), which squeezed the lead text into half the width on phones and covered the second
+   button on pages with a taller picture (birthday, anniversary, baby shower). Now, for these 15
+   pages only (marked .bc-cat-top-occ; the 7 category pages keep the top block they have now),
+   the text runs full width with both buttons, then the picture sits centred below them at a fixed
+   height, overlapping the scallop edge. The .bc-cat-top-pic-* modifier classes still set a width in
+   px, which would win over a plain .bc-cat-top-pic rule declared earlier in the cascade, so the
+   reset below is written after them and drops position to take it out of the absolute layout. */
+.bc-cat-top-occ .bc-cat-top-lead {
+    padding-right: 0;
+}
+.bc-cat-top-occ .bc-cat-top-media {
+    display: block;
+}
+.bc-cat-top-occ .bc-cat-top-pic {
+    position: static;
+    display: block;
+    width: auto;
+    max-width: 82%;
+    height: 230px;
+    object-fit: contain;
+    margin: 24px auto -20px;
+}
+@media (min-width: 820px) {
+    .bc-cat-top-occ.bc-cat-top-wrap > div:first-child {
+        padding-bottom: 36px;
+    }
+    .bc-cat-top-occ .bc-cat-top-media {
+        display: flex;
+    }
+    .bc-cat-top-occ .bc-cat-top-pic {
+        position: relative;
+        width: 88%;
+        max-width: 460px;
+        max-height: 480px;
+        height: auto;
+        margin: 0 0 -34px;
+    }
+}
+
 /* Category product grid + "show more" ----------------------------------- */
 .bc-cat-chips-row {
     padding-top: 48px;
@@ -2379,10 +2468,12 @@ button[onclick="navigateBack()"] span {
 }
 
 /* Return-gift packs (step 5, 23 Dec 2026): no drawn template for this, so a plain card in the
-   same look as the rest of the design (cream page, thin line, rounded corners). ---- */
+   same look as the rest of the design (cream page, thin line, rounded corners). One column on
+   phones (step 6 fix, 24 Dec 2026): two columns squeezed the WhatsApp button's text so badly the
+   icon was pushed off. ---- */
 .bc-pack-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 16px;
 }
 .bc-pack-card {
@@ -2400,6 +2491,21 @@ button[onclick="navigateBack()"] span {
     .bc-pack-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 20px;
+    }
+}
+
+/* Step 6 fix (24 Dec 2026): on occasion and Kerala pages, the narrower prose and FAQ blocks
+   (`.bc-wrap` with a 46em cap) were centred by `.bc-wrap`'s own margin:auto, while the headings
+   and card grids above and below them fill the full `.bc-wrap` and so start at its left padding
+   edge. At desktop only, anchor the narrower box to that same left edge instead of centring it,
+   and close the double .bc-sec top-padding gap that showed between two of these blocks in a row. */
+.bc-sec-narrow {
+    max-width: 46em;
+}
+@media (min-width: 820px) {
+    .bc-sec-narrow {
+        margin-left: 0;
+        margin-right: auto;
     }
 }
 

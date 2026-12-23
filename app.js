@@ -1322,9 +1322,6 @@ document.addEventListener('DOMContentLoaded', () => {
             message += `🎁 *Gift add-ons:*\n`;
             if (cartGiftAddons.card.enabled) {
                 message += `• Handwritten Calligraphy Card (+₹${cartGiftAddons.card.price})\n`;
-                if (cartGiftAddons.card.message && cartGiftAddons.card.message.trim()) {
-                    message += `  Card Message: "${cartGiftAddons.card.message.trim()}"\n`;
-                }
             }
             message += `\n`;
         }
@@ -1336,9 +1333,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             message += `*Starting Total:* ₹${formatPrice(itemsSubtotal)}\n`;
         }
-        message += `• About 50% advance via UPI (to start crafting): approx. ₹${formatPrice(advanceAmount)}\n`;
-        message += `• About 50% balance (before dispatch): approx. ₹${formatPrice(balanceAmount)}\n`;
-        message += `(These amounts are estimates. The exact amount is confirmed on WhatsApp.)\n\n`;
+        message += `• 50% advance (to start crafting), after we confirm: ₹${formatPrice(advanceAmount)}\n`;
+        message += `• 50% balance, before dispatch: ₹${formatPrice(balanceAmount)}\n\n`;
 
         if (note) {
             message += `*Order Notes / Delivery Details:*\n${note}\n\n`;
@@ -1351,8 +1347,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // Custom Order step state
-    let orderStep = 1;
+    // Custom order state (one page, step 6, 24 Dec 2026)
     const orderData = {
         type: null,
         color: null,
@@ -3183,172 +3178,79 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    function buildGiftingTouchesHtml(isDrawer = true) {
+    // Step 6 (24 Dec 2026): the drawn cart page is a plain checkbox, no card-message textarea.
+    // Only renderPageCartItems calls this now; the sideCart drawer keeps its own simpler markup.
+    function buildGiftingTouchesHtml() {
         return `
-            <div class="cart-gifting-section bg-surface-container/70 border border-outline-variant/25 rounded-2xl ${isDrawer ? 'p-3.5 space-y-3 mt-3' : 'p-5 sm:p-6 space-y-4 mt-6 shadow-sm'}">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <svg class="icon text-secondary text-[20px]" aria-hidden="true" focusable="false"><use href="#i-redeem"/></svg>
-                        <span class="font-label-md ${isDrawer ? 'text-xs' : 'text-sm'} font-bold text-on-surface">Make It Extra Special</span>
-                    </div>
-                    <span class="text-[10px] text-secondary font-semibold bg-white/80 px-2.5 py-0.5 rounded-full border border-secondary/15">Artisan Touches</span>
-                </div>
-                
-                <div class="space-y-2.5">
-                    <!-- 1. Calligraphy Card -->
-                    <div class="gift-addon-item bg-white/95 rounded-xl p-3 border transition-all ${cartGiftAddons.card.enabled ? 'border-secondary ring-1 ring-secondary/30 bg-secondary/5' : 'border-outline-variant/20 hover:border-outline-variant/40'}">
-                        <label class="flex items-start gap-3 cursor-pointer min-h-[44px]">
-                            <input type="checkbox" data-gift-addon="card" onchange="toggleGiftAddon('card')" ${cartGiftAddons.card.enabled ? 'checked' : ''} class="mt-0.5 rounded text-secondary focus:ring-secondary accent-secondary w-5 h-5 cursor-pointer">
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-label-md text-xs font-bold text-on-surface"><svg aria-hidden="true" class="icon text-[14px] align-middle" focusable="false"><use href="#i-edit_note"/></svg> Handwritten Calligraphy Card</span>
-                                    <span class="text-xs font-bold text-secondary tabular-nums">+₹${cartGiftAddons.card.price}</span>
-                                </div>
-                                <p class="text-[11px] text-on-surface-variant/80 mt-0.5">Written on craft cardstock with custom wax seal stamp</p>
-                            </div>
-                        </label>
-                        ${cartGiftAddons.card.enabled ? `
-                            <div class="mt-2.5 pt-2 border-t border-secondary/15 animate-fadeIn">
-                                <textarea data-gift-card-message="true" maxlength="150" rows="2" oninput="updateGiftCardMessage(this.value)" placeholder="Enter message for recipient (e.g., Happy 25th Birthday Ammu! Always blooming ❤️ - Rahul)" class="w-full bg-white border border-outline-variant/30 rounded-lg p-2.5 text-base md:text-xs text-on-surface placeholder:text-on-surface-variant/75 focus:ring-1 focus:ring-secondary/40 focus:border-secondary transition-all">${escapeHTML(cartGiftAddons.card.message || '')}</textarea>
-                                <div class="flex justify-between items-center text-[10px] text-on-surface-variant/80 mt-1">
-                                    <span>Tucked securely inside your order</span>
-                                    <span class="gift-card-chars tabular-nums">${(cartGiftAddons.card.message || '').length}/150</span>
-                                </div>
-                            </div>
-                        ` : ''}
-                    </div>
-                </div>
+            <div class="gift-addon-item">
+                <label style="display: flex; align-items: center; gap: 12px; min-height: 60px; cursor: pointer; border-top: 1.5px solid #DCCFC0; border-bottom: 1.5px solid #DCCFC0">
+                    <input type="checkbox" data-gift-addon="card" onchange="toggleGiftAddon('card')" ${cartGiftAddons.card.enabled ? 'checked' : ''} style="width: 24px; height: 24px; accent-color: #075E54">
+                    <span style="flex: 1">Add a handwritten note card</span>
+                    <b>+ ₹${cartGiftAddons.card.price}</b>
+                </label>
             </div>
+            <label class="bc-field" style="margin-top: 22px">Colours, date or a note for us (optional)
+                <textarea id="cart-page-customer-note" rows="3" placeholder="e.g. blush pink petals, a date you need it by, or a delivery note"></textarea>
+            </label>
         `;
     }
 
     function renderPageEmptyCart() {
         const pickIds = ['single-crochet-rose', 'bunny-plushie', 'strawberry-keychain', 'couple-bouquet-combo'];
         const popularPicks = pickIds.map(id => collectionProducts.find(p => p.id === id)).filter(Boolean);
-
-        let picksHtml = '';
-        popularPicks.forEach(pick => {
-            const catalogItem = pick;
-            const img = getProductImage(catalogItem);
-            const safePrice = getSafePrice(catalogItem.startingPrice);
-            const categoryLabel = getCategoryLabel(catalogItem.category);
-
-            picksHtml += `
-                <div class="bg-white/90 border border-outline-variant/20 rounded-2xl p-3 flex flex-col justify-between hover:shadow-sm transition-all group">
-                    <div class="relative mb-2">
-                        <a href="/products/${catalogItem.id}" class="block">
-                            <img src="${escapeHTML(getThumbnailImage(img))}" alt="${escapeHTML(catalogItem.name)}" class="w-full h-32 sm:h-36 object-cover rounded-xl border border-outline-variant/15 group-hover:scale-105 transition-transform" width="200" height="150" loading="lazy">
-                        </a>
-                    </div>
-                    <div>
-                        <a href="/products/${catalogItem.id}" class="font-label-md text-xs sm:text-sm font-bold text-secondary hover:underline truncate block">${escapeHTML(catalogItem.name)}</a>
-                        <div class="flex items-center justify-between text-[11px] text-on-surface-variant mt-1">
-                            <span>${escapeHTML(categoryLabel)}</span>
-                            <span class="font-bold text-secondary tabular-nums">Starting ₹${formatPrice(safePrice)}</span>
-                        </div>
-                    </div>
-                    <button type="button" data-add-to-cart="${catalogItem.id}" aria-controls="sideCart" class="mt-3 w-full bg-secondary hover:bg-secondary/90 text-white text-xs font-semibold py-2 px-3 rounded-full flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-95 min-h-[44px]">
-                        <svg class="icon text-[15px]" aria-hidden="true" focusable="false"><use href="#i-add"/></svg>
-                        <span>Add to cart</span>
-                    </button>
-                </div>
-            `;
-        });
+        const picksHtml = popularPicks.map(p => getProductCardMarkup(p, { withAddButton: true })).join('');
 
         return `
-            <div class="space-y-6">
-                <div class="text-center py-12 px-6 rounded-3xl bg-surface-container-low/70 border border-outline-variant/20 flex flex-col items-center gap-3">
-                    <div class="w-16 h-16 rounded-full bg-primary-container/70 flex items-center justify-center text-secondary">
-                        <svg class="icon text-3xl" aria-hidden="true" focusable="false"><use href="#i-shopping_basket"/></svg>
-                    </div>
-                    <h2 class="font-headline-sm text-xl text-primary font-bold">Your cart is waiting for blooms</h2>
-                    <p class="font-body-md text-xs sm:text-sm text-on-surface-variant max-w-md leading-relaxed">Explore our slow-crafted bouquets, cute plushies, and keepsakes made with love in Mampad, Kerala.</p>
-                    <a href="/collections" class="mt-2 inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-secondary text-white font-label-md text-xs hover:opacity-90 active:scale-95 transition-all shadow-sm min-h-[44px]">
-                        <span>Browse Handmade Collection</span>
-                        <svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
+            <div style="text-align: center; padding: 36px 0 8px">
+                <p style="font-size: 17px; margin-bottom: 20px">Your cart is empty.</p>
+                <div class="bc-row" style="justify-content: center">
+                    <a class="bc-btn" href="/collections">Shop gifts</a>
+                    <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579" target="_blank" rel="noopener" data-whatsapp-message="Hi BloomyCocoon, I would like some gift suggestions.">
+                        <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
+                        Ask on WhatsApp
                     </a>
                 </div>
-
-                <div class="bg-surface-container-low/50 border border-outline-variant/20 rounded-3xl p-5 sm:p-6 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h3 class="font-headline-sm text-base text-primary font-bold">You may like</h3>
-                            <p class="text-xs text-on-surface-variant">Tap to add directly to your cart</p>
-                        </div>
-                        <a href="/collections" class="text-xs font-semibold text-secondary hover:underline flex items-center gap-0.5">
-                            <span>View All</span>
-                            <svg class="icon text-[14px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-                        </a>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-                        ${picksHtml}
-                    </div>
-                </div>
+            </div>
+            <div style="margin-top: 40px">
+                <h2 style="margin-bottom: 24px">You may like</h2>
+                <div id="cart-empty-picks-grid" class="bc-grid bc-g4">${picksHtml}</div>
             </div>
         `;
     }
 
     function renderPageCartItems() {
-        let html = '<div class="space-y-3.5">';
+        let html = '';
         cart.forEach(item => {
-            const categoryLabel = getCategoryLabel(item.category);
-            const catalogItem = collectionProducts.find(p => p.id === item.id);
-            const badge = item.badge || catalogItem?.badge || '';
-            const desc = item.description || catalogItem?.description || '';
             const lineSubtotal = getSafePrice(item.price) * item.qty;
-
             html += `
-                <div class="cart-page-item-card bg-surface-container-lowest p-4 sm:p-5 rounded-3xl border border-outline-variant/20 shadow-sm space-y-3 transition-all">
-                    <!-- Top row: Image, title, badge, remove -->
-                    <div class="flex items-start gap-4">
-                        <a href="/products/${item.id}" class="relative group shrink-0" title="View details of ${escapeHTML(item.name)}">
-                            <img src="${escapeHTML(getThumbnailImage(item.img))}" alt="${escapeHTML(item.name)}" class="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-2xl border border-outline-variant/20 shadow-sm group-hover:scale-105 transition-transform" width="96" height="96" loading="lazy">
-                        </a>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="min-w-0">
-                                    <a href="/products/${item.id}" class="font-headline-sm text-base sm:text-lg text-primary font-bold leading-snug hover:text-secondary hover:underline transition-colors block truncate py-3 -my-3">${escapeHTML(item.name)}</a>
-                                    <div class="flex items-center gap-2 flex-wrap mt-1">
-                                        <span class="text-xs text-on-surface-variant font-medium">${escapeHTML(categoryLabel)}</span>
-                                        ${badge ? `<span class="bg-secondary/10 text-secondary text-[11px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider">${escapeHTML(badge)}</span>` : ''}
-                                    </div>
-                                </div>
-                                <button data-remove-btn="${escapeHTML(item.id)}" onclick="removeFromCart('${item.id}')" aria-label="Remove ${escapeHTML(item.name)} from cart" class="cart-remove-btn w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-error-container/40 text-on-surface-variant hover:text-error transition-all shrink-0" title="Remove item">
-                                    <svg class="icon text-[19px]" aria-hidden="true" focusable="false"><use href="#i-delete"/></svg>
-                                </button>
-                            </div>
-                            ${desc ? `<p class="text-xs text-on-surface-variant/80 mt-1.5 leading-relaxed line-clamp-2">${escapeHTML(desc)}</p>` : ''}
+                <div class="cart-page-item-card" style="display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 20px 0; border-top: 1.5px solid #DCCFC0">
+                    <a href="/products/${item.id}" class="bc-pic" style="aspect-ratio: 1" title="View details of ${escapeHTML(item.name)}">
+                        <img src="${escapeHTML(getThumbnailImage(item.img))}" alt="${escapeHTML(item.name)}" width="96" height="96" loading="lazy">
+                    </a>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; gap: 12px">
+                            <a href="/products/${item.id}" class="cart-item-name">${escapeHTML(item.name)}</a>
+                            <b>₹${formatPrice(lineSubtotal)}</b>
                         </div>
-                    </div>
-
-                    <!-- Middle row: Quantity Stepper & Price Breakdown -->
-                    <div class="flex items-center justify-between pt-2 border-t border-outline-variant/10">
-                        <div class="flex items-center gap-1.5 bg-primary-container/40 rounded-full p-1 border border-outline-variant/20">
-                            <button data-qty-btn="${escapeHTML(item.id)}" data-qty-delta="-1" onclick="updateQty('${item.id}', -1)" aria-label="Decrease ${escapeHTML(item.name)} quantity" class="cart-quantity-btn min-w-[44px] min-h-[44px] rounded-full bg-white text-secondary flex items-center justify-center font-bold text-sm shadow-sm hover:bg-secondary-container active:scale-95 transition-all">-</button>
-                            <span class="font-body-md text-xs sm:text-sm font-bold px-3 text-on-surface tabular-nums" aria-label="${escapeHTML(item.name)} quantity ${item.qty}">${item.qty}</span>
-                            <button data-qty-btn="${escapeHTML(item.id)}" data-qty-delta="1" onclick="updateQty('${item.id}', 1)" aria-label="Increase ${escapeHTML(item.name)} quantity" class="cart-quantity-btn min-w-[44px] min-h-[44px] rounded-full bg-white text-secondary flex items-center justify-center font-bold text-sm shadow-sm hover:bg-secondary-container active:scale-95 transition-all">+</button>
+                        <p style="font-size: 15px">${item.qty > 1 ? `₹${formatPrice(item.price)} each` : `Starting from ₹${formatPrice(item.price)}`}</p>
+                        <div style="display: flex; align-items: center; margin-top: 6px">
+                            <button type="button" class="bc-icon-btn" data-qty-btn="${escapeHTML(item.id)}" data-qty-delta="-1" onclick="updateQty('${item.id}', -1)" aria-label="One fewer ${escapeHTML(item.name)}">
+                                <svg class="bc-ico" aria-hidden="true" focusable="false"><use href="#i-bc_minus"/></svg>
+                            </button>
+                            <b style="min-width: 28px; text-align: center" aria-label="${escapeHTML(item.name)} quantity ${item.qty}">${item.qty}</b>
+                            <button type="button" class="bc-icon-btn" data-qty-btn="${escapeHTML(item.id)}" data-qty-delta="1" onclick="updateQty('${item.id}', 1)" aria-label="One more ${escapeHTML(item.name)}">
+                                <svg class="bc-ico" aria-hidden="true" focusable="false"><use href="#i-bc_plus"/></svg>
+                            </button>
                         </div>
-                        <div class="text-right">
-                            <div class="font-headline-sm text-base sm:text-lg text-secondary font-bold tabular-nums">₹${formatPrice(lineSubtotal)}</div>
-                            <div class="text-[11px] text-on-surface-variant font-medium tabular-nums">${item.qty > 1 ? `(₹${formatPrice(item.price)} each)` : 'Starting price'}</div>
-                        </div>
-                    </div>
-
-                    <!-- Bottom row: Custom colour or note for this item -->
-                    <div class="pt-1.5">
-                        <div class="relative">
-                            <svg class="icon text-on-surface-variant text-[16px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg>
-                            <input type="text" data-item-note="${escapeHTML(item.id)}" value="${escapeHTML(item.itemNote || '')}" oninput="updateItemNote('${item.id}', this.value)" placeholder="Custom colours or wish for this item (e.g. blush pink petals, baby name 'Aarav')..." class="min-h-[44px] w-full bg-white border border-outline-variant/25 rounded-xl pl-8 pr-3 py-2 text-base md:text-xs text-on-surface placeholder:text-on-surface-variant/75 focus:bg-white focus:ring-1 focus:ring-secondary/40 transition-all" aria-label="Custom colour or personalisation wish for ${escapeHTML(item.name)}">
+                        <div style="margin-top: 10px">
+                            <input type="text" data-item-note="${escapeHTML(item.id)}" value="${escapeHTML(item.itemNote || '')}" oninput="updateItemNote('${item.id}', this.value)" placeholder="Colour or note for this item (optional)" aria-label="Custom colour or note for ${escapeHTML(item.name)}" style="min-height: 44px; width: 100%; padding: 10px 14px; border: 1.5px solid #725852; border-radius: 14px; background: #fff; color: #2A1611; font: 400 15px Inter, sans-serif">
                         </div>
                     </div>
                 </div>
             `;
         });
-        html += '</div>';
 
-        // Append Gifting Touches station
-        html += buildGiftingTouchesHtml(false);
-
+        html += buildGiftingTouchesHtml();
         return html;
     }
 
@@ -3384,10 +3286,10 @@ document.addEventListener('DOMContentLoaded', () => {
             el.textContent = totalQty > 0 ? `₹${formatPrice(itemsSubtotal)}` : '₹0';
         });
         document.querySelectorAll('.cart-advance-amount, #cart-advance-amount').forEach(el => {
-            el.textContent = totalQty > 0 ? `approx. ₹${formatPrice(advanceAmount)}` : '₹0';
+            el.textContent = totalQty > 0 ? `about ₹${formatPrice(advanceAmount)}` : '₹0';
         });
         document.querySelectorAll('.cart-balance-amount, #cart-balance-amount').forEach(el => {
-            el.textContent = totalQty > 0 ? `approx. ₹${formatPrice(balanceAmount)}` : '₹0';
+            el.textContent = totalQty > 0 ? `about ₹${formatPrice(balanceAmount)}` : '₹0';
         });
 
         // Update addons row in breakdown
@@ -3571,44 +3473,29 @@ document.addEventListener('DOMContentLoaded', () => {
              }
          });
 
+         // "Small gifts to add" (step 6, 24 Dec 2026): a fixed grid, shown with the rest of
+         // .cart-totals-section only once the cart has items. Filled only once, and only once
+         // there are items, so an empty cart's [data-add-to-cart] count stays the 4 from "You
+         // may like" (test:cart checks that count).
+         const smallGiftsGrid = document.getElementById('cart-small-gifts-grid');
+         if (smallGiftsGrid && cart.length > 0 && smallGiftsGrid.children.length === 0) {
+             const smallGiftIds = ['heart-keychain', 'crochet-bow-clip', 'crochet-bracelet', 'strawberry-keychain'];
+             const smallGifts = smallGiftIds.map(id => collectionProducts.find(p => p.id === id)).filter(Boolean);
+             smallGiftsGrid.innerHTML = smallGifts.map(p => getProductCardMarkup(p, { withAddButton: true })).join('');
+             applyImageFallbacks(smallGiftsGrid);
+         }
+
          restoreCartFocusTarget(focusToRestore);
          updateContextualWhatsAppFloat();
          saveCartToStorage();
      }
 
     // ----------------------------------------------------
-    // 5. CUSTOM ORDERS STEP BUILDER
+    // 5. CUSTOM ORDERS, ONE PAGE (step 6, 24 Dec 2026)
     // ----------------------------------------------------
-    window.selectOrderType = function(type) {
-        orderData.type = type;
-        
-        // Update styling of pills
-        document.querySelectorAll('.type-pill').forEach(pill => {
-            if (pill.innerText.trim().includes(type)) {
-                pill.classList.add('bg-secondary', 'text-on-secondary');
-                pill.classList.remove('bg-primary-container', 'text-on-primary-container');
-            } else {
-                pill.classList.remove('bg-secondary', 'text-on-secondary');
-                pill.classList.add('bg-primary-container', 'text-on-primary-container');
-            }
-        });
-
-        updateLivePreview();
-    };
-
-    function focusStepHeading(stepNumber) {
-        const heading = document.querySelector(`#step-card-${stepNumber} h3`);
-        if (!heading) return;
-        if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
-        heading.style.outline = 'none';
-        heading.focus({ preventScroll: true });
-    }
-
     function showFieldError(inputEl, errorId, message) {
         if (!inputEl) return;
         inputEl.setAttribute('aria-invalid', 'true');
-        inputEl.classList.add('border-error', 'ring-1', 'ring-error/30');
-        inputEl.classList.remove('border-outline-variant/30');
         const errEl = document.getElementById(errorId);
         if (errEl) {
             errEl.textContent = message;
@@ -3619,8 +3506,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.clearFieldError = function(inputEl, errorId) {
         if (!inputEl) return;
         inputEl.removeAttribute('aria-invalid');
-        inputEl.classList.remove('border-error', 'ring-1', 'ring-error/30');
-        inputEl.classList.add('border-outline-variant/30');
         const errEl = document.getElementById(errorId);
         if (errEl) {
             errEl.textContent = '';
@@ -3628,177 +3513,88 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    window.nextOrderStep = function() {
-        if (orderStep === 2) {
-            const notesVal = document.getElementById('custom-notes').value.trim();
-            orderData.notes = notesVal;
-            orderData.occasion = document.getElementById('custom-occasion').value;
-
-            const neededByInput = document.getElementById('custom-needed-by');
-            const neededByVal = neededByInput.value;
-            const todayStr = new Date().toISOString().slice(0, 10);
-            if (neededByVal && neededByVal < todayStr) {
-                showFieldError(neededByInput, 'custom-needed-by-error', 'Please choose a date that is today or later.');
-                neededByInput.focus();
-                return;
-            }
-            window.clearFieldError(neededByInput, 'custom-needed-by-error');
-            orderData.neededBy = neededByVal;
-        }
-
-        if (orderStep < 3) {
-            document.getElementById(`step-card-${orderStep}`).classList.add('hidden');
-            orderStep++;
-            document.getElementById(`step-card-${orderStep}`).classList.remove('hidden');
-            
-            updateStepIndicatorUI();
-            updateLivePreview();
-            requestAnimationFrame(() => focusStepHeading(orderStep));
-        }
-    };
-
-    window.prevOrderStep = function() {
-        if (orderStep > 1) {
-            document.getElementById(`step-card-${orderStep}`).classList.add('hidden');
-            orderStep--;
-            document.getElementById(`step-card-${orderStep}`).classList.remove('hidden');
-            
-            updateStepIndicatorUI();
-            updateLivePreview();
-            requestAnimationFrame(() => focusStepHeading(orderStep));
-        }
-    };
-
-    function updateStepIndicatorUI() {
-        document.querySelectorAll('.step-dot').forEach((dot, index) => {
-            const stepNum = index + 1;
-            dot.className = "step-dot w-8 h-8 rounded-full flex items-center justify-center font-label-md text-sm transition-all duration-300 ";
-            
-            if (stepNum === orderStep) {
-                dot.classList.add('bg-secondary', 'text-on-secondary', 'scale-110');
-            } else if (stepNum < orderStep) {
-                dot.classList.add('bg-tertiary', 'text-on-tertiary');
-            } else {
-                dot.classList.add('bg-primary-container', 'text-on-primary-container');
-            }
+    window.selectOrderType = function(type, buttonEl) {
+        orderData.type = type;
+        document.querySelectorAll('#custom-type-pills .bc-type-pill').forEach(btn => {
+            btn.setAttribute('aria-pressed', btn === buttonEl ? 'true' : 'false');
         });
-    }
+        window.updateCustomOrderPreview();
+    };
 
     window.selectCustomColor = function(colorName, buttonEl) {
         orderData.color = colorName;
-        document.querySelectorAll('.color-swatch-btn').forEach(btn => {
-            btn.classList.remove('bg-secondary', 'text-white', 'border-secondary', 'shadow-sm');
-            btn.classList.add('bg-white', 'text-on-surface', 'border-outline-variant/30');
+        document.querySelectorAll('#custom-color-swatches .bc-swatch').forEach(btn => {
+            btn.setAttribute('aria-pressed', btn === buttonEl ? 'true' : 'false');
         });
-        if (buttonEl) {
-            buttonEl.classList.remove('bg-white', 'text-on-surface', 'border-outline-variant/30');
-            buttonEl.classList.add('bg-secondary', 'text-white', 'border-secondary', 'shadow-sm');
-        }
-        updateLivePreview();
+        window.updateCustomOrderPreview();
     };
 
-    function updateLivePreview() {
-        const previewType = document.getElementById('preview-type');
-        const previewColor = document.getElementById('preview-color');
-        const previewNotes = document.getElementById('preview-notes');
-        const previewImage = document.getElementById('preview-image');
-
-        if (previewType) previewType.innerText = orderData.type || "Not chosen yet";
-        if (previewColor) previewColor.innerText = orderData.color || "Not chosen yet";
-        
-        if (previewNotes) {
-            const notesInput = document.getElementById('custom-notes');
-            const noteText = notesInput ? notesInput.value.trim() : "";
-            previewNotes.innerText = noteText || "None specified yet.";
+    // The exact message sent on WhatsApp, and the one shown in the preview bubble. Lines with
+    // no answer are left out (design-pack/prompts/step-6-order-pages.md).
+    function buildCustomOrderMessage() {
+        let message = 'Hi BloomyCocoon, I would like a custom order.';
+        if (orderData.type) message += `\nGift: ${orderData.type}`;
+        if (orderData.color) message += `\nColours: ${orderData.color}`;
+        if (orderData.occasion) message += `\nOccasion: ${orderData.occasion}`;
+        if (orderData.neededBy) {
+            const neededByDate = new Date(`${orderData.neededBy}T00:00:00`);
+            message += `\nNeeded by: ${neededByDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`;
         }
-
-        // Dynamically rotate standard visual reference images based on palette/types to feel extremely alive
-        const sampleImages = {
-            'Bouquet': 'images/crochet_rose_bouquet.png',
-            'Plushie': 'images/cozy_bear_plushie.png',
-            'Keychain': 'images/crochet_flower_keychain.png',
-            'Coaster Set': 'images/doily_table_decor.png',
-            'Accessory': 'images/crochet_bag_charm.png',
-            'Other': 'images/crochet_wall_hanging.png'
-        };
-
-        if (previewImage) {
-            const previewSource = document.getElementById('preview-webp-source');
-            const previewImagePath = sampleImages[orderData.type] || sampleImages['Other'];
-
-            if (previewSource) {
-                previewSource.srcset = getResponsiveWebpSrcset(previewImagePath);
-                previewSource.sizes = '(min-width: 768px) 33vw, 100vw';
-            }
-            previewImage.src = previewImagePath;
-        }
+        if (orderData.notes) message += `\nIdea: ${orderData.notes}`;
+        if (orderData.name) message += `\nName: ${orderData.name}`;
+        return message;
     }
 
-    // Submit Custom Order
+    window.updateCustomOrderPreview = function() {
+        orderData.notes = document.getElementById('custom-notes')?.value.trim() || '';
+        orderData.name = document.getElementById('order-name')?.value.trim() || '';
+        orderData.occasion = document.getElementById('custom-occasion')?.value || '';
+        orderData.neededBy = document.getElementById('custom-needed-by')?.value || '';
+
+        const message = buildCustomOrderMessage();
+        const preview = document.getElementById('custom-order-preview');
+        if (preview) preview.textContent = message;
+        const sendBtn = document.getElementById('custom-order-send-btn');
+        if (sendBtn) sendBtn.href = buildWhatsAppUrl(message);
+    };
+
+    // Submit Custom Order: a plain <a href> that already carries the live message (so it opens
+    // straight from the tap, no delay), blocked only when a field fails validation.
     window.submitCustomRequest = function(event) {
-        event.preventDefault();
-        
+        const neededByInput = document.getElementById('custom-needed-by');
+        const neededByVal = neededByInput ? neededByInput.value : '';
+        const todayStr = new Date().toISOString().slice(0, 10);
+        if (neededByVal && neededByVal < todayStr) {
+            event.preventDefault();
+            showFieldError(neededByInput, 'custom-needed-by-error', 'Please choose a date that is today or later.');
+            neededByInput.focus();
+            return;
+        }
+        window.clearFieldError(neededByInput, 'custom-needed-by-error');
+
         const nameInput = document.getElementById('order-name');
         const nameVal = nameInput ? nameInput.value.trim() : '';
-
         if (!nameVal) {
-            showFieldError(nameInput, 'order-name-error', 'Please enter your full name so we can personalise your WhatsApp request.');
+            event.preventDefault();
+            showFieldError(nameInput, 'order-name-error', 'Please enter your name so we can personalise your WhatsApp request.');
             nameInput?.focus();
-            showToast("Please enter your full name.");
+            showToast("Please enter your name.");
             return;
         }
         window.clearFieldError(nameInput, 'order-name-error');
 
-        orderData.name = nameVal;
-        orderData.notes = document.getElementById('custom-notes').value.trim();
-
-        // Perform final animation submit
-        const stepCard = document.getElementById(`step-card-${orderStep}`);
-        const successCard = document.getElementById('custom-order-success');
-        
-        if (stepCard && successCard) {
-            stepCard.classList.add('hidden');
-            successCard.classList.remove('hidden');
-            
-            // Re-render final custom details
-            document.getElementById('final-type').innerText = orderData.type || "Not chosen yet";
-
-            let message = "Hello BloomyCocoon! 🌸 I would like to place a custom crochet order.\n\n";
-            message += `Customer name: ${orderData.name}\n`;
-            message += `Base type: ${orderData.type || "Not chosen yet"}\n`;
-            message += `Palette preference: ${orderData.color || "Not chosen yet"}\n`;
-            message += `Personalisation notes: ${orderData.notes || "None specified yet."}\n`;
-            if (orderData.occasion) {
-                message += `Occasion: ${orderData.occasion}\n`;
-            }
-            if (orderData.neededBy) {
-                const neededByDate = new Date(`${orderData.neededBy}T00:00:00`);
-                message += `Needed by: ${neededByDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}\n`;
-            }
-            message += "Source: Custom Order Page\n\n";
-            message += "Please help me finalize the design, Starting from price, final quote, made and delivered in 1–2 weeks, and delivery across Kerala and India.\n\n";
-            message += "I understand 50% advance is by UPI or Google Pay once my order is confirmed on WhatsApp, and the balance is after I approve the photos, before dispatch.";
-
-            trackEvent('custom_order_submit', {
-                order_type: orderData.type
-            });
-
-            // Open WhatsApp straight from the tap (a delayed window.open is often blocked on phones),
-            // and keep a visible link in case the browser still blocks it.
-            const fallbackLink = document.getElementById('custom-order-wa-link');
-            if (fallbackLink) fallbackLink.href = buildWhatsAppUrl(message);
-            openWhatsAppMessage(message);
-            showToast("Tap Send in WhatsApp to share your request.");
-        }
+        window.updateCustomOrderPreview();
+        const fallbackLink = document.getElementById('custom-order-wa-link');
+        if (fallbackLink) fallbackLink.href = buildWhatsAppUrl(buildCustomOrderMessage());
+        trackEvent('custom_order_submit', { order_type: orderData.type });
+        document.getElementById('custom-order-success')?.classList.remove('hidden');
+        showToast("Tap Send in WhatsApp to share your request.");
     };
 
     window.resetCustomOrder = function() {
-        orderStep = 1;
-        document.getElementById('custom-order-success').classList.add('hidden');
-        document.getElementById('step-card-1').classList.remove('hidden');
-        
-        // Reset values
-        document.getElementById('custom-notes').value = '';
+        document.getElementById('custom-order-success')?.classList.add('hidden');
+        const notesInput = document.getElementById('custom-notes');
+        if (notesInput) notesInput.value = '';
         const orderNameInput = document.getElementById('order-name');
         if (orderNameInput) {
             orderNameInput.value = '';
@@ -3819,16 +3615,10 @@ document.addEventListener('DOMContentLoaded', () => {
         orderData.occasion = '';
         orderData.neededBy = '';
 
-        document.querySelectorAll('.type-pill').forEach(pill => {
-            pill.classList.remove('bg-secondary', 'text-on-secondary');
-            pill.classList.add('bg-primary-container', 'text-on-primary-container');
+        document.querySelectorAll('#custom-type-pills .bc-type-pill, #custom-color-swatches .bc-swatch').forEach(btn => {
+            btn.setAttribute('aria-pressed', 'false');
         });
-        document.querySelectorAll('.color-swatch-btn').forEach(btn => {
-            btn.classList.remove('bg-secondary', 'text-white', 'border-secondary', 'shadow-sm');
-            btn.classList.add('bg-white', 'text-on-surface', 'border-outline-variant/30');
-        });
-        updateStepIndicatorUI();
-        updateLivePreview();
+        window.updateCustomOrderPreview();
     };
 
     // ----------------------------------------------------
@@ -4153,6 +3943,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Fill the shared order steps / trust strip if the page was not pre-rendered (for example the unbuilt dev app).
     hydrateOrderPlaceholders();
+
+    // Custom order: set the Send button's href and bubble text from the start, not just after
+    // the first keystroke (the elements are always in the DOM, so this is safe on every page).
+    if (document.getElementById('custom-order-send-btn')) {
+        window.updateCustomOrderPreview();
+    }
 
     function hydrateExternalConversionLinks() {
         document.querySelectorAll('a[data-whatsapp-message]').forEach(link => {
@@ -4591,12 +4387,6 @@ document.addEventListener('DOMContentLoaded', () => {
     hydrateExternalConversionLinks();
     setupProductCardAddToCartTriggers();
     applyCollectionFilterFromUrl();
-    
-    // Setup dynamic live listener on step-3 notes
-    const notesInput = document.getElementById('custom-notes');
-    if (notesInput) {
-        notesInput.addEventListener('input', updateLivePreview);
-    }
 
     // Two-way synchronization between drawer notes and standalone cart page notes
     document.addEventListener('input', (e) => {
