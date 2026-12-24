@@ -3495,6 +3495,12 @@ document.addEventListener('DOMContentLoaded', () => {
              } else {
                  container.innerHTML = renderPageCartItems();
              }
+             // The one-time hydrateExternalConversionLinks() sweep runs before the first
+             // renderCart() call, so a [data-whatsapp-message] link rendered here (the empty-cart
+             // "Ask on WhatsApp" button) never gets its href filled in on its own. Do it here too.
+             container.querySelectorAll('a[data-whatsapp-message]').forEach(link => {
+                 link.href = buildWhatsAppUrl(link.getAttribute('data-whatsapp-message'));
+             });
          });
 
          // "Small gifts to add" (step 6, 24 Dec 2026): a fixed grid, shown with the rest of
@@ -3580,6 +3586,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (preview) preview.textContent = message;
         const sendBtn = document.getElementById('custom-order-send-btn');
         if (sendBtn) sendBtn.href = buildWhatsAppUrl(message);
+        const fallbackLink = document.getElementById('custom-order-wa-link');
+        if (fallbackLink) fallbackLink.href = buildWhatsAppUrl(message);
     };
 
     // Submit Custom Order: a plain <a href> that already carries the live message (so it opens

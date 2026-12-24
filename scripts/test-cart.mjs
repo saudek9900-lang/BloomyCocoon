@@ -114,7 +114,7 @@ try {
       const txt = await page.innerText('#screen-cart');
       check(/You pay nothing now\. We confirm the final price first\./.test(txt), '/cart: "you pay nothing now" wording is shown');
       const msg = await page.evaluate(() => window.buildCartWhatsAppMessage());
-      check(/50% advance \(to start crafting\), after we confirm: ₹/.test(msg) && /50% balance, before dispatch: ₹/.test(msg), 'WhatsApp message states the advance and balance amounts');
+      check(/50% advance \(to start crafting\), after we confirm: about ₹/.test(msg) && /50% balance, before dispatch: about ₹/.test(msg), 'WhatsApp message states the advance and balance amounts, labelled "about"');
     }
     check(errors.length === 0, `cart @${width}: no script errors`);
     await ctx.close();
