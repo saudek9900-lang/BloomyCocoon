@@ -441,8 +441,8 @@ export function generateBlogIndexHtml({ baseHtml, posts, unifiedFooterHtml }) {
           </div>
         </section>
         <div class="bc-scallop" style="--c: #D9B8B0"></div>
-        <section class="bc-wrap bc-sec">
-          <div class="bc-grid bc-g3">${postCardsHtml}</div>
+        <section class="bc-wrap" style="padding-top: 44px">
+          <div class="bc-grid bc-g3 bc-blog-grid">${postCardsHtml}</div>
         </section>
       </main>`;
 

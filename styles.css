@@ -112,9 +112,9 @@ body {
 }
 
 /* WCAG 1.4.1: Ensure inline text links in blocks are distinguishable by more than color alone */
-p a:not([class*="btn"]):not([class*="button"]):not([data-nav-logo]):not(.nav-logo):not(.bc-card),
-article a:not([class*="btn"]):not([class*="button"]):not([data-nav-logo]):not(.nav-logo):not(.bc-card),
-li a:not([class*="btn"]):not([class*="button"]):not([data-nav-logo]):not(.nav-logo):not(.bc-card) {
+p a:not([class*="btn"]):not([class*="button"]):not([data-nav-logo]):not(.nav-logo):not(.bc-card):not(.bc-chip),
+article a:not([class*="btn"]):not([class*="button"]):not([data-nav-logo]):not(.nav-logo):not(.bc-card):not(.bc-chip),
+li a:not([class*="btn"]):not([class*="button"]):not([data-nav-logo]):not(.nav-logo):not(.bc-card):not(.bc-chip) {
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-thickness: 1.5px;
@@ -768,7 +768,10 @@ button[onclick="navigateBack()"] span {
 .bc {
   background:#F7F3EE;
   color:#2A1611;
-  font:400 16px/1.55 Inter,sans-serif;
+  font-family:Inter,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  font-weight:400;
   font-variant-numeric:lining-nums
 }
 :where(.bc) * {
@@ -1157,10 +1160,18 @@ button[onclick="navigateBack()"] span {
 /* Step 7 (24 Dec 2026): blog posts are plain rendered markdown inside .bc-prose, which only
    styled h2/p/table before. These cover the rest of what marked.js can output. */
 .bc-prose h3 {
-  font:600 21px "Playfair Display",serif;
+  font-family:"Playfair Display",serif;
+  font-size:21px;
+  font-weight:600;
   margin:28px 0 10px
 }
-.bc-prose ul,.bc-prose ol {
+.bc-prose ul {
+  list-style:disc;
+  margin:0 0 16px;
+  padding-left:22px
+}
+.bc-prose ol {
+  list-style:decimal;
   margin:0 0 16px;
   padding-left:22px
 }
@@ -2029,6 +2040,29 @@ button[onclick="navigateBack()"] span {
     }
 }
 
+/* Blog index on phones (step 8 fix, 24 Dec 2026) -------------------------- */
+/* .bc-grid's base 2-column layout squeezed each blog title into 4-6 lines; the design shows one
+   wide card per row on phones, switching to .bc-g3's 3 columns from 820px as it already did. */
+@media (max-width: 819px) {
+  .bc-blog-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+/* FAQ top block (step 8 fix, 24 Dec 2026) --------------------------------- */
+/* On phones the bunny picture is hidden (.bc-desktop), so the text block's own bottom padding is
+   the only space before the scallop; give it the same 36px /shipping-delivery uses. On desktop
+   the picture already sits over the scallop by design, so restore the tighter 8px there. */
+.bc-faq-intro {
+    padding-bottom: 36px;
+}
+@media (min-width: 820px) {
+    .bc-faq-intro {
+        padding-bottom: 8px;
+    }
+}
+
 /* Your message to us ----------------------------------------------- */
 .bc-msg-card {
     background: #DCCFC0;
@@ -2289,6 +2323,8 @@ button[onclick="navigateBack()"] span {
     max-width: 400px;
     margin: 0 auto 34px;
     display: block;
+    clip-path: inset(13% 0 0 0);
+    transform: translateY(-13%);
 }
 .bc-home-custom h2 {
     margin-top: auto;

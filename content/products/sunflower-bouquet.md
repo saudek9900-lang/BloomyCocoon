@@ -2,6 +2,6 @@ The Sunflower Bouquet is a bright, cheerful handmade bouquet of crochet sunflowe
 
 It suits birthdays, congratulations, thank-you gifts, and cheerful surprises. We also feature it on our birthday gifts page as a joyful centrepiece gift for friends, partners, or siblings who love vibrant flowers.
 
-Preferred flower colours and wrapping styles are confirmed with you directly on WhatsApp before making begins. A handwritten calligraphy note card can be added so your personal message accompanies the bouquet.
+Preferred flower colours and wrapping styles are confirmed with you directly on WhatsApp before making begins. A handwritten note card can be added so your personal message accompanies the bouquet.
 
 To keep your bouquet looking its best, display it away from prolonged direct sunlight and humid spots. For light dusting, a gentle shake outdoors or a soft dry brush is all it needs.
