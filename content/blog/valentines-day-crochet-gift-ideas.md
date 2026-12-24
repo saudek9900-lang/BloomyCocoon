@@ -108,7 +108,7 @@ Message us on WhatsApp by 31 January 2027. Every gift is made by hand and delive
 
 ### Can I add a note card?
 
-Yes. A handwritten calligraphy note card is available as a gift add-on. Share your message with us on WhatsApp.
+Yes. A handwritten note card is available as a gift add-on. Share your message with us on WhatsApp.
 
 ### Can I choose the colours?
 
