@@ -24,6 +24,52 @@ function getClosingCtaCopy(slug) {
   return CLOSING_CTA_COPY.general;
 }
 
+// Step 7 (24 Dec 2026): the pink "Want an exact price?" block from design-pack/pages/
+// article.html. On a post with a {{price-table:}} it goes right after the first table; on
+// every other post it goes at the end, with wording that fits a post that has no price table.
+const WANT_PRICE_CTA = {
+  bouquet: {
+    heading: 'Want an exact price?',
+    body: "Tell us the flowers and colours. We'll reply with the price and delivery charge.",
+    whatsapp: 'Hi BloomyCocoon, I would like a price for a crochet bouquet.',
+  },
+  keychain: {
+    heading: 'Want an exact price?',
+    body: "Tell us the design and colours you'd like. We'll reply with the price and delivery charge.",
+    whatsapp: 'Hi BloomyCocoon, I would like a price for a crochet keychain.',
+  },
+  baby: {
+    heading: 'Want this made for your baby?',
+    body: "Tell us the size and colours. We'll reply with the price and delivery charge.",
+    whatsapp: 'Hi BloomyCocoon, I would like a price for a handmade baby gift.',
+  },
+  general: {
+    heading: 'Want this made for you?',
+    body: "Tell us your idea on WhatsApp. We'll reply with the price and delivery charge.",
+    whatsapp: 'Hi BloomyCocoon, I would like a price for a handmade crochet gift.',
+  },
+};
+
+function getWantPriceCta(slug) {
+  if (/baby|newborn/.test(slug)) return WANT_PRICE_CTA.baby;
+  if (/keychain/.test(slug)) return WANT_PRICE_CTA.keychain;
+  if (/bouquet|flower|valentine/.test(slug)) return WANT_PRICE_CTA.bouquet;
+  return WANT_PRICE_CTA.general;
+}
+
+function renderWantPriceCtaHtml(slug) {
+  const cta = getWantPriceCta(slug);
+  return `
+        <div style="background: #D9B8B0; border-radius: 24px; padding: 26px 22px; margin: 36px 0; max-width: 42em">
+          <p class="bc-big" style="font-size: 27px">${escapeHtml(cta.heading)}</p>
+          <p style="margin: 8px 0 18px">${escapeHtml(cta.body)}</p>
+          <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579" target="_blank" rel="noopener" data-whatsapp-message="${escapeHtml(cta.whatsapp)}">
+            <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
+            Get a price on WhatsApp
+          </a>
+        </div>`;
+}
+
 // Configure marked for clean, semantic HTML output
 marked.setOptions({
   gfm: true,
@@ -141,44 +187,50 @@ export function escapeHtml(value) {
 
 /**
  * Replaces {{price-table:<category>}} placeholders (written on their own line in a post)
- * with a table of every catalog product in that category: name, link and "Starting from" price.
- * Built from the catalog at build time so prices never drift from src/catalog.json.
+ * with a plain price row table: name, link and "Starting from" price, matching design-pack's
+ * .bc-prose table (step 7, 24 Dec 2026). Built from the catalog at build time so prices never
+ * drift from src/catalog.json. Drops the "Want an exact price?" block right after the first
+ * table it renders; returns usedPriceTable so the caller knows whether it still needs to add
+ * that block at the end of the post instead.
  */
 export function renderPriceTables(htmlContent, catalog, slug = 'post') {
-  return htmlContent.replace(/<p>\s*\{\{price-table:([a-z0-9-]+)\}\}\s*<\/p>/gi, (_match, category) => {
+  let tableCount = 0;
+  const html = htmlContent.replace(/<p>\s*\{\{price-table:([a-z0-9-]+)\}\}\s*<\/p>/gi, (_match, category) => {
     const items = catalog.filter((item) => item.category === category);
     if (items.length === 0) {
       throw new Error(`Blog post "${slug}" uses {{price-table:${category}}} but the catalog has no products in that category`);
     }
+    tableCount += 1;
     const rows = items.map((item) => `
           <tr>
             <td><a href="/products/${escapeHtml(item.id)}">${escapeHtml(item.name)}</a></td>
-            <td class="price-table-price">Starting from ${escapeHtml(formatStartingPrice(item.startingPrice))}</td>
+            <td>Starting from ${escapeHtml(formatStartingPrice(item.startingPrice))}</td>
           </tr>`).join('');
-    return `<div class="price-table-wrap"><table class="price-table">
-        <thead><tr><th scope="col">Product</th><th scope="col">Price</th></tr></thead>
-        <tbody>${rows}
-        </tbody>
-      </table></div>`;
+    const tableHtml = `<div style="overflow-x: auto"><table style="min-width: 320px"><tbody>${rows}
+        </tbody></table></div>`;
+    return tableCount === 1 ? `${tableHtml}${renderWantPriceCtaHtml(slug)}` : tableHtml;
   });
+  return { html, usedPriceTable: tableCount > 0 };
 }
 
 /**
  * Generate picture tag for responsive site images
  */
-export function renderResponsivePicture(imagePath, altText, isAboveFold = false) {
+export function renderResponsivePicture(imagePath, altText, isAboveFold = false, forCard = false) {
   const cleanPath = String(imagePath || '').replace(/^\/+/, '');
   const baseNameMatch = cleanPath.match(/^images\/([^.]+)\.(png|webp)$/i);
+  const imgClass = forCard ? 'bc-blog-card-img' : 'bc-blog-feature-img';
+  const sizeAttrs = forCard ? '' : ' width="800" height="450"';
 
   if (baseNameMatch) {
     const name = baseNameMatch[1];
     return `<picture class="contents">
         <source srcset="/images/${name}-320.webp 320w, /images/${name}-480.webp 480w, /images/${name}-640.webp 640w" sizes="(min-width: 1024px) 768px, 100vw" type="image/webp">
-        <img src="/${cleanPath.replace(/\.webp$/i, '.png')}" alt="${escapeHtml(altText)}" class="w-full h-auto object-cover rounded-2xl shadow-sm border border-outline-variant/20" width="800" height="450" ${isAboveFold ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+        <img src="/${cleanPath.replace(/\.webp$/i, '.png')}" alt="${escapeHtml(altText)}" class="${imgClass}"${sizeAttrs} ${isAboveFold ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
     </picture>`;
   }
 
-  return `<img src="/${cleanPath}" alt="${escapeHtml(altText)}" class="w-full h-auto object-cover rounded-2xl shadow-sm border border-outline-variant/20" width="800" height="450" ${isAboveFold ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  return `<img src="/${cleanPath}" alt="${escapeHtml(altText)}" class="${imgClass}"${sizeAttrs} ${isAboveFold ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 /**
@@ -286,7 +338,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': schemaGraph }, nu
 
   // 7. Inject isolated screen into app-viewport
   const viewportPattern = /(<div\b[^>]*\bid=["']app-viewport["'][^>]*>)([\s\S]*?)(<\/div>\s*<!--\s*Global Floating WhatsApp Button)/i;
-  const screenHtml = `\n        <section class="screen active" id="${screenId}">
+  const screenHtml = `\n        <section class="screen active bc" id="${screenId}">
             ${mainContentHtml}
             ${unifiedFooterHtml}
         </section>\n    `;
@@ -355,75 +407,44 @@ export function generateBlogIndexHtml({ baseHtml, posts, unifiedFooterHtml }) {
     },
   ];
 
+  // Step 7 (24 Dec 2026): the drawn card is picture + title only; the date, author, reading
+  // time and description are live today and not in the drawing, so they go below the title in
+  // the same plain small-text style used for a product card's price (design-pack/README.md
+  // rule 3).
   const postCardsHtml = posts.length > 0
     ? posts.map((post, idx) => {
         const isAboveFold = idx === 0;
         const formattedDate = formatDisplayDate(post.date);
         return `
-      <article class="bg-surface-container-low rounded-2xl md:rounded-3xl border border-outline-variant/20 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group">
-        <a href="/blog/${post.slug}" class="block relative aspect-[16/9] overflow-hidden bg-surface-container">
-          ${renderResponsivePicture(post.image, post.imageAlt || post.title, isAboveFold)}
-        </a>
-        <div class="p-5 sm:p-6 md:p-8 flex flex-col justify-between flex-1">
-          <div>
-            <div class="flex items-center gap-2 text-xs font-label-md text-on-surface-variant mb-3 flex-wrap">
-              <span class="inline-flex items-center gap-1">
-                <svg class="icon text-[14px]" aria-hidden="true" focusable="false"><use href="#i-calendar_today"/></svg>
-                <time datetime="${post.date}">${formattedDate}</time>
-              </span>
-              <span>•</span>
-              <span>By BloomyCocoon Studio</span>
-              <span>•</span>
-              <span>${escapeHtml(post.readingTime || '4 min read')}</span>
-            </div>
-            <h2 class="font-headline-sm text-xl md:text-2xl text-on-surface font-semibold group-hover:text-secondary transition-colors mb-3 leading-snug">
-              <a href="/blog/${post.slug}">${escapeHtml(post.title)}</a>
-            </h2>
-            <p class="font-body-md text-on-surface-variant text-sm md:text-base leading-relaxed mb-6">
-              ${escapeHtml(post.description)}
-            </p>
-          </div>
-          <div>
-            <a href="/blog/${post.slug}" class="inline-flex items-center gap-2 font-label-md text-sm text-secondary font-semibold group-hover:translate-x-1 transition-transform">
-              <span>Read article</span>
-              <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-            </a>
-          </div>
-        </div>
-      </article>`;
-      }).join('\n')
+            <a class="bc-card" href="/blog/${post.slug}">
+              <span class="bc-pic" style="aspect-ratio: 4/3">${renderResponsivePicture(post.image, post.imageAlt || post.title, isAboveFold, true)}</span>
+              <h2 style="font-size: 25px; margin-top: 14px; line-height: 1.2">${escapeHtml(post.title)}</h2>
+              <p style="font-size: 14px; color: #5C463F; margin-top: 6px">
+                <time datetime="${post.date}">${formattedDate}</time> &middot; By BloomyCocoon Studio &middot; ${escapeHtml(post.readingTime || '4 min read')}
+              </p>
+              <p style="font-size: 15px; margin-top: 8px">${escapeHtml(post.description)}</p>
+            </a>`;
+      }).join('')
     : `
-      <div class="col-span-full py-16 text-center max-w-md mx-auto">
-        <svg class="icon text-outline-variant text-4xl mb-3" aria-hidden="true" focusable="false"><use href="#i-article"/></svg>
-        <h2 class="font-headline-sm text-xl font-semibold text-on-surface mb-2">New Stories Coming Soon</h2>
-        <p class="font-body-md text-sm text-on-surface-variant">We are preparing thoughtful crochet guides and handcrafted gift ideas. Check back soon!</p>
-      </div>`;
+            <div style="grid-column: 1 / -1; text-align: center; padding: 48px 0">
+              <h2>New stories coming soon</h2>
+              <p class="bc-lead" style="margin-top: 10px">We are preparing thoughtful crochet guides and handcrafted gift ideas. Check back soon.</p>
+            </div>`;
 
   const mainContentHtml = `
-    <main class="min-h-screen">
-      <!-- Breadcrumbs and Header Hero -->
-      <section class="bg-primary-container/40 py-12 md:py-16 border-b border-outline-variant/15 relative overflow-hidden">
-        <div class="ceramic-texture absolute inset-0 pointer-events-none opacity-20"></div>
-        <div class="relative max-w-container-max mx-auto px-4 sm:px-6 md:px-lg">
-          <nav aria-label="Breadcrumb" class="mb-6 text-xs text-on-surface-variant flex items-center flex-wrap gap-1.5">
-            <a href="/" class="hover:text-secondary transition-colors">Home</a>
-            <span class="text-outline-variant" aria-hidden="true">/</span>
-            <span class="text-on-surface font-semibold" aria-current="page">Blog</span>
-          </nav>
-          <div class="max-w-3xl">
-            <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight text-primary mb-4">BloomyCocoon Blog</h1>
-            <p class="font-body-lg text-base md:text-body-lg text-on-surface-variant leading-relaxed">${escapeHtml(intro)}</p>
+      <main>
+        <section style="background: #D9B8B0; color: #2A1611">
+          <div class="bc-wrap" style="padding-top: 22px; padding-bottom: 36px">
+            <nav aria-label="Breadcrumb" style="font-size: 15px; margin-bottom: 6px"><a href="/" style="color: #2A1611; display: inline-flex; align-items: center; min-height: 44px">Home</a> / Blog</nav>
+            <h1>BloomyCocoon Blog</h1>
+            <p class="bc-lead" style="margin-top: 16px">${escapeHtml(intro)}</p>
           </div>
-        </div>
-      </section>
-
-      <!-- Posts Grid -->
-      <section class="py-12 md:py-20 max-w-container-max mx-auto px-4 sm:px-6 md:px-lg">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          ${postCardsHtml}
-        </div>
-      </section>
-    </main>`;
+        </section>
+        <div class="bc-scallop" style="--c: #D9B8B0"></div>
+        <section class="bc-wrap bc-sec">
+          <div class="bc-grid bc-g3">${postCardsHtml}</div>
+        </section>
+      </main>`;
 
   return applyBlogShell({
     baseHtml,
@@ -442,7 +463,12 @@ export function generateBlogIndexHtml({ baseHtml, posts, unifiedFooterHtml }) {
 /**
  * Helper to get clean human labels for related paths
  */
-function getPathDisplayLabel(relPath) {
+function getPathDisplayLabel(relPath, allPosts = []) {
+  if (relPath.startsWith('/blog/')) {
+    const slug = relPath.replace('/blog/', '');
+    const match = allPosts.find((p) => p.slug === slug);
+    if (match) return match.title;
+  }
   const map = {
     '/crochet-bouquets': 'Handmade Crochet Bouquets',
     '/crochet-plushies': 'Crochet Plushies & Amigurumi',
@@ -555,13 +581,12 @@ export function generateBlogPostHtml({ baseHtml, post, allPosts, unifiedFooterHt
     return product;
   });
   const productsHtml = postProducts.length > 0 ? `
-          <!-- Gifts from this guide -->
-          <section aria-labelledby="blog-gifts-heading">
-            <h2 id="blog-gifts-heading" class="font-headline-sm text-lg md:text-xl font-bold text-on-surface mb-4">Gifts from this guide</h2>
-            <div class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter">
-              ${postProducts.map((product) => getProductCardMarkup({ ...product, featured: false })).join('\n')}
-            </div>
-          </section>` : '';
+        <section class="bc-wrap bc-sec" aria-labelledby="blog-gifts-heading">
+          <h2 id="blog-gifts-heading" style="margin-bottom: 26px">Gifts from this guide</h2>
+          <div class="bc-grid bc-g4">
+            ${postProducts.map((product) => getProductCardMarkup({ ...product, featured: false })).join('\n')}
+          </div>
+        </section>` : '';
 
   // Gift picks: real catalog products not yet indexed by Google, matched by
   // category to this post's own featured products and related category pages.
@@ -583,123 +608,76 @@ export function generateBlogPostHtml({ baseHtml, post, allPosts, unifiedFooterHt
     limit: 3,
   });
   const giftPicksHtml = giftPicks.length > 0 ? `
-          <!-- Gift picks: links to help Google find products it hasn't indexed yet -->
-          <section aria-labelledby="blog-gift-picks-heading">
-            <h2 id="blog-gift-picks-heading" class="font-headline-sm text-lg md:text-xl font-bold text-on-surface mb-4">Gift Picks</h2>
-            <div class="mobile-product-grid grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-gutter">
-              ${giftPicks.map((product) => getProductCardMarkup({ ...product, featured: false })).join('\n')}
-            </div>
-          </section>` : '';
+        <section class="bc-wrap bc-sec" aria-labelledby="blog-gift-picks-heading">
+          <h2 id="blog-gift-picks-heading" style="margin-bottom: 26px">Gift Picks</h2>
+          <div class="bc-grid bc-g4">
+            ${giftPicks.map((product) => getProductCardMarkup({ ...product, featured: false })).join('\n')}
+          </div>
+        </section>` : '';
 
-  // Related links block
+  // Related links block, as the chip row used for "Other occasions" on category pages
   const relatedLinks = Array.isArray(post.related) ? post.related : [];
-  const relatedListHtml = relatedLinks.map((relPath) => `
-    <li>
-      <a href="${relPath}" class="inline-flex items-center gap-2 text-secondary font-medium hover:underline">
-        <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-        <span>${escapeHtml(getPathDisplayLabel(relPath))}</span>
-      </a>
-    </li>`).join('\n');
+  const relatedChipsHtml = relatedLinks.map((relPath) => `<a class="bc-chip" href="${relPath}">${escapeHtml(getPathDisplayLabel(relPath, allPosts))}</a>`).join('');
 
-  // More from blog (2 other posts)
+  // More from blog (2 other posts), the same card as the blog list
   const otherPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
   const otherPostsHtml = otherPosts.map((other) => `
-    <article class="bg-surface rounded-2xl p-5 border border-outline-variant/20 shadow-sm flex flex-col justify-between">
-      <div>
-        <time datetime="${other.date}" class="text-xs text-on-surface-variant font-label-md block mb-1.5">${formatDisplayDate(other.date)}</time>
-        <h4 class="font-headline-sm text-base font-semibold text-on-surface mb-2">
-          <a href="/blog/${other.slug}" class="hover:text-secondary transition-colors">${escapeHtml(other.title)}</a>
-        </h4>
-        <p class="text-xs text-on-surface-variant leading-relaxed line-clamp-2 mb-4">${escapeHtml(other.description)}</p>
-      </div>
-      <a href="/blog/${other.slug}" class="text-xs font-semibold text-secondary hover:underline inline-flex items-center gap-1">
-        <span>Read article</span>
-        <svg class="icon text-[14px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-      </a>
-    </article>`).join('\n');
+            <a class="bc-card" href="/blog/${other.slug}">
+              <span class="bc-pic" style="aspect-ratio: 4/3">${renderResponsivePicture(other.image, other.imageAlt || other.title, false, true)}</span>
+              <h2 style="font-size: 22px; margin-top: 14px; line-height: 1.2">${escapeHtml(other.title)}</h2>
+              <p style="font-size: 14px; color: #5C463F; margin-top: 6px"><time datetime="${other.date}">${formatDisplayDate(other.date)}</time></p>
+            </a>`).join('');
+
+  const { html: proseHtml, usedPriceTable } = renderPriceTables(post.htmlContent, catalog, post.slug);
 
   const mainContentHtml = `
-    <main class="min-h-screen">
-      <!-- Article Header & Breadcrumbs -->
-      <header class="bg-primary-container/40 py-10 md:py-14 border-b border-outline-variant/15 relative">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 md:px-lg">
-          <nav aria-label="Breadcrumb" class="mb-5 text-xs text-on-surface-variant flex items-center flex-wrap gap-1.5">
-            <a href="/" class="hover:text-secondary transition-colors">Home</a>
-            <span class="text-outline-variant" aria-hidden="true">/</span>
-            <a href="/blog" class="hover:text-secondary transition-colors">Blog</a>
-            <span class="text-outline-variant" aria-hidden="true">/</span>
-            <span class="text-on-surface font-semibold" aria-current="page">${escapeHtml(post.title)}</span>
-          </nav>
-          <div class="flex items-center gap-2 text-xs font-label-md text-on-surface-variant mb-3 flex-wrap">
-            <span>By BloomyCocoon Studio</span>
-            <span>•</span>
-            <time datetime="${post.date}">${formattedDate}</time>
-            <span>•</span>
-            <span>${escapeHtml(post.readingTime || '4 min read')}</span>
+      <main>
+        <section style="background: #A8B5A2; color: #2A1611">
+          <div class="bc-wrap" style="padding-top: 22px; padding-bottom: 36px">
+            <nav aria-label="Breadcrumb" style="font-size: 15px"><a href="/" style="color: #2A1611; display: inline-flex; align-items: center; min-height: 44px">Home</a> / <a href="/blog" style="color: #2A1611; display: inline-flex; align-items: center; min-height: 44px">Blog</a></nav>
+            <h1>${escapeHtml(post.title)}</h1>
+            <p class="bc-lead" style="margin-top: 16px">By BloomyCocoon Studio, ${formattedDate} &middot; ${escapeHtml(post.readingTime || '4 min read')}</p>
           </div>
-          <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight text-primary">${escapeHtml(post.title)}</h1>
-        </div>
-      </header>
+        </section>
+        <div class="bc-scallop" style="--c: #A8B5A2"></div>
 
-      <!-- Article Content -->
-      <article class="max-w-4xl mx-auto px-4 sm:px-6 md:px-lg py-10 md:py-14">
-        <!-- Featured Image -->
-        <div class="mb-8 md:mb-12 rounded-2xl md:rounded-3xl overflow-hidden shadow-sm">
-          ${renderResponsivePicture(post.image, post.imageAlt || post.title, true)}
-        </div>
-
-        <!-- Markdown Body -->
-        <div class="blog-prose font-body-lg text-base md:text-lg text-on-surface leading-relaxed space-y-6">
-          ${renderPriceTables(post.htmlContent, catalog, post.slug)}
-        </div>
-
-        <!-- End of Post Sections -->
-        <div class="mt-12 md:mt-16 pt-10 border-t border-outline-variant/20 space-y-10">
-          ${productsHtml}
-          ${giftPicksHtml}
-          ${relatedLinks.length > 0 ? `
-          <!-- Related Site Guides & Collections -->
-          <div class="bg-surface-container-low rounded-2xl p-6 md:p-8 border border-outline-variant/20">
-            <h3 class="font-headline-sm text-lg md:text-xl font-bold text-on-surface mb-4">Related Collections &amp; Care Guides</h3>
-            <ul class="space-y-2.5">
-              ${relatedListHtml}
-            </ul>
-          </div>` : ''}
-
-          <!-- Custom Orders CTA -->
-          <div class="bg-secondary-container/60 rounded-2xl p-6 md:p-8 text-center max-w-2xl mx-auto border border-secondary-fixed/40">
-            <svg class="icon text-secondary text-3xl mb-2" aria-hidden="true" focusable="false"><use href="#i-edit_note"/></svg>
-            <h3 class="font-headline-sm text-lg md:text-xl font-bold text-on-surface mb-2">Looking for a Custom Crochet Gift?</h3>
-            <p class="font-body-md text-sm md:text-base text-on-surface-variant mb-5">${getClosingCtaCopy(post.slug)}</p>
-            <a href="/custom-order" class="inline-flex items-center gap-2 bg-secondary text-white font-label-md text-sm md:text-base py-3 px-6 rounded-full hover:opacity-90 active:scale-95 transition-all shadow-sm">
-              <span>Start Custom Order</span>
-              <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-            </a>
+        <article class="bc-wrap" style="padding-top: 40px">
+          <div class="bc-prose">
+            <div style="border-radius: 18px; overflow: hidden; margin-bottom: 28px; background: #DCCFC0">
+              ${renderResponsivePicture(post.image, post.imageAlt || post.title, true)}
+            </div>
+            ${proseHtml}
           </div>
+          ${!usedPriceTable ? renderWantPriceCtaHtml(post.slug) : ''}
+        </article>
 
-          ${otherPosts.length > 0 ? `
-          <!-- More from the Blog -->
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="font-headline-sm text-lg md:text-xl font-bold text-on-surface">More from BloomyCocoon Blog</h3>
-              <a href="/blog" class="text-xs font-semibold text-secondary hover:underline inline-flex items-center gap-1">
-                <span>View all articles</span>
-                <svg class="icon text-[14px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-              </a>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              ${otherPostsHtml}
-            </div>
-          </div>` : `
-          <div class="text-center pt-4">
-            <a href="/blog" class="inline-flex items-center gap-2 text-secondary font-semibold hover:underline">
-              <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-arrow_back"/></svg>
-              <span>Back to BloomyCocoon Blog</span>
-            </a>
-          </div>`}
-        </div>
-      </article>
-    </main>`;
+        ${productsHtml}
+        ${giftPicksHtml}
+
+        ${relatedChipsHtml ? `
+        <section class="bc-wrap bc-sec">
+          <h2 style="margin-bottom: 20px">Related guides and collections</h2>
+          <div class="bc-row">${relatedChipsHtml}</div>
+        </section>` : ''}
+
+        <section style="background: #A8B5A2; margin-top: 12px">
+          <div class="bc-wrap" style="padding-top: 44px; padding-bottom: 44px; text-align: center">
+            <h2>Looking for a custom crochet gift?</h2>
+            <p class="bc-lead" style="margin: 14px auto 22px; max-width: 42em">${escapeHtml(getClosingCtaCopy(post.slug))}</p>
+            <a class="bc-btn" href="/custom-order">Start a custom order</a>
+          </div>
+        </section>
+        <div class="bc-scallop" style="--c: #A8B5A2"></div>
+
+        ${otherPosts.length > 0 ? `
+        <section class="bc-wrap bc-sec">
+          <h2 style="margin-bottom: 26px">More from the blog</h2>
+          <div class="bc-grid">${otherPostsHtml}</div>
+        </section>` : `
+        <section class="bc-wrap bc-sec" style="text-align: center">
+          <a class="bc-btn" href="/blog">Back to the blog</a>
+        </section>`}
+      </main>`;
 
   return applyBlogShell({
     baseHtml,

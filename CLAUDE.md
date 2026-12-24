@@ -76,18 +76,19 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | P9-2 | CTR titles: price guide + baby pages (L7) | seo/p9-2-ctr-titles | MERGED (#93) | P9-1 |
 | P9-3 | Page-2 pushes: UAE to Kerala + couple keychains (L7) | seo/p9-3-page2-pushes | MERGED (#94) | P9-2 |
 | P9-1b | Valentine's content follow-up (L7) | seo/p9-1b-valentines-content | MERGED (#95) | P9-1 |
-| R1 | Redesign: colours, header, footer, shared parts | ui/r1-foundation | OPEN | - |
-| R2 | Redesign: product page | ui/r2-product | NOT STARTED | R1 |
-| R3 | Redesign: home | ui/r3-home | NOT STARTED | R1 |
-| R4 | Redesign: category pages | ui/r4-categories | NOT STARTED | R2 |
-| R5 | Redesign: occasion and Kerala pages | ui/r5-occasions | NOT STARTED | R4 |
-| R6 | Redesign: order pages (cart, custom order, contact) | ui/r6-order-pages | NOT STARTED | R1 |
-| R7 | Redesign: the rest and final check | ui/r7-rest | NOT STARTED | R2, R3, R4, R5, R6 |
+| R1 | Redesign: colours, header, footer, shared parts | ui/r1-foundation | MERGED (#103, #105) | - |
+| R2 | Redesign: product page | ui/r2-product | MERGED (#106) | R1 |
+| R3 | Redesign: home | ui/r3-home | MERGED (#107) | R1 |
+| R4 | Redesign: category pages | ui/r4-categories | MERGED (#108) | R2 |
+| R5 | Redesign: occasion and Kerala pages | ui/r5-occasions | MERGED (#109) | R4 |
+| R6 | Redesign: order pages (cart, custom order, contact) | ui/r6-order-pages | MERGED (#110) | R1 |
+| R7 | Redesign: the rest and final check | ui/r7-rest | MERGED (#111) | R2, R3, R4, R5, R6 |
 
 Image tasks (P5) always come last, and only when Saud has uploaded the images.
 
 ## Redesign (approved 23 Dec 2026)
-Saud approved a full visual redesign on 23 December 2026. While it runs, these rules win over anything older in this file.
+Saud approved a full visual redesign on 23 December 2026. These rules win over anything older in this file.
+R1 to R7 are all built and merged into `redesign`. The whole site (every page type) now uses the `.bc` design system described below: cream background, the brand block colours, Playfair Display headings, the scallop edge between colour blocks, inline SVG icons. A draft pull request from `redesign` to `main`, titled "Redesign launch", is open and unmerged; Saud decides when to merge it live. Until he does, keep building any further redesign-related work on branches from `redesign`, the same way the R1-R7 steps did, and never merge into `main`.
 - All redesign work goes into the branch `redesign`, never into `main`. Merging `redesign` into `main` is the launch, and only Saud decides when. Claude Code never merges anything into `main` during the redesign.
 - Step branches come from `redesign` and their pull requests use base `redesign`. Claude Code merges its own step PR into `redesign` by the "Merging" rules below, with `redesign` in place of `main`.
 - The spec is `design-pack/README.md` (not committed). Read it in full before every redesign step. Where it differs from this file, the design pack wins.

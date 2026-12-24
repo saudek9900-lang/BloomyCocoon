@@ -94,9 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
 };
     const responsiveImageWidths = [320, 480, 640];
     const staticResponsiveImagePaths = [
-        "images/about_process.png",
-        "images/yarn_storage.png",
-        "images/contact_workspace.png"
+        "images/about_process.png"
     ];
     let responsiveImagePathsCache = null;
 
@@ -1295,13 +1293,9 @@ document.addEventListener('DOMContentLoaded', () => {
         let message = "Hello BloomyCocoon! 🌸 I would like to place an order for these handmade crochet items:\n\n";
 
         cart.forEach((item, index) => {
-            const catalogItem = collectionProducts.find(p => p.id === item.id);
-            const badge = item.badge || catalogItem?.badge || '';
             const lineSubtotal = getSafePrice(item.price) * item.qty;
 
-            message += `${index + 1}. *${item.name}*`;
-            if (badge) message += ` [${badge}]`;
-            message += `\n`;
+            message += `${index + 1}. *${item.name}*\n`;
             message += `   Category: ${getCategoryLabel(item.category)}\n`;
             message += `   Qty: ${item.qty} × ₹${formatPrice(getSafePrice(item.price))} = ₹${formatPrice(lineSubtotal)}\n`;
             if (item.itemNote && item.itemNote.trim()) {
@@ -1321,7 +1315,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (hasAddons) {
             message += `🎁 *Gift add-ons:*\n`;
             if (cartGiftAddons.card.enabled) {
-                message += `• Handwritten Calligraphy Card (+₹${cartGiftAddons.card.price})\n`;
+                message += `• Handwritten note card (+₹${cartGiftAddons.card.price})\n`;
+                const cardMessage = (cartGiftAddons.card.message || '').trim();
+                if (cardMessage) {
+                    message += `  Card message: "${cardMessage}"\n`;
+                }
             }
             message += `\n`;
         }
@@ -1333,8 +1331,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             message += `*Starting Total:* ₹${formatPrice(itemsSubtotal)}\n`;
         }
-        message += `• 50% advance (to start crafting), after we confirm: ₹${formatPrice(advanceAmount)}\n`;
-        message += `• 50% balance, before dispatch: ₹${formatPrice(balanceAmount)}\n\n`;
+        message += `• 50% advance (to start crafting), after we confirm: about ₹${formatPrice(advanceAmount)}\n`;
+        message += `• 50% balance, before dispatch: about ₹${formatPrice(balanceAmount)}\n\n`;
 
         if (note) {
             message += `*Order Notes / Delivery Details:*\n${note}\n\n`;
@@ -3178,28 +3176,39 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Step 6 (24 Dec 2026): the drawn cart page is a plain checkbox, no card-message textarea.
+    // Step 7 (24 Dec 2026): the checkbox is the drawn plain checkbox; the card-message
+    // textarea is not in the drawing, so it goes below in the same .bc-field style (design-
+    // pack/README.md rule 3), shown only while the card is ticked.
     // Only renderPageCartItems calls this now; the sideCart drawer keeps its own simpler markup.
     function buildGiftingTouchesHtml() {
+        const cardChecked = cartGiftAddons.card.enabled;
+        const cardMessage = cartGiftAddons.card.message || '';
         return `
             <div class="gift-addon-item">
-                <label style="display: flex; align-items: center; gap: 12px; min-height: 60px; cursor: pointer; border-top: 1.5px solid #DCCFC0; border-bottom: 1.5px solid #DCCFC0">
-                    <input type="checkbox" data-gift-addon="card" onchange="toggleGiftAddon('card')" ${cartGiftAddons.card.enabled ? 'checked' : ''} style="width: 24px; height: 24px; accent-color: #075E54">
+                <label class="bc-note-row">
+                    <input type="checkbox" data-gift-addon="card" onchange="toggleGiftAddon('card')" ${cardChecked ? 'checked' : ''}>
                     <span style="flex: 1">Add a handwritten note card</span>
                     <b>+ ₹${cartGiftAddons.card.price}</b>
                 </label>
             </div>
+            ${cardChecked ? `
+                <label class="bc-field" style="margin-top: 18px">What should the card say? (optional)
+                    <textarea data-gift-card-message maxlength="150" rows="2" placeholder="e.g. Happy Birthday! With love, Aisha" oninput="updateGiftCardMessage(this.value)">${escapeHTML(cardMessage)}</textarea>
+                </label>
+                <p style="font-size: 13px; text-align: right; margin-top: 4px; color: #725852"><span class="gift-card-chars" id="gift-card-chars">${cardMessage.length}/150</span></p>
+            ` : ''}
             <label class="bc-field" style="margin-top: 22px">Colours, date or a note for us (optional)
                 <textarea id="cart-page-customer-note" rows="3" placeholder="e.g. blush pink petals, a date you need it by, or a delivery note"></textarea>
             </label>
         `;
     }
 
+    // Step 7 fix (24 Dec 2026): "You may like" used to be nested in this empty-state block,
+    // which itself sits in the left column of the cart page's two-column grid. Desktop then
+    // squeezed its 4-up grid into half the page width, with the + buttons covering the names.
+    // It is now its own full-width section below (#cart-you-may-like-section in index.html),
+    // filled by renderCart(), matching how "Small gifts to add" is already laid out.
     function renderPageEmptyCart() {
-        const pickIds = ['single-crochet-rose', 'bunny-plushie', 'strawberry-keychain', 'couple-bouquet-combo'];
-        const popularPicks = pickIds.map(id => collectionProducts.find(p => p.id === id)).filter(Boolean);
-        const picksHtml = popularPicks.map(p => getProductCardMarkup(p, { withAddButton: true })).join('');
-
         return `
             <div style="text-align: center; padding: 36px 0 8px">
                 <p style="font-size: 17px; margin-bottom: 20px">Your cart is empty.</p>
@@ -3210,10 +3219,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         Ask on WhatsApp
                     </a>
                 </div>
-            </div>
-            <div style="margin-top: 40px">
-                <h2 style="margin-bottom: 24px">You may like</h2>
-                <div id="cart-empty-picks-grid" class="bc-grid bc-g4">${picksHtml}</div>
             </div>
         `;
     }
@@ -3350,6 +3355,25 @@ document.addEventListener('DOMContentLoaded', () => {
             el.classList.toggle('hidden', totalQty === 0);
         });
 
+        // "You may like" (step 7, 24 Dec 2026): the opposite toggle, shown only while the cart
+        // is empty. Its own full-width section, like "Small gifts to add" below it, so the 4-up
+        // grid never gets squeezed into the half-width column next to the payment box.
+        const youMayLikeSection = document.getElementById('cart-you-may-like-section');
+        if (youMayLikeSection) {
+            youMayLikeSection.classList.toggle('hidden', totalQty > 0);
+        }
+        const cartTwoCol = document.querySelector('#screen-cart .bc-two');
+        if (cartTwoCol) {
+            cartTwoCol.classList.toggle('cart-page-empty', totalQty === 0);
+        }
+        const emptyPicksGrid = document.getElementById('cart-empty-picks-grid');
+        if (emptyPicksGrid && emptyPicksGrid.children.length === 0) {
+            const pickIds = ['single-crochet-rose', 'bunny-plushie', 'strawberry-keychain', 'couple-bouquet-combo'];
+            const popularPicks = pickIds.map(id => collectionProducts.find(p => p.id === id)).filter(Boolean);
+            emptyPicksGrid.innerHTML = popularPicks.map(p => getProductCardMarkup(p, { withAddButton: true })).join('');
+            applyImageFallbacks(emptyPicksGrid);
+        }
+
         // Enable/Disable checkout buttons
         // The dimmed look comes from .checkout-btn:disabled in styles.css.
         checkoutBtn.forEach(btn => {
@@ -3471,6 +3495,12 @@ document.addEventListener('DOMContentLoaded', () => {
              } else {
                  container.innerHTML = renderPageCartItems();
              }
+             // The one-time hydrateExternalConversionLinks() sweep runs before the first
+             // renderCart() call, so a [data-whatsapp-message] link rendered here (the empty-cart
+             // "Ask on WhatsApp" button) never gets its href filled in on its own. Do it here too.
+             container.querySelectorAll('a[data-whatsapp-message]').forEach(link => {
+                 link.href = buildWhatsAppUrl(link.getAttribute('data-whatsapp-message'));
+             });
          });
 
          // "Small gifts to add" (step 6, 24 Dec 2026): a fixed grid, shown with the rest of
@@ -3556,6 +3586,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (preview) preview.textContent = message;
         const sendBtn = document.getElementById('custom-order-send-btn');
         if (sendBtn) sendBtn.href = buildWhatsAppUrl(message);
+        const fallbackLink = document.getElementById('custom-order-wa-link');
+        if (fallbackLink) fallbackLink.href = buildWhatsAppUrl(message);
     };
 
     // Submit Custom Order: a plain <a href> that already carries the live message (so it opens
@@ -3586,6 +3618,10 @@ document.addEventListener('DOMContentLoaded', () => {
         window.updateCustomOrderPreview();
         const fallbackLink = document.getElementById('custom-order-wa-link');
         if (fallbackLink) fallbackLink.href = buildWhatsAppUrl(buildCustomOrderMessage());
+        // Stop the click from reaching the generic wa.me listener below: this button has no
+        // data-whatsapp-message attribute (its href is built live from the form), so without
+        // this the tap would log both custom_order_submit and a second, generic whatsapp_click.
+        event.stopPropagation();
         trackEvent('custom_order_submit', { order_type: orderData.type });
         document.getElementById('custom-order-success')?.classList.remove('hidden');
         showToast("Tap Send in WhatsApp to share your request.");
