@@ -1,7 +1,7 @@
 ---
 title: "Crochet Bouquet Price in India: From ₹149"
 titleSuffix: " | BloomyCocoon"
-description: "Starting-from prices for handmade crochet rose, lily, tulip, sunflower and mixed bouquets, plus single stems from ₹149. Final price confirmed on WhatsApp."
+description: "Rose and lily bouquets start from ₹799, tulip and sunflower from ₹899, single flowers from ₹149. See the full price list. Handmade in Kerala."
 slug: "crochet-bouquet-price-guide"
 date: "2026-11-20"
 image: "images/crochet_rose_bouquet_single-crochet-rose-landscape.png"
