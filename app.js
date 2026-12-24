@@ -3618,6 +3618,10 @@ document.addEventListener('DOMContentLoaded', () => {
         window.updateCustomOrderPreview();
         const fallbackLink = document.getElementById('custom-order-wa-link');
         if (fallbackLink) fallbackLink.href = buildWhatsAppUrl(buildCustomOrderMessage());
+        // Stop the click from reaching the generic wa.me listener below: this button has no
+        // data-whatsapp-message attribute (its href is built live from the form), so without
+        // this the tap would log both custom_order_submit and a second, generic whatsapp_click.
+        event.stopPropagation();
         trackEvent('custom_order_submit', { order_type: orderData.type });
         document.getElementById('custom-order-success')?.classList.remove('hidden');
         showToast("Tap Send in WhatsApp to share your request.");
