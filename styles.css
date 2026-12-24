@@ -1216,6 +1216,16 @@ button[onclick="navigateBack()"] span {
   color:#2A1611;
   font:400 16px Inter,sans-serif
 }
+/* Step 7 fix (24 Dec 2026): the rule above sets a plain background, which covers the down
+   arrow the @tailwindcss/forms plugin draws on every <select>, leaving it looking like a text
+   box. This puts one back, matching .bc-select's arrow. */
+.bc-field select {
+  appearance:none;
+  padding-right:44px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23725852' stroke-width='2.5'%3E%3Cpath d='M3 6l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 16px center;
+}
 .bc-bubble {
   background:#fff;
   border-radius:20px 20px 20px 4px;
@@ -1336,6 +1346,19 @@ button[onclick="navigateBack()"] span {
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:72px;
     align-items:center
+  }
+  /* Step 7 fix (24 Dec 2026): the cart page's payment box hides when the cart is empty, but
+     .bc-two's 2 fixed columns kept reserving its half of the row, squeezing the empty-cart
+     message into the left half. This collapses it back to one full-width column. */
+  .bc-two.cart-page-empty {
+    grid-template-columns:1fr
+  }
+  /* Step 7 fix (24 Dec 2026): the custom order top block's padding-bottom is only needed on
+     phones, where there is no picture; on desktop the name hanging bleeds past the bottom edge
+     on its own negative margin, so keeping the padding here just made the block taller than
+     drawn. */
+  #custom-order-top-wrap {
+    padding-bottom:0
   }
   .bc-g4 {
     grid-template-columns:repeat(4,minmax(0,1fr));
@@ -2037,10 +2060,56 @@ button[onclick="navigateBack()"] span {
     width: 24px;
     height: 24px;
     accent-color: #075E54;
+    color: #075E54;
     flex: none;
+}
+/* The @tailwindcss/forms plugin colours a checked checkbox with its own `color` (blue by
+   default) and rings its focus state in blue, both at higher specificity than accent-color
+   alone, so the tick and the focus ring need a direct override here. */
+.bc-note-row input:focus {
+    outline: 3px solid #075E54;
+    outline-offset: 2px;
+    box-shadow: none;
 }
 .bc-note-row span {
     flex: 1;
+}
+
+/* Contact page duck (step 7 fix, 24 Dec 2026) ----------------------------- */
+/* On phones the duck used to run the full centred-below treatment shared with the occasion
+   pages (.bc-cat-top-occ), adding ~230px to the top block's height. The drawing instead pins
+   it small, bottom-right, bleeding over the scallop like the old per-page corner pictures did,
+   so it is back to that for this one page: absolute on phones, a bottom-aligned column on
+   desktop, both from the same <img> (position:absolute takes it out of the grid, so it can
+   still sit as the grid's second column once desktop switches it to position:relative). */
+.bc-contact-pic {
+    position: absolute;
+    right: 14px;
+    bottom: -30px;
+    width: 105px;
+    z-index: 2;
+}
+.bc-contact-lead {
+    padding-right: 128px;
+}
+@media (min-width: 820px) {
+    .bc-contact-pic {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 38%;
+        max-width: 460px;
+        max-height: 480px;
+        object-fit: contain;
+        align-self: end;
+        margin: 0 0 -34px;
+    }
+    .bc-contact-lead {
+        padding-right: 0;
+    }
+    #contact-top-wrap {
+        padding-bottom: 0;
+    }
 }
 
 /* Your message to us ----------------------------------------------- */
