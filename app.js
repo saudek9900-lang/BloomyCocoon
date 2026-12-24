@@ -94,9 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
 };
     const responsiveImageWidths = [320, 480, 640];
     const staticResponsiveImagePaths = [
-        "images/about_process.png",
-        "images/yarn_storage.png",
-        "images/contact_workspace.png"
+        "images/about_process.png"
     ];
     let responsiveImagePathsCache = null;
 
