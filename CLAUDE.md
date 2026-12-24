@@ -82,7 +82,7 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | R4 | Redesign: category pages | ui/r4-categories | MERGED (#108) | R2 |
 | R5 | Redesign: occasion and Kerala pages | ui/r5-occasions | MERGED (#109) | R4 |
 | R6 | Redesign: order pages (cart, custom order, contact) | ui/r6-order-pages | MERGED (#110) | R1 |
-| R7 | Redesign: the rest and final check | ui/r7-rest | MERGED | R2, R3, R4, R5, R6 |
+| R7 | Redesign: the rest and final check | ui/r7-rest | MERGED (#111) | R2, R3, R4, R5, R6 |
 
 Image tasks (P5) always come last, and only when Saud has uploaded the images.
 
