@@ -54,17 +54,17 @@
 
 /* Root theme definitions based on design guidelines */
 :root {
-    --color-surface: #fff8f6;
-    --color-surface-dim: #f8d2c9;
-    --color-surface-bright: #fff8f6;
+    --color-surface: #f7f3ee;
+    --color-surface-dim: #dccfc0;
+    --color-surface-bright: #f7f3ee;
     --color-surface-container-lowest: #ffffff;
-    --color-surface-container-low: #fff1ed;
-    --color-surface-container: #ffe9e4;
-    --color-surface-container-high: #ffe2db;
-    --color-surface-container-highest: #ffdad2;
+    --color-surface-container-low: #f1eae2;
+    --color-surface-container: #eae0d5;
+    --color-surface-container-high: #e3d6c8;
+    --color-surface-container-highest: #dccfc0;
     --color-on-surface: #2a1611;
     --color-on-surface-variant: #484740;
-    --color-primary: #605e5a;
+    --color-primary: #2a1611;
     --color-on-primary: #ffffff;
     --color-secondary: #725852;
     --color-on-secondary: #ffffff;
@@ -72,7 +72,7 @@
     --color-tertiary-container: #ebf8e3;
     --color-outline: #79776f;
     --color-outline-variant: #c9c6bd;
-    --header-height: 93px;
+    --header-height: 66px;
     --sticky-filter-height: 0px;
 }
 
@@ -112,9 +112,9 @@ body {
 }
 
 /* WCAG 1.4.1: Ensure inline text links in blocks are distinguishable by more than color alone */
-p a:not([class*="btn"]):not([class*="button"]):not([data-nav-logo]):not(.nav-logo),
-article a:not([class*="btn"]):not([class*="button"]):not([data-nav-logo]):not(.nav-logo),
-li a:not([class*="btn"]):not([class*="button"]):not([data-nav-logo]):not(.nav-logo) {
+p a:not([class*="btn"]):not([class*="button"]):not([data-nav-logo]):not(.nav-logo):not(.bc-card):not(.bc-chip),
+article a:not([class*="btn"]):not([class*="button"]):not([data-nav-logo]):not(.nav-logo):not(.bc-card):not(.bc-chip),
+li a:not([class*="btn"]):not([class*="button"]):not([data-nav-logo]):not(.nav-logo):not(.bc-card):not(.bc-chip) {
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-thickness: 1.5px;
@@ -136,9 +136,8 @@ summary:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-    outline: 3px solid rgba(114, 88, 82, 0.58);
+    outline: 3px solid #075E54;
     outline-offset: 3px;
-    box-shadow: 0 0 0 5px rgba(255, 218, 210, 0.72);
 }
 
 summary:focus-visible {
@@ -147,7 +146,6 @@ summary:focus-visible {
 
 button:disabled:focus-visible {
     outline-color: rgba(121, 119, 111, 0.45);
-    box-shadow: none;
 }
 
 @layer components {
@@ -162,23 +160,6 @@ button:disabled:focus-visible {
         flex-shrink: 0;
         fill: currentColor;
         overflow: hidden;
-    }
-}
-
-.quick-look-btn {
-    opacity: 0.95;
-}
-
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-    .quick-look-btn {
-        opacity: 0;
-    }
-
-    .product-card:hover .quick-look-btn,
-    .product-card:focus-within .quick-look-btn,
-    .quick-look-btn:hover,
-    .quick-look-btn:focus-visible {
-        opacity: 1;
     }
 }
 
@@ -205,12 +186,6 @@ button:disabled:focus-visible {
     box-shadow: 0 24px 48px -18px rgba(114, 88, 82, 0.16);
 }
 
-.ceramic-texture {
-    background-image: radial-gradient(#7b5e57 0.5px, transparent 0.5px);
-    background-size: 24px 24px;
-    opacity: 0.03;
-}
-
 .organic-shape {
     border-radius: 60% 40% 70% 30% / 40% 50% 60% 50%;
 }
@@ -228,7 +203,6 @@ button:disabled:focus-visible {
     min-height: 100vh;
     overflow-x: hidden;
     overflow-x: clip;
-    padding-top: var(--header-height); /* Buffer for measured global fixed header */
 }
 
 .collection-sticky-bar {
@@ -541,38 +515,16 @@ body.cart-open {
     transform: translateY(0);
 }
 
-/* WhatsApp Floating Button */
-.whatsapp-float {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    background-color: var(--color-tertiary);
-    color: white;
-    border-radius: 9999px;
-    box-shadow: 0 8px 30px rgba(86, 98, 82, 0.25);
-    z-index: 40;
-    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, box-shadow 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    opacity: 1;
+body:has(#screen-product-detail.active) #whatsapp-bar,
+body:has(#screen-cart.active) #whatsapp-bar,
+body:has(#screen-custom-orders.active) #whatsapp-bar {
+    display: none !important;
 }
 
-.whatsapp-float:hover {
-    transform: translateY(-4px) scale(1.03);
-    background-color: #485345; /* Darker sage */
-    box-shadow: 0 12px 40px rgba(86, 98, 82, 0.35);
-}
-
-.whatsapp-float:active {
-    transform: translateY(-1px) scale(0.98);
-}
-
+/* WhatsApp button. The colours come from .bc-btn.bc-btn-wa; #whatsapp-bar below places and
+   sizes it: a round icon button on phones, a small pill on desktop, both bottom right. */
 .whatsapp-float.whatsapp-hidden {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(20px) scale(0.9);
+    display: none;
 }
 
 /* Base HTML overflow protection during active layout transitions */
@@ -581,7 +533,7 @@ html {
     overflow-x: clip;
     width: 100%;
     scroll-padding-top: calc(var(--header-height) + var(--sticky-filter-height, 0px) + 16px);
-    scroll-padding-bottom: 96px;
+    scroll-padding-bottom: 80px;
 }
 
 .cart-badge,
@@ -636,13 +588,8 @@ button[onclick="navigateBack()"] span {
 }
 
 @media (max-width: 767px) {
-    :root { --header-height: 69px; }
-    body { font-size: 15px; }
+    :root { --header-height: 66px; }
     input, textarea, select { font-size: 16px !important; }
-    body:has(#screen-product-detail.active) #whatsapp-global-float,
-    #whatsapp-global-float.whatsapp-product-mobile-hide {
-        display: none !important;
-    }
     #sideCart {
         width: min(100vw, 24rem) !important;
         padding: 14px !important;
@@ -658,7 +605,6 @@ button[onclick="navigateBack()"] span {
     #cart-customer-note {
         min-height: 54px;
     }
-    #mobile-menu a { min-height: 44px; display: flex; align-items: center; }
     [data-collection-filters] { min-width: 0; }
     [data-category-filter-list] { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
     [data-category-filter],
@@ -683,8 +629,6 @@ button[onclick="navigateBack()"] span {
         min-width: 44px !important;
         min-height: 44px !important;
     }
-    nav > div { padding-top: 12px !important; padding-bottom: 12px !important; }
-    nav .text-headline-sm { font-size: 21px !important; }
     .text-display-lg-mobile { font-size: 30px !important; line-height: 1.08 !important; letter-spacing: 0 !important; }
     .text-headline-sm { font-size: 17px !important; line-height: 1.25 !important; }
     .text-body-md, .text-body-lg { font-size: 15px !important; line-height: 1.5 !important; }
@@ -705,54 +649,6 @@ button[onclick="navigateBack()"] span {
     .space-y-md > :not([hidden]) ~ :not([hidden]) { margin-top: 14px !important; }
     .space-y-lg > :not([hidden]) ~ :not([hidden]) { margin-top: 18px !important; }
     .rounded-3xl, .rounded-\[2rem\], .rounded-\[4rem\] { border-radius: 18px !important; }
-    .mobile-hero { min-height: auto !important; align-items: flex-start !important; padding-top: 24px !important; padding-bottom: 32px !important; }
-    .mobile-hero-media { width: min(82vw, 320px); height: 190px !important; margin: 20px auto 0 !important; }
-    .mobile-bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
-    .mobile-bento-grid > div { min-height: 126px; border-radius: 16px !important; }
-    .mobile-bento-grid > div:first-child { grid-column: span 2 / span 2; min-height: 172px; }
-    .mobile-bento-grid > div:nth-child(3) { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); }
-    .mobile-bento-grid .p-lg, .mobile-bento-grid .absolute.inset-0.flex.flex-col { padding: 14px !important; }
-    .mobile-bento-grid h3 { font-size: 18px !important; }
-    .mobile-card-grid { gap: 12px !important; }
-    .mobile-card-grid > .group p { display: none; }
-    .mobile-card-grid .aspect-\[4\/5\] { margin-bottom: 10px !important; }
-    .mobile-feature-panel { padding: 12px !important; }
-    .mobile-feature-panel > div:first-child { max-height: 190px; }
-    .mobile-feature-panel h2 br { display: none; }
-    .mobile-review-card { padding: 14px !important; }
-    .mobile-review-card .icon { font-size: 18px; }
-    .mobile-product-grid { gap: 10px !important; }
-    .product-card { border-radius: 12px !important; }
-    .product-card > div:first-child { height: 132px !important; }
-    .product-card.col-span-2 > div:first-child { height: 168px !important; }
-    .product-card.flex > div:first-child { height: 156px !important; }
-    .product-card .p-md, .product-card .p-6 { padding: 12px !important; }
-    .product-card h3 { font-size: 15px !important; line-height: 1.18 !important; margin-bottom: 6px !important; }
-    .product-card p { display: none; }
-    .product-card .pointer-events-none span { font-size: 12px !important; line-height: 1.15 !important; padding: 4px 8px !important; }
-    .product-card button { min-height: 44px; min-width: 44px; }
-    #screen-about main > section:first-of-type { height: 52vh !important; min-height: 360px; }
-    #screen-about main > section:first-of-type p { padding: 10px 14px !important; }
-    #screen-about img.h-\[280px\] { height: 210px !important; }
-    .compact-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
-    .compact-card-grid > div { padding: 12px !important; }
-    .compact-card-grid .w-12, .compact-card-grid .h-12 { width: 40px !important; height: 40px !important; }
-    .mobile-gallery-grid { gap: 10px !important; }
-    .mobile-gallery-grid .space-y-md > :not([hidden]) ~ :not([hidden]) { margin-top: 10px !important; }
-    .mobile-gallery-grid .pt-lg, .mobile-gallery-grid .pt-base { padding-top: 0 !important; }
-    .mobile-gallery-grid img { height: 145px !important; border-radius: 12px !important; }
-    #screen-faq header { padding-top: 28px !important; padding-bottom: 28px !important; }
-    #screen-faq header .aspect-\[16\/9\] { max-height: 180px; }
-    .mobile-contact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
-    .mobile-contact-grid a { padding: 12px 8px !important; border-radius: 14px !important; min-width: 0; }
-    .mobile-contact-grid .w-16, .mobile-contact-grid .h-16 { width: 42px !important; height: 42px !important; margin-bottom: 8px !important; }
-    .mobile-contact-grid .icon { font-size: 22px !important; }
-    .mobile-contact-grid p { font-size: 12px !important; line-height: 1.25 !important; overflow-wrap: anywhere; }
-    .mobile-contact-grid span.font-label-md { font-size: 12px !important; padding: 4px 8px !important; }
-    .compact-process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
-    .compact-process-grid .w-48, .compact-process-grid .h-48 { width: 88px !important; height: 88px !important; margin-bottom: 10px !important; border-width: 3px !important; }
-    .compact-process-grid h3 { font-size: 14px !important; line-height: 1.2 !important; }
-    .compact-process-grid p { font-size: 12px !important; line-height: 1.35 !important; }
     #custom-builder-section { padding-top: 32px !important; padding-bottom: 32px !important; }
     #custom-builder-section .rounded-3xl { border-radius: 16px !important; }
     #custom-builder-section .type-pill { padding: 10px 8px !important; }
@@ -795,99 +691,6 @@ button[onclick="navigateBack()"] span {
     }
 }
 
-/* Blog prose typography */
-.blog-prose h2 {
-    font-family: 'Playfair Display', 'Playfair Display Fallback', serif;
-    font-size: 1.5rem;
-    line-height: 1.3;
-    color: var(--color-on-surface);
-    margin-top: 2.25rem;
-    margin-bottom: 0.875rem;
-    font-weight: 700;
-}
-@media (min-width: 768px) {
-    .blog-prose h2 {
-        font-size: 1.875rem;
-    }
-}
-.blog-prose h3 {
-    font-family: 'Playfair Display', 'Playfair Display Fallback', serif;
-    font-size: 1.25rem;
-    line-height: 1.35;
-    color: var(--color-on-surface);
-    margin-top: 1.75rem;
-    margin-bottom: 0.75rem;
-    font-weight: 600;
-}
-@media (min-width: 768px) {
-    .blog-prose h3 {
-        font-size: 1.375rem;
-    }
-}
-.blog-prose p {
-    margin-bottom: 1.25rem;
-    line-height: 1.75;
-    color: var(--color-on-surface-variant);
-}
-.blog-prose ul {
-    list-style-type: disc;
-    padding-left: 1.5rem;
-    margin-bottom: 1.25rem;
-}
-.blog-prose ol {
-    list-style-type: decimal;
-    padding-left: 1.5rem;
-    margin-bottom: 1.25rem;
-}
-.blog-prose li {
-    margin-bottom: 0.5rem;
-    line-height: 1.7;
-    color: var(--color-on-surface-variant);
-}
-.blog-prose a {
-    color: var(--color-secondary);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-.blog-prose a:hover {
-    color: var(--color-on-surface);
-}
-.blog-prose .price-table-wrap {
-    overflow-x: auto;
-    margin: 1.5rem 0;
-}
-.blog-prose .price-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.95em;
-}
-.blog-prose .price-table th,
-.blog-prose .price-table td {
-    text-align: left;
-    padding: 0.75rem 0.5rem;
-    border-bottom: 1px solid var(--color-outline-variant);
-}
-.blog-prose .price-table th {
-    color: var(--color-on-surface);
-    font-weight: 700;
-}
-.blog-prose .price-table-price {
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-}
-.blog-prose blockquote {
-    border-left: 4px solid var(--color-secondary);
-    padding-left: 1.25rem;
-    font-style: italic;
-    color: var(--color-secondary);
-    margin: 1.75rem 0;
-}
-.blog-prose strong {
-    color: var(--color-on-surface);
-    font-weight: 600;
-}
-
 
 
 
@@ -909,9 +712,13 @@ button[onclick="navigateBack()"] span {
     }
     #app-viewport a.flex.items-center { display: flex; }
     #app-viewport summary { min-height: 44px; }
-    #quick-look-close-btn { min-width: 44px; min-height: 44px; }
     #modal-add-to-cart-btn { min-height: 44px; }
-    .whatsapp-float { min-width: 44px; min-height: 44px; }
+}
+/* The approved redesign's fold-out and question rows (.bc summary) are drawn 60px tall at
+   every width. The P3-21 rule above predates the redesign and would otherwise squash them to
+   44px on phones. */
+#app-viewport .bc summary {
+    min-height: 60px;
 }
 
 /* Text: nothing below 12px (cart count badges excepted) */
@@ -920,9 +727,9 @@ button[onclick="navigateBack()"] span {
     font-size: 12px;
 }
 
-/* Room at the bottom of every page for the sticky Add to Cart bar and the floating WhatsApp button */
+/* Room at the bottom of the product page for the sticky Add to Cart bar */
 @media (max-width: 767px) {
-    footer[class] { padding-bottom: calc(5rem + env(safe-area-inset-bottom)) !important; }
+    body:has(#screen-product-detail.active) footer[class] { padding-bottom: calc(5rem + env(safe-area-inset-bottom)) !important; }
 }
 
 /* P3-15: footer link tap targets (44px tall) on phones and touch devices; same look. */
@@ -941,4 +748,1835 @@ button[onclick="navigateBack()"] span {
         align-items: center;
         min-height: 44px;
     }
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Approved BloomyCocoon redesign (design-pack/pages/design.css,        */
+/* approved 23 Dec 2026). Copied as-is, minus its body rule: .bc is put */
+/* on the header, the footer and each rebuilt page, never on <body>, so  */
+/* pages that are not rebuilt yet keep their own margins.               */
+/* One breakpoint: 820px. All classes start with bc-.                   */
+/* ------------------------------------------------------------------ */
+/* Approved BloomyCocoon design. One breakpoint: 820px. All classes start with bc-. */
+:where(.bc) a {
+  color:#2A1611
+}
+:where(.bc) a:hover {
+  color:#725852
+}
+.bc {
+  background:#F7F3EE;
+  color:#2A1611;
+  font-family:Inter,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  font-weight:400;
+  font-variant-numeric:lining-nums
+}
+:where(.bc) * {
+  box-sizing:border-box
+}
+:where(.bc) :where(h1,h2,h3,p,ol,ul) {
+  margin:0;
+  padding:0
+}
+.bc h1,.bc h2,.bc-big {
+  font-family:"Playfair Display",serif;
+  font-weight:600;
+  line-height:1.06;
+  letter-spacing:-.015em;
+  text-wrap:balance
+}
+.bc h1 {
+  font-size:39px
+}
+.bc h2,.bc-big {
+  font-size:34px
+}
+.bc h3 {
+  font:600 17px/1.35 Inter,sans-serif
+}
+.bc-lead {
+  font-size:18px;
+  max-width:34em
+}
+.bc-wrap {
+  padding-left:20px;
+  padding-right:20px;
+  max-width:1280px;
+  margin-left:auto;
+  margin-right:auto
+}
+.bc-sec {
+  padding-top:68px
+}
+.bc-btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:54px;
+  padding:0 20px;
+  border-radius:27px;
+  font:600 16px Inter,sans-serif;
+  text-decoration:none;
+  cursor:pointer;
+  border:2px solid #2A1611;
+  background:transparent;
+  color:#2A1611
+}
+.bc-btn:hover {
+  background:#2A1611;
+  color:#F7F3EE
+}
+.bc-btn.bc-btn-wa {
+  background:#075E54;
+  border-color:#075E54;
+  color:#fff
+}
+.bc-btn.bc-btn-wa:hover {
+  background:#054A42;
+  color:#fff
+}
+.bc-btn.bc-btn-light {
+  border-color:#F7F3EE;
+  color:#F7F3EE
+}
+.bc-btn.bc-btn-light:hover {
+  background:#F7F3EE;
+  color:#2A1611
+}
+.bc-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px
+}
+/* Step 7 perf fix (24 Dec 2026): a repeating radial-gradient this small, tiled across a full-
+   width element, forces the browser to recompute the gradient per tile on every paint - Lighthouse
+   measured ~500ms of extra main-thread work on home (4 of these) against main's equivalent blocks
+   with none. A mask tiles a small rasterized shape instead, which is far cheaper, and still takes
+   --c so each block's own colour still shows through. */
+.bc-scallop {
+  height:14px;
+  background-color:var(--c);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Ccircle cx='14' cy='0' r='13.5' fill='white'/%3E%3C/svg%3E") repeat-x;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Ccircle cx='14' cy='0' r='13.5' fill='white'/%3E%3C/svg%3E") repeat-x;
+  -webkit-mask-size:28px 14px;
+  mask-size:28px 14px
+}
+.bc-scallop-up {
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:14px;
+  background-color:#F7F3EE;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Ccircle cx='14' cy='14' r='13.5' fill='white'/%3E%3C/svg%3E") repeat-x;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Ccircle cx='14' cy='14' r='13.5' fill='white'/%3E%3C/svg%3E") repeat-x;
+  -webkit-mask-size:28px 14px;
+  mask-size:28px 14px
+}
+.bc-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:28px 14px
+}
+.bc-card {
+  text-decoration:none;
+  display:block
+}
+.bc-pic {
+  display:block;
+  aspect-ratio:1/1.1;
+  border-radius:18px;
+  overflow:hidden;
+  background:#DCCFC0
+}
+.bc-pic img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block
+}
+.bc-card b {
+  display:block;
+  font-weight:600;
+  line-height:1.3;
+  margin-top:11px
+}
+.bc-card span.bc-price {
+  font-size:15px;
+  color:#5C463F
+}
+.bc-tiles {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px
+}
+.bc-tile {
+  position:relative;
+  overflow:hidden;
+  border-radius:22px;
+  min-height:212px;
+  padding:16px;
+  text-decoration:none;
+  display:block
+}
+.bc-tile b {
+  display:block;
+  font:600 23px/1.1 "Playfair Display",serif
+}
+.bc-tile span {
+  font-size:14px
+}
+.bc-tile img {
+  position:absolute;
+  right:-4%;
+  bottom:-3%
+}
+.bc-tile-2 {
+  grid-column:span 2;
+  min-height:250px
+}
+.bc-wide {
+  grid-column:span 2
+}
+.bc-wide .bc-pic {
+  aspect-ratio:4/3
+}
+.bc-select {
+  appearance:none;
+  font:inherit;
+  color:#725852;
+  background:transparent;
+  border:0;
+  border-bottom:3px solid #D9B8B0;
+  border-radius:0;
+  padding:0 26px 2px 0;
+  cursor:pointer;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23725852' stroke-width='2.500'%3E%3Cpath d='M3 6l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 60%
+}
+.bc-finder .bc-select {
+  font-size:inherit!important;
+  line-height:1.3
+}
+.bc-two {
+  display:grid;
+  gap:32px
+}
+.bc-icon-btn {
+  width:48px;
+  height:48px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:none;
+  border:0;
+  color:#2A1611;
+  cursor:pointer;
+  padding:0
+}
+.bc-steps {
+  list-style:none;
+  display:grid;
+  gap:26px
+}
+.bc-steps li {
+  position:relative;
+  padding-left:62px;
+  min-height:44px
+}
+.bc-steps i {
+  position:absolute;
+  left:0;
+  top:0;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:#D9B8B0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font:600 21px "Playfair Display",serif
+}
+.bc-steps li:not(:last-child):before {
+  content:"";
+  position:absolute;
+  left:21px;
+  top:44px;
+  bottom:-26px;
+  border-left:3px dotted #D9B8B0
+}
+.bc-desktop {
+  display:none!important
+}
+:where(.bc) details {
+  border-top:1.5px solid rgba(42,22,17,.2)
+}
+:where(.bc) summary {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  min-height:60px;
+  padding:12px 0;
+  font-weight:600;
+  cursor:pointer;
+  list-style:none
+}
+:where(.bc) summary::-webkit-details-marker {
+  display:none
+}
+:where(.bc) summary:after {
+  content:"+";
+  font-size:24px;
+  font-weight:400
+}
+:where(.bc) details[open]>summary:after {
+  content:"\2013"
+}
+.bc details>p {
+  padding-bottom:20px;
+  max-width:40em
+}
+.bc-foot a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  color:#F7F3EE;
+  text-decoration:none
+}
+.bc-foot details {
+  border-color:rgba(247,243,238,.25)
+}
+.bc-chips {
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  scrollbar-width:none
+}
+.bc-chip {
+  flex:none;
+  min-height:46px;
+  padding:0 18px;
+  border-radius:23px;
+  border:2px solid #2A1611;
+  font:500 15px Inter,sans-serif;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none
+}
+.bc-field {
+  display:block;
+  font-weight:600
+}
+.bc-field input,.bc-field select,.bc-field textarea {
+  display:block;
+  width:100%;
+  min-height:52px;
+  margin-top:8px;
+  padding:12px 16px;
+  border:1.5px solid #725852;
+  border-radius:14px;
+  background:#fff;
+  color:#2A1611;
+  font:400 16px Inter,sans-serif
+}
+/* Step 7 fix (24 Dec 2026): the rule above sets a plain background, which covers the down
+   arrow the @tailwindcss/forms plugin draws on every <select>, leaving it looking like a text
+   box. This puts one back, matching .bc-select's arrow. */
+.bc-field select {
+  appearance:none;
+  padding-right:44px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23725852' stroke-width='2.5'%3E%3Cpath d='M3 6l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 16px center;
+}
+.bc-bubble {
+  background:#fff;
+  border-radius:20px 20px 20px 4px;
+  padding:18px 20px;
+  white-space:pre-line
+}
+/* Custom order toggle buttons, step 6 (24 Dec 2026): the "what should we make" pills and the
+   colour swatches, both plain aria-pressed toggles. ---- */
+.bc-type-pill {
+  min-height:54px;
+  border-radius:16px;
+  border:2px solid #2A1611;
+  font:600 16px Inter,sans-serif;
+  cursor:pointer;
+  background:transparent;
+  color:#2A1611
+}
+.bc-type-pill[aria-pressed="true"] {
+  background:#2A1611;
+  color:#F7F3EE
+}
+.bc-swatch {
+  width:44px;
+  height:44px;
+  flex:none;
+  border-radius:50%;
+  border:3px solid #F7F3EE;
+  outline:1px solid #A08C82;
+  cursor:pointer
+}
+.bc-swatch[aria-pressed="true"] {
+  outline:3px solid #2A1611
+}
+/* The "Your message to us" panel stays in view while scrolling, desktop only (design-pack/
+   prompts/step-6-order-pages.md); on phones it just sits in normal flow below the form. */
+@media (min-width: 820px) {
+  .bc-custom-message-box {
+    position: sticky;
+    top: 90px;
+  }
+}
+.bc-prose {
+  max-width:42em
+}
+.bc-prose h2 {
+  font-size:28px;
+  margin:40px 0 12px
+}
+.bc-prose p {
+  margin-bottom:16px
+}
+.bc-prose table {
+  width:100%;
+  border-collapse:collapse
+}
+.bc-prose td {
+  padding:13px 0;
+  border-top:1.5px solid rgba(42,22,17,.2)
+}
+.bc-prose td:last-child {
+  text-align:right;
+  white-space:nowrap
+}
+/* Step 7 (24 Dec 2026): blog posts are plain rendered markdown inside .bc-prose, which only
+   styled h2/p/table before. These cover the rest of what marked.js can output. */
+.bc-prose h3 {
+  font-family:"Playfair Display",serif;
+  font-size:21px;
+  font-weight:600;
+  margin:28px 0 10px
+}
+.bc-prose ul {
+  list-style:disc;
+  margin:0 0 16px;
+  padding-left:22px
+}
+.bc-prose ol {
+  list-style:decimal;
+  margin:0 0 16px;
+  padding-left:22px
+}
+.bc-prose li {
+  margin-bottom:8px;
+  line-height:1.6
+}
+.bc-prose a {
+  color:#075E54;
+  text-underline-offset:3px
+}
+.bc-prose blockquote {
+  border-left:3px solid #D9B8B0;
+  padding-left:18px;
+  margin:20px 0;
+  font-style:italic;
+  color:#5C463F
+}
+.bc-prose strong {
+  color:#2A1611;
+  font-weight:600
+}
+.bc-prose img {
+  max-width:100%;
+  height:auto;
+  border-radius:18px
+}
+.bc-blog-card-img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block
+}
+.bc-blog-feature-img {
+  width:100%;
+  height:auto;
+  object-fit:cover;
+  display:block
+}
+:focus-visible {
+  outline:3px solid #075E54;
+  outline-offset:3px
+}
+.bc-h1-home.bc-h1-home.bc-h1-home {
+  font-size:55px;
+  line-height:1
+}
+.bc-finder.bc-finder {
+  font-size:35px
+}
+@media (min-width:820px) {
+  .bc h1 {
+    font-size:76px
+  }
+  .bc h2,.bc-big {
+    font-size:52px
+  }
+  .bc-lead {
+    font-size:20px
+  }
+  .bc-wrap {
+    padding-left:48px;
+    padding-right:48px
+  }
+  .bc-sec {
+    padding-top:112px
+  }
+  .bc-scallop {
+    height:22px;
+    background-color:var(--c);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Ccircle cx='22' cy='0' r='21.5' fill='white'/%3E%3C/svg%3E") repeat-x;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Ccircle cx='22' cy='0' r='21.5' fill='white'/%3E%3C/svg%3E") repeat-x;
+    -webkit-mask-size:44px 22px;
+    mask-size:44px 22px
+  }
+  .bc-scallop-up {
+    height:22px;
+    background-color:#F7F3EE;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Ccircle cx='22' cy='22' r='21.5' fill='white'/%3E%3C/svg%3E") repeat-x;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Ccircle cx='22' cy='22' r='21.5' fill='white'/%3E%3C/svg%3E") repeat-x;
+    -webkit-mask-size:44px 22px;
+    mask-size:44px 22px
+  }
+  .bc-desktop {
+    display:flex!important
+  }
+  .bc-card.bc-desktop {
+    display:block!important
+  }
+  .bc-wide {
+    grid-column:auto
+  }
+  .bc-wide .bc-pic {
+    aspect-ratio:1/1.1
+  }
+  .bc-mobile {
+    display:none!important
+  }
+  .bc-two {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:72px;
+    align-items:center
+  }
+  /* Step 7 fix (24 Dec 2026): the cart page's payment box hides when the cart is empty, but
+     .bc-two's 2 fixed columns kept reserving its half of the row, squeezing the empty-cart
+     message into the left half. This collapses it back to one full-width column. */
+  .bc-two.cart-page-empty {
+    grid-template-columns:1fr
+  }
+  /* Step 7 fix (24 Dec 2026): the custom order top block's padding-bottom is only needed on
+     phones, where there is no picture; on desktop the name hanging bleeds past the bottom edge
+     on its own negative margin, so keeping the padding here just made the block taller than
+     drawn. */
+  #custom-order-top-wrap {
+    padding-bottom:0
+  }
+  .bc-g4 {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:44px 24px
+  }
+  .bc-g3 {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:48px 28px
+  }
+  .bc-tiles {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px
+  }
+  .bc-tile {
+    min-height:290px;
+    padding:24px
+  }
+  .bc-tile b {
+    font-size:30px
+  }
+  .bc-tile-2 {
+    min-height:290px
+  }
+  .bc-tile-2.bc-tile-tall {
+    grid-row:span 2
+  }
+  .bc-steps {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:36px
+  }
+  .bc-steps li {
+    padding:64px 0 0
+  }
+  .bc-steps li:not(:last-child):before {
+    left:44px;
+    right:-36px;
+    top:20px;
+    bottom:auto;
+    border-left:0;
+    border-top:3px dotted #D9B8B0
+  }
+  .bc-foot-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:40px
+  }
+  .bc-foot details {
+    border:0
+  }
+  .bc-foot summary {
+    pointer-events:none
+  }
+  .bc-foot summary:after {
+    content:""!important
+  }
+  .bc-prose h2 {
+    font-size:36px
+  }
+  .bc-h1-home.bc-h1-home.bc-h1-home {
+    font-size:104px;
+    line-height:.98
+  }
+  .bc-h2-xl.bc-h2-xl {
+    font-size:62px
+  }
+  .bc-finder.bc-finder {
+    font-size:56px
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Redesign parts that are shared by every page: header, menu panel,    */
+/* footer, WhatsApp bar, product card, cart panel.                      */
+/* ------------------------------------------------------------------ */
+
+/* Header ------------------------------------------------------------ */
+.bc-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #F7F3EE;
+}
+.bc-header-bar {
+    display: grid;
+    /* The drawn 1fr auto 1fr, with a floor so the name is never run into. Between about
+       820px and 1100px the desktop nav is wider than an even third, so its track takes the
+       width it needs and the name shifts right instead of overlapping. */
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    column-gap: 16px;
+    align-items: center;
+    height: 66px;
+}
+@media (min-width: 820px) {
+    .bc-header-bar {
+        column-gap: 32px;
+    }
+}
+.bc-header-side {
+    display: flex;
+    align-items: center;
+}
+.bc-header-start {
+    margin-left: -12px;
+}
+.bc-header-start .bc-icon-btn + .bc-icon-btn {
+    margin-left: -6px;
+}
+.bc-header-end {
+    justify-content: flex-end;
+    margin-right: -12px;
+}
+.bc-ico {
+    width: 22px;
+    height: 22px;
+}
+.bc-ico-26 {
+    width: 26px;
+    height: 26px;
+}
+.bc-logo {
+    text-decoration: none;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.bc-logo-text {
+    font-family: 'Playfair Display', 'Playfair Display Fallback', serif;
+    font-size: 25px;
+    line-height: 1.1;
+    color: #725852;
+    white-space: nowrap;
+}
+.bc-logo-i {
+    font-style: italic;
+    font-weight: 400;
+}
+.bc-logo-b {
+    font-weight: 700;
+}
+.bc-cart {
+    position: relative;
+}
+.bc-cart-badge {
+    position: absolute;
+    top: 4px;
+    right: 2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #4A342E;
+    color: #F7F3EE;
+    font: 700 11px/18px Inter, 'Inter Fallback', sans-serif;
+    text-align: center;
+    pointer-events: none;
+}
+.bc-nav {
+    gap: 26px;
+    font-weight: 500;
+    white-space: nowrap;
+    align-items: center;
+}
+.bc-nav-item {
+    position: relative;
+}
+.bc-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    text-decoration: none;
+    color: #2A1611;
+    font: 500 16px Inter, 'Inter Fallback', sans-serif;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+.bc-nav-link:hover {
+    color: #725852;
+}
+.bc-nav-panel {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    min-width: 15rem;
+    max-width: calc(100vw - 2rem);
+    padding: 12px;
+    border: 1.5px solid #DCCFC0;
+    border-radius: 22px;
+    background: #F7F3EE;
+}
+.bc-nav-panel-wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 25rem;
+}
+.bc-nav-panel-all {
+    grid-column: 1 / -1;
+    font-weight: 600;
+    border-bottom: 1.5px solid #DCCFC0;
+    margin-bottom: 6px;
+}
+.bc-nav-panel-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #2A1611;
+    font: 400 15px Inter, 'Inter Fallback', sans-serif;
+}
+.bc-nav-panel-link:hover {
+    background: #EAE0D5;
+    color: #2A1611;
+}
+.bc-nav-panel.hidden {
+    display: none;
+}
+
+/* Phone menu panel -------------------------------------------------- */
+.bc-menu-panel {
+    background: #D9B8B0;
+    color: #2A1611;
+    padding: 6px 20px 22px;
+    max-height: calc(100dvh - 66px);
+    overflow-y: auto;
+}
+.bc-menu-panel.hidden {
+    display: none;
+}
+.bc-menu-panel a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    color: #2A1611;
+    text-decoration: none;
+    font: 600 18px Inter, 'Inter Fallback', sans-serif;
+    border-bottom: 1.5px solid rgba(42, 22, 17, .2);
+}
+.bc-menu-panel a:last-child {
+    border-bottom: 0;
+}
+
+/* Footer ------------------------------------------------------------ */
+.bc-foot {
+    background: #4A342E;
+    color: #F7F3EE;
+    margin-top: 84px;
+}
+.bc-foot .bc-scallop {
+    /* 1px overlap, so no thin cream line shows at device scale 1.5 or 2.625 */
+    margin-bottom: -1px;
+}
+.bc-foot-inner {
+    padding-top: 44px;
+    padding-bottom: 40px;
+}
+.bc-foot-top {
+    margin-bottom: 30px;
+}
+.bc-foot-top p {
+    margin-top: 10px;
+}
+.bc-foot-logo.bc-foot-logo {
+    display: inline-flex;
+    min-height: 0;
+    text-decoration: none;
+}
+.bc-foot-wordmark {
+    font-size: 40px;
+    color: #F7F3EE;
+}
+.bc-foot .bc-foot-links {
+    padding-bottom: 14px;
+}
+.bc-foot summary {
+    color: #F7F3EE;
+}
+.bc-foot-meta {
+    margin-top: 26px;
+    font-size: 15px;
+}
+.bc-foot-meta + .bc-foot-meta {
+    margin-top: 8px;
+}
+.bc-foot-meta a.bc-foot-meta-link,
+.bc-foot-meta a {
+    display: inline;
+    min-height: 0;
+    color: #F7F3EE;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.bc-foot a:hover {
+    color: #DCCFC0;
+}
+/* One-line links stay 44px; wrapped ones keep the same space between them. */
+.bc-foot .bc-foot-links a {
+    padding-block: 10px;
+}
+@media (min-width: 820px) {
+    .bc-foot-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 32px;
+    }
+}
+
+/* WhatsApp button --------------------------------------------------- */
+#whatsapp-bar {
+    position: fixed;
+    right: calc(16px + env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 40;
+}
+#whatsapp-bar .whatsapp-float {
+    width: 52px;
+    height: 52px;
+    min-height: 52px;
+    padding: 0;
+    border-radius: 26px;
+}
+#whatsapp-bar .bc-ico {
+    width: 24px;
+    height: 24px;
+}
+#whatsapp-bar .whatsapp-float.whatsapp-hidden,
+#whatsapp-bar.whatsapp-hidden {
+    display: none;
+}
+#whatsapp-bar .whatsapp-label-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+/* Keep the last footer lines clear of the round button. */
+@media (max-width: 819px) {
+    .bc-foot .bc-foot-inner {
+        padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    }
+    .bc-foot .bc-foot-meta {
+        padding-right: 64px;
+    }
+    .bc-foot .bc-foot-grid + .bc-foot-meta {
+        margin-top: 16px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(247, 243, 238, .25);
+    }
+}
+@media (min-width: 820px) {
+    #whatsapp-bar {
+        right: 24px;
+        bottom: 24px;
+    }
+    #whatsapp-bar .whatsapp-float {
+        width: auto;
+        height: 46px;
+        min-height: 46px;
+        padding: 0 20px;
+        border-radius: 23px;
+        font-size: 15px;
+    }
+    #whatsapp-bar .bc-ico {
+        width: 20px;
+        height: 20px;
+    }
+    #whatsapp-bar .whatsapp-label-text {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+    }
+}
+.bc-ico-20 {
+    width: 20px;
+    height: 20px;
+}
+
+/* Product card ------------------------------------------------------ */
+.bc-card-wrap {
+    position: relative;
+}
+.bc-card .bc-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+/* Single Crochet Rose's photo is wide; recentre it on the square card crop so the flower
+   isn't cut off (same product, every card, every page). */
+[data-product-id="single-crochet-rose"] .bc-pic img {
+    object-position: 65% 50%;
+}
+.bc-card-add {
+    position: absolute;
+    right: 10px;
+    bottom: 76px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #2A1611;
+    background: #F7F3EE;
+    color: #2A1611;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+}
+.bc-card-add:hover {
+    background: #2A1611;
+    color: #F7F3EE;
+}
+
+/* Cart page item name, step 6 (24 Dec 2026): a 44px tap target that still reads as plain bold
+   text next to the price on the same row (design-pack/pages/cart.html). ---- */
+.cart-item-name {
+    font-weight: 600;
+    text-decoration: none;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: -10px 0;
+}
+
+/* Order steps ------------------------------------------------------- */
+/* The steps sit in [data-order-steps] on pages that are not rebuilt yet, outside any .bc
+   wrapper, so they carry their own type here instead of relying on the .bc resets. */
+.bc-steps {
+    margin: 0;
+    padding: 0;
+}
+.bc-steps h3 {
+    font: 600 17px/1.35 Inter, 'Inter Fallback', sans-serif;
+    margin: 0 0 4px;
+    padding: 0;
+    color: #2A1611;
+}
+.bc-steps p {
+    margin: 0;
+    padding: 0;
+    color: #2A1611;
+}
+.bc-steps i {
+    font-style: normal;
+}
+.bc-order-steps-heading {
+    font-family: 'Playfair Display', 'Playfair Display Fallback', serif;
+    font-weight: 600;
+    font-size: 34px;
+    line-height: 1.06;
+    letter-spacing: -.015em;
+    text-wrap: balance;
+    color: #2A1611;
+    margin: 0 0 32px;
+}
+@media (min-width: 820px) {
+    .bc-order-steps-heading {
+        font-size: 52px;
+    }
+}
+
+/* Cart side panel --------------------------------------------------- */
+.checkout-btn:disabled {
+    opacity: .55;
+    cursor: default;
+}
+.checkout-btn.bc-btn-wa:disabled:hover {
+    background: #075E54;
+}
+
+/* ------------------------------------------------------------------ */
+/* Redesign step 2: the product page (product.html, phone and desktop).  */
+/* One responsive page built from the two drawings.                     */
+/* ------------------------------------------------------------------ */
+
+.bc-product-main {
+    display: block;
+}
+
+/* Top block -------------------------------------------------------- */
+.bc-product {
+    max-width: 1280px;
+    margin: 0 auto;
+    gap: 0;
+    align-items: start;
+}
+.bc-product-media,
+.bc-product-info {
+    /* Grid items are min-width:auto by default, which would let the colours row push the
+       column wider than the screen instead of scrolling inside it. */
+    min-width: 0;
+}
+.bc-product-info {
+    padding: 6px 20px 0;
+}
+.bc-product-h1.bc-product-h1 {
+    font-size: 42px;
+}
+.bc-product-price {
+    font-size: 21px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* Breadcrumb ------------------------------------------------------- */
+.bc-crumbs {
+    font-size: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 6px;
+}
+.bc-crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+.bc-crumb-current {
+    color: #725852;
+}
+/* On phones the product name repeats right above itself in the H1, so the last crumb is
+   dropped from view (kept in the HTML for the breadcrumb schema and for desktop). */
+@media (max-width: 819px) {
+    /* The separator right before the current crumb: every crumb (sep included) is a <span>,
+       so it is the second-to-last span child, not :last-of-type (that's the name itself). */
+    #detail-breadcrumbs span:nth-last-of-type(2),
+    #detail-breadcrumb-name {
+        display: none;
+    }
+}
+
+/* Gallery ---------------------------------------------------------- */
+.bc-gallery {
+    position: relative;
+}
+.bc-gallery-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    background: #DCCFC0;
+}
+.bc-gallery-track::-webkit-scrollbar {
+    display: none;
+}
+.bc-gallery-slide {
+    flex: none;
+    width: 100%;
+    scroll-snap-align: start;
+}
+.bc-gallery-zoom {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+.bc-gallery-zoom img {
+    width: 100%;
+    aspect-ratio: 1 / .9;
+    object-fit: cover;
+    display: block;
+}
+.bc-gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    border: 1.5px solid #2A1611;
+    background: #F7F3EE;
+    color: #2A1611;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.bc-gallery-nav:hover {
+    background: #DCCFC0;
+}
+.bc-gallery-nav.hidden {
+    display: none;
+}
+.bc-gallery-prev {
+    left: 12px;
+}
+.bc-gallery-next {
+    right: 12px;
+}
+.bc-gallery-count {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: #F7F3EE;
+    border: 1.5px solid #2A1611;
+    border-radius: 14px;
+    padding: 2px 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.bc-gallery-count.hidden {
+    display: none;
+}
+.bc-gallery-thumbs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px 20px 0;
+}
+.bc-gallery-thumbs.hidden {
+    display: none;
+}
+.bc-gallery-thumb {
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #DCCFC0;
+    cursor: pointer;
+    aspect-ratio: 1 / 1;
+    min-height: 44px;
+}
+.bc-gallery-thumb[aria-current="true"] {
+    border-color: #2A1611;
+}
+.bc-gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Colours ---------------------------------------------------------- */
+.bc-colour-label {
+    font-weight: 600;
+    margin: 20px 0 10px;
+}
+.bc-colour-label span {
+    font-weight: 400;
+}
+.bc-colours {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    /* The seven circles are 344px wide and fit from 390px up. On a narrower phone the row
+       scrolls sideways instead of the last one being cut off. The 4px padding keeps the
+       3px outline on the chosen circle from being clipped. */
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px;
+    margin: 0 -4px;
+}
+.bc-colours::-webkit-scrollbar {
+    display: none;
+}
+.bc-colour {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+    border: 3px solid #F7F3EE;
+    outline: 1px solid #A08C82;
+    cursor: pointer;
+    padding: 0;
+    background-color: #DCCFC0;
+    background-size: cover;
+    background-position: center;
+}
+.bc-colour[aria-pressed="true"] {
+    outline: 3px solid #2A1611;
+}
+
+/* Note card row ---------------------------------------------------- */
+.bc-note-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 58px;
+    margin-top: 16px;
+    cursor: pointer;
+    border-top: 1.5px solid #DCCFC0;
+    border-bottom: 1.5px solid #DCCFC0;
+}
+.bc-note-row input {
+    width: 24px;
+    height: 24px;
+    accent-color: #075E54;
+    color: #075E54;
+    flex: none;
+}
+/* The @tailwindcss/forms plugin colours a checked checkbox with its own `color` (blue by
+   default) and rings its focus state in blue, both at higher specificity than accent-color
+   alone, so the tick and the focus ring need a direct override here. */
+.bc-note-row input:focus {
+    outline: 3px solid #075E54;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+.bc-note-row span {
+    flex: 1;
+}
+
+/* Contact page duck (step 7 fix, 24 Dec 2026) ----------------------------- */
+/* On phones the duck used to run the full centred-below treatment shared with the occasion
+   pages (.bc-cat-top-occ), adding ~230px to the top block's height. The drawing instead pins
+   it small, bottom-right, bleeding over the scallop like the old per-page corner pictures did,
+   so it is back to that for this one page: absolute on phones, a bottom-aligned column on
+   desktop, both from the same <img> (position:absolute takes it out of the grid, so it can
+   still sit as the grid's second column once desktop switches it to position:relative). */
+.bc-contact-pic {
+    position: absolute;
+    right: 14px;
+    bottom: -30px;
+    width: 105px;
+    z-index: 2;
+}
+.bc-contact-lead {
+    padding-right: 128px;
+}
+@media (min-width: 820px) {
+    .bc-contact-pic {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 38%;
+        max-width: 460px;
+        max-height: 480px;
+        object-fit: contain;
+        align-self: end;
+        margin: 0 0 -34px;
+    }
+    .bc-contact-lead {
+        padding-right: 0;
+    }
+    #contact-top-wrap {
+        padding-bottom: 0;
+    }
+}
+
+/* Blog index on phones (step 8 fix, 24 Dec 2026) -------------------------- */
+/* .bc-grid's base 2-column layout squeezed each blog title into 4-6 lines; the design shows one
+   wide card per row on phones, switching to .bc-g3's 3 columns from 820px as it already did. */
+@media (max-width: 819px) {
+  .bc-blog-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+/* FAQ top block (step 8 fix, 24 Dec 2026) --------------------------------- */
+/* On phones the bunny picture is hidden (.bc-desktop), so the text block's own bottom padding is
+   the only space before the scallop; give it the same 36px /shipping-delivery uses. On desktop
+   the picture already sits over the scallop by design, so restore the tighter 8px there. */
+.bc-faq-intro {
+    padding-bottom: 36px;
+}
+@media (min-width: 820px) {
+    .bc-faq-intro {
+        padding-bottom: 8px;
+    }
+}
+
+/* Your message to us ----------------------------------------------- */
+.bc-msg-card {
+    background: #DCCFC0;
+    border-radius: 22px;
+    padding: 18px;
+    margin-top: 20px;
+}
+.bc-msg-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.bc-msg-btn.bc-msg-btn {
+    width: 100%;
+    margin-top: 14px;
+}
+.bc-msg-note {
+    font-size: 15px;
+    margin-top: 12px;
+}
+.bc-add-btn.bc-add-btn {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* How big is it? --------------------------------------------------- */
+.bc-size-card {
+    background: #A8B5A2;
+    border-radius: 22px;
+    padding: 24px;
+    margin-top: 20px;
+}
+.bc-size-svg {
+    width: 100%;
+    max-width: 420px;
+    display: block;
+    font: 600 13px Inter, sans-serif;
+}
+.bc-size-text {
+    margin-top: 14px;
+}
+#detail-size-block.hidden {
+    display: none;
+}
+
+/* Fold-out rows ---------------------------------------------------- */
+.bc-rows > details:last-child {
+    border-bottom: 1.5px solid rgba(42, 22, 17, .2);
+}
+.bc-rows #detail-about-body > p {
+    padding-bottom: 20px;
+    max-width: 40em;
+}
+.bc-rows #detail-about-body > p + p {
+    padding-top: 0;
+}
+.bc-faq-heading {
+    margin-bottom: 20px;
+}
+.bc-related-heading {
+    margin-bottom: 26px;
+}
+.bc-order-steps-heading {
+    margin-bottom: 32px;
+}
+#detail-size-block h2 {
+    margin-bottom: 0;
+}
+.bc-links-line {
+    margin-top: 20px;
+    max-width: 42em;
+}
+.bc-links-line:empty {
+    display: none;
+}
+/* These are lists of links, not prose, so each one keeps a 44px tall tap area on phones. */
+@media (pointer: coarse), (max-width: 819px) {
+    .bc-links-line a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
+/* "Pairs well with" and "Also a great fit for": a label, then every link as its own chip
+   that wraps onto its own line instead of running into a dot-separated paragraph. */
+.bc-links-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.bc-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.bc-links-line .bc-chip {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+}
+
+/* Phone order bar -------------------------------------------------- */
+.bc-order-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #F7F3EE;
+    border-top: 1.5px solid #DCCFC0;
+    padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+}
+.bc-order-bar-text {
+    line-height: 1.3;
+    min-width: 0;
+}
+.bc-order-bar-text b {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.bc-order-bar-btn.bc-order-bar-btn {
+    flex: none;
+}
+
+@media (min-width: 820px) {
+    .bc-product {
+        gap: 64px;
+        padding: 24px 48px 0;
+        align-items: start;
+    }
+    .bc-product-media {
+        position: sticky;
+        top: 90px;
+    }
+    .bc-product-info {
+        padding: 0;
+    }
+    .bc-product-h1.bc-product-h1 {
+        font-size: 60px;
+    }
+    .bc-gallery {
+        border-radius: 24px;
+        overflow: hidden;
+    }
+    .bc-gallery-zoom img {
+        aspect-ratio: 1 / .98;
+    }
+    .bc-gallery-thumbs {
+        padding: 12px 0 0;
+    }
+    .bc-product-rows {
+        align-items: start;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Redesign step 3: the home page (home.html, phone and desktop).       */
+/* One responsive page built from the two drawings.                     */
+/* ------------------------------------------------------------------ */
+
+/* Top: pink block, heading, buttons, bouquet picture -------------- */
+.bc-home-hero {
+    position: relative;
+    overflow: hidden;
+    background: #D9B8B0;
+}
+.bc-home-hero-grid {
+    padding-top: 34px;
+    gap: 20px;
+}
+.bc-home-hero-media {
+    text-align: center;
+}
+.bc-home-hero-media img {
+    width: 86%;
+    max-width: 580px;
+    display: inline-block;
+    vertical-align: bottom;
+    margin-bottom: -6px;
+}
+
+/* Seven category tiles ---------------------------------------------- */
+.bc-tile-bouquets { background: #A8B5A2; }
+.bc-tile-plushies { background: #DCCFC0; }
+.bc-tile-keychains { background: #4A342E; color: #F7F3EE; }
+.bc-tile-baby { background: #D9B8B0; }
+.bc-tile-accessories { background: #A8B5A2; }
+.bc-tile-decor { background: #DCCFC0; }
+.bc-tile-combos { background: #D9B8B0; }
+.bc-tile .bc-tile-img-bouquets { width: 58%; right: 2%; bottom: -16%; }
+.bc-tile .bc-tile-img-plushies { width: 82%; }
+.bc-tile .bc-tile-img-keychains { width: 44%; right: 6%; bottom: 3%; }
+.bc-tile .bc-tile-img-baby { width: 84%; }
+.bc-tile .bc-tile-img-accessories { width: 74%; right: 4%; bottom: 4%; }
+.bc-tile .bc-tile-img-decor { width: 27%; right: 10%; bottom: -27%; }
+.bc-tile .bc-tile-img-combos { width: 92%; right: -8%; bottom: -8%; }
+@media (min-width: 820px) {
+    /* Home decor and gift combos are single cells on phone's 2-column grid, and widen to
+       span 2 of the 4 desktop columns, filling the row under the tall bouquets tile. */
+    .bc-tile-wide-desktop {
+        grid-column: span 2;
+    }
+    .bc-tile .bc-tile-img-bouquets { width: 88%; right: 4%; bottom: -10%; }
+    .bc-tile .bc-tile-img-keychains { bottom: -9%; }
+    .bc-tile .bc-tile-img-decor { width: 21%; right: 16%; bottom: -34%; }
+    .bc-tile .bc-tile-img-combos { width: 58%; right: -2%; bottom: -14%; }
+}
+
+/* Gift finder --------------------------------------------------------- */
+.bc-finder-empty {
+    grid-column: 1 / -1;
+}
+.bc-finder-empty p {
+    margin-bottom: 16px;
+}
+
+/* Valentine's block --------------------------------------------------- */
+.bc-home-valentine {
+    background: #4A342E;
+    color: #F7F3EE;
+    margin-top: 76px;
+}
+.bc-home-valentine-img {
+    width: 100%;
+    max-width: 560px;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Send to Kerala / custom order split ---------------------------------- */
+.bc-half {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+.bc-home-kerala {
+    background: #A8B5A2;
+    padding: 48px 20px 0;
+    display: flex;
+    flex-direction: column;
+}
+.bc-home-custom {
+    background: #DCCFC0;
+    padding: 0 20px 48px;
+    display: flex;
+    flex-direction: column;
+}
+.bc-home-kerala-img {
+    width: 90%;
+    max-width: 440px;
+    margin: 30px auto -20px;
+    display: block;
+}
+.bc-home-custom-img {
+    width: 90%;
+    max-width: 400px;
+    margin: 0 auto 34px;
+    display: block;
+    clip-path: inset(13% 0 0 0);
+    transform: translateY(-13%);
+}
+.bc-home-custom h2 {
+    margin-top: auto;
+}
+@media (min-width: 820px) {
+    .bc-half {
+        grid-template-columns: 1fr 1fr;
+    }
+    .bc-home-kerala {
+        padding: 48px 48px 0;
+    }
+    .bc-home-custom {
+        padding: 0 48px 48px;
+    }
+}
+
+/* Made by sisters ------------------------------------------------------ */
+.bc-home-about-pic {
+    aspect-ratio: 4 / 3;
+}
+
+/* Collections + category top blocks ------------------------------------ */
+.bc-cat-top {
+    position: relative;
+}
+.bc-cat-sage { background: #A8B5A2; color: #2A1611; }
+.bc-cat-beige { background: #DCCFC0; color: #2A1611; }
+.bc-cat-pink { background: #D9B8B0; color: #2A1611; }
+.bc-cat-deep { background: #4A342E; color: #F7F3EE; }
+.bc-cat-deep .bc-crumbs a { color: #F7F3EE; }
+.bc-cat-top-wrap {
+    padding-top: 22px;
+    padding-bottom: 34px;
+}
+.bc-cat-top-wrap.bc-cat-top-wrap-noimg {
+    padding-bottom: 36px;
+}
+.bc-cat-top-lead {
+    margin-top: 14px;
+    /* 176px clears the widest top picture (baby/combos, 150px wide, right: 10-12px) plus a gap,
+       so the lead text never touches the picture at 360-390px (step 5 fix, 23 Dec 2026). */
+    padding-right: 176px;
+}
+.bc-cat-top-media {
+    display: contents;
+}
+.bc-cat-top-pic {
+    position: absolute;
+    z-index: 2;
+}
+.bc-cat-top-pic-bouquets { width: 138px; right: 14px; bottom: -30px; }
+.bc-cat-top-pic-plushies { width: 148px; right: 10px; bottom: -26px; }
+.bc-cat-top-pic-keychains { width: 84px; right: 18px; bottom: -20px; }
+.bc-cat-top-pic-baby { width: 150px; right: 12px; bottom: -28px; }
+.bc-cat-top-pic-accessories { width: 132px; right: 16px; bottom: -24px; }
+.bc-cat-top-pic-decor { width: 54px; right: 20px; bottom: -10px; }
+.bc-cat-top-pic-combos { width: 150px; right: 10px; bottom: -30px; }
+/* Step 5 (23 Dec 2026): occasion and Kerala page top pictures, named by scene picture rather
+   than page, since several occasion pages share one picture (design-pack/README.md's table). */
+.bc-cat-top-pic-giftbox { width: 140px; right: 12px; bottom: -28px; }
+.bc-cat-top-pic-gifthamper { width: 150px; right: 10px; bottom: -30px; }
+.bc-cat-top-pic-newbornhamper { width: 150px; right: 12px; bottom: -30px; }
+.bc-cat-top-pic-namehanging { width: 145px; right: 14px; bottom: -28px; }
+.bc-cat-top-pic-duckkeychain { width: 84px; right: 18px; bottom: -20px; }
+.bc-cat-top-pic-premiumbouquet { width: 110px; right: 16px; bottom: -24px; }
+.bc-cat-top-pic-pocketplushies { width: 155px; right: 10px; bottom: -26px; }
+.bc-cat-top-pic-tulipbouquet { width: 130px; right: 14px; bottom: -26px; }
+@media (min-width: 820px) {
+    .bc-cat-top-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+        padding-top: 22px;
+        padding-bottom: 0;
+        gap: 24px;
+    }
+    .bc-cat-top-wrap.bc-cat-top-wrap-noimg {
+        display: block;
+        padding-bottom: 36px;
+    }
+    .bc-cat-top-lead {
+        margin-top: 16px;
+        padding-right: 0;
+    }
+    .bc-cat-top-media {
+        display: flex;
+        justify-content: center;
+        align-self: end;
+    }
+    .bc-cat-top-pic {
+        position: relative;
+        width: 64%;
+        max-width: 460px;
+        max-height: 480px;
+        object-fit: contain;
+        margin-bottom: -34px;
+    }
+}
+
+/* Step 6 fix (24 Dec 2026): on occasion and Kerala pages, the top block's picture used to be a
+   small image absolutely pinned to the top-right corner (the .bc-cat-top-pic-* widths/right/bottom
+   above), which squeezed the lead text into half the width on phones and covered the second
+   button on pages with a taller picture (birthday, anniversary, baby shower). Now, for these 15
+   pages only (marked .bc-cat-top-occ; the 7 category pages keep the top block they have now),
+   the text runs full width with both buttons, then the picture sits centred below them at a fixed
+   height, overlapping the scallop edge. The .bc-cat-top-pic-* modifier classes still set a width in
+   px, which would win over a plain .bc-cat-top-pic rule declared earlier in the cascade, so the
+   reset below is written after them and drops position to take it out of the absolute layout. */
+.bc-cat-top-occ .bc-cat-top-lead {
+    padding-right: 0;
+}
+.bc-cat-top-occ .bc-cat-top-media {
+    display: block;
+}
+.bc-cat-top-occ .bc-cat-top-pic {
+    position: static;
+    display: block;
+    width: auto;
+    max-width: 82%;
+    height: 230px;
+    object-fit: contain;
+    margin: 24px auto -20px;
+}
+@media (min-width: 820px) {
+    .bc-cat-top-occ.bc-cat-top-wrap > div:first-child {
+        padding-bottom: 36px;
+    }
+    .bc-cat-top-occ .bc-cat-top-media {
+        display: flex;
+    }
+    .bc-cat-top-occ .bc-cat-top-pic {
+        position: relative;
+        width: 88%;
+        max-width: 460px;
+        max-height: 480px;
+        height: auto;
+        margin: 0 0 -34px;
+    }
+}
+
+/* Category product grid + "show more" ----------------------------------- */
+.bc-cat-chips-row {
+    padding-top: 48px;
+    padding-bottom: 24px;
+}
+.bc-show-more-wrap {
+    text-align: center;
+    margin-top: 36px;
+}
+
+/* Pink "want something different" CTA, shared by every category page ---- */
+.bc-cat-cta {
+    background: #D9B8B0;
+    color: #2A1611;
+    margin-top: 72px;
+}
+.bc-cat-cta-wrap {
+    padding-top: 48px;
+    padding-bottom: 36px;
+}
+.bc-cat-cta-lead {
+    margin: 12px 0 22px;
+}
+
+/* Return-gift packs (step 5, 23 Dec 2026): no drawn template for this, so a plain card in the
+   same look as the rest of the design (cream page, thin line, rounded corners). One column on
+   phones (step 6 fix, 24 Dec 2026): two columns squeezed the WhatsApp button's text so badly the
+   icon was pushed off. ---- */
+.bc-pack-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+.bc-pack-card {
+    border: 1.5px solid rgba(42, 22, 17, 0.15);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.bc-pack-card .bc-btn {
+    margin-top: 14px;
+}
+@media (min-width: 820px) {
+    .bc-pack-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+/* Step 6 fix (24 Dec 2026): on occasion and Kerala pages, the narrower prose and FAQ blocks
+   (`.bc-wrap` with a 46em cap) were centred by `.bc-wrap`'s own margin:auto, while the headings
+   and card grids above and below them fill the full `.bc-wrap` and so start at its left padding
+   edge. At desktop only, anchor the narrower box to that same left edge instead of centring it,
+   and close the double .bc-sec top-padding gap that showed between two of these blocks in a row. */
+.bc-sec-narrow {
+    max-width: 46em;
+}
+@media (min-width: 820px) {
+    .bc-sec-narrow {
+        margin-left: 0;
+        margin-right: auto;
+    }
+}
+
+/* Collections filter row: only the chips stay sticky under the header (step 5 fix, 23 Dec 2026).
+   Search sits above it and the sort row below it, both scrolling away normally. ---- */
+.bc-collection-filters {
+    position: sticky;
+    z-index: 40;
+    background: #F7F3EE;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+.bc-collection-search-wrap {
+    padding-top: 22px;
+    padding-bottom: 14px;
+}
+.bc-collection-sort-wrap {
+    padding-top: 14px;
+}
+.bc-collection-sort-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+}
+.bc-collection-result-count {
+    font-size: 14px;
+    color: #725852;
+    white-space: nowrap;
+}
+.bc-icon-btn.hidden {
+    display: none;
+}
+.bc-chip-active.bc-chip-active {
+    background: #2A1611;
+    color: #F7F3EE;
+    border-color: #2A1611;
+}
+.bc-sort-select {
+    appearance: none;
+    font: 500 14px Inter, sans-serif;
+    color: #725852;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid #D9B8B0;
+    border-radius: 0;
+    padding: 0 22px 4px 0;
+    cursor: pointer;
+    min-height: 44px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23725852' stroke-width='2.500'%3E%3Cpath d='M3 6l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 50%;
 }

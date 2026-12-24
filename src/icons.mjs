@@ -80,20 +80,34 @@ export const ICON_PATHS_24 = {
   magic_button: 'M10 14.175L11 12l2.175-1L11 10l-1-2.175L9 10l-2.175 1L9 12l1 2.175ZM10 19l-2.5-5.5L2 11l5.5-2.5L10 3l2.5 5.5L18 11l-5.5 2.5L10 19Zm8 2l-1.25-2.75L14 17l2.75-1.25L18 13l1.25 2.75L22 17l-2.75 1.25L18 21Zm-8-10Z',
 };
 
-export const ICON_NAMES = [...Object.keys(ICON_PATHS), ...Object.keys(ICON_PATHS_24)].sort();
+// The approved redesign's own icons (design-pack, 23 Dec 2026). These are drawn with a stroke,
+// not filled, so they are kept apart from the two filled maps above: the sprite gives their
+// <symbol> the stroke attributes and the children inherit them. viewBox "0 0 24 24".
+// Every path here is one "d" with several subpaths, because the sprite writes one <path> per icon.
+export const ICON_PATHS_STROKE = {
+  bc_bag: 'M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0',
+  bc_menu: 'M4 8h16M4 16h16',
+  bc_minus: 'M5 12h14',
+  bc_plus: 'M5 12h14M12 5v14',
+  bc_search: 'M4.5 11a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0M16 16l4 4',
+  bc_whatsapp: 'M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3zM9 8.8c0 3.3 2.9 6.2 6.2 6.2l1-1.7-2-1.1-1 .9a5 5 0 0 1-2.3-2.3l.9-1-1.1-2z',
+};
+
+export const ICON_NAMES = [...Object.keys(ICON_PATHS), ...Object.keys(ICON_PATHS_24), ...Object.keys(ICON_PATHS_STROKE)].sort();
 
 function hasIcon(name) {
-  return Object.hasOwn(ICON_PATHS, name) || Object.hasOwn(ICON_PATHS_24, name);
+  return Object.hasOwn(ICON_PATHS, name) || Object.hasOwn(ICON_PATHS_24, name) || Object.hasOwn(ICON_PATHS_STROKE, name);
 }
 
 // Icon names app.js inserts via HTML template strings (toasts, the "Added to Cart" flash, the
-// sideCart/quick-look markup) rather than ones already sitting in a page's server-rendered HTML.
+// sideCart markup) rather than ones already sitting in a page's server-rendered HTML.
 // app.js is one shared bundle loaded on every page, so a page's trimmed sprite (see
 // trimIconSpriteToUsed below) must always carry these even when none of them appear as a literal
 // <use> in that page's own markup. scripts/test-icons.mjs checks this list against app.js.
 export const DYNAMIC_ICON_NAMES = [
-  'add', 'add_shopping_cart', 'arrow_forward', 'auto_awesome', 'check', 'delete',
-  'done', 'edit_note', 'expand_more', 'palette', 'redeem', 'shopping_basket', 'spa', 'verified', 'visibility',
+  'add', 'add_shopping_cart', 'arrow_forward', 'auto_awesome', 'bc_minus', 'bc_plus', 'bc_whatsapp', 'check',
+  'delete', 'done', 'edit_note', 'expand_more', 'palette', 'redeem', 'shopping_basket', 'spa', 'verified',
+  'visibility',
 ].sort();
 
 // Markup for one icon. It points at a <symbol> in the sprite that index.html carries.
@@ -118,6 +132,9 @@ export const ICON_SPRITE_END = '<!-- icon-sprite:end -->';
 export function getIconSpriteHtml(names = ICON_NAMES) {
   const include = new Set(names);
   const symbols = ICON_NAMES.filter((name) => include.has(name)).map((name) => {
+    if (Object.hasOwn(ICON_PATHS_STROKE, name)) {
+      return `<symbol id="i-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON_PATHS_STROKE[name]}"/></symbol>`;
+    }
     const small = Object.hasOwn(ICON_PATHS_24, name);
     return `<symbol id="i-${name}" viewBox="${small ? '0 0 24 24' : '0 -960 960 960'}"><path d="${small ? ICON_PATHS_24[name] : ICON_PATHS[name]}"/></symbol>`;
   }).join('');

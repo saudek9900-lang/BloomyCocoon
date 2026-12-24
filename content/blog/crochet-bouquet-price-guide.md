@@ -57,9 +57,9 @@ Our range has two kinds of pieces, and the price difference comes from what you 
 
 One add-on is available for gifts, and the price is the same as you see in the cart:
 
-- **Handwritten Calligraphy Card:** +₹49
+- **Handwritten note card:** +₹49
 
-If you add a calligraphy card, you can share the message you would like written on it when you confirm your order on WhatsApp.
+If you add a handwritten note card, you can share the message you would like written on it when you confirm your order on WhatsApp.
 
 ## How ordering works
 
@@ -81,7 +81,7 @@ A few simple ways to decide:
 - **Start with the occasion.** For a quick thank-you or a small surprise, a single stem is enough. For an anniversary or a birthday where you want a bigger moment, choose a bouquet.
 - **Think about colour.** Colours are confirmed with you on WhatsApp, so tell us the shades you like, or the palette of the room or event.
 - **Plan the timing.** Because every bouquet is made by hand, message us at least two weeks before the date you need it.
-- **Add a personal touch.** A calligraphy card with your own message turns a bouquet into something that feels written just for the person receiving it.
+- **Add a personal touch.** A handwritten note card with your own message turns a bouquet into something that feels written just for the person receiving it.
 
 If you are still deciding between a crochet bouquet and fresh flowers, our guide on [crochet bouquets versus fresh flowers](/blog/crochet-bouquet-vs-fresh-flowers) explains how the two compare for keepsake value and care.
 

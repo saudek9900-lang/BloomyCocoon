@@ -12,11 +12,18 @@ import {
     CATEGORY_PRODUCT_FAQS,
     getCategoryFaqHeading,
     getPairsWellWith,
-    formatProductSize
+    formatProductSize,
+    getGiftFinderMatches,
+    buildGiftFinderWhatsAppUrl,
+    HOME_MORE_GIFTS_IDS,
+    COLLECTION_FEATURED_FIRST_IDS
 } from './src/route-content.mjs';
-import { getProductAltText, getMaterialBadge } from './src/product-cards.mjs';
+import { getProductAltText, CATEGORY_SINGULAR, PRODUCT_CARD_SIZES } from './src/product-cards.mjs';
+import { getSizeDiagramSvg } from './src/product-size-diagram.mjs';
+import { PHOTO_COLOUR, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from './src/product-colours.mjs';
 import { hydrateOrderPlaceholders } from './src/order-steps.mjs';
 import { setIcon } from './src/icons.mjs';
+import { hydrateSiteFooter, syncFooterGroups } from './src/site-footer.mjs';
 
 /* BloomyCocoon Main Application Controller */
 
@@ -87,9 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
 };
     const responsiveImageWidths = [320, 480, 640];
     const staticResponsiveImagePaths = [
-        "images/about_process.png",
-        "images/yarn_storage.png",
-        "images/contact_workspace.png"
+        "images/about_process.png"
     ];
     let responsiveImagePathsCache = null;
 
@@ -1144,12 +1149,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!whatsappFloat) return;
 
         let msg = "Hi BloomyCocoon, I would like to enquire about handmade crochet gifts and custom orders.";
-        let label = "WhatsApp Us";
+        let label = "Ask on WhatsApp";
 
         if (cart && cart.length > 0) {
             const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            msg = `Hi BloomyCocoon! 🌸 I have ${totalQty} handcrafted item${totalQty === 1 ? '' : 's'} in my basket and would like to confirm my order.`;
-            label = "Order via WhatsApp";
+            msg = `Hi BloomyCocoon! 🌸 I have ${totalQty} handcrafted item${totalQty === 1 ? '' : 's'} in my cart and would like to confirm my order.`;
+            label = "Order on WhatsApp";
         } else if (screenId === 'screen-collection') {
             if (activeFilterCategory && activeFilterCategory !== 'all') {
                 const catLabel = getCategoryLabel(activeFilterCategory);
@@ -1224,7 +1229,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (link.closest('footer')) return 'footer';
         if (link.closest('#site-header, #mobile-menu')) return 'header_nav';
         if (link.closest('#sideCart, #screen-cart')) return 'cart';
-        if (link.closest('#quick-look-modal, #screen-product-detail')) return 'product';
+        if (link.closest('#screen-product-detail')) return 'product';
         if (location.pathname.startsWith('/blog')) return 'blog';
         const screenId = link.closest('.screen')?.id || currentScreen;
         if (screenId === 'screen-custom-orders') return 'custom_order';
@@ -1288,13 +1293,9 @@ document.addEventListener('DOMContentLoaded', () => {
         let message = "Hello BloomyCocoon! 🌸 I would like to place an order for these handmade crochet items:\n\n";
 
         cart.forEach((item, index) => {
-            const catalogItem = collectionProducts.find(p => p.id === item.id);
-            const badge = item.badge || catalogItem?.badge || '';
             const lineSubtotal = getSafePrice(item.price) * item.qty;
 
-            message += `${index + 1}. *${item.name}*`;
-            if (badge) message += ` [${badge}]`;
-            message += `\n`;
+            message += `${index + 1}. *${item.name}*\n`;
             message += `   Category: ${getCategoryLabel(item.category)}\n`;
             message += `   Qty: ${item.qty} × ₹${formatPrice(getSafePrice(item.price))} = ₹${formatPrice(lineSubtotal)}\n`;
             if (item.itemNote && item.itemNote.trim()) {
@@ -1314,9 +1315,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (hasAddons) {
             message += `🎁 *Gift add-ons:*\n`;
             if (cartGiftAddons.card.enabled) {
-                message += `• Handwritten Calligraphy Card (+₹${cartGiftAddons.card.price})\n`;
-                if (cartGiftAddons.card.message && cartGiftAddons.card.message.trim()) {
-                    message += `  Card Message: "${cartGiftAddons.card.message.trim()}"\n`;
+                message += `• Handwritten note card (+₹${cartGiftAddons.card.price})\n`;
+                const cardMessage = (cartGiftAddons.card.message || '').trim();
+                if (cardMessage) {
+                    message += `  Card message: "${cardMessage}"\n`;
                 }
             }
             message += `\n`;
@@ -1329,9 +1331,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             message += `*Starting Total:* ₹${formatPrice(itemsSubtotal)}\n`;
         }
-        message += `• About 50% advance via UPI (to start crafting): approx. ₹${formatPrice(advanceAmount)}\n`;
-        message += `• About 50% balance (before dispatch): approx. ₹${formatPrice(balanceAmount)}\n`;
-        message += `(These amounts are estimates. The exact amount is confirmed on WhatsApp.)\n\n`;
+        message += `• 50% advance (to start crafting), after we confirm: about ₹${formatPrice(advanceAmount)}\n`;
+        message += `• 50% balance, before dispatch: about ₹${formatPrice(balanceAmount)}\n\n`;
 
         if (note) {
             message += `*Order Notes / Delivery Details:*\n${note}\n\n`;
@@ -1344,8 +1345,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // Custom Order step state
-    let orderStep = 1;
+    // Custom order state (one page, step 6, 24 Dec 2026)
     const orderData = {
         type: null,
         color: null,
@@ -1558,17 +1558,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let detailCurrentProduct = null;
     let detailGalleryItems = [];
     let detailGalleryIndex = 0;
-    let detailSelectedQty = 1;
+    let detailSelectedColour = PHOTO_COLOUR;
     let detailSelectedAddons = {
         card: false
-    };
-
-    window.changeProductDetailQty = function(delta) {
-        detailSelectedQty = Math.max(1, Math.min(20, detailSelectedQty + delta));
-        const qtyVal = document.getElementById('detail-qty-val');
-        if (qtyVal) qtyVal.textContent = String(detailSelectedQty);
-        updateProductDetailActionLabels();
-        updateProductDetailWhatsAppLinks();
     };
 
     window.updateProductDetailAddons = function() {
@@ -1576,49 +1568,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
         detailSelectedAddons.card = Boolean(cardCheckbox?.checked);
 
-        updateProductDetailActionLabels();
         updateProductDetailWhatsAppLinks();
     };
 
-    function updateProductDetailActionLabels() {
-        if (!detailCurrentProduct) return;
-        const basePrice = Number(detailCurrentProduct.startingPrice) || 149;
-        let addonsCost = 0;
-        if (detailSelectedAddons.card) addonsCost += 49;
-
-        const totalEst = (basePrice * detailSelectedQty) + addonsCost;
-        
-        const addBtnText = document.getElementById('detail-add-to-cart-text');
-        if (addBtnText) {
-            addBtnText.textContent = detailSelectedQty > 1 ? `Add ${detailSelectedQty} to Cart • ₹${totalEst}` : (addonsCost > 0 ? `Add to Cart • ₹${totalEst}` : `Add to Cart`);
-        }
-
-        const stickyPrice = document.getElementById('detail-sticky-price');
-        if (stickyPrice) {
-            const basePriceText = `Starting from ₹${basePrice}`;
-            stickyPrice.textContent = detailSelectedQty > 1 || addonsCost > 0 ? `Total: ₹${totalEst}` : basePriceText;
-        }
+    // The seven round colour choices. Picking one updates the name next to "Colours:",
+    // the preview of the message and both order buttons.
+    function setupProductColours(product) {
+        const wrap = document.getElementById('detail-colours');
+        if (!wrap) return;
+        wrap.innerHTML = getColourSwatchesHtml(getThumbnailImage(getProductImage(product)), PHOTO_COLOUR);
+        wrap.querySelectorAll('[data-colour]').forEach((btn) => {
+            btn.onclick = () => {
+                detailSelectedColour = btn.getAttribute('data-colour');
+                wrap.querySelectorAll('[data-colour]').forEach((other) => {
+                    other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+                });
+                const nameEl = document.getElementById('detail-colour-name');
+                if (nameEl) nameEl.textContent = detailSelectedColour;
+                updateProductDetailWhatsAppLinks();
+            };
+        });
     }
 
+    // One message for the preview bubble and for both order buttons.
     function updateProductDetailWhatsAppLinks() {
         if (!detailCurrentProduct) return;
-        const basePrice = Number(detailCurrentProduct.startingPrice) || 149;
-        let addonsCost = 0;
-        const addonsList = [];
-        if (detailSelectedAddons.card) {
-            addonsCost += 49;
-            addonsList.push('Calligraphy Note Card (+₹49)');
-        }
+        const options = {
+            name: detailCurrentProduct.name,
+            price: Number(detailCurrentProduct.startingPrice) || 149,
+            colour: detailSelectedColour,
+            noteCard: detailSelectedAddons.card
+        };
+        const preview = document.getElementById('detail-wa-preview');
+        if (preview) preview.textContent = buildProductWhatsAppMessage(options);
 
-        const totalEst = (basePrice * detailSelectedQty) + addonsCost;
-        let message = `Hi BloomyCocoon, I would like to order ${detailSelectedQty > 1 ? `${detailSelectedQty}x ` : ''}${detailCurrentProduct.name} (Starting from ₹${basePrice}${detailSelectedQty > 1 ? ' each' : ''}).`;
-        if (addonsList.length > 0) {
-            message += `\nAdd-ons: ${addonsList.join(', ')}.`;
-            message += `\nEstimated starting total: ₹${totalEst}.`;
-        }
-        message += `\nWhat colours and custom options are available?`;
-
-        const waUrl = `https://wa.me/919061174579?text=${encodeURIComponent(message)}`;
+        const waUrl = buildProductWhatsAppUrl(options);
         const mainWaBtn = document.getElementById('detail-whatsapp-btn');
         if (mainWaBtn) mainWaBtn.href = waUrl;
         const stickyWaBtn = document.getElementById('detail-sticky-wa-btn');
@@ -1627,8 +1611,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.handleDetailAddToCart = function() {
         if (!detailCurrentProduct) return;
-        
-        // Add to cart with quantity
+
+        // One of each. The quantity control lives in the cart now, not on this page.
         addToCart(
             detailCurrentProduct.id,
             detailCurrentProduct.name,
@@ -1637,46 +1621,32 @@ document.addEventListener('DOMContentLoaded', () => {
             getProductImage(detailCurrentProduct),
             detailCurrentProduct.badge,
             detailCurrentProduct.description,
-            detailSelectedQty
+            1
         );
 
-        // If any gifting addons were selected, enable them in the cart
+        // The chosen colour travels with the item as its note, unless it is the photo's own.
+        const cartItem = cart.find((item) => item.id === detailCurrentProduct.id);
+        if (cartItem && detailSelectedColour !== PHOTO_COLOUR) {
+            const colourNote = `Colours: ${detailSelectedColour}`;
+            if (!cartItem.itemNote || /^Colours: /.test(cartItem.itemNote)) {
+                cartItem.itemNote = colourNote;
+                saveCartToStorage();
+            }
+        }
+
+        // If the note card was ticked, turn it on in the cart too
         if (detailSelectedAddons.card && cartGiftAddons.card) {
             cartGiftAddons.card.enabled = true;
         }
-        if (detailSelectedAddons.card) {
-            renderCart();
-        }
+        renderCart();
 
         // Tactile microinteraction confirmation on button
-        const addBtn = document.getElementById('detail-add-to-cart-btn');
         const addBtnText = document.getElementById('detail-add-to-cart-text');
         if (addBtnText) {
-            addBtnText.textContent = 'Added to Cart ✓';
-            if (addBtn) addBtn.classList.add('bg-tertiary');
+            addBtnText.textContent = 'Added to cart ✓';
             setTimeout(() => {
-                updateProductDetailActionLabels();
-                if (addBtn) addBtn.classList.remove('bg-tertiary');
+                addBtnText.textContent = 'Add to cart';
             }, 1500);
-        }
-
-        const stickyAddBtn = document.getElementById('detail-sticky-add-btn');
-        if (stickyAddBtn) {
-            const stickyIcon = document.getElementById('detail-sticky-add-icon');
-            const stickyText = document.getElementById('detail-sticky-add-text');
-            if (stickyIcon && stickyText) {
-                setIcon(stickyIcon, 'check');
-                stickyText.textContent = 'Added to Cart';
-                setTimeout(() => {
-                    setIcon(stickyIcon, 'add_shopping_cart');
-                    stickyText.textContent = 'Add to Cart';
-                }, 1500);
-            } else {
-                stickyAddBtn.innerHTML = `<svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Added to Cart</span>`;
-                setTimeout(() => {
-                    stickyAddBtn.innerHTML = `<svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-add_shopping_cart"/></svg><span>Add to Cart</span>`;
-                }, 1500);
-            }
         }
     };
 
@@ -1761,11 +1731,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const pictureIdAttr = i === 0 ? ' id="detail-product-picture"' : '';
             const imgIdAttr = i === 0 ? ' id="detail-product-img"' : '';
             const loadingAttrs = i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
-            return `<div class="snap-start shrink-0 w-full h-full" data-gallery-slide="${i}">
-                        <picture${pictureIdAttr} class="contents">
-                            <source srcset="${escapeHTML(srcset)}" sizes="(min-width: 768px) 50vw, 92vw" type="image/webp">
-                            <img${imgIdAttr} src="${escapeHTML(webpFull)}" alt="${escapeHTML(item.alt)}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" width="600" height="450" ${loadingAttrs} decoding="async">
-                        </picture>
+            return `<div class="bc-gallery-slide" data-gallery-slide="${i}">
+                        <button type="button" class="bc-gallery-zoom" onclick="openProductLightbox(undefined, undefined, this)" aria-label="See this photo larger">
+                            <picture${pictureIdAttr} class="contents">
+                                <source srcset="${escapeHTML(srcset)}" sizes="(min-width: 820px) 50vw, 100vw" type="image/webp">
+                                <img${imgIdAttr} src="${escapeHTML(webpFull)}" alt="${escapeHTML(item.alt)}" width="600" height="450" ${loadingAttrs} decoding="async">
+                            </picture>
+                        </button>
                     </div>`;
         }).join('');
         track.scrollLeft = 0;
@@ -1773,7 +1745,6 @@ document.addEventListener('DOMContentLoaded', () => {
         [prevBtn, nextBtn].forEach((btn) => {
             if (!btn) return;
             btn.classList.toggle('hidden', !hasGallery);
-            btn.classList.toggle('flex', hasGallery);
         });
         if (countEl) {
             countEl.classList.toggle('hidden', !hasGallery);
@@ -1785,8 +1756,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (thumbsEl) {
                 thumbsEl.querySelectorAll('[data-gallery-thumb]').forEach((btn) => {
                     const isActive = Number(btn.getAttribute('data-gallery-thumb')) === index;
-                    btn.classList.toggle('border-secondary', isActive);
-                    btn.classList.toggle('border-transparent', !isActive);
                     btn.setAttribute('aria-current', isActive ? 'true' : 'false');
                 });
             }
@@ -1803,15 +1772,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (hasGallery) {
                 thumbsEl.innerHTML = items.map((item, i) => {
                     const thumbSrc = getThumbnailImage(item.image);
-                    return `<button type="button" class="gallery-thumb-btn rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-secondary' : 'border-transparent'} aspect-square bg-primary-container" data-gallery-thumb="${i}" aria-label="Show photo ${i + 1} of ${items.length}" aria-current="${i === 0 ? 'true' : 'false'}"><img src="${escapeHTML(thumbSrc)}" alt="" width="80" height="80" loading="lazy" decoding="async" class="w-full h-full object-cover"></button>`;
+                    return `<button type="button" class="bc-gallery-thumb" data-gallery-thumb="${i}" aria-label="Show photo ${i + 1} of ${items.length}" aria-current="${i === 0 ? 'true' : 'false'}"><img src="${escapeHTML(thumbSrc)}" alt="" width="80" height="80" loading="lazy" decoding="async"></button>`;
                 }).join('');
-                thumbsEl.className = 'grid grid-cols-6 gap-2';
+                thumbsEl.className = 'bc-gallery-thumbs';
                 thumbsEl.querySelectorAll('[data-gallery-thumb]').forEach((btn) => {
                     btn.onclick = () => goToSlide(Number(btn.getAttribute('data-gallery-thumb')));
                 });
             } else {
                 thumbsEl.innerHTML = '';
-                thumbsEl.className = 'hidden';
+                thumbsEl.className = 'bc-gallery-thumbs hidden';
             }
         }
 
@@ -1837,14 +1806,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         detailCurrentProduct = product;
         trackProductView(product);
-        detailSelectedQty = 1;
+        detailSelectedColour = PHOTO_COLOUR;
         detailSelectedAddons = { card: false };
 
-        // Reset quantity & checkboxes
-        const qtyVal = document.getElementById('detail-qty-val');
-        if (qtyVal) qtyVal.textContent = '1';
+        // Reset the note card tick and the colour name
         const cardBox = document.getElementById('detail-addon-card');
         if (cardBox) cardBox.checked = false;
+        const colourNameEl = document.getElementById('detail-colour-name');
+        if (colourNameEl) colourNameEl.textContent = PHOTO_COLOUR;
+        setupProductColours(product);
 
         const catLabel = getCategoryLabel(product.category);
         const breadcrumbCat = document.getElementById('detail-breadcrumb-cat');
@@ -1869,19 +1839,6 @@ document.addEventListener('DOMContentLoaded', () => {
             lightboxImg.alt = `${product.name} - Handcrafted crochet stitch detail`;
         }
 
-        const badgeEl = document.getElementById('detail-product-badge');
-        if (badgeEl) {
-            if (product.badge) {
-                badgeEl.textContent = product.badge;
-                badgeEl.classList.remove('hidden');
-            } else {
-                badgeEl.classList.add('hidden');
-            }
-        }
-
-        const catEl = document.getElementById('detail-product-category');
-        if (catEl) catEl.textContent = catLabel;
-
         const nameEl = document.getElementById('detail-product-name');
         if (nameEl) nameEl.textContent = product.name;
 
@@ -1889,24 +1846,28 @@ document.addEventListener('DOMContentLoaded', () => {
         const safePrice = Number(product.startingPrice) || 149;
         if (priceEl) priceEl.textContent = `Starting from ₹${safePrice}`;
 
-        const fixedPriceNoteEl = document.getElementById('detail-fixed-price-note');
-        if (fixedPriceNoteEl) fixedPriceNoteEl.classList.toggle('hidden', !isFixedPrice(product));
-
-        const materialBadge = getMaterialBadge(product);
-        const materialBadgeTextEl = document.getElementById('detail-badge-material');
-        if (materialBadgeTextEl) materialBadgeTextEl.textContent = materialBadge.text;
-        const materialBadgeIconEl = document.getElementById('detail-badge-material-icon');
-        if (materialBadgeIconEl) setIcon(materialBadgeIconEl, materialBadge.icon);
-
+        // "How big is it?": the drawing, then the size as text.
+        const sizeBlockEl = document.getElementById('detail-size-block');
+        const sizeCardEl = document.getElementById('detail-size-card');
         const sizeEl = document.getElementById('detail-product-size');
-        if (sizeEl) {
-            const sizeText = formatProductSize(product);
-            sizeEl.innerHTML = sizeText
-                ? `<span class="font-semibold text-on-surface">${escapeHTML(sizeText)}</span> — size and details are confirmed on WhatsApp when ordering.`
-                : '';
-            sizeEl.classList.toggle('hidden', !sizeText);
-        }
+        const sizeSvg = getSizeDiagramSvg(product);
+        const sizeText = formatProductSize(product);
+        if (sizeCardEl) sizeCardEl.innerHTML = sizeSvg || '';
+        if (sizeEl) sizeEl.textContent = sizeText ? `${sizeText}. Any change is agreed with you on WhatsApp.` : '';
+        if (sizeBlockEl) sizeBlockEl.classList.toggle('hidden', !sizeSvg);
 
+        // "About this <category>": the short description, then the long text (static pages
+        // get the long text from content/products/<id>.md at build time).
+        const aboutHeadingEl = document.getElementById('detail-about-heading');
+        if (aboutHeadingEl) aboutHeadingEl.textContent = `About this ${CATEGORY_SINGULAR[product.category] || 'gift'}`;
+        // The long text comes from content/products/<id>.md and is only in the static page the
+        // build wrote (data-about-for says whose it is). Tapping through to another product
+        // drops it rather than leaving the wrong product's text behind.
+        const aboutBodyEl = document.getElementById('detail-about-body');
+        if (aboutBodyEl && aboutBodyEl.dataset.aboutFor !== product.id) {
+            aboutBodyEl.innerHTML = '<p id="detail-product-desc"></p>';
+            aboutBodyEl.dataset.aboutFor = product.id;
+        }
         const descEl = document.getElementById('detail-product-desc');
         if (descEl) descEl.textContent = product.description || 'Handcrafted to order with premium yarn.';
 
@@ -1914,7 +1875,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (occasionLinksEl) {
             const matchingOccasions = getMatchingOccasions(product.id);
             occasionLinksEl.innerHTML = matchingOccasions.length > 0
-                ? `Also a great fit for: ${matchingOccasions.map(o => `<a href="${escapeHTML(o.path)}" class="text-secondary font-semibold hover:underline">${escapeHTML(o.label)}</a>`).join(' &middot; ')}`
+                ? `<span class="bc-links-label">Also a great fit for</span><div class="bc-chip-row">${matchingOccasions.map(o => `<a class="bc-chip" href="${escapeHTML(o.path)}">${escapeHTML(o.label)}</a>`).join('')}</div>`
                 : '';
         }
 
@@ -1925,14 +1886,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (faqAccordionEl) {
             const categoryFaqs = CATEGORY_PRODUCT_FAQS[product.category] || [];
             faqAccordionEl.innerHTML = categoryFaqs.map(([question, answer]) => `
-                        <details class="faq-details group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>${escapeHTML(question)}</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">
-                                ${escapeHTML(answer)}
-                            </p>
+                        <details class="faq-details">
+                            <summary><span>${escapeHTML(question)}</span></summary>
+                            <p>${escapeHTML(answer)}</p>
                         </details>`).join('');
         }
         const faqHeadingEl = document.getElementById('detail-faq-heading');
@@ -1942,26 +1898,20 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pairsWithEl) {
             const pairsWith = getPairsWellWith(product.id, collectionProducts);
             pairsWithEl.innerHTML = pairsWith.length === 2
-                ? `Pairs well with: ${pairsWith.map(p => `<a href="/products/${escapeHTML(p.id)}" class="text-secondary font-semibold hover:underline">${escapeHTML(p.name)}</a>`).join(' &middot; ')}`
+                ? `<span class="bc-links-label">Pairs well with</span><div class="bc-chip-row">${pairsWith.map(p => `<a class="bc-chip" href="/products/${escapeHTML(p.id)}">${escapeHTML(p.name)}</a>`).join('')}</div>`
                 : '';
         }
 
         const addBtn = document.getElementById('detail-add-to-cart-btn');
         if (addBtn) addBtn.setAttribute('data-add-to-cart', product.id);
 
-        // Sticky bar sync
-        const stickyImg = document.getElementById('detail-sticky-img');
-        if (stickyImg) {
-            stickyImg.src = getThumbnailImage(imagePath);
-            stickyImg.alt = product.name;
-        }
+        // Phone order bar
         const stickyName = document.getElementById('detail-sticky-name');
         if (stickyName) stickyName.textContent = product.name;
 
         const stickyPrice = document.getElementById('detail-sticky-price');
-        if (stickyPrice) stickyPrice.textContent = `Starting from ₹${safePrice}`;
+        if (stickyPrice) stickyPrice.textContent = `From ₹${safePrice}`;
 
-        updateProductDetailActionLabels();
         updateProductDetailWhatsAppLinks();
 
         // Related items
@@ -2309,7 +2259,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Handle deep-linking on page load
     normalizeLegacyHashRoute();
     const initialScreen = getScreenIdFromPath(window.location.pathname) || currentScreen || 'screen-home';
-    window.history.replaceState({ screenId: initialScreen, targetPath: window.location.pathname }, '', getRouteForScreen(initialScreen, window.location.search, window.location.pathname));
+    // Keep the fragment, or the browser never jumps to a linked section.
+    window.history.replaceState({ screenId: initialScreen, targetPath: window.location.pathname }, '', getRouteForScreen(initialScreen, window.location.search, window.location.pathname) + window.location.hash);
     syncScreenMetadata(initialScreen, window.location.pathname);
     syncNavigationUI();
     if (initialScreen !== currentScreen && document.getElementById(initialScreen)) {
@@ -2500,31 +2451,6 @@ document.addEventListener('DOMContentLoaded', () => {
         // Logo links go Home with push_back
         bindNav('[data-nav-logo], .nav-logo, header div.font-display-lg-mobile a, nav div.font-display-lg-mobile a, nav a:contains("BloomyCocoon")', 'screen-home', 'push_back');
         
-        // Ensure manual binders for logos because exact selectors are nested
-        document.querySelectorAll('a, div').forEach(el => {
-            const text = el.innerText.trim();
-            if (text === 'BloomyCocoon') {
-                el.style.cursor = 'pointer';
-                el.addEventListener('click', (e) => {
-                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
-                    if (!document.getElementById('screen-home')) {
-                        if (el.tagName === 'A' && el.getAttribute('href')) return;
-                        window.location.href = '/';
-                        return;
-                    }
-                    e.preventDefault();
-                    if (currentScreen !== 'screen-home') {
-                        navigateTo('screen-home', 'push_back');
-                        setTimeout(() => {
-                            window.scrollTo({ top: 0, behavior: 'instant' });
-                        }, 460);
-                    } else {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }
-                });
-            }
-        });
-
         // Collection navigation
         bindNav('nav a[href*="collection"], nav a[href="#collection"], a:contains("Handmade Collection"), a:contains("Collection")', 'screen-collection', 'push');
         bindNav('a:contains("Explore Collection"), button:contains("Explore Collection"), a:contains("View Collections"), button:contains("View Collections"), a:contains("View All")', 'screen-collection', 'push');
@@ -2544,32 +2470,8 @@ document.addEventListener('DOMContentLoaded', () => {
         bindNav('nav a[href*="contact"], nav a[href="#contact"], a:contains("Contact Us")', 'screen-contact', 'push');
     }
 
-    function setupPolicyFooterLinks() {
-        const policyLinks = [
-            ['Shipping & Delivery', '/shipping-delivery'],
-            ['Returns & Cancellations', '/returns-cancellations'],
-            ['Privacy Policy', '/privacy-policy'],
-            ['Order Terms', '/order-terms'],
-            ['Crochet Care', '/crochet-care'],
-            ['Workshops', '/workshops'],
-            ['Blog', '/blog']
-        ];
-
-        document.querySelectorAll('footer nav[aria-label="Footer navigation"]').forEach((footerNav) => {
-            if (footerNav.querySelector('[data-policy-footer-links]')) return;
-
-            const policyGroup = document.createElement('span');
-            policyGroup.dataset.policyFooterLinks = 'true';
-            policyGroup.className = 'contents';
-            policyGroup.innerHTML = policyLinks.map(([label, href]) => (
-                `<a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="${href}">${label}</a>`
-            )).join('');
-            footerNav.append(policyGroup);
-        });
-    }
-
     // ----------------------------------------------------
-    // 4. INTERACTIVE SHOPPING BASKET
+    // 4. INTERACTIVE SHOPPING CART
     // ----------------------------------------------------
     const activeOverlays = [];
     const overlayStateMap = new WeakMap();
@@ -2721,9 +2623,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const whatsappFloat = document.getElementById('whatsapp-global-float');
         if (!whatsappFloat) return;
         const isCartOpen = document.getElementById('sideCart')?.classList.contains('cart-visible');
-        whatsappFloat.classList.toggle('whatsapp-hidden', isCartOpen || screenId === 'screen-custom-orders' || screenId === 'screen-cart');
-        whatsappFloat.classList.toggle('whatsapp-product-mobile-hide', screenId === 'screen-product-detail');
-        if (!isCartOpen && screenId !== 'screen-custom-orders' && screenId !== 'screen-cart') {
+        const hidden = Boolean(isCartOpen)
+            || screenId === 'screen-custom-orders'
+            || screenId === 'screen-cart'
+            || screenId === 'screen-product-detail';
+        whatsappFloat.classList.toggle('whatsapp-hidden', hidden);
+        document.getElementById('whatsapp-bar')?.classList.toggle('whatsapp-hidden', hidden);
+        if (!hidden) {
             updateContextualWhatsAppFloat(screenId);
         }
     }
@@ -3042,24 +2948,13 @@ document.addEventListener('DOMContentLoaded', () => {
             closeAllNavDropdowns({ restoreFocus: false });
         }
 
-        const qlBtn = e.target.closest?.('[data-quick-look]');
-        if (qlBtn) {
-            const productId = qlBtn.dataset.quickLook;
-            if (productId) window.openQuickLook?.(productId, qlBtn);
-            return;
-        }
-
         const addBtn = e.target.closest?.('[data-add-to-cart]');
         if (addBtn) {
             const productId = addBtn.dataset.addToCart;
             if (
-                addBtn.id !== 'modal-add-to-cart-btn' &&
                 addBtn.id !== 'detail-add-to-cart-btn' &&
-                addBtn.id !== 'detail-sticky-add-btn' &&
                 productId &&
-                productId !== 'modal' &&
-                productId !== 'detail' &&
-                productId !== 'sticky'
+                productId !== 'detail'
             ) {
                 const product = collectionProducts.find(item => item.id === productId);
                 if (product) {
@@ -3074,7 +2969,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const eventPath = typeof e.composedPath === 'function' ? e.composedPath() : [];
         const clickedInsideCart = eventPath.includes(sideCart) || sideCart.contains(e.target);
-        const cartControlSelector = '[aria-controls="sideCart"], [data-add-to-cart], #detail-add-to-cart-btn, #detail-sticky-add-btn, #modal-add-to-cart-btn';
+        const cartControlSelector = '[aria-controls="sideCart"], [data-add-to-cart], #detail-add-to-cart-btn';
         const clickedCartControl = Boolean(
             e.target.closest?.(cartControlSelector) ||
             eventPath.some(el => el instanceof Element && el.matches?.(cartControlSelector))
@@ -3281,175 +3176,86 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    function buildGiftingTouchesHtml(isDrawer = true) {
+    // Step 7 (24 Dec 2026): the checkbox is the drawn plain checkbox; the card-message
+    // textarea is not in the drawing, so it goes below in the same .bc-field style (design-
+    // pack/README.md rule 3), shown only while the card is ticked.
+    // Only renderPageCartItems calls this now; the sideCart drawer keeps its own simpler markup.
+    function buildGiftingTouchesHtml() {
+        const cardChecked = cartGiftAddons.card.enabled;
+        const cardMessage = cartGiftAddons.card.message || '';
         return `
-            <div class="cart-gifting-section bg-surface-container/70 border border-outline-variant/25 rounded-2xl ${isDrawer ? 'p-3.5 space-y-3 mt-3' : 'p-5 sm:p-6 space-y-4 mt-6 shadow-sm'}">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <svg class="icon text-secondary text-[20px]" aria-hidden="true" focusable="false"><use href="#i-redeem"/></svg>
-                        <span class="font-label-md ${isDrawer ? 'text-xs' : 'text-sm'} font-bold text-on-surface">Make It Extra Special</span>
-                    </div>
-                    <span class="text-[10px] text-secondary font-semibold bg-white/80 px-2.5 py-0.5 rounded-full border border-secondary/15">Artisan Touches</span>
-                </div>
-                
-                <div class="space-y-2.5">
-                    <!-- 1. Calligraphy Card -->
-                    <div class="gift-addon-item bg-white/95 rounded-xl p-3 border transition-all ${cartGiftAddons.card.enabled ? 'border-secondary ring-1 ring-secondary/30 bg-secondary/5' : 'border-outline-variant/20 hover:border-outline-variant/40'}">
-                        <label class="flex items-start gap-3 cursor-pointer min-h-[44px]">
-                            <input type="checkbox" data-gift-addon="card" onchange="toggleGiftAddon('card')" ${cartGiftAddons.card.enabled ? 'checked' : ''} class="mt-0.5 rounded text-secondary focus:ring-secondary accent-secondary w-5 h-5 cursor-pointer">
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-label-md text-xs font-bold text-on-surface"><svg aria-hidden="true" class="icon text-[14px] align-middle" focusable="false"><use href="#i-edit_note"/></svg> Handwritten Calligraphy Card</span>
-                                    <span class="text-xs font-bold text-secondary tabular-nums">+₹${cartGiftAddons.card.price}</span>
-                                </div>
-                                <p class="text-[11px] text-on-surface-variant/80 mt-0.5">Written on craft cardstock with custom wax seal stamp</p>
-                            </div>
-                        </label>
-                        ${cartGiftAddons.card.enabled ? `
-                            <div class="mt-2.5 pt-2 border-t border-secondary/15 animate-fadeIn">
-                                <textarea data-gift-card-message="true" maxlength="150" rows="2" oninput="updateGiftCardMessage(this.value)" placeholder="Enter message for recipient (e.g., Happy 25th Birthday Ammu! Always blooming ❤️ - Rahul)" class="w-full bg-white border border-outline-variant/30 rounded-lg p-2.5 text-base md:text-xs text-on-surface placeholder:text-on-surface-variant/75 focus:ring-1 focus:ring-secondary/40 focus:border-secondary transition-all">${escapeHTML(cartGiftAddons.card.message || '')}</textarea>
-                                <div class="flex justify-between items-center text-[10px] text-on-surface-variant/80 mt-1">
-                                    <span>Tucked securely inside your order</span>
-                                    <span class="gift-card-chars tabular-nums">${(cartGiftAddons.card.message || '').length}/150</span>
-                                </div>
-                            </div>
-                        ` : ''}
-                    </div>
-                </div>
+            <div class="gift-addon-item">
+                <label class="bc-note-row">
+                    <input type="checkbox" data-gift-addon="card" onchange="toggleGiftAddon('card')" ${cardChecked ? 'checked' : ''}>
+                    <span style="flex: 1">Add a handwritten note card</span>
+                    <b>+ ₹${cartGiftAddons.card.price}</b>
+                </label>
             </div>
+            ${cardChecked ? `
+                <label class="bc-field" style="margin-top: 18px">What should the card say? (optional)
+                    <textarea data-gift-card-message maxlength="150" rows="2" placeholder="e.g. Happy Birthday! With love, Aisha" oninput="updateGiftCardMessage(this.value)">${escapeHTML(cardMessage)}</textarea>
+                </label>
+                <p style="font-size: 13px; text-align: right; margin-top: 4px; color: #725852"><span class="gift-card-chars" id="gift-card-chars">${cardMessage.length}/150</span></p>
+            ` : ''}
+            <label class="bc-field" style="margin-top: 22px">Colours, date or a note for us (optional)
+                <textarea id="cart-page-customer-note" rows="3" placeholder="e.g. blush pink petals, a date you need it by, or a delivery note"></textarea>
+            </label>
         `;
     }
 
+    // Step 7 fix (24 Dec 2026): "You may like" used to be nested in this empty-state block,
+    // which itself sits in the left column of the cart page's two-column grid. Desktop then
+    // squeezed its 4-up grid into half the page width, with the + buttons covering the names.
+    // It is now its own full-width section below (#cart-you-may-like-section in index.html),
+    // filled by renderCart(), matching how "Small gifts to add" is already laid out.
     function renderPageEmptyCart() {
-        const pickIds = ['single-crochet-rose', 'bunny-plushie', 'strawberry-keychain', 'couple-bouquet-combo'];
-        const popularPicks = pickIds.map(id => collectionProducts.find(p => p.id === id)).filter(Boolean);
-
-        let picksHtml = '';
-        popularPicks.forEach(pick => {
-            const catalogItem = pick;
-            const img = getProductImage(catalogItem);
-            const safePrice = getSafePrice(catalogItem.startingPrice);
-            const categoryLabel = getCategoryLabel(catalogItem.category);
-
-            picksHtml += `
-                <div class="bg-white/90 border border-outline-variant/20 rounded-2xl p-3 flex flex-col justify-between hover:shadow-sm transition-all group">
-                    <div class="relative mb-2">
-                        <a href="/products/${catalogItem.id}" class="block">
-                            <img src="${escapeHTML(getThumbnailImage(img))}" alt="${escapeHTML(catalogItem.name)}" class="w-full h-32 sm:h-36 object-cover rounded-xl border border-outline-variant/15 group-hover:scale-105 transition-transform" width="200" height="150" loading="lazy">
-                        </a>
-                        <button type="button" data-quick-look="${catalogItem.id}" class="quick-look-btn absolute bottom-2 right-2 w-11 h-11 min-w-[44px] min-h-[44px] p-0 rounded-full bg-white/90 hover:bg-white backdrop-blur-sm text-secondary border border-secondary/20 shadow-sm flex items-center justify-center focus-visible:opacity-100 transition-all cursor-pointer" aria-label="Quick look at ${escapeHTML(catalogItem.name)}">
-                            <svg class="icon text-[20px] leading-none" aria-hidden="true" focusable="false"><use href="#i-visibility"/></svg>
-                        </button>
-                    </div>
-                    <div>
-                        <a href="/products/${catalogItem.id}" class="font-label-md text-xs sm:text-sm font-bold text-secondary hover:underline truncate block">${escapeHTML(catalogItem.name)}</a>
-                        <div class="flex items-center justify-between text-[11px] text-on-surface-variant mt-1">
-                            <span>${escapeHTML(categoryLabel)}</span>
-                            <span class="font-bold text-secondary tabular-nums">Starting ₹${formatPrice(safePrice)}</span>
-                        </div>
-                    </div>
-                    <button type="button" data-add-to-cart="${catalogItem.id}" aria-controls="sideCart" class="mt-3 w-full bg-secondary hover:bg-secondary/90 text-white text-xs font-semibold py-2 px-3 rounded-full flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-95 min-h-[44px]">
-                        <svg class="icon text-[15px]" aria-hidden="true" focusable="false"><use href="#i-add"/></svg>
-                        <span>Add to Basket</span>
-                    </button>
-                </div>
-            `;
-        });
-
         return `
-            <div class="space-y-6">
-                <div class="text-center py-12 px-6 rounded-3xl bg-surface-container-low/70 border border-outline-variant/20 flex flex-col items-center gap-3">
-                    <div class="w-16 h-16 rounded-full bg-primary-container/70 flex items-center justify-center text-secondary">
-                        <svg class="icon text-3xl" aria-hidden="true" focusable="false"><use href="#i-shopping_basket"/></svg>
-                    </div>
-                    <h2 class="font-headline-sm text-xl text-primary font-bold">Your basket is waiting for blooms</h2>
-                    <p class="font-body-md text-xs sm:text-sm text-on-surface-variant max-w-md leading-relaxed">Explore our slow-crafted bouquets, cute plushies, and keepsakes made with love in Mampad, Kerala.</p>
-                    <a href="/collections" class="mt-2 inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-secondary text-white font-label-md text-xs hover:opacity-90 active:scale-95 transition-all shadow-sm min-h-[44px]">
-                        <span>Browse Handmade Collection</span>
-                        <svg class="icon text-[16px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
+            <div style="text-align: center; padding: 36px 0 8px">
+                <p style="font-size: 17px; margin-bottom: 20px">Your cart is empty.</p>
+                <div class="bc-row" style="justify-content: center">
+                    <a class="bc-btn" href="/collections">Shop gifts</a>
+                    <a class="bc-btn bc-btn-wa" href="https://wa.me/919061174579" target="_blank" rel="noopener" data-whatsapp-message="Hi BloomyCocoon, I would like some gift suggestions.">
+                        <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
+                        Ask on WhatsApp
                     </a>
-                </div>
-
-                <div class="bg-surface-container-low/50 border border-outline-variant/20 rounded-3xl p-5 sm:p-6 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h3 class="font-headline-sm text-base text-primary font-bold">You may like</h3>
-                            <p class="text-xs text-on-surface-variant">Tap to add directly to your basket</p>
-                        </div>
-                        <a href="/collections" class="text-xs font-semibold text-secondary hover:underline flex items-center gap-0.5">
-                            <span>View All</span>
-                            <svg class="icon text-[14px]" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
-                        </a>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-                        ${picksHtml}
-                    </div>
                 </div>
             </div>
         `;
     }
 
     function renderPageCartItems() {
-        let html = '<div class="space-y-3.5">';
+        let html = '';
         cart.forEach(item => {
-            const categoryLabel = getCategoryLabel(item.category);
-            const catalogItem = collectionProducts.find(p => p.id === item.id);
-            const badge = item.badge || catalogItem?.badge || '';
-            const desc = item.description || catalogItem?.description || '';
             const lineSubtotal = getSafePrice(item.price) * item.qty;
-
             html += `
-                <div class="cart-page-item-card bg-surface-container-lowest p-4 sm:p-5 rounded-3xl border border-outline-variant/20 shadow-sm space-y-3 transition-all">
-                    <!-- Top row: Image, title, badge, remove -->
-                    <div class="flex items-start gap-4">
-                        <a href="/products/${item.id}" class="relative group shrink-0" title="View details of ${escapeHTML(item.name)}">
-                            <img src="${escapeHTML(getThumbnailImage(item.img))}" alt="${escapeHTML(item.name)}" class="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-2xl border border-outline-variant/20 shadow-sm group-hover:scale-105 transition-transform" width="96" height="96" loading="lazy">
-                        </a>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="min-w-0">
-                                    <a href="/products/${item.id}" class="font-headline-sm text-base sm:text-lg text-primary font-bold leading-snug hover:text-secondary hover:underline transition-colors block truncate py-3 -my-3">${escapeHTML(item.name)}</a>
-                                    <div class="flex items-center gap-2 flex-wrap mt-1">
-                                        <span class="text-xs text-on-surface-variant font-medium">${escapeHTML(categoryLabel)}</span>
-                                        ${badge ? `<span class="bg-secondary/10 text-secondary text-[11px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider">${escapeHTML(badge)}</span>` : ''}
-                                    </div>
-                                </div>
-                                <button data-remove-btn="${escapeHTML(item.id)}" onclick="removeFromCart('${item.id}')" aria-label="Remove ${escapeHTML(item.name)} from cart" class="cart-remove-btn w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-error-container/40 text-on-surface-variant hover:text-error transition-all shrink-0" title="Remove item">
-                                    <svg class="icon text-[19px]" aria-hidden="true" focusable="false"><use href="#i-delete"/></svg>
-                                </button>
-                            </div>
-                            ${desc ? `<p class="text-xs text-on-surface-variant/80 mt-1.5 leading-relaxed line-clamp-2">${escapeHTML(desc)}</p>` : ''}
+                <div class="cart-page-item-card" style="display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 20px 0; border-top: 1.5px solid #DCCFC0">
+                    <a href="/products/${item.id}" class="bc-pic" style="aspect-ratio: 1" title="View details of ${escapeHTML(item.name)}">
+                        <img src="${escapeHTML(getThumbnailImage(item.img))}" alt="${escapeHTML(item.name)}" width="96" height="96" loading="lazy">
+                    </a>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; gap: 12px">
+                            <a href="/products/${item.id}" class="cart-item-name">${escapeHTML(item.name)}</a>
+                            <b>₹${formatPrice(lineSubtotal)}</b>
                         </div>
-                    </div>
-
-                    <!-- Middle row: Quantity Stepper & Price Breakdown -->
-                    <div class="flex items-center justify-between pt-2 border-t border-outline-variant/10">
-                        <div class="flex items-center gap-1.5 bg-primary-container/40 rounded-full p-1 border border-outline-variant/20">
-                            <button data-qty-btn="${escapeHTML(item.id)}" data-qty-delta="-1" onclick="updateQty('${item.id}', -1)" aria-label="Decrease ${escapeHTML(item.name)} quantity" class="cart-quantity-btn min-w-[44px] min-h-[44px] rounded-full bg-white text-secondary flex items-center justify-center font-bold text-sm shadow-sm hover:bg-secondary-container active:scale-95 transition-all">-</button>
-                            <span class="font-body-md text-xs sm:text-sm font-bold px-3 text-on-surface tabular-nums" aria-label="${escapeHTML(item.name)} quantity ${item.qty}">${item.qty}</span>
-                            <button data-qty-btn="${escapeHTML(item.id)}" data-qty-delta="1" onclick="updateQty('${item.id}', 1)" aria-label="Increase ${escapeHTML(item.name)} quantity" class="cart-quantity-btn min-w-[44px] min-h-[44px] rounded-full bg-white text-secondary flex items-center justify-center font-bold text-sm shadow-sm hover:bg-secondary-container active:scale-95 transition-all">+</button>
+                        <p style="font-size: 15px">${item.qty > 1 ? `₹${formatPrice(item.price)} each` : `Starting from ₹${formatPrice(item.price)}`}</p>
+                        <div style="display: flex; align-items: center; margin-top: 6px">
+                            <button type="button" class="bc-icon-btn" data-qty-btn="${escapeHTML(item.id)}" data-qty-delta="-1" onclick="updateQty('${item.id}', -1)" aria-label="One fewer ${escapeHTML(item.name)}">
+                                <svg class="bc-ico" aria-hidden="true" focusable="false"><use href="#i-bc_minus"/></svg>
+                            </button>
+                            <b style="min-width: 28px; text-align: center" aria-label="${escapeHTML(item.name)} quantity ${item.qty}">${item.qty}</b>
+                            <button type="button" class="bc-icon-btn" data-qty-btn="${escapeHTML(item.id)}" data-qty-delta="1" onclick="updateQty('${item.id}', 1)" aria-label="One more ${escapeHTML(item.name)}">
+                                <svg class="bc-ico" aria-hidden="true" focusable="false"><use href="#i-bc_plus"/></svg>
+                            </button>
                         </div>
-                        <div class="text-right">
-                            <div class="font-headline-sm text-base sm:text-lg text-secondary font-bold tabular-nums">₹${formatPrice(lineSubtotal)}</div>
-                            <div class="text-[11px] text-on-surface-variant font-medium tabular-nums">${item.qty > 1 ? `(₹${formatPrice(item.price)} each)` : 'Starting price'}</div>
-                        </div>
-                    </div>
-
-                    <!-- Bottom row: Custom colour or note for this item -->
-                    <div class="pt-1.5">
-                        <div class="relative">
-                            <svg class="icon text-on-surface-variant text-[16px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" focusable="false"><use href="#i-palette"/></svg>
-                            <input type="text" data-item-note="${escapeHTML(item.id)}" value="${escapeHTML(item.itemNote || '')}" oninput="updateItemNote('${item.id}', this.value)" placeholder="Custom colours or wish for this item (e.g. blush pink petals, baby name 'Aarav')..." class="min-h-[44px] w-full bg-white border border-outline-variant/25 rounded-xl pl-8 pr-3 py-2 text-base md:text-xs text-on-surface placeholder:text-on-surface-variant/75 focus:bg-white focus:ring-1 focus:ring-secondary/40 transition-all" aria-label="Custom colour or personalisation wish for ${escapeHTML(item.name)}">
+                        <div style="margin-top: 10px">
+                            <input type="text" data-item-note="${escapeHTML(item.id)}" value="${escapeHTML(item.itemNote || '')}" oninput="updateItemNote('${item.id}', this.value)" placeholder="Colour or note for this item (optional)" aria-label="Custom colour or note for ${escapeHTML(item.name)}" style="min-height: 44px; width: 100%; padding: 10px 14px; border: 1.5px solid #725852; border-radius: 14px; background: #fff; color: #2A1611; font: 400 15px Inter, sans-serif">
                         </div>
                     </div>
                 </div>
             `;
         });
-        html += '</div>';
 
-        // Append Gifting Touches station
-        html += buildGiftingTouchesHtml(false);
-
+        html += buildGiftingTouchesHtml();
         return html;
     }
 
@@ -3485,10 +3291,10 @@ document.addEventListener('DOMContentLoaded', () => {
             el.textContent = totalQty > 0 ? `₹${formatPrice(itemsSubtotal)}` : '₹0';
         });
         document.querySelectorAll('.cart-advance-amount, #cart-advance-amount').forEach(el => {
-            el.textContent = totalQty > 0 ? `approx. ₹${formatPrice(advanceAmount)}` : '₹0';
+            el.textContent = totalQty > 0 ? `about ₹${formatPrice(advanceAmount)}` : '₹0';
         });
         document.querySelectorAll('.cart-balance-amount, #cart-balance-amount').forEach(el => {
-            el.textContent = totalQty > 0 ? `approx. ₹${formatPrice(balanceAmount)}` : '₹0';
+            el.textContent = totalQty > 0 ? `about ₹${formatPrice(balanceAmount)}` : '₹0';
         });
 
         // Update addons row in breakdown
@@ -3549,17 +3355,29 @@ document.addEventListener('DOMContentLoaded', () => {
             el.classList.toggle('hidden', totalQty === 0);
         });
 
+        // "You may like" (step 7, 24 Dec 2026): the opposite toggle, shown only while the cart
+        // is empty. Its own full-width section, like "Small gifts to add" below it, so the 4-up
+        // grid never gets squeezed into the half-width column next to the payment box.
+        const youMayLikeSection = document.getElementById('cart-you-may-like-section');
+        if (youMayLikeSection) {
+            youMayLikeSection.classList.toggle('hidden', totalQty > 0);
+        }
+        const cartTwoCol = document.querySelector('#screen-cart .bc-two');
+        if (cartTwoCol) {
+            cartTwoCol.classList.toggle('cart-page-empty', totalQty === 0);
+        }
+        const emptyPicksGrid = document.getElementById('cart-empty-picks-grid');
+        if (emptyPicksGrid && emptyPicksGrid.children.length === 0) {
+            const pickIds = ['single-crochet-rose', 'bunny-plushie', 'strawberry-keychain', 'couple-bouquet-combo'];
+            const popularPicks = pickIds.map(id => collectionProducts.find(p => p.id === id)).filter(Boolean);
+            emptyPicksGrid.innerHTML = popularPicks.map(p => getProductCardMarkup(p, { withAddButton: true })).join('');
+            applyImageFallbacks(emptyPicksGrid);
+        }
+
         // Enable/Disable checkout buttons
+        // The dimmed look comes from .checkout-btn:disabled in styles.css.
         checkoutBtn.forEach(btn => {
-            if (totalQty > 0) {
-                btn.disabled = false;
-                btn.classList.remove('opacity-55', 'cursor-default');
-                btn.classList.add('hover:opacity-90');
-            } else {
-                btn.disabled = true;
-                btn.classList.add('opacity-55', 'cursor-default');
-                btn.classList.remove('hover:opacity-90');
-            }
+            btn.disabled = totalQty === 0;
         });
 
         // Sync notes inputs
@@ -3581,7 +3399,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <svg class="icon text-3xl" aria-hidden="true" focusable="false"><use href="#i-shopping_basket"/></svg>
                         </div>
                         <div>
-                            <p class="font-headline-sm text-lg text-secondary font-semibold">Your basket is waiting for blooms</p>
+                            <p class="font-headline-sm text-lg text-secondary font-semibold">Your cart is waiting for blooms</p>
                             <p class="font-body-md text-xs text-on-surface-variant max-w-[220px] mx-auto mt-1">Explore our slow-crafted bouquets, cute plushies, and gifts.</p>
                         </div>
                         <a href="/collections" onclick="setCartOpen(false)" class="mt-2 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-secondary text-white font-label-md text-xs hover:opacity-90 active:scale-95 transition-all shadow-sm min-h-[44px]">
@@ -3677,7 +3495,25 @@ document.addEventListener('DOMContentLoaded', () => {
              } else {
                  container.innerHTML = renderPageCartItems();
              }
+             // The one-time hydrateExternalConversionLinks() sweep runs before the first
+             // renderCart() call, so a [data-whatsapp-message] link rendered here (the empty-cart
+             // "Ask on WhatsApp" button) never gets its href filled in on its own. Do it here too.
+             container.querySelectorAll('a[data-whatsapp-message]').forEach(link => {
+                 link.href = buildWhatsAppUrl(link.getAttribute('data-whatsapp-message'));
+             });
          });
+
+         // "Small gifts to add" (step 6, 24 Dec 2026): a fixed grid, shown with the rest of
+         // .cart-totals-section only once the cart has items. Filled only once, and only once
+         // there are items, so an empty cart's [data-add-to-cart] count stays the 4 from "You
+         // may like" (test:cart checks that count).
+         const smallGiftsGrid = document.getElementById('cart-small-gifts-grid');
+         if (smallGiftsGrid && cart.length > 0 && smallGiftsGrid.children.length === 0) {
+             const smallGiftIds = ['heart-keychain', 'crochet-bow-clip', 'crochet-bracelet', 'strawberry-keychain'];
+             const smallGifts = smallGiftIds.map(id => collectionProducts.find(p => p.id === id)).filter(Boolean);
+             smallGiftsGrid.innerHTML = smallGifts.map(p => getProductCardMarkup(p, { withAddButton: true })).join('');
+             applyImageFallbacks(smallGiftsGrid);
+         }
 
          restoreCartFocusTarget(focusToRestore);
          updateContextualWhatsAppFloat();
@@ -3685,38 +3521,11 @@ document.addEventListener('DOMContentLoaded', () => {
      }
 
     // ----------------------------------------------------
-    // 5. CUSTOM ORDERS STEP BUILDER
+    // 5. CUSTOM ORDERS, ONE PAGE (step 6, 24 Dec 2026)
     // ----------------------------------------------------
-    window.selectOrderType = function(type) {
-        orderData.type = type;
-        
-        // Update styling of pills
-        document.querySelectorAll('.type-pill').forEach(pill => {
-            if (pill.innerText.trim().includes(type)) {
-                pill.classList.add('bg-secondary', 'text-on-secondary');
-                pill.classList.remove('bg-primary-container', 'text-on-primary-container');
-            } else {
-                pill.classList.remove('bg-secondary', 'text-on-secondary');
-                pill.classList.add('bg-primary-container', 'text-on-primary-container');
-            }
-        });
-
-        updateLivePreview();
-    };
-
-    function focusStepHeading(stepNumber) {
-        const heading = document.querySelector(`#step-card-${stepNumber} h3`);
-        if (!heading) return;
-        if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
-        heading.style.outline = 'none';
-        heading.focus({ preventScroll: true });
-    }
-
     function showFieldError(inputEl, errorId, message) {
         if (!inputEl) return;
         inputEl.setAttribute('aria-invalid', 'true');
-        inputEl.classList.add('border-error', 'ring-1', 'ring-error/30');
-        inputEl.classList.remove('border-outline-variant/30');
         const errEl = document.getElementById(errorId);
         if (errEl) {
             errEl.textContent = message;
@@ -3727,8 +3536,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.clearFieldError = function(inputEl, errorId) {
         if (!inputEl) return;
         inputEl.removeAttribute('aria-invalid');
-        inputEl.classList.remove('border-error', 'ring-1', 'ring-error/30');
-        inputEl.classList.add('border-outline-variant/30');
         const errEl = document.getElementById(errorId);
         if (errEl) {
             errEl.textContent = '';
@@ -3736,177 +3543,94 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    window.nextOrderStep = function() {
-        if (orderStep === 2) {
-            const notesVal = document.getElementById('custom-notes').value.trim();
-            orderData.notes = notesVal;
-            orderData.occasion = document.getElementById('custom-occasion').value;
-
-            const neededByInput = document.getElementById('custom-needed-by');
-            const neededByVal = neededByInput.value;
-            const todayStr = new Date().toISOString().slice(0, 10);
-            if (neededByVal && neededByVal < todayStr) {
-                showFieldError(neededByInput, 'custom-needed-by-error', 'Please choose a date that is today or later.');
-                neededByInput.focus();
-                return;
-            }
-            window.clearFieldError(neededByInput, 'custom-needed-by-error');
-            orderData.neededBy = neededByVal;
-        }
-
-        if (orderStep < 3) {
-            document.getElementById(`step-card-${orderStep}`).classList.add('hidden');
-            orderStep++;
-            document.getElementById(`step-card-${orderStep}`).classList.remove('hidden');
-            
-            updateStepIndicatorUI();
-            updateLivePreview();
-            requestAnimationFrame(() => focusStepHeading(orderStep));
-        }
-    };
-
-    window.prevOrderStep = function() {
-        if (orderStep > 1) {
-            document.getElementById(`step-card-${orderStep}`).classList.add('hidden');
-            orderStep--;
-            document.getElementById(`step-card-${orderStep}`).classList.remove('hidden');
-            
-            updateStepIndicatorUI();
-            updateLivePreview();
-            requestAnimationFrame(() => focusStepHeading(orderStep));
-        }
-    };
-
-    function updateStepIndicatorUI() {
-        document.querySelectorAll('.step-dot').forEach((dot, index) => {
-            const stepNum = index + 1;
-            dot.className = "step-dot w-8 h-8 rounded-full flex items-center justify-center font-label-md text-sm transition-all duration-300 ";
-            
-            if (stepNum === orderStep) {
-                dot.classList.add('bg-secondary', 'text-on-secondary', 'scale-110');
-            } else if (stepNum < orderStep) {
-                dot.classList.add('bg-tertiary', 'text-on-tertiary');
-            } else {
-                dot.classList.add('bg-primary-container', 'text-on-primary-container');
-            }
+    window.selectOrderType = function(type, buttonEl) {
+        orderData.type = type;
+        document.querySelectorAll('#custom-type-pills .bc-type-pill').forEach(btn => {
+            btn.setAttribute('aria-pressed', btn === buttonEl ? 'true' : 'false');
         });
-    }
+        window.updateCustomOrderPreview();
+    };
 
     window.selectCustomColor = function(colorName, buttonEl) {
         orderData.color = colorName;
-        document.querySelectorAll('.color-swatch-btn').forEach(btn => {
-            btn.classList.remove('bg-secondary', 'text-white', 'border-secondary', 'shadow-sm');
-            btn.classList.add('bg-white', 'text-on-surface', 'border-outline-variant/30');
+        document.querySelectorAll('#custom-color-swatches .bc-swatch').forEach(btn => {
+            btn.setAttribute('aria-pressed', btn === buttonEl ? 'true' : 'false');
         });
-        if (buttonEl) {
-            buttonEl.classList.remove('bg-white', 'text-on-surface', 'border-outline-variant/30');
-            buttonEl.classList.add('bg-secondary', 'text-white', 'border-secondary', 'shadow-sm');
-        }
-        updateLivePreview();
+        window.updateCustomOrderPreview();
     };
 
-    function updateLivePreview() {
-        const previewType = document.getElementById('preview-type');
-        const previewColor = document.getElementById('preview-color');
-        const previewNotes = document.getElementById('preview-notes');
-        const previewImage = document.getElementById('preview-image');
-
-        if (previewType) previewType.innerText = orderData.type || "Not chosen yet";
-        if (previewColor) previewColor.innerText = orderData.color || "Not chosen yet";
-        
-        if (previewNotes) {
-            const notesInput = document.getElementById('custom-notes');
-            const noteText = notesInput ? notesInput.value.trim() : "";
-            previewNotes.innerText = noteText || "None specified yet.";
+    // The exact message sent on WhatsApp, and the one shown in the preview bubble. Lines with
+    // no answer are left out (design-pack/prompts/step-6-order-pages.md).
+    function buildCustomOrderMessage() {
+        let message = 'Hi BloomyCocoon, I would like a custom order.';
+        if (orderData.type) message += `\nGift: ${orderData.type}`;
+        if (orderData.color) message += `\nColours: ${orderData.color}`;
+        if (orderData.occasion) message += `\nOccasion: ${orderData.occasion}`;
+        if (orderData.neededBy) {
+            const neededByDate = new Date(`${orderData.neededBy}T00:00:00`);
+            message += `\nNeeded by: ${neededByDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`;
         }
-
-        // Dynamically rotate standard visual reference images based on palette/types to feel extremely alive
-        const sampleImages = {
-            'Bouquet': 'images/crochet_rose_bouquet.png',
-            'Plushie': 'images/cozy_bear_plushie.png',
-            'Keychain': 'images/crochet_flower_keychain.png',
-            'Coaster Set': 'images/doily_table_decor.png',
-            'Accessory': 'images/crochet_bag_charm.png',
-            'Other': 'images/crochet_wall_hanging.png'
-        };
-
-        if (previewImage) {
-            const previewSource = document.getElementById('preview-webp-source');
-            const previewImagePath = sampleImages[orderData.type] || sampleImages['Other'];
-
-            if (previewSource) {
-                previewSource.srcset = getResponsiveWebpSrcset(previewImagePath);
-                previewSource.sizes = '(min-width: 768px) 33vw, 100vw';
-            }
-            previewImage.src = previewImagePath;
-        }
+        if (orderData.notes) message += `\nIdea: ${orderData.notes}`;
+        if (orderData.name) message += `\nName: ${orderData.name}`;
+        return message;
     }
 
-    // Submit Custom Order
+    window.updateCustomOrderPreview = function() {
+        orderData.notes = document.getElementById('custom-notes')?.value.trim() || '';
+        orderData.name = document.getElementById('order-name')?.value.trim() || '';
+        orderData.occasion = document.getElementById('custom-occasion')?.value || '';
+        orderData.neededBy = document.getElementById('custom-needed-by')?.value || '';
+
+        const message = buildCustomOrderMessage();
+        const preview = document.getElementById('custom-order-preview');
+        if (preview) preview.textContent = message;
+        const sendBtn = document.getElementById('custom-order-send-btn');
+        if (sendBtn) sendBtn.href = buildWhatsAppUrl(message);
+        const fallbackLink = document.getElementById('custom-order-wa-link');
+        if (fallbackLink) fallbackLink.href = buildWhatsAppUrl(message);
+    };
+
+    // Submit Custom Order: a plain <a href> that already carries the live message (so it opens
+    // straight from the tap, no delay), blocked only when a field fails validation.
     window.submitCustomRequest = function(event) {
-        event.preventDefault();
-        
+        const neededByInput = document.getElementById('custom-needed-by');
+        const neededByVal = neededByInput ? neededByInput.value : '';
+        const todayStr = new Date().toISOString().slice(0, 10);
+        if (neededByVal && neededByVal < todayStr) {
+            event.preventDefault();
+            showFieldError(neededByInput, 'custom-needed-by-error', 'Please choose a date that is today or later.');
+            neededByInput.focus();
+            return;
+        }
+        window.clearFieldError(neededByInput, 'custom-needed-by-error');
+
         const nameInput = document.getElementById('order-name');
         const nameVal = nameInput ? nameInput.value.trim() : '';
-
         if (!nameVal) {
-            showFieldError(nameInput, 'order-name-error', 'Please enter your full name so we can personalise your WhatsApp request.');
+            event.preventDefault();
+            showFieldError(nameInput, 'order-name-error', 'Please enter your name so we can personalise your WhatsApp request.');
             nameInput?.focus();
-            showToast("Please enter your full name.");
+            showToast("Please enter your name.");
             return;
         }
         window.clearFieldError(nameInput, 'order-name-error');
 
-        orderData.name = nameVal;
-        orderData.notes = document.getElementById('custom-notes').value.trim();
-
-        // Perform final animation submit
-        const stepCard = document.getElementById(`step-card-${orderStep}`);
-        const successCard = document.getElementById('custom-order-success');
-        
-        if (stepCard && successCard) {
-            stepCard.classList.add('hidden');
-            successCard.classList.remove('hidden');
-            
-            // Re-render final custom details
-            document.getElementById('final-type').innerText = orderData.type || "Not chosen yet";
-
-            let message = "Hello BloomyCocoon! 🌸 I would like to place a custom crochet order.\n\n";
-            message += `Customer name: ${orderData.name}\n`;
-            message += `Base type: ${orderData.type || "Not chosen yet"}\n`;
-            message += `Palette preference: ${orderData.color || "Not chosen yet"}\n`;
-            message += `Personalisation notes: ${orderData.notes || "None specified yet."}\n`;
-            if (orderData.occasion) {
-                message += `Occasion: ${orderData.occasion}\n`;
-            }
-            if (orderData.neededBy) {
-                const neededByDate = new Date(`${orderData.neededBy}T00:00:00`);
-                message += `Needed by: ${neededByDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}\n`;
-            }
-            message += "Source: Custom Order Page\n\n";
-            message += "Please help me finalize the design, Starting from price, final quote, made and delivered in 1–2 weeks, and delivery across Kerala and India.\n\n";
-            message += "I understand 50% advance is by UPI or Google Pay once my order is confirmed on WhatsApp, and the balance is after I approve the photos, before dispatch.";
-
-            trackEvent('custom_order_submit', {
-                order_type: orderData.type
-            });
-
-            // Open WhatsApp straight from the tap (a delayed window.open is often blocked on phones),
-            // and keep a visible link in case the browser still blocks it.
-            const fallbackLink = document.getElementById('custom-order-wa-link');
-            if (fallbackLink) fallbackLink.href = buildWhatsAppUrl(message);
-            openWhatsAppMessage(message);
-            showToast("Tap Send in WhatsApp to share your request.");
-        }
+        window.updateCustomOrderPreview();
+        const fallbackLink = document.getElementById('custom-order-wa-link');
+        if (fallbackLink) fallbackLink.href = buildWhatsAppUrl(buildCustomOrderMessage());
+        // Stop the click from reaching the generic wa.me listener below: this button has no
+        // data-whatsapp-message attribute (its href is built live from the form), so without
+        // this the tap would log both custom_order_submit and a second, generic whatsapp_click.
+        event.stopPropagation();
+        trackEvent('custom_order_submit', { order_type: orderData.type });
+        document.getElementById('custom-order-success')?.classList.remove('hidden');
+        showToast("Tap Send in WhatsApp to share your request.");
     };
 
     window.resetCustomOrder = function() {
-        orderStep = 1;
-        document.getElementById('custom-order-success').classList.add('hidden');
-        document.getElementById('step-card-1').classList.remove('hidden');
-        
-        // Reset values
-        document.getElementById('custom-notes').value = '';
+        document.getElementById('custom-order-success')?.classList.add('hidden');
+        const notesInput = document.getElementById('custom-notes');
+        if (notesInput) notesInput.value = '';
         const orderNameInput = document.getElementById('order-name');
         if (orderNameInput) {
             orderNameInput.value = '';
@@ -3927,16 +3651,10 @@ document.addEventListener('DOMContentLoaded', () => {
         orderData.occasion = '';
         orderData.neededBy = '';
 
-        document.querySelectorAll('.type-pill').forEach(pill => {
-            pill.classList.remove('bg-secondary', 'text-on-secondary');
-            pill.classList.add('bg-primary-container', 'text-on-primary-container');
+        document.querySelectorAll('#custom-type-pills .bc-type-pill, #custom-color-swatches .bc-swatch').forEach(btn => {
+            btn.setAttribute('aria-pressed', 'false');
         });
-        document.querySelectorAll('.color-swatch-btn').forEach(btn => {
-            btn.classList.remove('bg-secondary', 'text-white', 'border-secondary', 'shadow-sm');
-            btn.classList.add('bg-white', 'text-on-surface', 'border-outline-variant/30');
-        });
-        updateStepIndicatorUI();
-        updateLivePreview();
+        window.updateCustomOrderPreview();
     };
 
     // ----------------------------------------------------
@@ -3944,8 +3662,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // ----------------------------------------------------
     const categoryToggleBaseClass = "hidden";
     const categoryToggleActiveClass = "hidden";
-    const categoryButtonBaseClass = "whitespace-nowrap px-5 py-2.5 rounded-full bg-primary-container text-on-primary-container hover:bg-secondary/15 transition-all duration-200 font-label-md text-sm";
-    const categoryButtonActiveClass = "whitespace-nowrap px-5 py-2.5 rounded-full font-label-md text-sm bg-secondary text-on-secondary shadow-sm transition-all duration-200";
+    const categoryButtonBaseClass = "bc-chip";
+    const categoryButtonActiveClass = "bc-chip bc-chip-active";
 
     function getCollectionFilterRoot(sourceEl) {
         return (sourceEl && sourceEl.closest('[data-collection-filters]')) || document.querySelector('#screen-collection [data-collection-filters]');
@@ -3966,6 +3684,23 @@ document.addEventListener('DOMContentLoaded', () => {
         copyEl.textContent = categoryDescriptions[activeCategory] || categoryDescriptions.all;
     }
 
+    // Step 5 fix (23 Dec 2026): scroll the results into view when a chip is tapped while the top
+    // of the grid is above the screen (behind the header + sticky chips row), so the visitor
+    // isn't left looking at an empty strip below the chips. Only the inline chip onclick handlers
+    // pass { scroll: true } - never on page open, a URL-driven filter, or "Show all gifts".
+    function scrollToCollectionResultsIfNeeded() {
+        const productGrid = document.querySelector('#collection-product-grid');
+        if (!productGrid) return;
+        const root = document.documentElement;
+        const offset = (parseFloat(getComputedStyle(root).getPropertyValue('--header-height')) || 0)
+            + (parseFloat(getComputedStyle(root).getPropertyValue('--sticky-filter-height')) || 0);
+        const rect = productGrid.getBoundingClientRect();
+        if (rect.top < offset) {
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: window.scrollY + rect.top - offset, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+    }
+
     window.filterCollectionCategory = function(category, buttonEl, options = {}) {
         const activeCategory = legacyFilterMap[category] || category;
         activeFilterCategory = activeCategory;
@@ -3974,11 +3709,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const root = getCollectionFilterRoot(buttonEl);
         if (root) {
             root.querySelectorAll('button[data-category-filter]').forEach(btn => {
-                if (btn.dataset.categoryFilter === activeCategory) {
-                    btn.className = categoryButtonActiveClass;
-                } else {
-                    btn.className = categoryButtonBaseClass;
-                }
+                const isActive = btn.dataset.categoryFilter === activeCategory;
+                btn.className = isActive ? categoryButtonActiveClass : categoryButtonBaseClass;
+                btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
             });
         }
 
@@ -3992,6 +3725,8 @@ document.addEventListener('DOMContentLoaded', () => {
             updateBrowserRoute('screen-collection', 'replace', buildCollectionSearch());
             syncScreenMetadata('screen-collection');
         }
+
+        if (options.scroll) scrollToCollectionResultsIfNeeded();
     };
 
     function buildCollectionSearch() {
@@ -4019,8 +3754,16 @@ document.addEventListener('DOMContentLoaded', () => {
         cards.forEach((card, index) => { if (card.dataset.origIndex === undefined) card.dataset.origIndex = String(index); });
         const info = (card) => collectionProducts.find(item => item.id === card.getAttribute('data-product-id')) || {};
         const original = (card) => Number(card.dataset.origIndex);
+        // Step 5 fix (23 Dec 2026): COLLECTION_FEATURED_FIRST_IDS show first, in that order, then
+        // everything else keeps its catalog.json order (the same ordering generate-route-html.mjs
+        // bakes into the static HTML via getFeaturedOrderedCatalog).
+        const featuredPriority = (card) => {
+            const id = card.getAttribute('data-product-id');
+            const index = COLLECTION_FEATURED_FIRST_IDS.indexOf(id);
+            return index === -1 ? COLLECTION_FEATURED_FIRST_IDS.length + original(card) : index;
+        };
         const compare = {
-            featured: (x, y) => original(x) - original(y),
+            featured: (x, y) => featuredPriority(x) - featuredPriority(y),
             'price-asc': (x, y) => (info(x).startingPrice - info(y).startingPrice) || original(x) - original(y),
             'price-desc': (x, y) => (info(y).startingPrice - info(x).startingPrice) || original(x) - original(y),
             name: (x, y) => String(info(x).name || '').localeCompare(String(info(y).name || '')) || original(x) - original(y)
@@ -4030,6 +3773,18 @@ document.addEventListener('DOMContentLoaded', () => {
         sorted.forEach(card => productGrid.appendChild(card));
     }
 
+    // Step 4: /collections shows 16 gifts first, then "Show more gifts" reveals the rest. Every
+    // card stays in the HTML either way (for Google), and the cap never applies once a category
+    // filter or a search query narrows the results - those always show every match.
+    const COLLECTION_INITIAL_VISIBLE = 16;
+    let collectionShowAllGifts = false;
+
+    function updateCollectionResultCount(shown, total) {
+        const el = document.getElementById('collection-result-count');
+        if (!el) return;
+        el.textContent = shown < total ? `${shown} of ${total} gifts` : `${shown} gift${shown === 1 ? '' : 's'}`;
+    }
+
     function applyCombinedCollectionFilters() {
         const productGrid = document.querySelector('#collection-product-grid');
         const emptyState = document.getElementById('collection-empty-state');
@@ -4037,34 +3792,58 @@ document.addEventListener('DOMContentLoaded', () => {
 
         sortCollectionCards(productGrid);
 
-        let visibleCount = 0;
         const query = activeSearchQuery.toLowerCase().trim();
+        const noFilterActive = activeFilterCategory === 'all' && !query;
+        const capApplies = noFilterActive && !collectionShowAllGifts;
+
+        let matchCount = 0;
+        let visibleCount = 0;
 
         productGrid.querySelectorAll('.product-card').forEach(card => {
             const filterCategories = (card.getAttribute('data-filter-categories') || card.getAttribute('data-category') || '').split(/\s+/);
             const matchesCategory = (activeFilterCategory === 'all' || filterCategories.includes(activeFilterCategory));
-            
+
             const cardText = (card.textContent || '').toLowerCase();
             const matchesQuery = !query || cardText.includes(query);
 
             if (matchesCategory && matchesQuery) {
-                card.style.display = '';
-                visibleCount++;
+                matchCount++;
+                const withinCap = capApplies && matchCount > COLLECTION_INITIAL_VISIBLE;
+                card.style.display = withinCap ? 'none' : '';
+                if (!withinCap) visibleCount++;
             } else {
                 card.style.display = 'none';
             }
         });
 
+        const showMoreWrap = document.getElementById('collection-show-more-wrap');
+        if (showMoreWrap) showMoreWrap.classList.toggle('hidden', !(capApplies && matchCount > COLLECTION_INITIAL_VISIBLE));
+
+        updateCollectionResultCount(visibleCount, matchCount);
+
         if (emptyState) {
             emptyState.classList.toggle('hidden', visibleCount > 0);
+            const shown = activeSearchQuery.trim();
             const searched = document.getElementById('collection-empty-query');
             if (searched) {
-                const shown = activeSearchQuery.trim();
                 searched.textContent = shown ? `Nothing matched \u201c${shown}\u201d.` : '';
                 searched.classList.toggle('hidden', !shown);
             }
+            const emptyWaBtn = document.getElementById('collection-empty-wa-btn');
+            if (emptyWaBtn) {
+                const message = shown
+                    ? `Hi BloomyCocoon, I would like to enquire about handmade crochet gifts. I searched for "${shown}".`
+                    : 'Hi BloomyCocoon, I would like to enquire about handmade crochet gifts.';
+                emptyWaBtn.setAttribute('data-whatsapp-message', message);
+                emptyWaBtn.href = buildWhatsAppUrl(message);
+            }
         }
     }
+
+    window.showMoreCollectionGifts = function() {
+        collectionShowAllGifts = true;
+        applyCombinedCollectionFilters();
+    };
 
     window.handleCollectionSearch = function(query) {
         activeSearchQuery = query || '';
@@ -4083,107 +3862,17 @@ document.addEventListener('DOMContentLoaded', () => {
         syncCollectionUrl({ immediate: true });
     };
 
+    // "Show all gifts" in the no-results block calls this too, so it must also drop back to
+    // the "All" category chip and update the address bar, not just clear the search text.
     window.clearCollectionSearch = function() {
         activeSearchQuery = '';
         const input = document.getElementById('collection-search-input');
         if (input) input.value = '';
         const clearBtn = document.getElementById('collection-search-clear');
         if (clearBtn) clearBtn.classList.add('hidden');
-        applyCombinedCollectionFilters();
-        syncCollectionUrl({ immediate: true });
-    };
-
-    // ----------------------------------------------------
-    // QUICK LOOK MODAL LOGIC
-    // ----------------------------------------------------
-    let currentModalProduct = null;
-
-    window.openQuickLook = function(productId, triggerEl = document.activeElement) {
-        const product = collectionProducts.find(item => item.id === productId);
-        if (!product) return;
-
-        currentModalProduct = product;
-        const modal = document.getElementById('quick-look-modal');
-        const dialog = document.getElementById('quick-look-dialog');
-        if (!modal) return;
-
-        document.getElementById('modal-product-name').textContent = product.name;
-        document.getElementById('modal-product-cat').textContent = getCategoryLabel(product.category);
-        document.getElementById('modal-product-price').textContent = `Starting from ${formatStartingPrice(product.startingPrice)}`;
-        document.getElementById('modal-product-desc').textContent = product.description;
-        
-        const imgEl = document.getElementById('modal-product-img');
-        if (imgEl) {
-            const quickLookPng = getProductImage(product);
-            imgEl.onerror = () => {
-                imgEl.onerror = null;
-                imgEl.src = quickLookPng;
-            };
-            imgEl.src = getWebpImagePath(quickLookPng);
-            imgEl.alt = getProductAltText(product);
-        }
-
-        const badgeEl = document.getElementById('modal-product-badge');
-        if (badgeEl) {
-            if (product.badge) {
-                badgeEl.textContent = product.badge;
-                badgeEl.classList.remove('hidden');
-            } else {
-                badgeEl.classList.add('hidden');
-            }
-        }
-
-        const addBtn = document.getElementById('modal-add-to-cart-btn');
-        if (addBtn) {
-            addBtn.onclick = (e) => {
-                if (e) e.stopPropagation();
-                const qlState = overlayStateMap.get(modal);
-                const originTrigger = qlState?.triggerEl || null;
-                closeQuickLook({ restoreFocus: false });
-                addToCart(product.id, product.name, product.category, product.startingPrice, getProductImage(product));
-                if (originTrigger instanceof HTMLElement && document.contains(originTrigger)) {
-                    lastCartTrigger = originTrigger;
-                    const scState = overlayStateMap.get(document.getElementById('sideCart'));
-                    if (scState) scState.triggerEl = originTrigger;
-                }
-            };
-        }
-
-        const whatsappBtn = document.getElementById('modal-whatsapp-inquire-btn');
-        if (whatsappBtn) {
-            whatsappBtn.onclick = () => {
-                const msg = `Hi BloomyCocoon! 🌸 I would like to inquire about the "${product.name}" (${formatStartingPrice(product.startingPrice)}). Can you share colour options and making time?`;
-                openWhatsAppMessage(msg);
-            };
-        }
-
-        modal.classList.remove('opacity-0', 'pointer-events-none');
-        modal.classList.add('opacity-100', 'pointer-events-auto');
-        if (dialog) {
-            dialog.classList.remove('scale-95');
-            dialog.classList.add('scale-100');
-        }
-        openAccessibleOverlay(modal, {
-            triggerEl,
-            initialFocusEl: document.getElementById('quick-look-close-btn') || dialog || modal,
-            onClose: window.closeQuickLook
-        });
-    };
-
-    window.closeQuickLook = function(arg) {
-        const restoreFocus = (arg && typeof arg === 'object' && 'restoreFocus' in arg) ? arg.restoreFocus !== false : true;
-        const modal = document.getElementById('quick-look-modal');
-        const dialog = document.getElementById('quick-look-dialog');
-        if (!modal) return;
-
-        modal.classList.add('opacity-0', 'pointer-events-none');
-        modal.classList.remove('opacity-100', 'pointer-events-auto');
-        if (dialog) {
-            dialog.classList.add('scale-95');
-            dialog.classList.remove('scale-100');
-        }
-        currentModalProduct = null;
-        closeAccessibleOverlay(modal, { restoreFocus });
+        const root = getCollectionFilterRoot();
+        const allBtn = root ? root.querySelector('button[data-category-filter="all"]') : undefined;
+        filterCollectionCategory('all', allBtn, { silent: true });
     };
 
     // ----------------------------------------------------
@@ -4291,6 +3980,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Fill the shared order steps / trust strip if the page was not pre-rendered (for example the unbuilt dev app).
     hydrateOrderPlaceholders();
 
+    // Custom order: set the Send button's href and bubble text from the start, not just after
+    // the first keystroke (the elements are always in the DOM, so this is safe on every page).
+    if (document.getElementById('custom-order-send-btn')) {
+        window.updateCustomOrderPreview();
+    }
+
     function hydrateExternalConversionLinks() {
         document.querySelectorAll('a[data-whatsapp-message]').forEach(link => {
             const message = link.getAttribute('data-whatsapp-message');
@@ -4327,6 +4022,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     
+    // The header's search button is a plain link to /collections (so it works without
+    // JavaScript and for crawlers). It leaves this flag behind so the collection page puts the
+    // cursor in the search box, whether the page was reached in the SPA or loaded fresh.
+    const SEARCH_FOCUS_FLAG = 'bc-focus-search';
+    function flagSearchFocus() {
+        try { sessionStorage.setItem(SEARCH_FOCUS_FLAG, '1'); } catch (err) { /* storage can be blocked */ }
+    }
+    function takeSearchFocusFlag() {
+        try {
+            if (sessionStorage.getItem(SEARCH_FOCUS_FLAG) !== '1') return false;
+            sessionStorage.removeItem(SEARCH_FOCUS_FLAG);
+            return true;
+        } catch (err) {
+            return false;
+        }
+    }
+    document.addEventListener('click', (e) => {
+        if (e.target.closest?.('[data-focus-search]')) flagSearchFocus();
+    }, true);
+
     function applyCollectionFilterFromUrl() {
         if (currentScreen !== 'screen-collection' || !document.getElementById('collection-product-grid')) return;
         const urlParams = new URLSearchParams(window.location.search);
@@ -4334,6 +4049,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const searchQuery = (urlParams.get('q') || urlParams.get('search') || '').trim().slice(0, 80);
         const sortParam = urlParams.get('sort');
         const toggle = document.querySelector('#screen-collection [data-category-filter-toggle]');
+        collectionShowAllGifts = false;
 
         // Set search and sort state first, so the URL rewrite done by filterCollectionCategory keeps them.
         activeSortOrder = COLLECTION_SORTS.includes(sortParam) ? sortParam : 'featured';
@@ -4344,6 +4060,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (searchInput) searchInput.value = searchQuery;
         const clearBtn = document.getElementById('collection-search-clear');
         if (clearBtn) clearBtn.classList.toggle('hidden', !searchQuery);
+        if (searchInput && takeSearchFocusFlag()) {
+            requestAnimationFrame(() => searchInput.focus({ preventScroll: false }));
+        }
 
         if (category) {
             const activeCategory = legacyFilterMap[category] || category;
@@ -4428,12 +4147,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return `/${clean.replace(/\.png$/i, '-social.jpg')}`;
     }
 
-    function getProductImageSizes(isFeatured) {
-        return isFeatured
-            ? '(min-width: 1200px) 728px, (min-width: 768px) 64vw, 92vw'
-            : '(min-width: 1200px) 352px, (min-width: 768px) 31vw, 46vw';
-    }
-
     function getProductCategoryIds(product) {
         return [product.category, ...(product.filterCategories || [])];
     }
@@ -4464,83 +4177,34 @@ document.addEventListener('DOMContentLoaded', () => {
         return `Starting from ${formatStartingPrice(product?.startingPrice)}`;
     }
 
-    function getProductCardMarkup(product) {
+    // The drawn product card. Mirror of getProductCardMarkup in src/product-cards.mjs:
+    // change both, so a page opened directly and the same page reached by tapping a link
+    // look the same.
+    function getProductCardMarkup(product, { withAddButton = false } = {}) {
         const image = getProductImage(product);
         const rawFallback = categoryFallbackImages[product.category] || categoryFallbackImages.default;
         const fallbackImage = rawFallback.startsWith('/') ? rawFallback : `/${rawFallback}`;
-        const badgeMarkup = product.badge ? `<span class="bg-[#fbd8d0] text-[#775d56] px-3 py-1 rounded-full font-label-md text-xs">${escapeHTML(product.badge)}</span>` : '';
         const filterCategories = getProductCategoryIds(product).join(' ');
-        const categoryLabel = getCategoryLabel(product.category);
         const productAlt = getProductAltText(product);
-
-        if (product.featured) {
-            const tagMarkup = product.tag ? `<span class="bg-tertiary text-on-tertiary px-4 py-1 rounded-full font-label-md text-sm">${escapeHTML(product.tag)}</span>` : '';
-            return `
-                <article data-product-id="${product.id}" data-category="${product.category}" data-filter-categories="${filterCategories}" class="col-span-2 md:col-span-8 group product-card relative overflow-hidden bg-primary-container rounded-xl soft-glow transition-all duration-500">
-                    <div class="relative h-[260px] md:h-[420px] overflow-hidden group/img">
-                        <a href="/products/${product.id}" class="block w-full h-full" aria-label="View ${escapeHTML(product.name)} details">
-                            <picture class="contents">
-                                <source srcset="${escapeHTML(getResponsiveWebpSrcset(image))}" sizes="${getProductImageSizes(true)}" type="image/webp">
-                                <img alt="${escapeHTML(productAlt)}" class="product-image w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105" src="${escapeHTML(image)}" data-fallback-src="${escapeHTML(fallbackImage)}" loading="lazy" decoding="async" width="800" height="500">
-                            </picture>
-                        </a>
-                        <button type="button" data-quick-look="${product.id}" class="quick-look-btn absolute bottom-3 right-3 z-10 min-w-[44px] min-h-[44px] px-3.5 py-2 rounded-full bg-white/90 hover:bg-white text-secondary border border-secondary/20 backdrop-blur-sm shadow-sm flex items-center justify-center gap-1.5 text-xs font-label-md focus-visible:opacity-100 transition-opacity cursor-pointer" aria-label="Quick look at ${escapeHTML(product.name)}">
-                            <svg class="icon text-[18px] leading-none" aria-hidden="true" focusable="false"><use href="#i-visibility"/></svg>
-                            <span>Quick Look</span>
-                        </button>
-                        <div class="absolute top-md right-md flex flex-col gap-2 items-end pointer-events-none">
-                            ${product.badge ? `<span class="bg-secondary text-on-secondary px-4 py-1 rounded-full font-label-md text-sm uppercase tracking-wider">${escapeHTML(product.badge)}</span>` : ''}
-                            ${tagMarkup}
-                        </div>
-                    </div>
-                    <div class="p-6 md:p-lg">
-                        <div class="flex justify-between items-end flex-wrap gap-4">
-                            <div class="max-w-xl">
-                                <span class="text-caption text-on-surface-variant font-label-md uppercase tracking-wide">${escapeHTML(categoryLabel)}</span>
-                                <h3 class="font-headline-md text-2xl md:text-headline-md text-secondary mb-xs"><a href="/products/${product.id}" class="hover:underline">${escapeHTML(product.name)}</a></h3>
-                                <p class="font-body-md text-on-surface-variant">${escapeHTML(product.description)}</p>
-                            </div>
-                            <div class="text-right">
-                                <span class="font-headline-sm text-secondary block font-bold tabular-nums">${formatCardPrice(product)}</span>
-                                <button type="button" data-add-to-cart="${product.id}" aria-controls="sideCart" aria-label="Add to Cart: ${escapeHTML(product.name)}" class="mt-base flex items-center gap-xs text-secondary font-label-md group/btn bg-white/70 hover:bg-secondary hover:text-white px-4 py-2 rounded-full transition-colors border border-secondary shadow-sm min-h-[44px]">
-                                    Add to Cart <svg class="icon" data-icon="add" aria-hidden="true" focusable="false"><use href="#i-add"/></svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            `;
-        }
+        const addButton = withAddButton
+            ? `
+                <button type="button" data-add-to-cart="${product.id}" aria-controls="sideCart" aria-label="Add ${escapeHTML(product.name)} to cart" class="bc-card-add">
+                    <svg class="bc-ico" aria-hidden="true" focusable="false"><use href="#i-bc_plus"/></svg>
+                </button>`
+            : '';
 
         return `
-            <article data-product-id="${product.id}" data-category="${product.category}" data-filter-categories="${filterCategories}" class="col-span-1 md:col-span-4 group product-card bg-surface-container-low rounded-xl soft-glow transition-all duration-500">
-                <div class="relative h-[180px] md:h-[260px] overflow-hidden rounded-t-xl bg-surface-container group/img">
-                    <a href="/products/${product.id}" class="block w-full h-full" aria-label="View ${escapeHTML(product.name)} details">
+            <article data-product-id="${product.id}" data-category="${product.category}" data-filter-categories="${filterCategories}" class="product-card bc-card-wrap">
+                <a class="bc-card" href="/products/${product.id}">
+                    <span class="bc-pic">
                         <picture class="contents">
-                            <source srcset="${escapeHTML(getResponsiveWebpSrcset(image))}" sizes="${getProductImageSizes(false)}" type="image/webp">
-                            <img alt="${escapeHTML(productAlt)}" class="product-image w-full h-full object-cover transition-transform duration-700 ease-out group-hover/img:scale-105" src="${escapeHTML(image)}" data-fallback-src="${escapeHTML(fallbackImage)}" loading="lazy" decoding="async" width="400" height="500">
+                            <source srcset="${escapeHTML(getResponsiveWebpSrcset(image))}" sizes="${PRODUCT_CARD_SIZES}" type="image/webp">
+                            <img alt="${escapeHTML(productAlt)}" class="product-image" src="${escapeHTML(image)}" data-fallback-src="${escapeHTML(fallbackImage)}" loading="lazy" decoding="async" width="400" height="440">
                         </picture>
-                    </a>
-                    <button type="button" data-quick-look="${product.id}" class="quick-look-btn absolute bottom-2 right-2 z-10 w-11 h-11 min-w-[44px] min-h-[44px] p-0 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-full bg-white/90 hover:bg-white text-secondary border border-secondary/20 backdrop-blur-sm shadow-sm flex items-center justify-center gap-1.5 text-xs font-label-md focus-visible:opacity-100 transition-opacity cursor-pointer" aria-label="Quick look at ${escapeHTML(product.name)}">
-                        <svg class="icon text-[20px] leading-none" aria-hidden="true" focusable="false"><use href="#i-visibility"/></svg>
-                        <span class="hidden sm:inline">Quick Look</span>
-                    </button>
-                    <div class="absolute top-base left-base pointer-events-none">
-                        ${badgeMarkup}
-                    </div>
-                </div>
-                <div class="p-md">
-                    <span class="text-caption text-on-surface-variant font-label-md uppercase tracking-wide">${escapeHTML(categoryLabel)}</span>
-                    <h3 class="font-headline-sm text-headline-sm text-secondary mb-xs"><a href="/products/${product.id}" class="hover:underline">${escapeHTML(product.name)}</a></h3>
-                    <p class="product-card-description text-caption text-on-surface-variant mb-sm">${escapeHTML(product.description)}</p>
-                    <div class="flex justify-between items-center gap-2 pt-1 border-t border-outline-variant/10 mt-2">
-                        <span class="font-body-md text-on-surface font-bold text-sm md:text-base tabular-nums">${formatCardPrice(product)}</span>
-                        <button type="button" data-add-to-cart="${product.id}" aria-controls="sideCart" aria-label="Add ${escapeHTML(product.name)} to cart" class="min-w-[44px] min-h-[44px] px-3 py-2 rounded-full border border-secondary flex items-center justify-center gap-1 text-secondary font-label-md text-xs hover:bg-secondary hover:text-white active:scale-95 transition-all shadow-sm">
-                            <svg class="icon text-[18px]" data-icon="add" aria-hidden="true" focusable="false"><use href="#i-add"/></svg>
-                            <span class="hidden sm:inline">Add</span>
-                        </button>
-                    </div>
-                </div>
+                    </span>
+                    <b>${escapeHTML(product.name)}</b>
+                    <span class="bc-price">${formatCardPrice(product)}</span>
+                </a>${addButton}
             </article>
         `;
     }
@@ -4568,8 +4232,40 @@ document.addEventListener('DOMContentLoaded', () => {
                 .map(getProductCardMarkup)
                 .join('');
         }
+        // Bouquets step 5 fix (23 Dec 2026): same full-width last card as generate-route-html.mjs.
+        if (screenId === 'screen-crochet-bouquets') {
+            const wideCard = grid.querySelector('[data-product-id="custom-premium-bouquet"]');
+            if (wideCard) wideCard.classList.add('bc-wide');
+        }
         applyImageFallbacks(grid);
     }
+
+    // Step 4: the bouquets category page is the only one with filter chips (single stems,
+    // bouquets, custom). The 9 bouquets split by id rather than a catalog.json field, since it
+    // is only ever used here.
+    const BOUQUET_SINGLE_STEM_IDS = ['single-crochet-rose', 'single-crochet-tulip', 'single-sunflower-stem'];
+    const BOUQUET_CUSTOM_IDS = ['custom-premium-bouquet'];
+    window.filterBouquetChip = function(group, buttonEl) {
+        const grid = document.getElementById('crochet-bouquets-product-grid');
+        if (!grid) return;
+        const root = buttonEl ? buttonEl.closest('[data-bouquet-filters]') : null;
+        if (root) {
+            root.querySelectorAll('button[data-bouquet-filter]').forEach(btn => {
+                const isActive = btn.dataset.bouquetFilter === group;
+                btn.className = isActive ? categoryButtonActiveClass : categoryButtonBaseClass;
+                btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+        }
+        grid.querySelectorAll('.product-card').forEach(card => {
+            const id = card.getAttribute('data-product-id');
+            let matches;
+            if (group === 'single-stems') matches = BOUQUET_SINGLE_STEM_IDS.includes(id);
+            else if (group === 'custom') matches = BOUQUET_CUSTOM_IDS.includes(id);
+            else if (group === 'bouquets') matches = !BOUQUET_SINGLE_STEM_IDS.includes(id) && !BOUQUET_CUSTOM_IDS.includes(id);
+            else matches = true;
+            card.style.display = matches ? '' : 'none';
+        });
+    };
 
     function renderCollectionProducts() {
         const productGrid = document.querySelector('#collection-product-grid');
@@ -4583,7 +4279,64 @@ document.addEventListener('DOMContentLoaded', () => {
         applyCollectionFilterFromUrl();
     }
 
-    // Delegated document click handlers handle [data-add-to-cart] and [data-quick-look] across dynamic/filtered grids.
+    // Home page "More gifts" (step 3): the pre-redesign home page's product links that are
+    // not in any of the new sections. Static and never changes, so it only fills once.
+    function renderHomeMoreGifts() {
+        const grid = document.getElementById('home-more-gifts-grid');
+        if (!grid) return;
+        if (grid.children.length === 0) {
+            grid.innerHTML = HOME_MORE_GIFTS_IDS
+                .map(id => collectionProducts.find(p => p.id === id))
+                .filter(Boolean)
+                .map(getProductCardMarkup)
+                .join('');
+        }
+        applyImageFallbacks(grid);
+    }
+
+    // Home page gift finder (step 3): re-renders the 4 cards (or the "nothing at that price"
+    // message) whenever either field changes. The default state is already in the static HTML,
+    // so this only touches the DOM on an actual change.
+    function renderGiftFinder() {
+        const grid = document.getElementById('gift-finder-grid');
+        const whoEl = document.getElementById('gift-finder-who');
+        const budgetEl = document.getElementById('gift-finder-budget');
+        if (!grid || !whoEl || !budgetEl) return;
+        const who = whoEl.value;
+        const budget = Number(budgetEl.value);
+        const matches = getGiftFinderMatches(who, budget, collectionProducts);
+        if (matches.length > 0) {
+            grid.innerHTML = matches.map(getProductCardMarkup).join('');
+            applyImageFallbacks(grid);
+        } else {
+            grid.innerHTML = `
+                <div class="bc-finder-empty">
+                    <p>Nothing at that price yet. Tell us your budget and we'll suggest something.</p>
+                    <a class="bc-btn bc-btn-wa" href="${escapeHTML(buildGiftFinderWhatsAppUrl(who, budget))}" target="_blank" rel="noopener">
+                        <svg class="bc-ico bc-ico-20" aria-hidden="true" focusable="false"><use href="#i-bc_whatsapp"/></svg>
+                        <span>Ask on WhatsApp</span>
+                    </a>
+                </div>`;
+        }
+    }
+
+    function setupGiftFinder() {
+        const whoEl = document.getElementById('gift-finder-who');
+        const budgetEl = document.getElementById('gift-finder-budget');
+        const grid = document.getElementById('gift-finder-grid');
+        if (!whoEl || !budgetEl || !grid) return;
+        // The build writes the default 4 cards into the static HTML; this only fills the grid
+        // itself when that did not happen (running the unbuilt app in dev).
+        if (grid.children.length === 0) renderGiftFinder();
+        const onChange = () => {
+            renderGiftFinder();
+            trackEvent('gift_finder', { who: whoEl.value, budget: budgetEl.value });
+        };
+        whoEl.addEventListener('change', onChange);
+        budgetEl.addEventListener('change', onChange);
+    }
+
+    // Delegated document click handlers handle [data-add-to-cart] across dynamic/filtered grids.
     function setupProductCardAddToCartTriggers() {}
 
     function applyImageFallbacks(root = document) {
@@ -4665,16 +4418,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (collectionStickyBar) layoutObserver.observe(collectionStickyBar);
     }
     syncWhatsAppFloatVisibility(currentScreen);
-    setupPolicyFooterLinks();
+    hydrateSiteFooter();
+    window.matchMedia('(min-width: 820px)').addEventListener('change', () => syncFooterGroups());
     hydrateExternalConversionLinks();
     setupProductCardAddToCartTriggers();
     applyCollectionFilterFromUrl();
-    
-    // Setup dynamic live listener on step-3 notes
-    const notesInput = document.getElementById('custom-notes');
-    if (notesInput) {
-        notesInput.addEventListener('input', updateLivePreview);
-    }
 
     // Two-way synchronization between drawer notes and standalone cart page notes
     document.addEventListener('input', (e) => {
@@ -4725,4 +4473,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (CATEGORY_PAGES[currentScreen]) {
         renderCategoryLandingGrid(currentScreen);
     }
+    if (currentScreen === 'screen-home') {
+        renderHomeMoreGifts();
+    }
+    setupGiftFinder();
 });

@@ -19,19 +19,27 @@ import {
   getPairsWellWith,
   getGiftPicksForOccasion,
   formatProductSize,
+  getGiftFinderMatches,
+  HOME_MORE_GIFTS_IDS,
+  getFeaturedOrderedCatalog,
+  VALENTINES_FOR_HER_IDS,
+  VALENTINES_FOR_COUPLES_IDS,
+  VALENTINES_FOR_HIM_IDS,
 } from '../src/route-content.mjs';
 import {
-  renderCollectionProductsHtml,
   getProductImage,
-  getResponsiveWebpSrcset,
   getProductAltText,
   getGalleryItems,
   isFixedPrice,
-  getMaterialBadge,
+  CATEGORY_SINGULAR,
 } from '../src/product-cards.mjs';
+import { getSizeDiagramSvg } from '../src/product-size-diagram.mjs';
+import { PHOTO_COLOUR, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from '../src/product-colours.mjs';
+import { renderCollectionProductsHtml, getResponsiveWebpSrcset, getProductCardMarkup } from '../src/product-cards-build.mjs';
 import { generateSitemapXml, generateLlmsFullTxt } from '../src/sitemap-generator.mjs';
 import { generateGoogleMerchantXml } from '../src/merchant-feed-generator.mjs';
-import { fillOrderPlaceholders, WHATSAPP_DISPLAY_NUMBER } from '../src/order-steps.mjs';
+import { fillOrderPlaceholders } from '../src/order-steps.mjs';
+import { getSiteFooterHtml } from '../src/site-footer.mjs';
 import { getAllBlogPosts, generateBlogIndexHtml, generateBlogPostHtml } from '../src/blog-engine.mjs';
 import { trimIconSpriteToUsed } from '../src/icons.mjs';
 
@@ -46,7 +54,7 @@ const fullCatalog = JSON.parse(await readFile(CATALOG_PATH, 'utf8'));
 // which read from `catalog` below. Their old /products/{id} URL instead 301s to its category page
 // (npm run redirects:sync writes that into vercel.json); see scripts/sync-hidden-redirects.mjs.
 const catalog = fullCatalog.filter((p) => !p.hidden);
-const preRenderedProductsHtml = renderCollectionProductsHtml(catalog);
+const preRenderedProductsHtml = renderCollectionProductsHtml(getFeaturedOrderedCatalog(catalog));
 
 const OCCASION_GRID_MAP = {
   'screen-anniversary-gifts': 'anniversary-product-grid',
@@ -83,6 +91,22 @@ function injectPreRenderedProducts(html) {
   }
   let next = html.replace(pattern, `$1\n${preRenderedProductsHtml}\n$3`);
 
+  // Valentine's "For her" / "For couples" / "For him" card grids (step 5, 23 Dec 2026; "For him"
+  // added step 6, 24 Dec 2026) - a one-off, since only this occasion page splits its products
+  // into drawn groups instead of one flat grid.
+  for (const [gridId, ids] of Object.entries({
+    'valentines-for-her-grid': VALENTINES_FOR_HER_IDS,
+    'valentines-for-couples-grid': VALENTINES_FOR_COUPLES_IDS,
+    'valentines-for-him-grid': VALENTINES_FOR_HIM_IDS,
+  })) {
+    const groupCatalog = ids.map((id) => catalog.find((p) => p.id === id)).filter(Boolean);
+    const groupHtml = renderCollectionProductsHtml(groupCatalog);
+    const groupPattern = new RegExp(`(<div\\b[^>]*\\bid=["']${gridId}["'][^>]*>)([\\s\\S]*?)(<\\/div>)`, 'i');
+    if (groupPattern.test(next)) {
+      next = next.replace(groupPattern, `$1\n${groupHtml}\n$3`);
+    }
+  }
+
   for (const [screenId, gridId] of Object.entries(OCCASION_GRID_MAP)) {
     const productIds = OCCASION_PRODUCTS[screenId];
     if (!productIds) continue;
@@ -107,10 +131,34 @@ function injectPreRenderedProducts(html) {
     const categoryId = CATEGORY_PAGES[screenId];
     if (!categoryId) continue;
     const categoryCatalog = catalog.filter((p) => p.category === categoryId);
-    const categoryHtml = renderCollectionProductsHtml(categoryCatalog);
+    let categoryHtml = renderCollectionProductsHtml(categoryCatalog);
+    // Bouquets step 5 fix (23 Dec 2026): the last card, Custom Premium Bouquet, shows full-width
+    // on phones, as drawn. app.js's renderCategoryLandingGrid does the same thing at runtime.
+    if (screenId === 'screen-crochet-bouquets') {
+      categoryHtml = categoryHtml.replace(
+        /(<article data-product-id="custom-premium-bouquet"[^>]*\bclass=")/,
+        '$1bc-wide ',
+      );
+    }
     const gridPattern = new RegExp(`(<div\\b[^>]*\\bid=["']${gridId}["'][^>]*>)([\\s\\S]*?)(<\\/div>)`, 'i');
     if (gridPattern.test(next)) {
       next = next.replace(gridPattern, `$1\n${categoryHtml}\n$3`);
+    }
+  }
+
+  // /cart's two fixed grids (step 6, 24 Dec 2026): "You may like" (the empty-cart fallback,
+  // same products as app.js's renderPageEmptyCart) and "Small gifts to add" (same products as
+  // its small-gifts fill in renderCart). Both are JS-rendered at runtime regardless, but the
+  // static build should carry the same cards and links, not an empty grid.
+  for (const [gridId, ids] of Object.entries({
+    'cart-empty-picks-grid': ['single-crochet-rose', 'bunny-plushie', 'strawberry-keychain', 'couple-bouquet-combo'],
+    'cart-small-gifts-grid': ['heart-keychain', 'crochet-bow-clip', 'crochet-bracelet', 'strawberry-keychain'],
+  })) {
+    const picks = ids.map((id) => catalog.find((p) => p.id === id)).filter(Boolean);
+    const picksHtml = picks.map((p) => getProductCardMarkup(p, { withAddButton: true })).join('\n');
+    const gridPattern = new RegExp(`(<div\\b[^>]*\\bid=["']${gridId}["'][^>]*>)([\\s\\S]*?)(<\\/div>)`, 'i');
+    if (gridPattern.test(next)) {
+      next = next.replace(gridPattern, `$1\n${picksHtml}\n$3`);
     }
   }
 
@@ -394,11 +442,11 @@ function injectProductDetail(html, product, catalog) {
   const image = getProductImage(product);
   const webpSrcset = getResponsiveWebpSrcset(image);
   const safePrice = Number(product.startingPrice) || 149;
-  const fixedPrice = isFixedPrice(product);
   const priceText = `Starting from ₹${safePrice}`;
   const categoryLabel = getCategoryLabel(product.category);
   const categoryPath = getCategoryPath(product.category);
-  const waMessage = encodeURIComponent(`Hi BloomyCocoon, I would like to order the ${product.name} (${priceText}). What colours and custom options are available?`);
+  const waOptions = { name: product.name, price: safePrice, colour: PHOTO_COLOUR, noteCard: false };
+  const waUrl = buildProductWhatsAppUrl(waOptions);
 
   // Find 4 related products
   // Same-category products, starting after the current one and wrapping, so every product is linked from its neighbours.
@@ -411,46 +459,32 @@ function injectProductDetail(html, product, catalog) {
 
   let next = html;
 
-  // 0. "About this gift": long description from content/products/<id>.md (paragraphs separated by a blank line)
-  const longDescriptionPath = path.resolve('content/products', `${product.id}.md`);
-  if (existsSync(longDescriptionPath)) {
-    const paragraphs = readFileSync(longDescriptionPath, 'utf8')
-      .split(/\r?\n\s*\r?\n/)
-      .map((text) => text.trim())
-      .filter(Boolean);
-    const aboutHtml = paragraphs.map((text) => `<p>${escapeHtml(text)}</p>`).join('\n                        ');
-    next = next
-      .replace(/<section\b([^>]*)\bclass=["']hidden ([^"']*)["']([^>]*\bid=["']detail-about["'])/i, '<section$1class="$2"$3')
-      .replace(/(<div\b[^>]*\bid=["']detail-about-body["'][^>]*>)([\s\S]*?)(<\/div>)/i, `$1\n                        ${aboutHtml}\n                    $3`);
-  }
-
   // 1. Breadcrumbs
-  const breadcrumbNav = `<nav aria-label="Breadcrumb" class="mb-6 text-xs text-on-surface-variant flex items-center flex-wrap gap-1.5" id="detail-breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
-                    <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                        <a href="/" itemprop="item" class="hover:text-secondary transition-colors"><span itemprop="name">Home</span></a>
-                        <meta itemprop="position" content="1">
-                    </span>
-                    <span class="text-outline-variant" aria-hidden="true">/</span>
-                    <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                        <a href="/collections" itemprop="item" class="hover:text-secondary transition-colors"><span itemprop="name">Handmade Collection</span></a>
-                        <meta itemprop="position" content="2">
-                    </span>
-                    <span class="text-outline-variant" aria-hidden="true">/</span>
-                    <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                        <a href="${escapeHtml(categoryPath)}" id="detail-breadcrumb-cat" itemprop="item" class="hover:text-secondary transition-colors"><span itemprop="name">${escapeHtml(categoryLabel)}</span></a>
-                        <meta itemprop="position" content="3">
-                    </span>
-                    <span class="text-outline-variant" aria-hidden="true">/</span>
-                    <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                        <span id="detail-breadcrumb-name" itemprop="name" class="text-on-surface font-semibold truncate max-w-[200px]">${escapeHtml(product.name)}</span>
-                        <meta itemprop="position" content="4">
-                    </span>
-                </nav>`;
-  next = next.replace(/<nav\b[^>]*\bid=["']detail-breadcrumbs["'][^>]*>[\s\S]*?<\/nav>/i, breadcrumbNav);
+  const breadcrumbNav = `<nav aria-label="Breadcrumb" class="bc-crumbs" id="detail-breadcrumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+                            <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                                <a href="/" itemprop="item"><span itemprop="name">Home</span></a>
+                                <meta itemprop="position" content="1">
+                            </span>
+                            <span class="bc-crumb-sep" aria-hidden="true">/</span>
+                            <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                                <a href="/collections" itemprop="item"><span itemprop="name">Handmade Collection</span></a>
+                                <meta itemprop="position" content="2">
+                            </span>
+                            <span class="bc-crumb-sep" aria-hidden="true">/</span>
+                            <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                                <a href="${escapeHtml(categoryPath)}" id="detail-breadcrumb-cat" itemprop="item"><span itemprop="name">${escapeHtml(categoryLabel)}</span></a>
+                                <meta itemprop="position" content="3">
+                            </span>
+                            <span class="bc-crumb-sep" aria-hidden="true">/</span>
+                            <span itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                                <span id="detail-breadcrumb-name" itemprop="name" class="bc-crumb-current">${escapeHtml(product.name)}</span>
+                                <meta itemprop="position" content="4">
+                            </span>
+                        </nav>`;
+  next = replaceOne(next, /<nav\b[^>]*\bid=["']detail-breadcrumbs["'][^>]*>[\s\S]*?<\/nav>/i, breadcrumbNav, 'product breadcrumbs');
 
-  // 2. Picture / Gallery (P5-1a: optional catalog.json "gallery", main image is always slide 1)
-  const webpFull = `/${image.replace(/^\//, '').replace(/\.png$/i, '.webp')}`;
-  const webpThumb = `/${image.replace(/^\//, '').replace(/\.png$/i, '-320.webp')}`;
+  // 2. Picture / Gallery (P5-1a: optional catalog.json "gallery", main image is always slide 1).
+  // Each photo is a button, so tapping it or reaching it with the keyboard opens the large view.
   const galleryItems = getGalleryItems(product);
   const hasGallery = galleryItems.length > 1;
 
@@ -460,188 +494,163 @@ function injectProductDetail(html, product, catalog) {
     const pictureIdAttr = i === 0 ? ' id="detail-product-picture"' : '';
     const imgIdAttr = i === 0 ? ' id="detail-product-img"' : '';
     const loadingAttrs = i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
-    return `<div class="snap-start shrink-0 w-full h-full" data-gallery-slide="${i}">
-                                    <picture${pictureIdAttr} class="contents">
-                                        <source srcset="${escapeHtml(itemSrcset)}" sizes="(min-width: 768px) 50vw, 92vw" type="image/webp">
-                                        <img${imgIdAttr} src="${escapeHtml(itemWebpFull)}" alt="${escapeHtml(item.alt)}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" width="600" height="450" ${loadingAttrs} decoding="async">
-                                    </picture>
+    return `<div class="bc-gallery-slide" data-gallery-slide="${i}">
+                                    <button type="button" class="bc-gallery-zoom" onclick="openProductLightbox(undefined, undefined, this)" aria-label="See this photo larger">
+                                        <picture${pictureIdAttr} class="contents">
+                                            <source srcset="${escapeHtml(itemSrcset)}" sizes="(min-width: 820px) 50vw, 100vw" type="image/webp">
+                                            <img${imgIdAttr} src="${escapeHtml(itemWebpFull)}" alt="${escapeHtml(item.alt)}" width="600" height="450" ${loadingAttrs} decoding="async">
+                                        </picture>
+                                    </button>
                                 </div>`;
   }).join('\n');
-  const trackMarkup = `<div id="detail-gallery-track" class="flex h-full w-full overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-roledescription="carousel" aria-label="Product photos">
-${slidesHtml}
-                            </div>`;
   next = replaceOne(
     next,
-    /<div\b[^>]*\bid=["']detail-gallery-track["'][^>]*>[\s\S]*?<\/div>\s*(?=<span\b[^>]*\bid=["']detail-product-badge["'])/i,
-    `${trackMarkup}\n                            `,
+    /(<div\b[^>]*\bid=["']detail-gallery-track["'][^>]*>)[\s\S]*?(<\/div>\s*<button\b[^>]*\bid=["']detail-gallery-prev["'])/i,
+    `$1\n${slidesHtml}\n                            $2`,
     'product gallery track',
   );
 
-  // 2a. Gallery nav controls (prev/next arrows, count badge) - shown only when there is more than 1 photo
-  const navButtonClass = (side) => `${hasGallery ? '' : 'hidden '}absolute ${side}-3 top-1/2 -translate-y-1/2 bg-surface/90 hover:bg-surface text-on-surface w-10 h-10 min-h-[40px] min-w-[40px] rounded-full shadow-sm ${hasGallery ? 'flex' : ''} items-center justify-center border border-outline-variant/20 transition-all active:scale-95 cursor-pointer`.replace(/\s+/g, ' ').trim();
+  // 2a. Gallery nav controls (prev/next, count) - shown only when there is more than one photo
+  const navClass = (side) => `bc-gallery-nav bc-gallery-${side}${hasGallery ? '' : ' hidden'}`;
   next = replaceOne(
     next,
     /<button\b[^>]*\bid=["']detail-gallery-prev["'][^>]*>/i,
-    `<button type="button" id="detail-gallery-prev" class="${navButtonClass('left')}" aria-label="Previous photo">`,
+    `<button type="button" id="detail-gallery-prev" class="${navClass('prev')}" aria-label="Previous photo">`,
     'gallery prev button',
   );
   next = replaceOne(
     next,
     /<button\b[^>]*\bid=["']detail-gallery-next["'][^>]*>/i,
-    `<button type="button" id="detail-gallery-next" class="${navButtonClass('right')}" aria-label="Next photo">`,
+    `<button type="button" id="detail-gallery-next" class="${navClass('next')}" aria-label="Next photo">`,
     'gallery next button',
   );
-  const countClass = `${hasGallery ? '' : 'hidden '}absolute bottom-4 left-4 bg-surface/90 text-on-surface text-xs font-label-md px-3 py-1 rounded-full shadow-sm`.replace(/\s+/g, ' ').trim();
   next = replaceOne(
     next,
-    /(<span\b[^>]*\bid=["']detail-gallery-count["'][^>]*\baria-live=["']polite["'][^>]*>)([\s\S]*?)(<\/span>)/i,
-    `<span id="detail-gallery-count" class="${countClass}" aria-live="polite">${hasGallery ? `1 / ${galleryItems.length}` : ''}</span>`,
+    /<span\b[^>]*\bid=["']detail-gallery-count["'][^>]*>[\s\S]*?<\/span>/i,
+    `<span id="detail-gallery-count" class="bc-gallery-count${hasGallery ? '' : ' hidden'}" aria-live="polite">${hasGallery ? `1 / ${galleryItems.length}` : ''}</span>`,
     'gallery count indicator',
   );
 
-  // 2b. Desktop thumbnail strip - empty and hidden unless there is a gallery
+  // 2b. The small pictures. Plain buttons in a group, never a role="list" holding buttons.
   const thumbsHtml = hasGallery
-    ? galleryItems.map((item, i) => `<button type="button" class="gallery-thumb-btn rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-secondary' : 'border-transparent'} aspect-square bg-primary-container" data-gallery-thumb="${i}" aria-label="Show photo ${i + 1} of ${galleryItems.length}" aria-current="${i === 0 ? 'true' : 'false'}"><img src="${escapeHtml(`/${item.image.replace(/^\//, '').replace(/\.png$/i, '-320.webp')}`)}" alt="" width="80" height="80" loading="lazy" decoding="async" class="w-full h-full object-cover"></button>`).join('\n')
+    ? galleryItems.map((item, i) => `<button type="button" class="bc-gallery-thumb" data-gallery-thumb="${i}" aria-label="Show photo ${i + 1} of ${galleryItems.length}" aria-current="${i === 0 ? 'true' : 'false'}"><img src="${escapeHtml(`/${item.image.replace(/^\//, '').replace(/\.png$/i, '-320.webp')}`)}" alt="" width="80" height="80" loading="lazy" decoding="async"></button>`).join('')
     : '';
-  const thumbsClass = hasGallery ? 'grid grid-cols-6 gap-2' : 'hidden';
   next = replaceOne(
     next,
-    /(<div\b[^>]*\bid=["']detail-gallery-thumbs["'])[^>]*>([\s\S]*?)(<\/div>)/i,
-    `$1 class="${thumbsClass}" role="list" aria-label="Product photo thumbnails">${thumbsHtml}$3`,
+    /<div\b[^>]*\bid=["']detail-gallery-thumbs["'][^>]*>[\s\S]*?<\/div>/i,
+    `<div id="detail-gallery-thumbs" class="bc-gallery-thumbs${hasGallery ? '' : ' hidden'}" role="group" aria-label="Choose a photo">${thumbsHtml}</div>`,
     'gallery thumbnail strip',
   );
 
-  // 3. Badge
-  const badgeClass = product.badge
-    ? 'absolute top-4 left-4 bg-secondary text-white text-xs font-label-md px-3.5 py-1 rounded-full uppercase tracking-wider shadow-sm'
-    : 'absolute top-4 left-4 bg-secondary text-white text-xs font-label-md px-3.5 py-1 rounded-full uppercase tracking-wider shadow-sm hidden';
-  const badgeMarkup = `<span id="detail-product-badge" class="${badgeClass}">${escapeHtml(product.badge || '')}</span>`;
-  next = next.replace(/<span\b[^>]*\bid=["']detail-product-badge["'][^>]*>[\s\S]*?<\/span>/i, badgeMarkup);
-
-  // 3a. Craftsmanship assurance "material" badge (owner decision, 17 Dec 2026):
-  // "Never-Wilting Yarn" only for bouquets/florals; every other category gets a
-  // truthful, category-neutral claim instead.
-  const materialBadge = getMaterialBadge(product);
-  next = next.replace(
-    /<svg\b([^>]*\bid=["']detail-badge-material-icon["'][^>]*)><use href="#i-[a-z0-9_]+"\/><\/svg>/i,
-    `<svg$1><use href="#i-${materialBadge.icon}"/></svg>`,
-  );
-  next = next.replace(
-    /(<span\b[^>]*\bid=["']detail-badge-material["'][^>]*>)([\s\S]*?)(<\/span>)/i,
-    `$1${escapeHtml(materialBadge.text)}$3`,
+  // 3. Name
+  next = replaceOne(
+    next,
+    /(<h1\b[^>]*\bid=["']detail-product-name["'][^>]*>)[\s\S]*?(<\/h1>)/i,
+    `$1${escapeHtml(product.name)}$2`,
+    'product name',
   );
 
-  // 4. Category
-  next = next.replace(
-    /(<span\b[^>]*\bid=["']detail-product-category["'][^>]*>)([\s\S]*?)(<\/span>)/i,
-    `$1${escapeHtml(categoryLabel)}$3`
+  // 4. Price
+  next = replaceOne(
+    next,
+    /(<p\b[^>]*\bid=["']detail-product-price["'][^>]*>)[\s\S]*?(<\/p>)/i,
+    `$1${priceText}$2`,
+    'product price',
   );
 
-  // 5. Name
-  next = next.replace(
-    /(<h1\b[^>]*\bid=["']detail-product-name["'][^>]*>)([\s\S]*?)(<\/h1>)/i,
-    `$1${escapeHtml(product.name)}$3`
+  // 5. The seven colour choices. "As in the photo" is chosen at the start and shows the
+  // product's own small picture instead of a colour.
+  const photoThumb = `/${image.replace(/^\//, '').replace(/\.png$/i, '-320.webp')}`;
+  next = replaceOne(
+    next,
+    /(<div\b[^>]*\bid=["']detail-colours["'][^>]*>)[\s\S]*?(<\/div>)/i,
+    `$1${getColourSwatchesHtml(photoThumb, PHOTO_COLOUR)}$2`,
+    'product colours',
   );
 
-  // 6. Price
-  next = next.replace(
-    /(<span\b[^>]*\bid=["']detail-product-price["'][^>]*>)([\s\S]*?)(<\/span>)/i,
-    `$1${priceText}$3`
+  // 6. "Your message to us": the same text the script builds, so it is right before the
+  // script loads, and both order buttons send it.
+  next = replaceOne(
+    next,
+    /(<div\b[^>]*\bid=["']detail-wa-preview["'][^>]*>)[\s\S]*?(<\/div>)/i,
+    `$1${escapeHtml(buildProductWhatsAppMessage(waOptions))}$2`,
+    'WhatsApp message preview',
+  );
+  next = replaceOne(
+    next,
+    /(<a\b[^>]*\bid=["']detail-whatsapp-btn["'][^>]*\bhref=")[^"]*(")/i,
+    `$1${waUrl}$2`,
+    'WhatsApp order button',
+  );
+  next = replaceOne(
+    next,
+    /(<a\b[^>]*\bid=["']detail-sticky-wa-btn["'][^>]*\bhref=")[^"]*(")/i,
+    `$1${waUrl}$2`,
+    'order bar WhatsApp button',
   );
 
-  // 6a. Fixed-price delivery/preorder note (P3-8 merchant feed test set).
-  // Hidden for the other 61 products, which keep "Starting from" pricing.
-  const fixedPriceNoteClass = fixedPrice ? 'text-sm text-on-surface-variant' : 'text-sm text-on-surface-variant hidden';
-  next = next.replace(
-    /<p\b([^>]*\bid=["']detail-fixed-price-note["'][^>]*\bclass=["'])[^"']*(["'][^>]*>)([\s\S]*?)(<\/p>)/i,
-    `<p$1${fixedPriceNoteClass}$2Delivery: confirmed on WhatsApp. Made to order in 1–2 weeks.$4`
+  // 7. Add to cart
+  next = replaceOne(
+    next,
+    /<button\b[^>]*\bid=["']detail-add-to-cart-btn["'][^>]*>/i,
+    `<button type="button" id="detail-add-to-cart-btn" data-add-to-cart="${escapeHtml(product.id)}" aria-controls="sideCart" onclick="handleDetailAddToCart()" class="bc-btn bc-add-btn">`,
+    'add to cart button',
   );
 
-  // 6b. Size (owner-provided, docs/claude/data/owner-answers.md Q1). Hidden
-  // when a product has no size data.
+  // 8. "How big is it?": the drawing, then the size as text.
+  const sizeSvg = getSizeDiagramSvg(product);
   const sizeText = formatProductSize(product);
-  const sizeClass = sizeText ? 'text-sm text-on-surface-variant' : 'text-sm text-on-surface-variant hidden';
-  const sizeInner = sizeText
-    ? `<span class="font-semibold text-on-surface">${escapeHtml(sizeText)}</span> — size and details are confirmed on WhatsApp when ordering.`
-    : '';
-  const sizeMarkup = `<p id="detail-product-size" class="${sizeClass}">${sizeInner}</p>`;
-  next = next.replace(
-    /<p\b[^>]*\bid=["']detail-product-size["'][^>]*>[\s\S]*?<\/p>/i,
-    sizeMarkup
+  next = replaceOne(
+    next,
+    /(<div\b[^>]*\bid=["']detail-size-block["'])([^>]*)>/i,
+    `$1 class="${sizeSvg ? '' : 'hidden'}">`,
+    'size block',
+  );
+  next = replaceOne(
+    next,
+    /(<div\b[^>]*\bid=["']detail-size-card["'][^>]*>)[\s\S]*?(<\/div>)/i,
+    `$1${sizeSvg || ''}$2`,
+    'size drawing',
+  );
+  next = replaceOne(
+    next,
+    /(<p\b[^>]*\bid=["']detail-product-size["'][^>]*>)[\s\S]*?(<\/p>)/i,
+    `$1${sizeText ? `${escapeHtml(sizeText)}. Any change is agreed with you on WhatsApp.` : ''}$2`,
+    'size text',
   );
 
-  // 7. Description
-  next = next.replace(
-    /(<p\b[^>]*\bid=["']detail-product-desc["'][^>]*>)([\s\S]*?)(<\/p>)/i,
-    `$1${escapeHtml(product.description || '')}$3`
+  // 9. "About this <category>": the short description, then the full text from
+  // content/products/<id>.md (paragraphs separated by a blank line).
+  next = replaceOne(
+    next,
+    /(<span\b[^>]*\bid=["']detail-about-heading["'][^>]*>)[\s\S]*?(<\/span>)/i,
+    `$1About this ${escapeHtml(CATEGORY_SINGULAR[product.category] || 'gift')}$2`,
+    'about heading',
+  );
+  const longDescriptionPath = path.resolve('content/products', `${product.id}.md`);
+  const longParagraphs = existsSync(longDescriptionPath)
+    ? readFileSync(longDescriptionPath, 'utf8').split(/\r?\n\s*\r?\n/).map((text) => text.trim()).filter(Boolean)
+    : [];
+  const aboutHtml = [
+    `<p id="detail-product-desc">${escapeHtml(product.description || '')}</p>`,
+    ...longParagraphs.map((text) => `<p>${escapeHtml(text)}</p>`),
+  ].join('\n                                ');
+  next = replaceOne(
+    next,
+    /<div\b[^>]*\bid=["']detail-about-body["'][^>]*>[\s\S]*?<\/div>/i,
+    `<div id="detail-about-body" data-about-for="${escapeHtml(product.id)}">\n                                ${aboutHtml}\n                            </div>`,
+    'about body',
   );
 
-  // 8. Add to Cart button
-  next = next.replace(
-    /<button\b[^>]*\bid=["']detail-add-to-cart-btn["'][^>]*>([\s\S]*?)<\/button>/i,
-    `<button type="button" id="detail-add-to-cart-btn" data-add-to-cart="${escapeHtml(product.id)}" aria-controls="sideCart" onclick="handleDetailAddToCart()" class="flex-1 min-h-[48px] bg-secondary text-white py-3 px-6 rounded-full font-label-md text-sm md:text-base flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-sm cursor-pointer"><svg class="icon text-[20px]" aria-hidden="true" focusable="false"><use href="#i-add_shopping_cart"/></svg><span id="detail-add-to-cart-text">Add to Cart</span></button>`
-  );
-
-  // 9. WhatsApp button
-  next = next.replace(
-    /<a\b[^>]*\bid=["']detail-whatsapp-btn["'][^>]*>([\s\S]*?)<\/a>/i,
-    `<a id="detail-whatsapp-btn" href="https://wa.me/919061174579?text=${waMessage}" target="_blank" rel="noopener" class="min-h-[48px] bg-[#075E54] text-white py-3 px-6 rounded-full font-label-md text-sm md:text-base flex items-center justify-center gap-2 hover:bg-[#064e46] active:scale-95 transition-all shadow-sm cursor-pointer"><svg class="icon text-[20px]" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><span>Order on WhatsApp</span></a>`
-  );
-
-  // 10. Sticky Mobile Bar
-  next = next.replace(
-    /<img\b[^>]*\bid=["']detail-sticky-img["'][^>]*>/i,
-    `<img id="detail-sticky-img" src="${escapeHtml(webpThumb)}" alt="${escapeHtml(product.name)}" class="w-11 h-11 rounded-xl object-cover border border-outline-variant/20 shrink-0" width="44" height="44" loading="lazy" decoding="async">`
-  );
-  next = next.replace(
-    /(<span\b[^>]*\bid=["']detail-sticky-name["'][^>]*>)([\s\S]*?)(<\/span>)/i,
-    `$1${escapeHtml(product.name)}$3`
-  );
-  next = next.replace(
-    /(<span\b[^>]*\bid=["']detail-sticky-price["'][^>]*>)([\s\S]*?)(<\/span>)/i,
-    `$1${priceText}$3`
-  );
-  next = next.replace(
-    /<a\b[^>]*\bid=["']detail-sticky-wa-btn["'][^>]*>([\s\S]*?)<\/a>/i,
-    `<a id="detail-sticky-wa-btn" href="https://wa.me/919061174579?text=${waMessage}" target="_blank" rel="noopener" class="bg-[#075E54] hover:bg-[#064e46] text-white w-11 h-11 rounded-full flex items-center justify-center active:scale-95 transition-all shadow-sm min-h-[44px] min-w-[44px]" aria-label="Order on WhatsApp"><svg class="icon text-[20px]" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></a>`
-  );
-
-  // 11. Lightbox Image
-  next = next.replace(
-    /<img\b[^>]*\bid=["']lightbox-img["'][^>]*>/i,
-    `<img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="${escapeHtml(product.name)} - Handcrafted crochet stitch detail" class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl transition-transform duration-300" loading="lazy" decoding="async">`
-  );
-
-  // 12. Related products grid
-  next = next.replace(
-    /(<div\b[^>]*\bid=["']detail-related-products-grid["'][^>]*>)([\s\S]*?)(<\/div>)/i,
-    `$1\n${relatedHtml}\n$3`
-  );
-
-  // 12b. Matching occasion page links
-  const matchingOccasions = getMatchingOccasions(product.id);
-  const occasionLinksHtml = matchingOccasions.length > 0
-    ? `Also a great fit for: ${matchingOccasions.map((o) => `<a href="${escapeHtml(o.path)}" class="text-secondary font-semibold hover:underline">${escapeHtml(o.label)}</a>`).join(' &middot; ')}`
-    : '';
-  next = next.replace(
-    /(<div\b[^>]*\bid=["']detail-occasion-links["'][^>]*>)([\s\S]*?)(<\/div>)/i,
-    `$1${occasionLinksHtml}$3`
-  );
-
-  // 13. The 3 category FAQs. The shared FAQs that used to sit above them were
+  // 10. The 3 category FAQs. The shared FAQs that used to sit above them were
   // removed in P6-2: they are on /faq, so repeating them on 71 pages only
   // duplicated text. The accordion in index.html is empty and gets filled here.
   const categoryFaqs = CATEGORY_PRODUCT_FAQS[product.category] || [];
   if (categoryFaqs.length > 0) {
     const categoryFaqHtml = categoryFaqs.map(([question, answer]) => `
-                        <details class="faq-details group rounded-2xl bg-surface-container-low p-4 border border-outline-variant/15">
-                            <summary class="flex cursor-pointer items-center justify-between font-label-md text-on-surface">
-                                <span>${escapeHtml(question)}</span>
-                                <svg class="icon transition-transform duration-300 group-open:rotate-180 text-secondary" aria-hidden="true" focusable="false"><use href="#i-expand_more"/></svg>
-                            </summary>
-                            <p class="mt-3 font-body-md text-on-surface-variant text-sm leading-relaxed">
-                                ${escapeHtml(answer)}
-                            </p>
+                        <details class="faq-details">
+                            <summary><span>${escapeHtml(question)}</span></summary>
+                            <p>${escapeHtml(answer)}</p>
                         </details>`).join('');
     next = replaceOne(
       next,
@@ -657,76 +666,67 @@ ${slidesHtml}
     );
   }
 
+  // 11. Phone order bar
+  next = replaceOne(
+    next,
+    /(<b\b[^>]*\bid=["']detail-sticky-name["'][^>]*>)[\s\S]*?(<\/b>)/i,
+    `$1${escapeHtml(product.name)}$2`,
+    'order bar name',
+  );
+  next = replaceOne(
+    next,
+    /(<span\b[^>]*\bid=["']detail-sticky-price["'][^>]*>)[\s\S]*?(<\/span>)/i,
+    `$1From ₹${safePrice}$2`,
+    'order bar price',
+  );
+
+  // 12. Lightbox Image
+  next = replaceOne(
+    next,
+    /<img\b[^>]*\bid=["']lightbox-img["'][^>]*>/i,
+    `<img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="${escapeHtml(product.name)} - Handcrafted crochet stitch detail" class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl transition-transform duration-300" loading="lazy" decoding="async">`,
+    'lightbox image',
+  );
+
+  // 13. Related products grid
+  next = replaceOne(
+    next,
+    /(<div\b[^>]*\bid=["']detail-related-products-grid["'][^>]*>)([\s\S]*?)(<\/div>)/i,
+    `$1\n${relatedHtml}\n$3`,
+    'related products grid',
+  );
+
+  // 13b. Matching occasion page links
+  const matchingOccasions = getMatchingOccasions(product.id);
+  const occasionLinksHtml = matchingOccasions.length > 0
+    ? `<span class="bc-links-label">Also a great fit for</span><div class="bc-chip-row">${matchingOccasions.map((o) => `<a class="bc-chip" href="${escapeHtml(o.path)}">${escapeHtml(o.label)}</a>`).join('')}</div>`
+    : '';
+  next = replaceOne(
+    next,
+    /(<div\b[^>]*\bid=["']detail-occasion-links["'][^>]*>)([\s\S]*?)(<\/div>)/i,
+    `$1${occasionLinksHtml}$3`,
+    'occasion links',
+  );
+
   // 14. "Pairs well with": 2 real catalog products, never this product and never
   // one of the 4 cards in the related-products grid below.
   const pairsWith = getPairsWellWith(product.id, catalog);
   const pairsHtml = pairsWith.length === 2
-    ? `Pairs well with: ${pairsWith.map((p) => `<a href="/products/${escapeHtml(p.id)}" class="text-secondary font-semibold hover:underline">${escapeHtml(p.name)}</a>`).join(' &middot; ')}`
+    ? `<span class="bc-links-label">Pairs well with</span><div class="bc-chip-row">${pairsWith.map((p) => `<a class="bc-chip" href="/products/${escapeHtml(p.id)}">${escapeHtml(p.name)}</a>`).join('')}</div>`
     : '';
-  next = next.replace(
+  next = replaceOne(
+    next,
     /(<div\b[^>]*\bid=["']detail-pairs-with["'][^>]*>)([\s\S]*?)(<\/div>)/i,
-    `$1${pairsHtml}$3`
+    `$1${pairsHtml}$3`,
+    'pairs well with',
   );
 
   return next;
 }
 
-// Newest blog posts (max 6) for the footer "Gift guides" list; new posts in content/blog appear automatically.
-const footerGuidePosts = (await getAllBlogPosts()).slice(0, 6);
-const footerGuidesHtml = footerGuidePosts.length > 0 ? `
-                    <nav class="flex flex-col items-center gap-2 mb-md" aria-label="Gift guides">
-                        <p class="font-label-md text-on-surface font-semibold">Gift guides</p>
-                        <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-${footerGuidePosts.map((post) => `                            <li><a class="font-body-md text-sm text-on-surface-variant hover:text-secondary transition-colors" href="/blog/${post.slug}">${escapeFooterText(post.title)}</a></li>`).join('\n')}
-                        </ul>
-                    </nav>` : '';
-
-const footerKeralaHtml = `
-                    <nav class="flex flex-col items-center gap-2 mb-md" aria-label="Kerala gifting">
-                        <p class="font-label-md text-on-surface font-semibold">Kerala gifting</p>
-                        <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-                            <li><a class="font-body-md text-sm text-on-surface-variant hover:text-secondary transition-colors" href="/send-gifts-to-kerala">Send Gifts to Kerala</a></li>
-                            <li><a class="font-body-md text-sm text-on-surface-variant hover:text-secondary transition-colors" href="/crochet-gifts-kerala">Crochet Gifts in Kerala</a></li>
-                        </ul>
-                    </nav>`;
-
-function escapeFooterText(str) {
-  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-const UNIFIED_FOOTER_HTML = `<footer class="bg-surface-container py-10 md:py-xl mt-10 md:mt-xl border-t border-outline-variant/10">
-                <div class="max-w-container-max mx-auto px-4 sm:px-6 md:px-lg flex flex-col items-center gap-base text-center">
-                    <a data-nav-logo class="nav-logo cursor-pointer flex items-center justify-center gap-0 mb-sm" href="/">
-                        <span class="font-display-lg text-[36px] md:text-[38px] tracking-tight text-secondary font-serif">
-                            <span class="italic font-normal">Bloomy</span><span class="font-bold">Cocoon</span>
-                        </span>
-                    </a>
-                    <p class="font-body-md text-on-surface-variant max-w-2xl">BloomyCocoon — handmade crochet gifts from Mampad, Malappuram, Kerala. Delivering across Kerala and India.</p>
-                    <nav class="flex flex-wrap justify-center gap-6 md:gap-lg my-md" aria-label="Footer navigation">
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/">Home</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/collections">Handmade Collection</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/custom-order">Custom Orders</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/anniversary-gifts">Anniversary Gifts</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/birthday-gifts">Birthday Gifts</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/baby-shower-gifts">Baby Shower Gifts</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/return-gifts">Return Gifts</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/about">About Us</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/faq">FAQ</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/contact">Contact Us</a>
-                        <a data-policy-footer-links class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/shipping-delivery">Shipping &amp; Delivery</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/returns-cancellations">Returns &amp; Cancellations</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/privacy-policy">Privacy Policy</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/order-terms">Order Terms</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/crochet-care">Crochet Care</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/workshops">Workshops</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" href="/blog">Blog</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" target="_blank" rel="noopener" href="https://www.instagram.com/bloomy_cocoon_/">Instagram</a>
-                        <a class="font-body-md text-on-surface-variant hover:text-secondary transition-colors" target="_blank" rel="noopener" href="https://wa.me/919061174579" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about your handmade crochet gifts.">WhatsApp</a>
-                    </nav>${footerGuidesHtml}${footerKeralaHtml}
-                    <p class="font-body-md text-sm text-on-surface-variant">WhatsApp: <a class="hover:text-secondary transition-colors font-semibold" target="_blank" rel="noopener" href="https://wa.me/919061174579" data-whatsapp-message="Hi BloomyCocoon, I would like to enquire about your handmade crochet gifts.">${WHATSAPP_DISPLAY_NUMBER}</a></p>
-                    <p class="font-caption text-caption text-on-surface-variant">© 2026 BloomyCocoon. Crafted for your moments.</p>
-                </div>
-            </footer>`;
+// The one site footer (src/site-footer.mjs). "Gift guides" lists the newest posts, so a new
+// post in content/blog appears in the footer of every page without another edit here.
+const UNIFIED_FOOTER_HTML = getSiteFooterHtml({ guidePosts: (await getAllBlogPosts()).slice(0, 6).map(({ slug, title }) => ({ slug, title })) });
 
 function ensureUnifiedFooter(html) {
   return html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi, UNIFIED_FOOTER_HTML);
@@ -752,11 +752,14 @@ function insertProductSchema(html, product, baseHtml) {
 
 function injectHomeHeroPreload(html) {
   const heroMatch = html.match(
-    /<picture\b[^>]*>\s*<source\b[^>]*\bsrcset=["']([^"']*hero_crochet_scene[^"']*)["'][^>]*\bsizes=["']([^"']+)["'][^>]*>\s*<img\b[^>]*\bfetchpriority=["']high["']/i
+    /<img\b[^>]*\bsrc=["']\/images\/scene\/tulip-bouquet\.webp["'][^>]*>/i
   );
   if (!heroMatch) return html;
-  const [, heroSrcset, heroSizes] = heroMatch;
-  const preloadTag = `    <link rel="preload" as="image" imagesrcset="${escapeHtml(heroSrcset)}" imagesizes="${escapeHtml(heroSizes)}" fetchpriority="high">`;
+  const tag = heroMatch[0];
+  const srcsetMatch = tag.match(/\bsrcset=["']([^"']*)["']/i);
+  const sizesMatch = tag.match(/\bsizes=["']([^"']*)["']/i);
+  if (!srcsetMatch || !sizesMatch) return html;
+  const preloadTag = `    <link rel="preload" as="image" imagesrcset="${escapeHtml(srcsetMatch[1])}" imagesizes="${escapeHtml(sizesMatch[1])}" fetchpriority="high">`;
   return replaceOne(html, /<\/head>/i, `${preloadTag}\n</head>`, 'closing head tag for hero preload');
 }
 
@@ -772,18 +775,62 @@ async function writeProductHtml(baseHtml, product, catalog) {
   await writeFile(path.join(outputDir, 'index.html'), trimIconSpriteToUsed(finalHtml));
 }
 
-// {{FROM_PRICE:product-id}} in index.html copy becomes "₹<startingPrice>" from src/catalog.json,
-// so prices written into page copy never drift from the catalog. An unknown or hidden id fails the build.
-function fillCatalogPrices(html) {
-  return html.replace(/\{\{FROM_PRICE:([a-z0-9-]+)\}\}/g, (_, id) => {
-    const product = catalog.find((p) => p.id === id);
-    if (!product) throw new Error(`index.html uses {{FROM_PRICE:${id}}} but no visible catalog product has that id`);
-    return `₹${Number(product.startingPrice).toLocaleString('en-IN')}`;
-  });
+// {{FROM_PRICE:product-id}} becomes "₹<startingPrice>", {{CATEGORY_COUNT:category-id}} and
+// {{CATEGORY_MIN_PRICE:category-id}} become that category's visible product count and lowest
+// starting price, {{CATALOG_COUNT}} and {{CATALOG_MIN_PRICE}} are the same across the whole
+// catalog - all from src/catalog.json, so prices and gift counts written into page copy never
+// drift from the catalog. An unknown or hidden id fails the build.
+function fillCatalogPlaceholders(html) {
+  return html
+    .replace(/\{\{FROM_PRICE:([a-z0-9-]+)\}\}/g, (_, id) => {
+      const product = catalog.find((p) => p.id === id);
+      if (!product) throw new Error(`index.html uses {{FROM_PRICE:${id}}} but no visible catalog product has that id`);
+      return `₹${Number(product.startingPrice).toLocaleString('en-IN')}`;
+    })
+    .replace(/\{\{CATEGORY_COUNT:([a-z0-9-]+)\}\}/g, (_, categoryId) => {
+      const count = catalog.filter((p) => p.category === categoryId).length;
+      if (count === 0) throw new Error(`index.html uses {{CATEGORY_COUNT:${categoryId}}} but no visible catalog product has that category`);
+      return String(count);
+    })
+    .replace(/\{\{CATEGORY_MIN_PRICE:([a-z0-9-]+)\}\}/g, (_, categoryId) => {
+      const prices = catalog.filter((p) => p.category === categoryId).map((p) => Number(p.startingPrice));
+      if (prices.length === 0) throw new Error(`index.html uses {{CATEGORY_MIN_PRICE:${categoryId}}} but no visible catalog product has that category`);
+      return `₹${Math.min(...prices).toLocaleString('en-IN')}`;
+    })
+    .replace(/\{\{CATALOG_MIN_PRICE\}\}/g, () => `₹${Math.min(...catalog.map((p) => Number(p.startingPrice))).toLocaleString('en-IN')}`)
+    .replace(/\{\{CATALOG_COUNT\}\}/g, () => String(catalog.length));
 }
 
-const rawBaseHtml = fillCatalogPrices(restoreFaqFocusOutline(await readFile(INDEX_PATH, 'utf8')));
-const baseHtml = fillOrderPlaceholders(injectPreRenderedProducts(rawBaseHtml));
+// Home page gift finder (step 3): the default state ("my partner", "at any price") rendered
+// into the static HTML, so the page never ships empty and never jumps when app.js hydrates it.
+function injectHomeGiftFinder(html) {
+  const defaultMatches = getGiftFinderMatches('partner', 99999, catalog);
+  return replaceOne(
+    html,
+    /(<div\b[^>]*\bid=["']gift-finder-grid["'][^>]*>)([\s\S]*?)(<\/div>)/i,
+    `$1\n${renderCollectionProductsHtml(defaultMatches)}\n$3`,
+    'gift finder default grid',
+  );
+}
+
+// Home page "More gifts": plain cards for the pre-redesign home page's product links that are
+// not in any of the new sections (step-3-home.md item 5).
+function injectHomeMoreGifts(html) {
+  const moreGifts = HOME_MORE_GIFTS_IDS.map((id) => {
+    const product = catalog.find((p) => p.id === id);
+    if (!product) throw new Error(`HOME_MORE_GIFTS_IDS has "${id}" but no visible catalog product has that id`);
+    return product;
+  });
+  return replaceOne(
+    html,
+    /(<div\b[^>]*\bid=["']home-more-gifts-grid["'][^>]*>)([\s\S]*?)(<\/div>)/i,
+    `$1\n${renderCollectionProductsHtml(moreGifts)}\n$3`,
+    'home more-gifts grid',
+  );
+}
+
+const rawBaseHtml = fillCatalogPlaceholders(restoreFaqFocusOutline(await readFile(INDEX_PATH, 'utf8')));
+const baseHtml = injectHomeMoreGifts(injectHomeGiftFinder(fillOrderPlaceholders(injectPreRenderedProducts(rawBaseHtml))));
 await writeFile(
   INDEX_PATH,
   trimIconSpriteToUsed(

@@ -75,7 +75,7 @@ You can also read our [baby shower gifts](/baby-shower-gifts) page if you are sh
 
 ## Sizes and colours
 
-There are no standard sizes for our baby pieces. For anything that is worn, such as a cap, booties or mittens, we confirm the size with you on WhatsApp before we start. Colours are confirmed with you too, so tell us the shades you have in mind.
+The size shown on each product page is the size for that piece. For anything that is worn, such as a cap, booties or mittens, any change is agreed with you on WhatsApp before we start. Colours are confirmed with you too, so tell us the shades you have in mind.
 
 ## Order ahead, not on the day
 
@@ -93,7 +93,7 @@ Handle every piece gently, because it is handmade. Store it in a clean, dry plac
 
 ### Do you have standard sizes for baby pieces?
 
-No. There are no standard sizes, and we confirm sizing with you on WhatsApp before making begins.
+The size shown on each product page is the size for that piece. Any change is agreed with you on WhatsApp before making begins.
 
 ### How long does a newborn gift take?
 

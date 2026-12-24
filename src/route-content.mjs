@@ -1,4 +1,5 @@
 import { isFixedPrice, getGalleryItems } from './product-cards.mjs';
+import { WHATSAPP_URL } from './site-footer.mjs';
 
 export const SITE_ORIGIN = 'https://www.bloomycocoon.com';
 export const CANONICAL_URL = `${SITE_ORIGIN}/`;
@@ -481,6 +482,26 @@ export const OCCASION_PRODUCTS = {
   ],
 };
 
+// Valentine's Day groups (step 5, 23 Dec 2026; "For him" promoted to a card group in step 6,
+// 24 Dec 2026): "For her", "For couples" and "For him" show as drawn card grids. These are the
+// same products the page's old "for her / for him / for couples" text lists named, not
+// OCCASION_PRODUCTS (which still drives the Gift Picks exclude-list below).
+export const VALENTINES_FOR_HER_IDS = [
+  'rose-bouquet',
+  'custom-premium-bouquet',
+  'mini-bouquet-note-card',
+  'single-crochet-rose',
+  'crochet-bracelet',
+  'flower-brooch',
+  'plushie-flower-combo',
+];
+export const VALENTINES_FOR_COUPLES_IDS = [
+  'couple-keychain-set',
+  'couple-keychain-combo',
+  'couple-bouquet-combo',
+];
+export const VALENTINES_FOR_HIM_IDS = ['heart-keychain'];
+
 export const CATEGORY_PAGES = {
   'screen-crochet-bouquets': 'bouquets',
   'screen-crochet-plushies': 'plushies',
@@ -731,6 +752,89 @@ export function getPairsWellWith(productId, catalog) {
     picked.push(candidate);
   }
   return picked.length === 2 ? picked : [];
+}
+
+// Home page gift finder (step 3, design-pack/prompts/step-3-home.md). Each list is a fixed,
+// hand-picked order; a budget only ever narrows it down, it never reorders it.
+export const GIFT_FINDER_LISTS = {
+  partner: ['single-crochet-rose', 'couple-keychain-combo', 'lily-bouquet', 'heart-keychain', 'couple-keychain-set', 'anniversary-gift-box'],
+  baby: ['baby-booties', 'newborn-gift-hamper', 'baby-rattle', 'baby-cap', 'custom-name-decor'],
+  friend: ['sunflower-bouquet', 'mini-pocket-plushies', 'initial-letter-keychain', 'strawberry-keychain', 'crochet-bow-clip', 'octopus-plushie', 'flower-brooch'],
+  home: ['door-hanging', 'custom-name-decor', 'crochet-cushion-cover', 'crochet-garland', 'wall-hanging'],
+};
+
+export const GIFT_FINDER_WHO_LABELS = { partner: 'my partner', baby: 'a baby', friend: 'a friend', home: 'a home' };
+export const GIFT_FINDER_BUDGET_LABELS = { 99999: 'at any price', 199: 'under ₹200', 499: 'under ₹500', 999: 'under ₹1,000' };
+
+// The first 4 catalog products from that list whose starting price fits the budget, in list
+// order. Fewer than 4 may fit; none fitting is a real, expected outcome (the caller shows the
+// "nothing at that price yet" message instead).
+export function getGiftFinderMatches(who, budgetMax, catalog) {
+  const ids = GIFT_FINDER_LISTS[who] || [];
+  const matches = [];
+  for (const id of ids) {
+    const product = catalog.find((p) => p.id === id);
+    if (!product || product.startingPrice > budgetMax) continue;
+    matches.push(product);
+    if (matches.length === 4) break;
+  }
+  return matches;
+}
+
+// Home page redesign (step 3): products the pre-redesign home page linked to that are not
+// in any of the new sections (hero, category tiles, the gift finder's default 4, Valentine's,
+// Kerala, custom order, about). Shown as one last "More gifts" row of plain cards so none of
+// these links are dropped from the page.
+export const HOME_MORE_GIFTS_IDS = [
+  'rose-bouquet',
+  'bunny-plushie',
+  'strawberry-keychain',
+  'baby-booties-cap-set',
+  'crochet-tote-bag',
+  'crochet-plant-holder',
+  'couple-bouquet-combo',
+];
+
+// /collections "Featured" order (step 5 fix, 23 Dec 2026): these 16 show first, in this order,
+// then every other visible product in catalog.json's own order. Used at build time
+// (scripts/generate-route-html.mjs, for the pre-rendered card order) and at run time
+// (app.js's "featured" sort comparator), so a page opened directly and the same page reached by
+// tapping a link show gifts in the same order. Never reorders src/catalog.json itself.
+export const COLLECTION_FEATURED_FIRST_IDS = [
+  'tulip-bouquet',
+  'octopus-plushie',
+  'duck-keychain',
+  'newborn-gift-hamper',
+  'crochet-bow-clip',
+  'crochet-garland',
+  'anniversary-gift-box',
+  'sunflower-bouquet',
+  'mini-pocket-plushies',
+  'initial-letter-keychain',
+  'baby-booties',
+  'flower-brooch',
+  'door-hanging',
+  'couple-keychain-combo',
+  'lily-bouquet',
+  'penguin-plushie',
+];
+
+// Reorders a catalog array so the COLLECTION_FEATURED_FIRST_IDS come first, in that order, then
+// every other product keeps its original relative order.
+export function getFeaturedOrderedCatalog(catalog) {
+  const first = COLLECTION_FEATURED_FIRST_IDS
+    .map((id) => catalog.find((p) => p.id === id))
+    .filter(Boolean);
+  const firstIds = new Set(first.map((p) => p.id));
+  const rest = catalog.filter((p) => !firstIds.has(p.id));
+  return [...first, ...rest];
+}
+
+export function buildGiftFinderWhatsAppUrl(who, budgetMax) {
+  const whoLabel = GIFT_FINDER_WHO_LABELS[who] || 'someone';
+  const budgetLabel = GIFT_FINDER_BUDGET_LABELS[budgetMax] || 'at any price';
+  const message = `Hi BloomyCocoon, I'm looking for a gift for ${whoLabel}, ${budgetLabel}. Can you suggest something?`;
+  return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
 }
 
 // 37 real catalog products the owner's Search Console data flagged as not yet

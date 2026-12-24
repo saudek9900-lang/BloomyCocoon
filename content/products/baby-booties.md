@@ -2,6 +2,6 @@ Baby Booties are soft crochet booties made for newborn gifting and baby showers.
 
 They suit baby showers, newborn gifts and newborn hampers, and we list them on our baby shower gifts page. A pair of booties is one of the simplest, sweetest things to give to new parents.
 
-Gentle shades are confirmed with you on WhatsApp before we begin, and there are no standard sizes: sizing is confirmed with you to fit the little one. If you would like to add a matching piece, ask about the booties and cap set.
+Gentle shades are confirmed with you on WhatsApp before we begin. The size shown on this page is the size for this pair, and any change is agreed with you on WhatsApp to fit the little one. If you would like to add a matching piece, ask about the booties and cap set.
 
 Handle it gently, because it is handmade. Store it in a clean, dry place away from prolonged moisture, and avoid pulling at the stitches or attached details.
