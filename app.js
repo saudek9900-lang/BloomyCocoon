@@ -3495,13 +3495,12 @@ document.addEventListener('DOMContentLoaded', () => {
              } else {
                  container.innerHTML = renderPageCartItems();
              }
-             // The one-time hydrateExternalConversionLinks() sweep runs before the first
-             // renderCart() call, so a [data-whatsapp-message] link rendered here (the empty-cart
-             // "Ask on WhatsApp" button) never gets its href filled in on its own. Do it here too.
-             container.querySelectorAll('a[data-whatsapp-message]').forEach(link => {
-                 link.href = buildWhatsAppUrl(link.getAttribute('data-whatsapp-message'));
-             });
          });
+         // The one-time hydrateExternalConversionLinks() sweep runs before the first
+         // renderCart() call, so a [data-whatsapp-message] link rendered here (the empty-cart
+         // "Ask on WhatsApp" button) never gets its href or click tracking from that sweep.
+         // Re-run it now; it fills the href and skips any link already bound.
+         hydrateExternalConversionLinks();
 
          // "Small gifts to add" (step 6, 24 Dec 2026): a fixed grid, shown with the rest of
          // .cart-totals-section only once the cart has items. Filled only once, and only once
@@ -3598,6 +3597,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const todayStr = new Date().toISOString().slice(0, 10);
         if (neededByVal && neededByVal < todayStr) {
             event.preventDefault();
+            event.stopPropagation();
             showFieldError(neededByInput, 'custom-needed-by-error', 'Please choose a date that is today or later.');
             neededByInput.focus();
             return;
@@ -3608,6 +3608,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const nameVal = nameInput ? nameInput.value.trim() : '';
         if (!nameVal) {
             event.preventDefault();
+            event.stopPropagation();
             showFieldError(nameInput, 'order-name-error', 'Please enter your name so we can personalise your WhatsApp request.');
             nameInput?.focus();
             showToast("Please enter your name.");
