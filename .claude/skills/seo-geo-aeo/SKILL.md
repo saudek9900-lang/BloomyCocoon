@@ -11,7 +11,7 @@ description: >
 > - **Live site may be unreachable** here. If so, audit the local build (`npm run build`, then generated static HTML, `sitemap.xml`, `llms-full.txt`) and say which you used.
 > - **Never invent data.** Numbers come from tool output or data Saud pastes.
 > - **JSON-LD:** no `shippingDetails`, `aggregateRating` or `review`.
-> - **Do not recommend:** Google Business Profile/local work (none yet), hreflang, programmatic SEO, competitor pages, discounts, fake urgency, invented reviews.
+> - **Do not recommend:** Google Business Profile/local work — a Google Business Profile exists and is waiting for verification (December 2026), but Saud handles it himself — hreflang, programmatic SEO, competitor pages, discounts, fake urgency, invented reviews.
 > - Keep existing URLs, canonicals, redirects. /cart and /workshops stay noindex. www is canonical.
 > - Replies to Saud: short, direct, bullets.
 

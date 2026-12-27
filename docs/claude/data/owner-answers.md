@@ -35,6 +35,7 @@ Packs go up to 20 pieces. No pack discount — pack prices equal the catalog pri
 
 ## Q6 Damage / remake / refund policy (P3-9)
 Customer must send an unboxing video, or raise a query within 2 days of delivery.
+See Q15: the window is 48 hours.
 
 ## Q7 Hours of work per piece (P3-4)
 e.g. rose bouquet about X hours, plushie about Y hours.
@@ -62,6 +63,7 @@ No Malayalam text needed.
 ## Q13 Merchant feed test items (P3-8)
 5-10 product ids with an exact fixed price and a fixed shipping charge.
 Answer (Saud, 14 Dec 2026): Test set of 10: rose-bouquet, tulip-bouquet, sunflower-bouquet, single-crochet-tulip, mini-teddy-plushie, penguin-plushie, heart-keychain, couple-keychain-set, baby-booties-cap-set, crochet-tote-bag. Price = catalog startingPrice, shown as a fixed price. Flat delivery fee Rs 60 (India). Availability: preorder (made to order, 1-2 weeks).
+Changed by Saud, 17 Dec 2026: no flat delivery fee. The delivery charge is confirmed on WhatsApp and is not in the feed.
 
 ## Q14 Merchant feed images (P5-3)
 Do you use the Merchant feed? Which product images need Google's DigitalSourceType tag?

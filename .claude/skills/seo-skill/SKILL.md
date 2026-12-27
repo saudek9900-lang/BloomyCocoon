@@ -20,9 +20,9 @@ metadata:
 > - **Never invent data.** Numbers come from tool output, Search Console/GA4 data Saud pastes, or the project docs. If missing, ask Saud.
 > - **JSON-LD:** no `shippingDetails`, `aggregateRating` or `review`, even if the ecommerce/schema sub-skills suggest them. Product price in JSON-LD must match the visible price.
 > - **Keep** existing URLs, canonicals and redirects. `/cart` and `/workshops` stay noindex; `/cart` stays out of the sitemap. www is canonical.
-> - **Do not recommend:** Google Business Profile / local / maps work (no GBP yet), hreflang, programmatic SEO, competitor-comparison pages, discounts, fake urgency, stock counts, invented reviews.
+> - **Do not recommend:** Google Business Profile / local / maps work — a Google Business Profile exists and is waiting for verification (December 2026), but Saud handles it himself, not this skill — hreflang, programmatic SEO, competitor-comparison pages, discounts, fake urgency, stock counts, invented reviews.
 > - **Not available here:** DataForSEO, Google API credentials, Moz/Bing keys. Skip those parts. Do not ask Saud for keys.
-> - **Images:** the image-gen sub-skill was removed on purpose. Never create images; nothing visible about how images were made. `og:image`, `twitter:image` and the Merchant feed `image_link` stay PNG.
+> - **Images:** the image-gen sub-skill was removed on purpose. Never create images; nothing visible about how images were made. `og:image`, `twitter:image` and the feed `image_link` use the JPEG files made by `scripts/generate-social-jpegs.mjs`. Never WebP.
 > - **Subagents:** the files in `agents/` are reference docs here, not registered subagents. Run the checks one after another.
 > - Reply to Saud short, with bullets. He is on his phone.
 
