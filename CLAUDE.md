@@ -86,15 +86,12 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 
 Image tasks (P5) always come last, and only when Saud has uploaded the images.
 
-## Redesign (approved 23 Dec 2026)
-Saud approved a full visual redesign on 23 December 2026. These rules win over anything older in this file.
-R1 to R7 are all built and merged into `redesign`. The whole site (every page type) now uses the `.bc` design system described below: cream background, the brand block colours, Playfair Display headings, the scallop edge between colour blocks, inline SVG icons. A draft pull request from `redesign` to `main`, titled "Redesign launch", is open and unmerged; Saud decides when to merge it live. Until he does, keep building any further redesign-related work on branches from `redesign`, the same way the R1-R7 steps did, and never merge into `main`.
-- All redesign work goes into the branch `redesign`, never into `main`. Merging `redesign` into `main` is the launch, and only Saud decides when. Claude Code never merges anything into `main` during the redesign.
-- Step branches come from `redesign` and their pull requests use base `redesign`. Claude Code merges its own step PR into `redesign` by the "Merging" rules below, with `redesign` in place of `main`.
-- The spec is `design-pack/README.md` (not committed). Read it in full before every redesign step. Where it differs from this file, the design pack wins.
+## Redesign (approved 23 Dec 2026, live 24 Dec 2026)
+Saud approved a full visual redesign on 23 December 2026; it went live on `main` on 24 December 2026 (pull request #112). These rules win over anything older in this file.
+The whole site (every page type) now uses the `.bc` design system described below: cream background, the brand block colours, Playfair Display headings, the scallop edge between colour blocks, inline SVG icons. New task branches start from `main` as usual.
+- The spec was `design-pack/README.md`, a reference for the look and feel only — it may not exist on this computer any more.
 - The WhatsApp number is never shown as text, alt text or label (`wa.me` links and JSON-LD keep it). On phones the floating WhatsApp button is a round 52px icon button, bottom right, not the full-width bar in the drawings; the order bar on product pages stays.
-- The steps are R1 to R7, one per session: R1 foundation, R2 product, R3 home, R4 category pages, R5 occasion and Kerala pages, R6 order pages, R7 the rest and final check. They are in the task queue above.
-- New brand block colours are allowed: `brand-pink` #D9B8B0, `brand-sage` #A8B5A2, `brand-beige` #DCCFC0, `brand-deep` #4A342E, `brand-green` #075E54, `brand-green-dark` #054A42. No existing colour name is renamed or removed; the surface and container values change to the cream palette (#F7F3EE and friends) in both `tailwind.config.js` and `styles.css`.
+- New brand block colours are allowed: `brand-pink` #D9B8B0, `brand-sage` #A8B5A2, `brand-beige` #DCCFC0, `brand-deep` #4A342E, `brand-green` #075E54, `brand-green-dark` #054A42. No existing colour name is renamed or removed; the surface and container values changed to the cream palette (#F7F3EE and friends) in both `tailwind.config.js` and `styles.css`.
 - Pictures with a transparent background in `public/images/scene/` are allowed, and are listed in `src/scenes.mjs`.
 - Classes starting with `bc-` and the `.bc` wrapper come from the approved design. `.bc` goes on the header, the footer and each rebuilt page, never on `<body>`.
 - Everything in "Ground rules" below still holds, including: no invented facts, UK spelling, one H1, one canonical, one footer, valid JSON-LD, same URLs, titles, descriptions and canonicals.
@@ -161,7 +158,6 @@ Rules for parallel chats:
 ## Git rules (override anything in older prompts)
 - Prompts were first written for another tool. Where they say "Do not push", it means: push ONLY the task branch.
 - Never push directly to main. Never force-push. Never delete branches. Merge only through a pull request, by the "Merging" rules below.
-- While the redesign runs, never merge anything into `main`. Redesign step PRs have base `redesign`.
 - One commit per task step, clear messages. Open one PR per prompt, to main, with the PR title from the queue.
 - End every session with the final report the prompt asks for, plus the PR link.
 - If anything is unclear or needs data that was not given: STOP and ask Saud. Do not guess.
