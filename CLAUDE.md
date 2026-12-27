@@ -43,19 +43,17 @@ The whole site (every page type) now uses the `.bc` design system described belo
 - All four skills start with a "BloomyCocoon rules" block. Those rules and this file win over the skill text.
 - Using a skill never changes the task queue, branch rules or "one task per session".
 
-## Model and thinking level
-- Default for every task: Sonnet 5.5, medium thinking.
-- High thinking (Sonnet 5.5): P2-2 (Kerala/NRI copy), P2-5 (UI audit), P3-5 (Gulf pages). Opus 5.5 is also fine for these.
-- Opus 5.5, high thinking: P6-2 and P6-3 (template and site-wide changes). Sonnet 5.5 high thinking: P6-5 to P6-7 (new posts). P6-1 and P6-4: Sonnet 5.5, medium.
-- Low thinking: only trivial edits (renames, list updates).
-- Never use Haiku for code changes, site copy or audits.
-- You cannot change your own model or thinking level. Before starting a task, compare it with this list and with your current model. If the task needs a different model or a higher thinking level than you are running, DO NOT START. Tell Saud: "Change thinking to <level> (or model to <model>) with /model, then say continue." If you are not sure of the current thinking level, ask Saud.
-- In every final report, say if the NEXT runnable task needs a different model or thinking level, so Saud can switch before saying "continue" (for example: "Next is P2-2: switch thinking to high").
+## Model and effort
+- Opus, high effort: template or site-wide changes (touches most/every page, a shared component, or a build script).
+- Sonnet, high effort: everything else.
+- Never use Haiku for code changes, site texts or audits.
+- If a prompt Saud pastes names a model, that prompt wins.
+- Do not stop to ask Saud about the model or effort level.
 
 ## Project
 - Handmade crochet gifts. Site: https://www.bloomycocoon.com (www is canonical). Based in Mampad, Malappuram, Kerala.
 - Owner: Saud EK. Makers: his sisters. Blog byline: "BloomyCocoon Studio".
-- 69 products, 7 categories (bouquets, plushies, keychains, baby-gifts, accessories, home-decor, gift-combos). Product data: src/catalog.json.
+- Product count: see src/catalog.json. 7 categories (bouquets, plushies, keychains, baby-gifts, accessories, home-decor, gift-combos).
 - Icons are inline SVG (no icon font). Paths live in src/icons.mjs; after adding an icon run `npm run icons:sync` (writes the sprite into index.html). `npm run test:icons` guards it. Use `<svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-NAME"/></svg>`.
 - Stack: Vite + vanilla JS SPA + Tailwind v3.4 on Vercel. Build: `npm run build` (vite build + scripts/generate-route-html.mjs, which writes static HTML per route, sitemap.xml, llms-full.txt, google-merchant-feed.xml). JSON-LD guard: `npm run test:jsonld`.
 
@@ -86,9 +84,9 @@ Do NOT merge when anything above is false, when the PR is not yours, or when you
 - Prices are "Starting from"; final price confirmed on WhatsApp. Delivery charge is not fixed; confirmed on WhatsApp before making begins.
 - Made and delivered in 1–2 weeks. 50% advance by UPI or Google Pay after WhatsApp confirmation; balance after photo approval, before dispatch.
 - Do not name a specific yarn brand or type.
-- No Google Business Profile yet. Workshops: no fees/dates yet, no Course schema.
+- A Google Business Profile exists and is waiting for verification (December 2026). Saud handles it himself. Workshops: no fees/dates yet, no Course schema.
 - Never add any visible text, file name, alt text, title or caption about how images were made. Do not create images or change what they show. Resizing and format conversion with the repo's existing image setup is allowed (P5 tasks).
-- og:image, twitter:image and the Merchant feed image_link stay PNG.
+- og:image, twitter:image and the feed image_link use the JPEG files made by scripts/generate-social-jpegs.mjs. Never WebP.
 - Keep existing page URLs, canonicals and redirects. /cart and /workshops stay noindex; /cart stays out of the sitemap.
 - Every built page: exactly one H1, one canonical, one footer, valid JSON-LD. No shippingDetails, aggregateRating or review in JSON-LD.
 - Do not rename or remove Tailwind color tokens, and do not change their values unless Saud asks. The `brand-*` names from the redesign (see "Redesign" above) stay. Fonts stay Playfair Display + Inter.

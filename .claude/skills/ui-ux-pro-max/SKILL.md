@@ -5,7 +5,7 @@ description: "UI/UX design intelligence for web, mobile, and desktop. This skill
 
 > ## BloomyCocoon rules (these win over anything below)
 > Added by the project. Upstream: nextlevelbuilder/ui-ux-pro-max-skill (MIT). Repo `CLAUDE.md` and the active task prompt in `docs/claude/prompts/` override this skill.
-> - **Use it as a checklist, not a redesign.** Do NOT adopt its generated palette, styles or fonts. Tailwind color tokens are locked (contrast fixes only). Fonts stay Playfair Display + Inter.
+> - **Use it as a checklist, not a redesign.** Do NOT adopt its generated palette, styles or fonts. The redesign colours in `CLAUDE.md` (cream surfaces, the `brand-*` block colours) are the current palette — Tailwind color tokens are locked (contrast fixes only). Fonts stay Playfair Display + Inter.
 > - **Do not use `--persist`.** No `design-system/` folder in this repo.
 > - **Stack:** Vite + vanilla JS + Tailwind v3.4. Use `--stack html-tailwind` for stack searches.
 > - **Script path:** run from the repo root, not `${CLAUDE_PLUGIN_ROOT}`: `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<query>" --domain ux`
