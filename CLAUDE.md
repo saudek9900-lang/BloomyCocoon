@@ -71,7 +71,7 @@ The whole site (every page type) now uses the `.bc` design system described belo
 ## Merging (Claude Code merges its own task PRs; Saud does not have to)
 Saud's decision on 28 Nov 2026. This replaces every older line that says Saud merges or that you must wait for him.
 Merge a PR only when ALL of these are true:
-- It is the PR of the task you just ran (or an open PR of the lane you were told to run, from step 4), and it is in the queue.
+- It is the PR of the task you just ran, or an OPEN PR for a task already in the queue, and it is in the queue.
 - `git fetch origin && git merge origin/main` is done, and `npm run build`, `npm run test:jsonld` and every `test:*` script pass.
 - Every item in the prompt's "Verify" list is satisfied, and the PR changes nothing outside the task's scope.
 - GitHub says the PR is mergeable (no conflicts): `gh api repos/saudek9900-lang/BloomyCocoon/pulls/<n> --jq .mergeable`.
