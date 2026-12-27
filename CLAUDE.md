@@ -91,6 +91,6 @@ Do NOT merge when anything above is false, when the PR is not yours, or when you
 - og:image, twitter:image and the Merchant feed image_link stay PNG.
 - Keep existing page URLs, canonicals and redirects. /cart and /workshops stay noindex; /cart stays out of the sitemap.
 - Every built page: exactly one H1, one canonical, one footer, valid JSON-LD. No shippingDetails, aggregateRating or review in JSON-LD.
-- Do not rename or remove Tailwind color tokens. During the redesign their values may change and the `brand-*` names may be added, as listed in "Redesign (approved 23 Dec 2026)". Fonts stay Playfair Display + Inter.
+- Do not rename or remove Tailwind color tokens, and do not change their values unless Saud asks. The `brand-*` names from the redesign (see "Redesign" above) stay. Fonts stay Playfair Display + Inter.
 - Do not commit Faceless/, product-data/, .env files, dist/ or screenshots.
 - Replies to Saud: short, direct, bullets. He is on his phone.
