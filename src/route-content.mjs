@@ -1003,14 +1003,13 @@ export function buildProductTitle(name) {
   return full.length > 60 ? `${prefixed} | Handmade in Kerala` : full;
 }
 
-export function buildProductDescription(name, description, price, fixedPrice = false) {
+export function buildProductDescription(name, description, price) {
   const safePrice = Number(price) || 149;
-  const priceSentence = fixedPrice ? ` Price ₹${safePrice}.` : ` Starting from ₹${safePrice}.`;
+  const priceLabel = `₹${safePrice.toLocaleString('en-IN')}`;
+  const priceSentence = ` Starting from ${priceLabel}.`;
   const madeWithWhatsapp = ' Made to order in Kerala, customise on WhatsApp.';
   const madeWithoutWhatsapp = ' Made to order in Kerala.';
-  const fallback = fixedPrice
-    ? `Handmade crochet ${name}, made to order in Kerala. Price ₹${safePrice}.`
-    : `Handmade crochet ${name}, made to order in Kerala. Starting from ₹${safePrice}.`;
+  const fallback = `Handmade crochet ${name}, made to order in Kerala. Starting from ${priceLabel}.`;
 
   const raw = (description || '').trim();
   let firstSentence = (raw.split(/(?<=[.!?])\s+/)[0] || '').trim();
@@ -1052,7 +1051,7 @@ export function getProductRouteMetadata(product, { hasFile } = {}) {
   const fixedPrice = isFixedPrice(product);
   return {
     title: buildProductTitle(product.name),
-    description: buildProductDescription(product.name, product.description, safePrice, fixedPrice),
+    description: buildProductDescription(product.name, product.description, safePrice),
     canonical: getProductCanonical(product.id),
     image: getSocialImageUrl(product.image || 'images/hero_crochet_scene.png', hasFile),
     category: CATEGORY_LABELS[product.category] || 'Handmade Gift',
