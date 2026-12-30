@@ -70,6 +70,7 @@ Changed by Saud, 17 Dec 2026: no flat delivery fee. The delivery charge is confi
 ## Q14 Merchant feed images (P5-3)
 Do you use the Merchant feed? Which product images need Google's DigitalSourceType tag?
 Merchant feed not submitted so far.
+Answer (Saud, 30 Dec 2026): The feed is in use since 14 Dec 2026. All 10 feed products need the tag.
 
 ## Q15 Return policy wording (P3-14)
 Should the site say "no returns after purchase" (matches the product JSON-LD today), or "repair or replacement where feasible for damaged items" (matches the returns page today)? Q6 stays: send an unboxing video, or raise a query within 2 days of delivery.
