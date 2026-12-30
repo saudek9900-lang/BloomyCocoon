@@ -286,8 +286,8 @@ export const ROUTE_CONTENT = {
   'screen-workshops': {
     path: '/workshops',
     outputDir: 'workshops',
-    title: 'Crochet Workshops: Coming Soon | BloomyCocoon',
-    description: "BloomyCocoon is planning crochet workshops. Details aren't finalised yet. Message us on WhatsApp to hear first.",
+    title: 'Free Online Crochet Workshop, 3 January | BloomyCocoon',
+    description: "Join BloomyCocoon's free online crochet workshop on Sunday 3 January at 5 PM India time. Learn the tools and your first stitches.",
     schemaType: 'WebPage',
     breadcrumbName: 'Workshops',
     robots: 'noindex, follow',
