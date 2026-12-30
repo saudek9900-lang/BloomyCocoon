@@ -2052,6 +2052,41 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
+    // The long "About this gift" text lives only in the static page the build wrote, so tapping
+    // through to another product left just the one-line description behind. Kept in memory, so
+    // going back to a product never fetches it twice.
+    const longAboutHtmlById = new Map();
+
+    function rememberLongAboutText(productId, aboutBodyEl) {
+        if (aboutBodyEl && aboutBodyEl.querySelectorAll('p').length > 1) {
+            longAboutHtmlById.set(productId, aboutBodyEl.innerHTML);
+        }
+    }
+
+    async function fillLongAboutText(productId) {
+        // Only while the visitor is still on that product.
+        const put = (html) => {
+            const el = document.getElementById('detail-about-body');
+            if (el && el.dataset.aboutFor === productId) el.innerHTML = html;
+        };
+        if (longAboutHtmlById.has(productId)) {
+            put(longAboutHtmlById.get(productId));
+            return;
+        }
+        try {
+            const response = await fetch(`/products/${productId}`);
+            if (!response.ok) return;
+            const fetched = new DOMParser()
+                .parseFromString(await response.text(), 'text/html')
+                .getElementById('detail-about-body');
+            if (!fetched || fetched.dataset.aboutFor !== productId) return;
+            longAboutHtmlById.set(productId, fetched.innerHTML);
+            put(fetched.innerHTML);
+        } catch (e) {
+            // Keep the short description and show no error.
+        }
+    }
+
     function renderProductDetailScreen(pathname = window.location.pathname) {
         const match = pathname.match(/^\/products?\/([^/?#]+)/);
         if (!match) return;
@@ -2125,12 +2160,16 @@ document.addEventListener('DOMContentLoaded', () => {
         // build wrote (data-about-for says whose it is). Tapping through to another product
         // drops it rather than leaving the wrong product's text behind.
         const aboutBodyEl = document.getElementById('detail-about-body');
-        if (aboutBodyEl && aboutBodyEl.dataset.aboutFor !== product.id) {
+        const aboutNeedsLongText = Boolean(aboutBodyEl) && aboutBodyEl.dataset.aboutFor !== product.id;
+        if (aboutNeedsLongText) {
             aboutBodyEl.innerHTML = '<p id="detail-product-desc"></p>';
             aboutBodyEl.dataset.aboutFor = product.id;
         }
         const descEl = document.getElementById('detail-product-desc');
         if (descEl) descEl.textContent = product.description || 'Handcrafted to order with premium yarn.';
+        // The page the build wrote already holds the long text; only a tap-through fetches it.
+        if (aboutNeedsLongText) fillLongAboutText(product.id);
+        else rememberLongAboutText(product.id, aboutBodyEl);
 
         const occasionLinksEl = document.getElementById('detail-occasion-links');
         if (occasionLinksEl) {
