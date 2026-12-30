@@ -73,6 +73,7 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | P5-3 | Hidden IPTC tag on feed images | img/p5-3-feed-label | DONE | - |
 | CF-1 | Cloudflare build files | chore/cloudflare-build-files | DONE (2026-12-30) | - |
 | P10-3 | Gift picks, page alignment, Google price wording | fix/p10-3-picks-layout-google | DONE (2026-12-30) | - |
+| P10-4 | One answer everywhere: return gifts, damage, delivery, FAQ | content/p10-4-one-answer | DONE (2026-12-30) | - |
 
 Image tasks (P5) always ran last, and only once Saud had uploaded the images.
 
