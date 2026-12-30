@@ -99,3 +99,6 @@ Could not run at the same time, while these tasks were open:
 
 ## Redesign (approved 23 Dec 2026, live 24 Dec 2026)
 While the redesign was being built (R1-R8), all redesign work went into the branch `redesign`, never into `main`. Step branches came from `redesign` and their pull requests used base `redesign`, merged into `redesign` by the same "Merging" rules as `main`. A draft pull request from `redesign` to `main`, titled "Redesign launch", stayed open and unmerged until Saud decided to go live. Claude Code did not merge anything into `main` during this period — see `CLAUDE.md` for the live rules now that the redesign has shipped.
+
+## Removed tasks
+P3-6 Malayalam page: removed by Saud, 30 December 2026.
