@@ -843,6 +843,16 @@ button[onclick="navigateBack()"] span {
   background:#F7F3EE;
   color:#2A1611
 }
+.bc-btn.bc-btn-solid {
+  background:#2A1611;
+  border-color:#2A1611;
+  color:#F7F3EE
+}
+.bc-btn.bc-btn-solid:hover {
+  background:#4A342E;
+  border-color:#4A342E;
+  color:#F7F3EE
+}
 .bc-row {
   display:flex;
   flex-wrap:wrap;
