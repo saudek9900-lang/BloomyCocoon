@@ -3783,11 +3783,11 @@ document.addEventListener('DOMContentLoaded', () => {
                              <div class="flex items-center justify-between">
                                  <span class="font-bold text-secondary flex items-center gap-1.5">
                                      <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-redeem"/></svg>
-                                     <span>Add a Gift Card</span>
+                                     <span>Add a handwritten note card</span>
                                  </span>
                                  <svg class="icon text-[16px] text-secondary group-hover:translate-x-0.5 transition-transform" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"/></svg>
                              </div>
-                             <p class="text-[11px] text-on-surface-variant/80 mt-1">Personalise with a hand-calligraphed card on the full cart page.</p>
+                             <p class="text-[11px] text-on-surface-variant/80 mt-1">+₹${cartGiftAddons.card.price}. Write your message on the full cart page.</p>
                          </a>
                      </div>
                  `;

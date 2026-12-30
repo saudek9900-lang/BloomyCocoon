@@ -378,10 +378,6 @@ button:disabled:focus-visible {
     -webkit-overflow-scrolling: touch;
 }
 
-#sideCart .cart-items-list {
-    min-height: 100%;
-}
-
 .cart-compact-note {
     display: none;
 }
