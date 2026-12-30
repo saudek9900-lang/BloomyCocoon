@@ -28,7 +28,6 @@ A complete prompt pasted by Saud counts as a task in the queue and may be merged
 Prompts live in docs/claude/prompts/, named by task id (P11-1 to P11-4 share P11-dated-updates.md). Finished tasks and closed lanes: docs/claude/queue-history.md.
 | # | Task | Model, effort | Status |
 |---|------|---------------|--------|
-| P10-2 | Search, cart colours and WhatsApp button | Opus 5, high | READY |
 | P10-3 | Gift picks, page alignment, Google price wording | Opus 5, high | READY |
 | P10-4 | One answer everywhere: return gifts, damage, delivery, FAQ | Sonnet 5, high | ASK FIRST (3 questions) |
 | P10-5 | Product texts and what's inside each gift box | Sonnet 5, high | ASK FIRST (5 questions) |

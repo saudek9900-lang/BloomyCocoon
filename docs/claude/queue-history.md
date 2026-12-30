@@ -69,6 +69,7 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | R8 | Last small fixes (faq, blog, custom-order, home, favicon) | ui/r8-last-fixes | MERGED (#113) | R7 |
 | Redesign launch | Merge `redesign` into `main` — the live switch for the whole redesign | redesign | MERGED (#112) | R1-R8 |
 | P10-1 | Package updates and safety upkeep | fix/p10-1-security-before-admin | DONE (2026-12-30) | - |
+| P10-2 | Search, cart colours and WhatsApp button | fix/p10-2-search-cart-whatsapp | DONE (2026-12-30) | - |
 | P5-3 | Hidden IPTC tag on feed images | img/p5-3-feed-label | DONE | - |
 
 Image tasks (P5) always ran last, and only once Saud had uploaded the images.
