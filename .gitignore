@@ -45,3 +45,6 @@ pnpm-debug.log*
 .env.*
 !.env.example
 /audits/
+
+# Prompts that stay on this computer (this repository is public)
+/claude-local/

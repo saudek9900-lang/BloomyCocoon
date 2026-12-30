@@ -1,7 +1,7 @@
 # Owner answers (Saud fills these in)
 
 Replace TODO with the real answer (edit this file on GitHub from your phone, commit to main).
-A WAITING task in the CLAUDE.md queue becomes runnable once the answers it needs are no longer TODO.
+An ASK FIRST task in the CLAUDE.md queue asks for the answers that are still TODO before it starts.
 Never guessed by Claude. Leave TODO if unsure.
 
 ## Q1 Product sizes (used by P3-3)
@@ -95,3 +95,41 @@ Answer (Saud, 20 Nov 2026): OK.
 ## Q20 Unindexed products per Search Console (P6-4)
 Which products are currently not indexed by Google, so Claude knows which ones the "Gift picks" links should target? (Search Console -> Pages -> Not indexed, or URL Inspection per product.)
 Answer (Saud, 12 Dec 2026): Unindexed per Search Console URL Inspection, 12 Dec 2026 (37 of 71): single-crochet-rose, single-sunflower-stem, custom-premium-bouquet, mini-bouquet-note-card, couple-bouquet-combo, custom-crochet-hamper, baby-gift-combo, couple-keychain-combo, initial-letter-keychain, strawberry-keychain, teddy-keychain, cat-keychain, mushroom-keychain, bunny-plushie, cat-plushie, frog-plushie, dinosaur-plushie, custom-animal-plushie, mini-pocket-plushies, baby-booties, baby-cap, baby-name-garland, baby-shower-mini-set, baby-bunny-plushie, baby-bear-plushie, crochet-earrings, bag-charm, crochet-coin-pouch, crochet-phone-sleeve, crochet-coaster, mini-flower-pot, crochet-garland, table-decor-piece, door-hanging, custom-name-decor, crochet-plant-holder, wall-hanging. Now indexed, so these don't need links: anniversary-gift-box, mini-teddy-plushie, couple-keychain-set, custom-character-keychain. Also unindexed, but pages not products (out of scope for P6-4): /custom-order, /crochet-care.
+
+## Q21 Paying from abroad (P10-4)
+Q3 says "same as Indian customers (UPI / Google Pay)". Two blog posts say you'll find another way if UPI does not work. Is there another way (name the method only, no account details), or is it UPI and Google Pay only?
+TODO
+
+## Q22 Washing (P10-4)
+Which one rule is right for every gift: "ask us before washing", or "spot clean gently and air dry in the shade"?
+TODO
+
+## Q23 Lines to check (P10-4)
+Are these true? (a) "The person who reads your message is the person who makes your gift" (home page). (b) "many customers order them as birthday and return gifts" (keychains page). (c) "they're popular as return gifts" (accessories page).
+TODO
+
+## Q24 What is inside each gift box (P10-5)
+The photos show the items below. Confirm or correct each one.
+- couple-bouquet-combo: lavender bouquet, 2 bear keychains
+- anniversary-gift-box: rose, small bouquet, 2 heart keychains, card
+- baby-shower-mini-set: booties, cap, mittens, rattle
+- birthday-mini-gift-box: bouquet, teddy, star keychain, cards
+- baby-gift-combo: bear, sun hat, rattle
+- newborn-gift-hamper: cap, booties, bunny, rattle, blanket
+TODO
+
+## Q25 Couple keychains (P10-5)
+What does the Couple Keychain Combo (from ₹499) have that the Couple Keychain Set (from ₹399) does not? The Combo photo shows the letters A and R.
+TODO
+
+## Q26 Mini Flower Pot (P10-5)
+The text says a crochet flower in a crochet pot. The photo shows a crochet cactus in a clay pot. Which is it?
+TODO
+
+## Q27 How many pieces for the price (P10-5)
+Scrunchie (photo shows 5), Mini Pocket Plushies (photo shows 6), and are the earrings in the Crochet Bracelet photo included?
+TODO
+
+## Q28 Baby Cap (P10-5)
+The photo shows a sun hat with a brim. Is that what the customer gets?
+TODO

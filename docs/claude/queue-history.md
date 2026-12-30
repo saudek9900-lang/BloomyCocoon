@@ -103,3 +103,5 @@ While the redesign was being built (R1-R8), all redesign work went into the bran
 
 ## Removed tasks
 P3-6 Malayalam page: removed by Saud, 30 December 2026.
+
+P4-2 Workshops details: replaced by P11-1, 30 December 2026.
