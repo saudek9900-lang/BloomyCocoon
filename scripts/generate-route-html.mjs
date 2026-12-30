@@ -34,7 +34,7 @@ import {
   CATEGORY_SINGULAR,
 } from '../src/product-cards.mjs';
 import { getSizeDiagramSvg } from '../src/product-size-diagram.mjs';
-import { PHOTO_COLOUR, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from '../src/product-colours.mjs';
+import { PHOTO_COLOUR, NOTE_CARD_INCLUDED_IDS, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from '../src/product-colours.mjs';
 import { renderCollectionProductsHtml, getResponsiveWebpSrcset, getProductCardMarkup } from '../src/product-cards-build.mjs';
 import { generateSitemapXml, generateLlmsFullTxt } from '../src/sitemap-generator.mjs';
 import { generateGoogleMerchantXml } from '../src/merchant-feed-generator.mjs';
@@ -567,6 +567,21 @@ function injectProductDetail(html, product, catalog) {
     /(<div\b[^>]*\bid=["']detail-colours["'][^>]*>)[\s\S]*?(<\/div>)/i,
     `$1${getColourSwatchesHtml(photoThumb, PHOTO_COLOUR)}$2`,
     'product colours',
+  );
+
+  // 5b. Products that already come with a handwritten card say so, in place of the tick box.
+  const noteCardIncluded = NOTE_CARD_INCLUDED_IDS.includes(product.id);
+  next = replaceOne(
+    next,
+    /<label\b[^>]*\bid=["']detail-note-card-row["'][^>]*>/i,
+    `<label class="bc-note-row${noteCardIncluded ? ' hidden' : ''}" id="detail-note-card-row" for="detail-addon-card">`,
+    'note card row',
+  );
+  next = replaceOne(
+    next,
+    /<p\b[^>]*\bid=["']detail-note-card-included["'][^>]*>/i,
+    `<p class="bc-note-included${noteCardIncluded ? '' : ' hidden'}" id="detail-note-card-included">`,
+    'note card included line',
   );
 
   // 6. "Your message to us": the same text the script builds, so it is right before the

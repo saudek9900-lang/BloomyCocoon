@@ -20,7 +20,7 @@ import {
 } from './src/route-content.mjs';
 import { getProductAltText, CATEGORY_SINGULAR, PRODUCT_CARD_SIZES } from './src/product-cards.mjs';
 import { getSizeDiagramSvg } from './src/product-size-diagram.mjs';
-import { PHOTO_COLOUR, PRODUCT_COLOURS, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from './src/product-colours.mjs';
+import { PHOTO_COLOUR, PRODUCT_COLOURS, NOTE_CARD_INCLUDED_IDS, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from './src/product-colours.mjs';
 import { matchesSearch } from './src/search.mjs';
 import { hydrateOrderPlaceholders } from './src/order-steps.mjs';
 import { setIcon } from './src/icons.mjs';
@@ -2067,6 +2067,12 @@ document.addEventListener('DOMContentLoaded', () => {
         // Reset the note card tick and the colour name
         const cardBox = document.getElementById('detail-addon-card');
         if (cardBox) cardBox.checked = false;
+
+        // Two products already come with a card, so they say so instead of offering one.
+        const noteCardIncluded = NOTE_CARD_INCLUDED_IDS.includes(product.id);
+        document.getElementById('detail-note-card-row')?.classList.toggle('hidden', noteCardIncluded);
+        document.getElementById('detail-note-card-included')?.classList.toggle('hidden', !noteCardIncluded);
+
         const colourNameEl = document.getElementById('detail-colour-name');
         if (colourNameEl) colourNameEl.textContent = PHOTO_COLOUR;
         setupProductColours(product);

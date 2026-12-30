@@ -7,6 +7,10 @@
 export const PHOTO_COLOUR = 'As in the photo';
 export const NOTE_CARD_PRICE = 49;
 
+// These two already come with a handwritten card, so their pages say so instead of
+// offering one for ₹49. The cart still offers it, because a cart can hold other gifts.
+export const NOTE_CARD_INCLUDED_IDS = ['valentines-hamper', 'mini-bouquet-note-card'];
+
 // `swatch` is the CSS background of the circle. "As in the photo" has none: it shows the
 // product's own small picture instead.
 export const PRODUCT_COLOURS = [
