@@ -1362,6 +1362,9 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) {
             console.warn('Could not save cart to localStorage', e);
         }
+        // Notes and the card text save without redrawing the cart, so the floating button's
+        // message would otherwise still be the one from before they were typed.
+        updateContextualWhatsAppFloat();
     }
 
     loadCartFromStorage();
@@ -1407,8 +1410,9 @@ document.addEventListener('DOMContentLoaded', () => {
         let label = "Ask on WhatsApp";
 
         if (cart && cart.length > 0) {
-            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            msg = `Hi BloomyCocoon! 🌸 I have ${totalQty} handcrafted item${totalQty === 1 ? '' : 's'} in my cart and would like to confirm my order.`;
+            // The whole order, gift by gift with its colour - the same text the cart's own
+            // button sends, so tapping either one starts the same conversation.
+            msg = buildCartWhatsAppMessage();
             label = "Order on WhatsApp";
         } else if (screenId === 'screen-collection') {
             if (activeFilterCategory && activeFilterCategory !== 'all') {
