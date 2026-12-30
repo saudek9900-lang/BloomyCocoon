@@ -4,6 +4,7 @@ titleSuffix: " | BloomyCocoon"
 description: "Handmade crochet keychains to gift in India: every design with its starting price from ₹149, who each one suits, and how to order on WhatsApp."
 slug: "crochet-keychain-gift-guide"
 date: "2026-12-11"
+updated: "2026-12-30"
 image: "images/crochet_couple_keychains.png"
 imageAlt: "A pink and a grey crochet teddy bear keychain with metal keyrings, standing side by side on a wooden table"
 related:
@@ -53,7 +54,7 @@ The [Initial Letter Keychain](/products/initial-letter-keychain) is made around 
 
 ### For couples
 
-The [Couple Keychain Set](/products/couple-keychain-set) is a coordinated pair for couple gifts, friendship surprises and anniversary add-ons. It starts from ₹399. If you would like to give a bit more, the [Couple Keychain Combo](/products/couple-keychain-combo) is a couple-friendly combo of coordinated handmade keychains, starting from ₹499.
+The [Couple Keychain Set](/products/couple-keychain-set) is a coordinated pair for couple gifts, friendship surprises and anniversary add-ons. It starts from ₹399. If you would like to give a bit more, the [Couple Keychain Combo](/products/couple-keychain-combo) is a couple-friendly combo of coordinated handmade keychains, starting from ₹499. For pairs beyond keychains, see our guide to [matching crochet gifts for couples](/blog/matching-crochet-gifts-for-couples).
 
 ### A keychain with a flower
 
