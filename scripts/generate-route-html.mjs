@@ -726,7 +726,7 @@ function injectProductDetail(html, product, catalog) {
 
 // The one site footer (src/site-footer.mjs). "Gift guides" lists the newest posts, so a new
 // post in content/blog appears in the footer of every page without another edit here.
-const UNIFIED_FOOTER_HTML = getSiteFooterHtml({ guidePosts: (await getAllBlogPosts()).slice(0, 6).map(({ slug, title }) => ({ slug, title })) });
+const UNIFIED_FOOTER_HTML = getSiteFooterHtml({ guidePosts: (await getAllBlogPosts()).slice(0, 8).map(({ slug, title }) => ({ slug, title })) });
 
 function ensureUnifiedFooter(html) {
   return html.replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi, UNIFIED_FOOTER_HTML);

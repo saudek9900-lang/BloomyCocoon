@@ -1,6 +1,6 @@
 ---
 title: "Crochet Gift Hamper Ideas for Every Occasion"
-description: "Handmade crochet gift hamper ideas for birthdays, anniversaries and new babies, with real starting prices from ₹399. Build a custom hamper on WhatsApp."
+description: "Crochet gift hamper ideas for girls, birthdays, anniversaries and new babies, with starting prices from ₹399. Build a custom hamper on WhatsApp."
 titleSuffix: " | BloomyCocoon"
 slug: "crochet-gift-hamper-ideas"
 date: "2026-12-11"
@@ -21,7 +21,7 @@ products:
 
 A single gift is lovely. A hamper says a little more: someone sat down, thought about the person, and put several things together for them. A crochet gift hamper does that with handmade pieces, so it is something the person can keep and use long after the occasion is over.
 
-This guide shares crochet gift hamper ideas for birthdays, anniversaries, new babies and small thank-you moments. Every hamper below is a real BloomyCocoon product with its starting price, and you can see all of them together on our [gift combos and hampers page](/crochet-gift-combos).
+This guide shares crochet gift hamper ideas for girls, birthdays, anniversaries, new babies and small thank-you moments. Every hamper below is a real BloomyCocoon product with its starting price, and you can see all of them together on our [gift combos and hampers page](/crochet-gift-combos).
 
 Building a hamper for 14 February? Our [Valentine's Day Gifts](/valentines-day-gifts) page has romantic picks to add to your hamper.
 
@@ -56,6 +56,28 @@ The [Plushie + Flower Combo](/products/plushie-flower-combo) puts a cosy plushie
 The [Birthday Mini Gift Box](/products/birthday-mini-gift-box) is a birthday-ready box with soft add-ons and packaging. Tell us who it is for and what they like, and we plan the box with you. Starting from ₹999.
 
 For more options, see our [birthday gifts page](/birthday-gifts).
+
+## Crochet gift hampers for girls
+
+A good hamper for a girl starts with her day, not with a colour. Think about what she wears, what she carries and what sits on her desk, then pick one piece for each. Here are four mixes made from pieces we sell. Swap anything you like.
+
+### For a little girl
+
+One soft friend and two things to wear or clip on: a [Bunny Plushie](/products/bunny-plushie) (from ₹499), a [Crochet Bow Clip](/products/crochet-bow-clip) (from ₹149) and a [Strawberry Keychain](/products/strawberry-keychain) (from ₹199) for her school bag.
+
+### For a teenager or a student
+
+Small things she can use every day: a [Crochet Scrunchie](/products/crochet-scrunchie) (from ₹149), a [Phone Charm](/products/phone-charm) (from ₹199), an [Initial Letter Keychain](/products/initial-letter-keychain) with her own letter (from ₹199) and a [Crochet Coin Pouch](/products/crochet-coin-pouch) (from ₹399).
+
+### For a sister or a best friend
+
+Something to wear, something to carry and a flower on top: a [Rose Claw Clip](/products/rose-claw-clip) (from ₹199), a [Phone Sling Bag](/products/crochet-phone-sling-bag) (from ₹699) and a [Single Sunflower Stem](/products/single-sunflower-stem) (from ₹249).
+
+### For your girlfriend or wife
+
+The [Valentine's Hamper](/products/valentines-hamper) (from ₹1,199) is already planned for you, with a rose, a couple keychain set, a mini teddy and a note card. For a bigger surprise, start with a [Rose Bouquet](/products/rose-bouquet) (from ₹799) and add a [Crochet Bracelet](/products/crochet-bracelet) (from ₹149).
+
+Tell us her age, her favourite colour and your budget on WhatsApp. We suggest a mix, then confirm the total price, the packaging and the delivery charge before making begins.
 
 ## Anniversary and couple hamper ideas
 
@@ -114,6 +136,10 @@ Every hamper is made to order by hand and delivered in 1–2 weeks. We deliver a
 ### What is in a crochet gift hamper?
 
 It depends on the hamper. Each one on this page lists the kind of pieces it holds, and the exact contents are confirmed with you on WhatsApp before making begins.
+
+### What should I put in a crochet gift hamper for a girl?
+
+Pick one piece to wear, one to carry and one to display. A scrunchie or a claw clip, a keychain or a pouch, and a flower or a small plushie make a balanced hamper. Add a note card to finish it.
 
 ### Can I choose what goes into my hamper?
 

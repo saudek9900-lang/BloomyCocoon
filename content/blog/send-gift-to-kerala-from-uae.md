@@ -4,6 +4,7 @@ titleSuffix: ""
 description: "Living in the UAE or Saudi Arabia and want to send a handmade crochet gift to family in Kerala? Here is how ordering on WhatsApp works, step by step."
 slug: "send-gift-to-kerala-from-uae"
 date: "2026-11-20"
+updated: "2026-12-30"
 image: "images/crochet_plushie_flower_combo.png"
 imageAlt: "A handmade crochet plushie paired with a small crochet flower bouquet as a gift combo"
 related:
@@ -64,9 +65,9 @@ When your gift is finished, we send you a photo of it on WhatsApp so you can app
 
 Every gift is made by hand and delivered in 1–2 weeks. For birthdays, anniversaries, Onam, Vishu and Eid, message us at least 2 weeks before the day. That gives us time to confirm the details, make the gift with care and send it. If you are planning for Valentine's Day, see our [Valentine's Day gifts](/valentines-day-gifts) and plan ahead in the same way.
 
-## Can I send a birthday gift to Kerala from the UAE?
+## Is the gift for a birthday?
 
-Yes. Message us on WhatsApp from your UAE number, tell us whose birthday it is and where in Kerala the gift needs to go. Every gift is made to order and delivered in 1–2 weeks, so message us at least 2 weeks before the birthday. You pay by UPI or Google Pay, we deliver across Kerala and India, and the delivery charge is confirmed on WhatsApp before we start.
+Birthdays have a fixed date, and often a surprise to protect. Our guide to [sending a birthday gift to Kerala from the UAE](/blog/birthday-gift-to-kerala-from-uae) has ideas for each person in the family, when to order and what to write on the card.
 
 ## A short checklist
 
