@@ -948,9 +948,19 @@ export function getGiftPicks(catalog, { categories, exclude = [], seed = 0, limi
   return picks.map((id) => catalog.find((p) => p.id === id));
 }
 
+// Hand-picked "Gift Picks" for pages where the automatic choice does not fit.
+// None of these is already in a product grid on that page.
+export const OCCASION_GIFT_PICKS = {
+  'screen-valentines-day-gifts': ['custom-crochet-hamper', 'tulip-bouquet', 'initial-letter-keychain'],
+  'screen-baby-shower-gifts': ['custom-name-decor', 'crochet-garland', 'door-hanging'],
+};
+
 // Gift picks for one occasion screen: categories come from the products already
 // shown on that page, those same ids are excluded, and the seed is the screen's
 // position in OCCASION_PRODUCTS so picks rotate across the 15 occasion pages.
+// The automatic pick runs even for a page in OCCASION_GIFT_PICKS, because it is
+// what counts each id's usage across the build; skipping it would change the
+// picks every later page gets.
 export function getGiftPicksForOccasion(screenId, catalog) {
   const productIds = OCCASION_PRODUCTS[screenId];
   if (!productIds) return [];
@@ -960,7 +970,10 @@ export function getGiftPicksForOccasion(screenId, catalog) {
       .filter(Boolean),
   );
   const seed = Object.keys(OCCASION_PRODUCTS).indexOf(screenId);
-  return getGiftPicks(catalog, { categories, exclude: productIds, seed, limit: 3 });
+  const automatic = getGiftPicks(catalog, { categories, exclude: productIds, seed, limit: 3 });
+  const handPicked = OCCASION_GIFT_PICKS[screenId];
+  if (!handPicked) return automatic;
+  return handPicked.map((id) => catalog.find((p) => p.id === id)).filter(Boolean);
 }
 
 // The 4 cards in the "You May Also Like" grid. Kept here so the product page,

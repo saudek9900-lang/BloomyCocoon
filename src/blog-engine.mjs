@@ -648,12 +648,27 @@ export function generateBlogPostHtml({ baseHtml, post, allPosts, unifiedFooterHt
     if (categoryId) postCategories.add(categoryId);
   }
   const postSeed = allPosts.findIndex((p) => p.slug === post.slug);
-  const giftPicks = getGiftPicks(catalog, {
+  // The automatic pick runs even for a post with its own "giftPicks:" list, because
+  // it is what counts each id's usage across the build; skipping it would change the
+  // picks every later post gets.
+  const automaticPicks = getGiftPicks(catalog, {
     categories: postCategories,
     exclude: productIds,
     seed: postSeed,
     limit: 3,
   });
+  const giftPickIds = Array.isArray(post.giftPicks) ? post.giftPicks : null;
+  const giftPicks = giftPickIds
+    ? giftPickIds
+      .map((id) => {
+        const product = catalog.find((item) => item.id === id);
+        if (!product) {
+          throw new Error(`Blog post "${post.slug}" lists unknown product id "${id}" in frontmatter giftPicks`);
+        }
+        return product;
+      })
+      .filter((product) => !product.hidden)
+    : automaticPicks;
   const giftPicksHtml = giftPicks.length > 0 ? `
         <section class="bc-wrap bc-sec" aria-labelledby="blog-gift-picks-heading">
           <h2 id="blog-gift-picks-heading" style="margin-bottom: 26px">Gift Picks</h2>

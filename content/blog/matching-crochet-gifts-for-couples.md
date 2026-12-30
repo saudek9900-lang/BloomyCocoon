@@ -16,6 +16,10 @@ products:
   - "couple-keychain-set"
   - "valentines-hamper"
   - "couple-bouquet-combo"
+giftPicks:
+  - "couple-keychain-combo"
+  - "initial-letter-keychain"
+  - "anniversary-gift-box"
 ---
 
 The best matching gifts for couples are not two copies of the same thing. They are two pieces that clearly belong together, even when one is in a bag and the other is on a desk. Crochet is good at this, because each piece is made by hand after you order and the colours can be planned as a pair.
