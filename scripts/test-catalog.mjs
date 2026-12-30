@@ -21,6 +21,9 @@ const VALID_CATEGORIES = new Set([
 ]);
 const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const IMAGE_SIZES = [320, 480, 640];
+// A product image path must be one file sitting directly in images/, so a hand-edited or
+// admin-entered value can never point somewhere else on the server or at another site.
+const IMAGE_PATH_PATTERN = /^\/?images\/[a-z0-9][a-z0-9._-]*\.(?:png|webp|jpg|jpeg)$/i;
 
 const bannedGroups = JSON.parse(readFileSync(path.join(ROOT, 'scripts/catalog-banned-words.json'), 'utf8'));
 const bannedPatterns = Object.entries(bannedGroups).flatMap(([group, patterns]) =>
@@ -63,6 +66,10 @@ for (const p of catalog) {
 
   // Image: the plain .webp, the PNG, and the -320/-480/-640 resized WebPs must all exist.
   function checkImageSizes(label, imagePath) {
+    if (!IMAGE_PATH_PATTERN.test(String(imagePath)) || String(imagePath).includes('..')) {
+      fail(`${id}: ${label} "${imagePath}" is not a file directly in images/ ending in .png, .webp, .jpg or .jpeg`);
+      return;
+    }
     const relPath = imagePath.replace(/^\//, '');
     const base = relPath.replace(/\.(png|webp)$/i, '');
     const baseAbs = path.join(ROOT, 'public', base);

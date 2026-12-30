@@ -5,6 +5,7 @@ import { marked } from 'marked';
 import { ROUTE_SCHEMA_ID, getGiftPicks, getCategoryIdFromPath } from './route-content.mjs';
 import { formatStartingPrice } from './product-cards.mjs';
 import { getProductCardMarkup } from './product-cards-build.mjs';
+import { stringifyJsonLd } from './json-ld.mjs';
 
 const SITE_ORIGIN = 'https://www.bloomycocoon.com';
 
@@ -76,6 +77,40 @@ marked.setOptions({
   breaks: false,
 });
 
+// A blog post is content, not code, so nothing in it is allowed to become markup or a
+// script. Raw HTML written in a post is printed as plain text, and a link or image address
+// may only start with https://, http://, mailto:, / (one slash) or # — anything else, such
+// as javascript: or data:, keeps its text and loses the link.
+const SAFE_URL_PATTERN = /^(?:https?:\/\/|mailto:|#|\/(?!\/))/i;
+
+export function isSafeUrl(href) {
+  // Strip the whitespace and control characters a browser ignores before it reads the
+  // scheme, so "java\tscript:..." cannot slip past the check.
+  const cleaned = String(href || '').replace(/[\u0000-\u0020\u007f-\u00a0]/g, '');
+  return SAFE_URL_PATTERN.test(cleaned);
+}
+
+marked.use({
+  renderer: {
+    // Raw HTML in a post, block or inline, is shown as the text that was written.
+    html({ text }) {
+      return escapeHtml(text);
+    },
+    // Returning false hands the token back to marked's own renderer.
+    link(token) {
+      if (isSafeUrl(token.href)) return false;
+      return token.autolink ? escapeHtml(token.text) : this.parser.parseInline(token.tokens);
+    },
+    image(token) {
+      if (isSafeUrl(token.href)) return false;
+      const altText = token.tokens
+        ? this.parser.parseInline(token.tokens, this.parser.textRenderer)
+        : token.text;
+      return escapeHtml(altText);
+    },
+  },
+});
+
 /**
  * Parses frontmatter (YAML-like) and markdown body.
  */
@@ -124,6 +159,18 @@ export function parseFrontmatter(markdownText) {
     if (!data[req]) {
       throw new Error(`Missing required frontmatter field "${req}"`);
     }
+  }
+
+  // The slug becomes a URL, the date a <time> value and the image an <img> address, so each
+  // is checked here and the build stops on anything unexpected.
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.slug)) {
+    throw new Error(`Invalid frontmatter slug "${data.slug}": use only a-z, 0-9 and hyphens`);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date)) {
+    throw new Error(`Invalid frontmatter date "${data.date}": use YYYY-MM-DD`);
+  }
+  if (!/^images\/[a-z0-9][a-z0-9._-]*\.(?:png|webp|jpg|jpeg)$/i.test(data.image) || data.image.includes('..')) {
+    throw new Error(`Invalid frontmatter image "${data.image}": use a file directly in images/ ending in .png, .webp, .jpg or .jpeg`);
   }
 
   return { data, content: body };
@@ -326,7 +373,7 @@ function applyBlogShell({
 
   // 6. Schema JSON-LD replacement
   const schemaBlock = `<script type="application/ld+json" id="${ROUTE_SCHEMA_ID}">
-${JSON.stringify({ '@context': 'https://schema.org', '@graph': schemaGraph }, null, 2)}
+${stringifyJsonLd({ '@context': 'https://schema.org', '@graph': schemaGraph })}
     </script>`;
 
   const schemaRegex = new RegExp(`<script\\b[^>]*\\bid=["'](?:${ROUTE_SCHEMA_ID}|route-schema)["'][^>]*>[\\s\\S]*?<\\/script>`, 'i');

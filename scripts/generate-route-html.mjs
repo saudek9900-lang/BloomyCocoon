@@ -42,6 +42,7 @@ import { fillOrderPlaceholders } from '../src/order-steps.mjs';
 import { getSiteFooterHtml } from '../src/site-footer.mjs';
 import { getAllBlogPosts, generateBlogIndexHtml, generateBlogPostHtml } from '../src/blog-engine.mjs';
 import { trimIconSpriteToUsed } from '../src/icons.mjs';
+import { stringifyJsonLd } from '../src/json-ld.mjs';
 
 const DIST_DIR = path.resolve('dist');
 const PUBLIC_DIR = path.resolve('public');
@@ -415,7 +416,7 @@ function insertRouteSchema(html, screenId, baseHtml) {
   };
   const script = [
     `    <script type="application/ld+json" id="${ROUTE_SCHEMA_ID}">`,
-    JSON.stringify(schema, null, 2)
+    stringifyJsonLd(schema)
       .split('\n')
       .map((line) => `    ${line}`)
       .join('\n'),
@@ -740,7 +741,7 @@ function insertProductSchema(html, product, baseHtml) {
   };
   const script = [
     `    <script type="application/ld+json" id="${ROUTE_SCHEMA_ID}">`,
-    JSON.stringify(schema, null, 2)
+    stringifyJsonLd(schema)
       .split('\n')
       .map((line) => `    ${line}`)
       .join('\n'),

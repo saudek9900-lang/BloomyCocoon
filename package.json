@@ -14,6 +14,7 @@
     "test:icons": "node scripts/test-icons.mjs",
     "test:feed": "node scripts/test-merchant-feed.mjs",
     "test:catalog": "node scripts/test-catalog.mjs",
+    "test:content-safety": "node scripts/test-content-safety.mjs",
     "icons:sync": "node scripts/sync-icon-sprite.mjs",
     "catalog:sync": "node scripts/sync-catalog.mjs",
     "redirects:sync": "node scripts/sync-hidden-redirects.mjs",

@@ -28,7 +28,6 @@ A complete prompt pasted by Saud counts as a task in the queue and may be merged
 Prompts live in docs/claude/prompts/, named by task id (P11-1 to P11-4 share P11-dated-updates.md). Finished tasks and closed lanes: docs/claude/queue-history.md.
 | # | Task | Model, effort | Status |
 |---|------|---------------|--------|
-| P10-1 | Package updates and safety upkeep | Opus 5, high | READY. Prompt: claude-local/P10-1-safety.md, only on Saud's Mac. If it is missing, ask Saud to paste it |
 | P10-2 | Search, cart colours and WhatsApp button | Opus 5, high | READY |
 | P10-3 | Gift picks, page alignment, Google price wording | Opus 5, high | READY |
 | P10-4 | One answer everywhere: return gifts, damage, delivery, FAQ | Sonnet 5, high | ASK FIRST (3 questions) |
