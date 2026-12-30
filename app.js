@@ -20,7 +20,7 @@ import {
 } from './src/route-content.mjs';
 import { getProductAltText, CATEGORY_SINGULAR, PRODUCT_CARD_SIZES } from './src/product-cards.mjs';
 import { getSizeDiagramSvg } from './src/product-size-diagram.mjs';
-import { PHOTO_COLOUR, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from './src/product-colours.mjs';
+import { PHOTO_COLOUR, PRODUCT_COLOURS, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from './src/product-colours.mjs';
 import { matchesSearch } from './src/search.mjs';
 import { hydrateOrderPlaceholders } from './src/order-steps.mjs';
 import { setIcon } from './src/icons.mjs';
@@ -1299,12 +1299,45 @@ document.addEventListener('DOMContentLoaded', () => {
         card: { enabled: false, price: 49, message: '' }
     };
 
+    // One cart line per colour (P10-2). '' is "As in the photo", the colour every product
+    // starts on. A lineId holds only a-z, 0-9 and hyphens, so it stays safe inside the
+    // onclick attributes the cart markup writes.
+    function getCartLineId(productId, colour) {
+        const slug = String(colour || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        return slug ? `${productId}--${slug}` : productId;
+    }
+
+    function normaliseCartColour(colour) {
+        return colour && colour !== PHOTO_COLOUR ? colour : '';
+    }
+
+    // What a screen reader hears for a line's quantity and remove buttons, so two lines of the
+    // same gift in different colours can be told apart.
+    function getCartLineLabel(item) {
+        return item.colour ? `${item.name} in ${item.colour}` : item.name;
+    }
+
+    // Carts saved before P10-2 carried the colour as the note "Colours: X". Move a note that
+    // is exactly that, and names one of the seven choices, back into the line's own colour.
+    function migrateStoredCartLine(stored) {
+        const line = { ...stored };
+        const noteMatch = /^Colours: (.+)$/.exec(String(line.itemNote || '').trim());
+        const namedColour = noteMatch && PRODUCT_COLOURS.some((choice) => choice.name === noteMatch[1]);
+        if (!line.colour && namedColour) {
+            line.colour = normaliseCartColour(noteMatch[1]);
+            line.itemNote = '';
+        }
+        line.colour = normaliseCartColour(line.colour);
+        line.lineId = getCartLineId(line.id, line.colour);
+        return line;
+    }
+
     function loadCartFromStorage() {
         try {
             const stored = localStorage.getItem('bloomy_cart');
             if (stored) {
                 const parsed = JSON.parse(stored);
-                if (Array.isArray(parsed)) cart = parsed;
+                if (Array.isArray(parsed)) cart = parsed.map(migrateStoredCartLine);
             }
             const storedNote = localStorage.getItem('bloomy_cart_note');
             if (typeof storedNote === 'string') sharedCartNote = storedNote;
@@ -1519,6 +1552,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             message += `${index + 1}. *${item.name}*\n`;
             message += `   Category: ${getCategoryLabel(item.category)}\n`;
+            if (item.colour) {
+                message += `   Colours: ${item.colour}\n`;
+            }
             message += `   Qty: ${item.qty} × ₹${formatPrice(getSafePrice(item.price))} = ₹${formatPrice(lineSubtotal)}\n`;
             if (item.itemNote && item.itemNote.trim()) {
                 message += `   Custom wish / colour: "${item.itemNote.trim()}"\n`;
@@ -1835,6 +1871,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!detailCurrentProduct) return;
 
         // One of each. The quantity control lives in the cart now, not on this page.
+        // The chosen colour travels with the line, so Lavender and Baby Blue stay two lines
+        // and a note the customer typed is never overwritten by adding another gift.
         addToCart(
             detailCurrentProduct.id,
             detailCurrentProduct.name,
@@ -1843,18 +1881,9 @@ document.addEventListener('DOMContentLoaded', () => {
             getProductImage(detailCurrentProduct),
             detailCurrentProduct.badge,
             detailCurrentProduct.description,
-            1
+            1,
+            detailSelectedColour
         );
-
-        // The chosen colour travels with the item as its note, unless it is the photo's own.
-        const cartItem = cart.find((item) => item.id === detailCurrentProduct.id);
-        if (cartItem && detailSelectedColour !== PHOTO_COLOUR) {
-            const colourNote = `Colours: ${detailSelectedColour}`;
-            if (!cartItem.itemNote || /^Colours: /.test(cartItem.itemNote)) {
-                cartItem.itemNote = colourNote;
-                saveCartToStorage();
-            }
-        }
 
         // If the note card was ticked, turn it on in the cart too
         if (detailSelectedAddons.card && cartGiftAddons.card) {
@@ -3229,7 +3258,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    window.addToCart = function(id, name, category, price, img, badge, description, qty = 1) {
+    window.addToCart = function(id, name, category, price, img, badge, description, qty = 1, colour = '') {
         if (arguments.length === 4) {
             img = price;
             price = category;
@@ -3242,13 +3271,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const resolvedBadge = badge || catalogItem?.badge || '';
         const resolvedDesc = description || catalogItem?.description || '';
 
-        const existing = cart.find(item => item.id === id);
-        
+        // Two colours of one gift are two lines, so only the same colour adds to a line.
+        const lineColour = normaliseCartColour(colour);
+        const lineId = getCartLineId(id, lineColour);
+        const existing = cart.find(item => item.lineId === lineId);
+
         if (existing) {
             existing.qty += addQty;
         } else {
             cart.push({
                 id,
+                lineId,
+                colour: lineColour,
                 name,
                 category,
                 price: parsedPrice,
@@ -3259,7 +3293,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 qty: addQty
             });
         }
-        
+
         renderCart();
         // The drawer opens right after adding (and announces the new item), so the toast would only
         // cover its main button. Show the toast only when the drawer will not open (on the /cart page).
@@ -3284,8 +3318,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    window.updateItemNote = function(id, note) {
-        const item = cart.find(i => i.id === id);
+    window.updateItemNote = function(lineId, note) {
+        const item = cart.find(i => i.lineId === lineId);
         if (item) {
             item.itemNote = note;
             saveCartToStorage();
@@ -3345,25 +3379,25 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    window.updateQty = function(id, delta) {
+    window.updateQty = function(lineId, delta) {
         const preservedFocus = captureCartFocusTarget();
-        const item = cart.find(i => i.id === id);
+        const item = cart.find(i => i.lineId === lineId);
         if (!item) return;
 
         item.qty += delta;
         if (item.qty <= 0) {
             trackRemoveFromCart(item);
-            cart = cart.filter(i => i.id !== id);
+            cart = cart.filter(i => i.lineId !== lineId);
         }
 
         renderCart(preservedFocus);
     };
 
-    window.removeFromCart = function(id) {
+    window.removeFromCart = function(lineId) {
         const preservedFocus = captureCartFocusTarget();
-        const removed = cart.find(i => i.id === id);
+        const removed = cart.find(i => i.lineId === lineId);
         trackRemoveFromCart(removed);
-        cart = cart.filter(i => i.id !== id);
+        cart = cart.filter(i => i.lineId !== lineId);
         if (cart.length === 0) {
             cartGiftAddons.card.enabled = false;
             cartGiftAddons.card.message = '';
@@ -3449,6 +3483,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let html = '';
         cart.forEach(item => {
             const lineSubtotal = getSafePrice(item.price) * item.qty;
+            const lineLabel = getCartLineLabel(item);
             html += `
                 <div class="cart-page-item-card" style="display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 20px 0; border-top: 1.5px solid #DCCFC0">
                     <a href="/products/${item.id}" class="bc-pic" style="aspect-ratio: 1" title="View details of ${escapeHTML(item.name)}">
@@ -3460,17 +3495,18 @@ document.addEventListener('DOMContentLoaded', () => {
                             <b>₹${formatPrice(lineSubtotal)}</b>
                         </div>
                         <p style="font-size: 15px">${item.qty > 1 ? `₹${formatPrice(item.price)} each` : `Starting from ₹${formatPrice(item.price)}`}</p>
+                        ${item.colour ? `<p class="cart-item-colour">Colours: ${escapeHTML(item.colour)}</p>` : ''}
                         <div style="display: flex; align-items: center; margin-top: 6px">
-                            <button type="button" class="bc-icon-btn" data-qty-btn="${escapeHTML(item.id)}" data-qty-delta="-1" onclick="updateQty('${item.id}', -1)" aria-label="One fewer ${escapeHTML(item.name)}">
+                            <button type="button" class="bc-icon-btn" data-qty-btn="${escapeHTML(item.lineId)}" data-qty-delta="-1" onclick="updateQty('${item.lineId}', -1)" aria-label="One fewer ${escapeHTML(lineLabel)}">
                                 <svg class="bc-ico" aria-hidden="true" focusable="false"><use href="#i-bc_minus"/></svg>
                             </button>
-                            <b style="min-width: 28px; text-align: center" aria-label="${escapeHTML(item.name)} quantity ${item.qty}">${item.qty}</b>
-                            <button type="button" class="bc-icon-btn" data-qty-btn="${escapeHTML(item.id)}" data-qty-delta="1" onclick="updateQty('${item.id}', 1)" aria-label="One more ${escapeHTML(item.name)}">
+                            <b style="min-width: 28px; text-align: center" aria-label="${escapeHTML(lineLabel)} quantity ${item.qty}">${item.qty}</b>
+                            <button type="button" class="bc-icon-btn" data-qty-btn="${escapeHTML(item.lineId)}" data-qty-delta="1" onclick="updateQty('${item.lineId}', 1)" aria-label="One more ${escapeHTML(lineLabel)}">
                                 <svg class="bc-ico" aria-hidden="true" focusable="false"><use href="#i-bc_plus"/></svg>
                             </button>
                         </div>
                         <div style="margin-top: 10px">
-                            <input type="text" data-item-note="${escapeHTML(item.id)}" value="${escapeHTML(item.itemNote || '')}" oninput="updateItemNote('${item.id}', this.value)" placeholder="Colour or note for this item (optional)" aria-label="Custom colour or note for ${escapeHTML(item.name)}" style="min-height: 44px; width: 100%; padding: 10px 14px; border: 1.5px solid #725852; border-radius: 14px; background: #fff; color: #2A1611; font: 400 15px Inter, sans-serif">
+                            <input type="text" data-item-note="${escapeHTML(item.lineId)}" value="${escapeHTML(item.itemNote || '')}" oninput="updateItemNote('${item.lineId}', this.value)" placeholder="Colour or note for this item (optional)" aria-label="Custom colour or note for ${escapeHTML(lineLabel)}" style="min-height: 44px; width: 100%; padding: 10px 14px; border: 1.5px solid #725852; border-radius: 14px; background: #fff; color: #2A1611; font: 400 15px Inter, sans-serif">
                         </div>
                     </div>
                 </div>
@@ -3638,6 +3674,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const catalogItem = collectionProducts.find(p => p.id === item.id);
                     const badge = item.badge || catalogItem?.badge || '';
                     const lineSubtotal = getSafePrice(item.price) * item.qty;
+                    const lineLabel = getCartLineLabel(item);
 
                     html += `
                         <div class="bg-surface-container-lowest p-3.5 sm:p-4 rounded-2xl border border-outline-variant/20 shadow-sm hover:border-secondary/30 space-y-2.5 transition-all">
@@ -3657,8 +3694,9 @@ document.addEventListener('DOMContentLoaded', () => {
                                                 <span class="text-xs text-on-surface-variant font-medium">${escapeHTML(categoryLabel)}</span>
                                                 ${badge ? `<span class="bg-secondary/10 text-secondary text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider">${escapeHTML(badge)}</span>` : ''}
                                             </div>
+                                            ${item.colour ? `<p class="cart-item-colour text-xs text-on-surface-variant mt-0.5">Colours: ${escapeHTML(item.colour)}</p>` : ''}
                                         </div>
-                                        <button data-remove-btn="${escapeHTML(item.id)}" onclick="removeFromCart('${item.id}')" aria-label="Remove ${escapeHTML(item.name)} from cart" class="cart-remove-btn w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-error-container/30 text-on-surface-variant hover:text-error transition-all shrink-0" title="Remove item">
+                                        <button data-remove-btn="${escapeHTML(item.lineId)}" onclick="removeFromCart('${item.lineId}')" aria-label="Remove ${escapeHTML(lineLabel)} from cart" class="cart-remove-btn w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-error-container/30 text-on-surface-variant hover:text-error transition-all shrink-0" title="Remove item">
                                              <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-delete"/></svg>
                                          </button>
                                      </div>
@@ -3666,9 +3704,9 @@ document.addEventListener('DOMContentLoaded', () => {
                                      <!-- Price & Quantity Stepper -->
                                      <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-outline-variant/10">
                                          <div class="flex items-center gap-1 bg-primary-container/40 rounded-full p-0.5 border border-outline-variant/20">
-                                             <button data-qty-btn="${escapeHTML(item.id)}" data-qty-delta="-1" onclick="updateQty('${item.id}', -1)" aria-label="Decrease ${escapeHTML(item.name)} quantity" class="cart-quantity-btn min-w-[44px] min-h-[44px] rounded-full bg-white text-secondary flex items-center justify-center font-bold text-xs shadow-sm hover:bg-secondary-container active:scale-95 transition-all">-</button>
-                                             <span class="font-body-md text-xs font-bold px-2.5 text-on-surface tabular-nums" aria-label="${escapeHTML(item.name)} quantity ${item.qty}">${item.qty}</span>
-                                             <button data-qty-btn="${escapeHTML(item.id)}" data-qty-delta="1" onclick="updateQty('${item.id}', 1)" aria-label="Increase ${escapeHTML(item.name)} quantity" class="cart-quantity-btn min-w-[44px] min-h-[44px] rounded-full bg-white text-secondary flex items-center justify-center font-bold text-xs shadow-sm hover:bg-secondary-container active:scale-95 transition-all">+</button>
+                                             <button data-qty-btn="${escapeHTML(item.lineId)}" data-qty-delta="-1" onclick="updateQty('${item.lineId}', -1)" aria-label="Decrease ${escapeHTML(lineLabel)} quantity" class="cart-quantity-btn min-w-[44px] min-h-[44px] rounded-full bg-white text-secondary flex items-center justify-center font-bold text-xs shadow-sm hover:bg-secondary-container active:scale-95 transition-all">-</button>
+                                             <span class="font-body-md text-xs font-bold px-2.5 text-on-surface tabular-nums" aria-label="${escapeHTML(lineLabel)} quantity ${item.qty}">${item.qty}</span>
+                                             <button data-qty-btn="${escapeHTML(item.lineId)}" data-qty-delta="1" onclick="updateQty('${item.lineId}', 1)" aria-label="Increase ${escapeHTML(lineLabel)} quantity" class="cart-quantity-btn min-w-[44px] min-h-[44px] rounded-full bg-white text-secondary flex items-center justify-center font-bold text-xs shadow-sm hover:bg-secondary-container active:scale-95 transition-all">+</button>
                                          </div>
                                          <div class="text-right">
                                              <div class="font-headline-sm text-sm sm:text-base text-secondary font-bold tabular-nums">₹${formatPrice(lineSubtotal)}</div>

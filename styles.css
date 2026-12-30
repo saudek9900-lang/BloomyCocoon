@@ -1722,6 +1722,13 @@ button[onclick="navigateBack()"] span {
     margin: -10px 0;
 }
 
+/* P10-2: the chosen colour, plain text on the cart page line. The note box below it stays
+   for extra wishes, so the two are never the same thing again. */
+#screen-cart .cart-item-colour {
+    font-size: 15px;
+    color: #725852;
+}
+
 /* Order steps ------------------------------------------------------- */
 /* The steps sit in [data-order-steps] on pages that are not rebuilt yet, outside any .bc
    wrapper, so they carry their own type here instead of relying on the .bc resets. */
