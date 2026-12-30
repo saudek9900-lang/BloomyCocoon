@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/generate-route-html.mjs",
+    "build:cloudflare": "npm run build && node scripts/cloudflare-files.mjs",
     "preview": "vite preview",
     "test:jsonld": "node scripts/verify-jsonld-render.mjs",
     "test:collections": "node scripts/test-collections-deeplink.mjs",
