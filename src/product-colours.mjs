@@ -46,7 +46,7 @@ export function getColourSwatchesHtml(photoImage, selected = PHOTO_COLOUR) {
 // The exact text both order buttons send, and the text shown in the preview bubble.
 export function buildProductWhatsAppMessage({ name, price, colour = PHOTO_COLOUR, noteCard = false }) {
   const lines = [
-    `Hi BloomyCocoon, I would like to order the ${name} (Starting from ₹${price}).`,
+    `Hi BloomyCocoon, I would like to order the ${name} (Starting from ₹${Number(price).toLocaleString('en-IN')}).`,
     `Colours: ${colour}`,
   ];
   if (noteCard) lines.push(`Please add a handwritten note card (+₹${NOTE_CARD_PRICE}).`);

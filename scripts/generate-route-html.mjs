@@ -443,7 +443,9 @@ function injectProductDetail(html, product, catalog) {
   const image = getProductImage(product);
   const webpSrcset = getResponsiveWebpSrcset(image);
   const safePrice = Number(product.startingPrice) || 149;
-  const priceText = `Starting from ₹${safePrice}`;
+  // Shown to the visitor, so ₹1,199 and not ₹1199. JSON-LD, meta tags, the feed and the
+  // data attributes keep the plain number.
+  const priceText = `Starting from ₹${safePrice.toLocaleString('en-IN')}`;
   const categoryLabel = getCategoryLabel(product.category);
   const categoryPath = getCategoryPath(product.category);
   const waOptions = { name: product.name, price: safePrice, colour: PHOTO_COLOUR, noteCard: false };
@@ -692,7 +694,7 @@ function injectProductDetail(html, product, catalog) {
   next = replaceOne(
     next,
     /(<span\b[^>]*\bid=["']detail-sticky-price["'][^>]*>)[\s\S]*?(<\/span>)/i,
-    `$1From ₹${safePrice}$2`,
+    `$1From ₹${safePrice.toLocaleString('en-IN')}$2`,
     'order bar price',
   );
 

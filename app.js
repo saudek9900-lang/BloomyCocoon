@@ -2140,7 +2140,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const priceEl = document.getElementById('detail-product-price');
         const safePrice = Number(product.startingPrice) || 149;
-        if (priceEl) priceEl.textContent = `Starting from ₹${safePrice}`;
+        if (priceEl) priceEl.textContent = `Starting from ₹${formatPrice(safePrice)}`;
 
         // "How big is it?": the drawing, then the size as text.
         const sizeBlockEl = document.getElementById('detail-size-block');
@@ -2210,7 +2210,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (stickyName) stickyName.textContent = product.name;
 
         const stickyPrice = document.getElementById('detail-sticky-price');
-        if (stickyPrice) stickyPrice.textContent = `From ₹${safePrice}`;
+        if (stickyPrice) stickyPrice.textContent = `From ₹${formatPrice(safePrice)}`;
 
         updateProductDetailWhatsAppLinks();
 
