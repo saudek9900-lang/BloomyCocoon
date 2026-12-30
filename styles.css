@@ -2547,17 +2547,19 @@ button[onclick="navigateBack()"] span {
     }
 }
 
-/* Step 6 fix (24 Dec 2026): on occasion and Kerala pages, the narrower prose and FAQ blocks
-   (`.bc-wrap` with a 46em cap) were centred by `.bc-wrap`'s own margin:auto, while the headings
-   and card grids above and below them fill the full `.bc-wrap` and so start at its left padding
-   edge. At desktop only, anchor the narrower box to that same left edge instead of centring it,
-   and close the double .bc-sec top-padding gap that showed between two of these blocks in a row. */
+/* Step 6 fix (24 Dec 2026, left edge corrected 30 Dec 2026): on occasion and Kerala pages, the
+   narrower prose and FAQ blocks (`.bc-wrap` with a 46em cap) were centred by `.bc-wrap`'s own
+   margin:auto, while the headings and card grids above and below them fill the full `.bc-wrap`
+   and so start at its left padding edge. At desktop only, anchor the narrower box to that same
+   left edge instead of centring it. `.bc-wrap` caps at 1280px and centres, so on a window wider
+   than that its left edge is half the leftover width in from the window: margin-left:0 would
+   have put the text at the window edge, further left than the heading above it. */
 .bc-sec-narrow {
     max-width: 46em;
 }
 @media (min-width: 820px) {
     .bc-sec-narrow {
-        margin-left: 0;
+        margin-left: max(0px, calc((100% - 1280px) / 2));
         margin-right: auto;
     }
 }

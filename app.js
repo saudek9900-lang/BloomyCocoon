@@ -1751,7 +1751,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (product) {
                 const safePrice = Number(product.startingPrice) || 149;
                 const pageTitle = buildProductTitle(product.name);
-                const pageDesc = buildProductDescription(product.name, product.description, safePrice, isFixedPrice(product));
+                const pageDesc = buildProductDescription(product.name, product.description, safePrice);
                 const canonicalUrl = `${SITE_ORIGIN}/products/${product.id}`;
                 const imageUrl = `${SITE_ORIGIN}${getSocialImagePath(product.image)}`;
 

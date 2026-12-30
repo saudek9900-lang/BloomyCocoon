@@ -7,6 +7,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { syncedAppJs, getVisibleCatalog } from './sync-catalog.mjs';
 import { syncedVercelJson } from './sync-hidden-redirects.mjs';
+import { getProductRouteMetadata, getGiftPicksForOccasion } from '../src/route-content.mjs';
+import { parseFrontmatter } from '../src/blog-engine.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const failures = [];
@@ -153,6 +155,28 @@ if (!llmsCountMatch) {
   fail(`public/llms.txt says "Complete ${llmsCountMatch[1]}-Product Catalog" but there are ${visibleCatalog.length} visible products (run: npm run build)`);
 } else {
   pass(`public/llms.txt product count (${llmsCountMatch[1]}) matches the visible catalog`);
+}
+
+// 5. P10-3: every product page's description tag says "Starting from", never "Price", and the
+// pages whose Gift Picks are hand-picked show those gifts instead of an unrelated category.
+const pricedDescriptions = visibleCatalog.filter((p) => /Price ₹/.test(getProductRouteMetadata(p).description));
+pricedDescriptions.length
+  ? fail(`${pricedDescriptions.length} product description(s) say "Price ₹" instead of "Starting from": ${pricedDescriptions.map((p) => p.id).join(', ')}`)
+  : pass('every product description says "Starting from", none says "Price ₹"');
+
+const valentinesPicks = getGiftPicksForOccasion('screen-valentines-day-gifts', visibleCatalog).map((p) => p.id);
+valentinesPicks.includes('baby-gift-combo')
+  ? fail('the Valentine\'s page shows baby-gift-combo in Gift Picks')
+  : pass(`Valentine's Gift Picks: ${valentinesPicks.join(', ')}`);
+
+const couplesPost = parseFrontmatter(readFileSync(path.join(ROOT, 'content/blog/matching-crochet-gifts-for-couples.md'), 'utf8')).data;
+const couplesPicks = Array.isArray(couplesPost.giftPicks) ? couplesPost.giftPicks : [];
+if (couplesPicks.length === 0) {
+  fail('the couples post has no "giftPicks:" list, so its Gift Picks fall back to the automatic pick');
+} else if (couplesPicks.includes('baby-gift-combo')) {
+  fail('the couples post lists baby-gift-combo in Gift Picks');
+} else {
+  pass(`couples post Gift Picks: ${couplesPicks.join(', ')}`);
 }
 
 // Summary
