@@ -8,6 +8,8 @@ Never guessed by Claude. Leave TODO if unsure.
 Height x width in cm (or "fits in palm" style text), at least the top 20 products. Format: product-id: size
 Sizes are now provided for all 71 products (approved 13 Dec 2026) and may be stated on product pages. See src/catalog.json for the per-product `size` field.
 
+Answer (Saud, 30 Dec 2026): Every product size is "about", not exact — it varies by order. All products with a `size` field now have `"varies": true` set on that field (the same flag the Sunflower Bag already used), so every size shown on the site reads "about H x W cm, varies by order." No size numbers or prices changed.
+
 ## Q2 Gulf shipping (P2-2, P3-5)
 Can you courier to UAE / Saudi / Qatar / Oman / Kuwait / Bahrain? Which courier, cost, transit time? Or Kerala delivery only?
 No Gulf shipping. No delivery outside India.

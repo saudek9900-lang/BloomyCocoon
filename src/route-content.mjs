@@ -708,7 +708,7 @@ export function getCategoryFaqHeading(categoryId) {
 
 export const CATEGORY_PRODUCT_FAQS = {
   bouquets: [
-    ['Are there standard sizes for bouquets?', 'The size shown on this page is the size for that bouquet. Stem colour and any changes are confirmed with you on WhatsApp.'],
+    ['Are there standard sizes for bouquets?', 'The size shown on this page is about right for that bouquet and varies by order. Stem colour and any changes are confirmed with you on WhatsApp.'],
     ['How early should I order for an anniversary?', 'We recommend ordering at least 12–14 days ahead for anniversary gifting.'],
     ['How should I look after a crochet bouquet?', 'Keep it out of prolonged direct sunlight and avoid pulling at the stems or attached details. For light dust, use a soft, dry brush.'],
   ],
@@ -718,14 +718,14 @@ export const CATEGORY_PRODUCT_FAQS = {
     ['How should I look after a crochet plushie?', 'Dust it with a soft, dry brush, keep it out of prolonged direct sunlight and avoid placing heavy objects on top of it.'],
   ],
   keychains: [
-    ['Is this keychain available in a fixed size?', 'Yes — the size shown on this page is the size for that keychain. Colour and any changes are confirmed with you on WhatsApp.'],
+    ['What size is this keychain?', 'The size shown on this page is about right for that keychain and varies by order. Colour and any changes are confirmed with you on WhatsApp.'],
     ['Can I order keychains in bulk for a party?', 'Yes, quantity and colours for bulk orders are confirmed directly on WhatsApp.'],
     ['How should I look after a crochet keychain?', 'Avoid pulling at the stitches or attached details, and use a soft, dry brush for light dust.'],
   ],
   'baby-gifts': [
-    ['Are standard sizes available for baby items?', 'Yes — the size shown on this page is the size for that item. Colour and any changes are confirmed with you on WhatsApp.'],
+    ['Are standard sizes available for baby items?', 'The size shown on this page is about right for that item and varies by order. Colour and any changes are confirmed with you on WhatsApp.'],
     ['What if the baby gift arrives damaged?', 'Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.'],
-    ['Can I choose the colours and add a name?', 'Yes. Colour and name are confirmed with you on WhatsApp before making begins; size is as shown on this page.'],
+    ['Can I choose the colours and add a name?', 'Yes. Colour and name are confirmed with you on WhatsApp before making begins; size is about what is shown on this page and varies by order.'],
   ],
   accessories: [
     ['Does the yarn come in a specific brand or type?', "Yarn varies by preference and availability — we don't commit to a specific brand or type."],
@@ -733,7 +733,7 @@ export const CATEGORY_PRODUCT_FAQS = {
     ['How should I look after a crochet accessory?', 'Avoid pulling at the stitches, keep it out of prolonged direct sunlight and use a soft, dry brush for light dust.'],
   ],
   'home-decor': [
-    ['What size is this home decor piece?', 'The size shown on this page is the size for that piece. Colour and any changes are confirmed with you on WhatsApp.'],
+    ['What size is this home decor piece?', 'The size shown on this page is about right for that piece and varies by order. Colour and any changes are confirmed with you on WhatsApp.'],
     ['What if my home decor piece arrives damaged?', 'Please send an unboxing video within 48 hours of delivery. We do not accept returns after purchase, but a damaged item is replaced where feasible.'],
     ['How should I look after a crochet decor piece?', 'Keep it out of prolonged direct sunlight, avoid placing heavy objects on it and use a soft, dry brush for light dust.'],
   ],
@@ -1023,8 +1023,8 @@ export function buildProductDescription(name, description, price, fixedPrice = f
   return fit || fallback;
 }
 
-// "Size: 15 x 5 cm" for a fixed size, or "Size: about 30 x 20 cm, varies by
-// order" for the 4 fully-custom products (owner-provided, docs/claude/data/owner-answers.md Q1).
+// "Size: about 30 x 20 cm, varies by order" for every product with size data
+// (owner decision, 30 December 2026, docs/claude/data/owner-answers.md Q1).
 // Returns '' when a product has no size data, so the caller can hide the row.
 export function formatProductSize(product) {
   const size = product?.size;

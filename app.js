@@ -124,7 +124,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 149,
     "size": {
       "h": 15,
-      "w": 5
+      "w": 5,
+      "varies": true
     },
     "image": "images/crochet_rose_bouquet_single-crochet-rose-landscape.png",
     "badge": "Single Stem",
@@ -138,7 +139,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "fixedPrice": true,
     "size": {
       "h": 16,
-      "w": 5
+      "w": 5,
+      "varies": true
     },
     "image": "images/crochet_tulip_bouquet_single-crochet-tulip-landscape.png",
     "badge": "Fresh Pick",
@@ -151,7 +153,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 249,
     "size": {
       "h": 38,
-      "w": 11
+      "w": 11,
+      "varies": true
     },
     "image": "images/single-sunflower-stem-1.png",
     "gallery": [
@@ -183,7 +186,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "fixedPrice": true,
     "size": {
       "h": 25,
-      "w": 18
+      "w": 18,
+      "varies": true
     },
     "image": "images/crochet_rose_bouquet_rose-bouquet.png",
     "badge": "Made with Love",
@@ -196,7 +200,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 699,
     "size": {
       "h": 25,
-      "w": 16
+      "w": 16,
+      "varies": true
     },
     "image": "images/crochet_rose_heart_bouquet.png",
     "badge": "Made with Love",
@@ -210,7 +215,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "fixedPrice": true,
     "size": {
       "h": 28,
-      "w": 18
+      "w": 18,
+      "varies": true
     },
     "image": "images/crochet_tulip_bouquet_tulip-bouquet.png",
     "badge": "New Arrival",
@@ -223,7 +229,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 799,
     "size": {
       "h": 25,
-      "w": 15
+      "w": 15,
+      "varies": true
     },
     "image": "images/crochet_lavender_bouquet_lavender-bouquet.png",
     "badge": "Kept Favourite",
@@ -237,7 +244,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "fixedPrice": true,
     "size": {
       "h": 30,
-      "w": 20
+      "w": 20,
+      "varies": true
     },
     "image": "images/crochet_sunflower_bouquet_sunflower-bouquet.png",
     "badge": "New Arrival",
@@ -250,7 +258,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 999,
     "size": {
       "h": 22,
-      "w": 18
+      "w": 18,
+      "varies": true
     },
     "image": "images/crochet_rose_flower_basket.png",
     "badge": "New Arrival",
@@ -263,7 +272,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 799,
     "size": {
       "h": 30,
-      "w": 18
+      "w": 18,
+      "varies": true
     },
     "image": "images/crochet_lily_bouquet_lily-bouquet.png",
     "badge": "New Arrival",
@@ -292,7 +302,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "fixedPrice": true,
     "size": {
       "h": 8,
-      "w": 6
+      "w": 6,
+      "varies": true
     },
     "image": "images/cozy_bear_plushie_mini-teddy-plushie.png",
     "badge": "Tiny Hug",
@@ -305,7 +316,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 499,
     "size": {
       "h": 15,
-      "w": 10
+      "w": 10,
+      "varies": true
     },
     "image": "images/crochet_bunny_plush_bunny-plushie.png",
     "badge": "Gift Favourite",
@@ -318,7 +330,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 499,
     "size": {
       "h": 15,
-      "w": 10
+      "w": 10,
+      "varies": true
     },
     "image": "images/crochet_cat_plushie_cat-plushie.png",
     "description": "A cozy cat companion with handmade charm and custom colour options."
@@ -330,7 +343,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 449,
     "size": {
       "h": 10,
-      "w": 12
+      "w": 12,
+      "varies": true
     },
     "image": "images/crochet_duck_plushie_duck-plushie.png",
     "description": "A cheerful duck plushie with rounded details and soft yarn texture."
@@ -342,7 +356,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 399,
     "size": {
       "h": 8,
-      "w": 8
+      "w": 8,
+      "varies": true
     },
     "image": "images/crochet_bee_plushie.png",
     "description": "A sweet mini bee plushie for playful gifting and decor accents."
@@ -354,7 +369,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 449,
     "size": {
       "h": 10,
-      "w": 10
+      "w": 10,
+      "varies": true
     },
     "image": "images/crochet_frog_plushie.png",
     "description": "A playful frog plushie with custom expressions and cozy colours."
@@ -367,7 +383,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "fixedPrice": true,
     "size": {
       "h": 14,
-      "w": 9
+      "w": 9,
+      "varies": true
     },
     "image": "images/crochet_penguin_plushie.png",
     "description": "A rounded penguin plushie made for tiny shelves and warm gifting."
@@ -379,7 +396,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 599,
     "size": {
       "h": 15,
-      "w": 12
+      "w": 12,
+      "varies": true
     },
     "image": "images/crochet_dinosaur_plushie.png",
     "description": "A friendly dinosaur plushie with handmade spikes and custom colours."
@@ -391,7 +409,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 399,
     "size": {
       "h": 12,
-      "w": 10
+      "w": 10,
+      "varies": true
     },
     "image": "images/cozy_bear_plushie_octopus-plushie.png",
     "description": "A tiny octopus plushie with soft tentacles and cheerful detail."
@@ -403,7 +422,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 799,
     "size": {
       "h": 10,
-      "w": 14
+      "w": 14,
+      "varies": true
     },
     "image": "images/crochet_couple_teddy_pair.png",
     "badge": "Couple Gift",
@@ -430,7 +450,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 299,
     "size": {
       "h": 6,
-      "w": 5
+      "w": 5,
+      "varies": true
     },
     "image": "images/cozy_bear_plushie_mini-pocket-plushies.png",
     "badge": "Kept Favourite",
@@ -444,7 +465,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "fixedPrice": true,
     "size": {
       "h": 5,
-      "w": 4
+      "w": 4,
+      "varies": true
     },
     "image": "images/heart_keychain_heart-keychain.png",
     "badge": "Sweet Note",
@@ -457,7 +479,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 149,
     "size": {
       "h": 5,
-      "w": 4
+      "w": 4,
+      "varies": true
     },
     "image": "images/crochet_flower_keychain_flower-keychain.png",
     "description": "A cheerful crochet flower charm stitched from soft handmade yarn for bags, keys and small gifts. Pick your preferred yarn shade on WhatsApp to match a favourite colour or gift hamper."
@@ -469,7 +492,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 199,
     "size": {
       "h": 6,
-      "w": 4
+      "w": 4,
+      "varies": true
     },
     "image": "images/crochet_mushroom_keychain.png",
     "description": "A whimsical mushroom keychain for playful bag and key styling."
@@ -481,7 +505,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 249,
     "size": {
       "h": 6,
-      "w": 4
+      "w": 4,
+      "varies": true
     },
     "image": "images/mini_animal_keychain_teddy-keychain.png",
     "description": "A tiny handmade teddy keychain finished in soft yarn for everyday keys, backpacks and sweet surprise gifting. Custom yarn colour choices can be confirmed directly on WhatsApp before crafting."
@@ -493,7 +518,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 249,
     "size": {
       "h": 6,
-      "w": 4
+      "w": 4,
+      "varies": true
     },
     "image": "images/mini_animal_keychain_bunny-keychain.png",
     "description": "A handcrafted bunny keychain featuring petite ears and a cozy yarn texture for backpacks, keys and thoughtful gift add-ons. Share your favourite shade on WhatsApp to personalise the finish."
@@ -505,7 +531,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 249,
     "size": {
       "h": 6,
-      "w": 4
+      "w": 4,
+      "varies": true
     },
     "image": "images/mini_animal_keychain_cat-keychain.png",
     "description": "A cute handmade cat keychain stitched in soft yarn for daily bags, keys and curated gift boxes. Customise the yarn shades on WhatsApp to create a sweet keepsake for friends or students."
@@ -517,7 +544,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 249,
     "size": {
       "h": 5,
-      "w": 4
+      "w": 4,
+      "varies": true
     },
     "image": "images/mini_animal_keychain_duck-keychain.png",
     "description": "A cheerful crochet duck keychain bringing playful handmade charm to keys, pouches and small gifting moments. Confirm your preferred yarn colours on WhatsApp before stitching begins."
@@ -529,7 +557,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 199,
     "size": {
       "h": 5,
-      "w": 3
+      "w": 3,
+      "varies": true
     },
     "image": "images/heart_keychain_initial-letter-keychain.png",
     "badge": "Personalised",
@@ -543,7 +572,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "fixedPrice": true,
     "size": {
       "h": 6,
-      "w": 4
+      "w": 4,
+      "varies": true
     },
     "image": "images/crochet_couple_keychains.png",
     "description": "A coordinated pair for couple gifts, friendship surprises and anniversary add-ons."
@@ -555,7 +585,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 349,
     "size": {
       "h": 6,
-      "w": 4
+      "w": 4,
+      "varies": true
     },
     "image": "images/mini_animal_keychain_custom-character-keychain.png",
     "badge": "Custom",
@@ -568,7 +599,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 199,
     "size": {
       "h": 5,
-      "w": 4
+      "w": 4,
+      "varies": true
     },
     "image": "images/strawberry_keychain_strawberry-keychain.png",
     "badge": "Kept Favourite",
@@ -581,7 +613,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 399,
     "size": {
       "h": 8,
-      "w": 5
+      "w": 5,
+      "varies": true
     },
     "image": "images/crochet_bunny_plush_baby-booties.png",
     "description": "Soft crochet booties for newborn gifting and baby showers, with gentle shades confirmed on WhatsApp."
@@ -593,7 +626,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 649,
     "size": {
       "h": 15,
-      "w": 18
+      "w": 18,
+      "varies": true
     },
     "image": "images/baby-cap-1.png",
     "gallery": [
@@ -619,7 +653,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 299,
     "size": {
       "h": 6,
-      "w": 5
+      "w": 5,
+      "varies": true
     },
     "image": "images/crochet_bunny_plush_baby-mittens.png",
     "description": "Tiny mittens stitched for comfort, softness, and newborn gifting."
@@ -632,7 +667,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "fixedPrice": true,
     "size": {
       "h": 12,
-      "w": 12
+      "w": 12,
+      "varies": true
     },
     "image": "images/crochet_bunny_plush_baby-booties-cap-set.png",
     "badge": "Set",
@@ -645,7 +681,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 349,
     "size": {
       "h": 15,
-      "w": 8
+      "w": 8,
+      "varies": true
     },
     "image": "images/crochet_baby_rattle.png",
     "description": "A soft crochet rattle for a sweet baby shower or newborn gift."
@@ -657,7 +694,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 799,
     "size": {
       "h": 15,
-      "w": 60
+      "w": 60,
+      "varies": true
     },
     "image": "images/crochet_wall_hanging_baby-name-garland.png",
     "badge": "Name Custom",
@@ -670,7 +708,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 499,
     "size": {
       "h": 15,
-      "w": 9
+      "w": 9,
+      "varies": true
     },
     "image": "images/crochet_bunny_plush_baby-bunny-plushie.png",
     "description": "A gentle baby bunny plushie in soft yarn and nursery-friendly colours."
@@ -682,7 +721,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 499,
     "size": {
       "h": 15,
-      "w": 9
+      "w": 9,
+      "varies": true
     },
     "image": "images/cozy_bear_plushie_baby-bear-plushie.png",
     "description": "A soft baby bear plushie for newborn hampers and first keepsakes."
@@ -694,7 +734,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 1299,
     "size": {
       "h": 20,
-      "w": 20
+      "w": 20,
+      "varies": true
     },
     "image": "images/crochet_bunny_plush_baby-shower-mini-set.png",
     "badge": "Shower Gift",
@@ -707,7 +748,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 1999,
     "size": {
       "h": 25,
-      "w": 20
+      "w": 20,
+      "varies": true
     },
     "image": "images/hero_crochet_scene_newborn-gift-hamper.png",
     "badge": "Hamper",
@@ -721,7 +763,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 149,
     "size": {
       "h": 4,
-      "w": 6
+      "w": 6,
+      "varies": true
     },
     "image": "images/crochet_headband_crochet-bow-clip.png",
     "description": "A sweet bow clip for soft everyday styling, return gifts and custom shade requests."
@@ -733,7 +776,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 199,
     "size": {
       "h": 5,
-      "w": 9
+      "w": 9,
+      "varies": true
     },
     "image": "images/crochet_rose_claw_clip.png",
     "badge": "Small Gift",
@@ -746,7 +790,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 149,
     "size": {
       "h": 4,
-      "w": 10
+      "w": 10,
+      "varies": true
     },
     "image": "images/crochet_scrunchies_crochet-scrunchie.png",
     "badge": "Cozy Soft",
@@ -759,7 +804,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 199,
     "size": {
       "h": 2,
-      "w": 25
+      "w": 25,
+      "varies": true
     },
     "image": "images/crochet_headband_crochet-hair-band.png",
     "badge": "Trending",
@@ -772,7 +818,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 199,
     "size": {
       "h": 4,
-      "w": 25
+      "w": 25,
+      "varies": true
     },
     "image": "images/crochet_sunflower_gajra.png",
     "badge": "Festive",
@@ -785,7 +832,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 199,
     "size": {
       "h": 5,
-      "w": 5
+      "w": 5,
+      "varies": true
     },
     "image": "images/crochet_flower_brooch.png",
     "description": "A crochet flower brooch for bags, sarees, jackets, and gift wraps."
@@ -797,7 +845,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 149,
     "size": {
       "h": 3,
-      "w": 18
+      "w": 18,
+      "varies": true
     },
     "image": "images/crochet_bracelet_earrings.png",
     "description": "A lightweight handmade crochet bracelet stitched in soft yarn for relaxed everyday wear and friendship gifting. Pick your preferred yarn colours and simple pairing ideas on WhatsApp."
@@ -809,7 +858,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 199,
     "size": {
       "h": 5,
-      "w": 3
+      "w": 3,
+      "varies": true
     },
     "image": "images/crochet_flower_keychain_crochet-earrings.png",
     "description": "Delicate crochet earrings for a soft handmade accessory moment."
@@ -821,7 +871,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 249,
     "size": {
       "h": 10,
-      "w": 5
+      "w": 5,
+      "varies": true
     },
     "image": "images/crochet_bag_charm_bag-charm.png",
     "description": "A playful charm for tote bags, backpacks, and custom hampers."
@@ -833,7 +884,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 199,
     "size": {
       "h": 8,
-      "w": 4
+      "w": 4,
+      "varies": true
     },
     "image": "images/crochet_bag_charm_phone-charm.png",
     "description": "A petite crochet phone charm crafted from soft handmade yarn for personal daily styling and cute gift add-ons. Select your favourite shade combination on WhatsApp before making starts."
@@ -845,7 +897,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 399,
     "size": {
       "h": 10,
-      "w": 10
+      "w": 10,
+      "varies": true
     },
     "image": "images/crochet_coin_pouch_crochet-coin-pouch.png",
     "badge": "Retro Charm",
@@ -872,7 +925,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 399,
     "size": {
       "h": 15,
-      "w": 9
+      "w": 9,
+      "varies": true
     },
     "image": "images/crochet_phone_sleeve_crochet-phone-sleeve.png",
     "badge": "Must Have",
@@ -885,7 +939,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 699,
     "size": {
       "h": 19,
-      "w": 12
+      "w": 12,
+      "varies": true
     },
     "image": "images/crochet_phone_sling_bag.png",
     "badge": "Everyday",
@@ -899,7 +954,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "fixedPrice": true,
     "size": {
       "h": 35,
-      "w": 35
+      "w": 35,
+      "varies": true
     },
     "image": "images/crochet_tote_bag_crochet-tote-bag.png",
     "badge": "Kept Favourite",
@@ -927,7 +983,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 1499,
     "size": {
       "h": 22,
-      "w": 25
+      "w": 25,
+      "varies": true
     },
     "image": "images/crochet_3d_rose_bag.png",
     "badge": "New Arrival",
@@ -940,7 +997,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 149,
     "size": {
       "h": 1,
-      "w": 10
+      "w": 10,
+      "varies": true
     },
     "image": "images/doily_table_decor_crochet-coaster.png",
     "description": "A single handmade coaster for mugs, desks, and cozy corners."
@@ -952,7 +1010,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 399,
     "size": {
       "h": 10,
-      "w": 8
+      "w": 8,
+      "varies": true
     },
     "image": "images/crochet_mini_flower_pot.png",
     "description": "A mini crochet flower pot for desks, shelves, and small decor corners."
@@ -964,7 +1023,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 799,
     "size": {
       "h": 25,
-      "w": 12
+      "w": 12,
+      "varies": true
     },
     "image": "images/crochet_tulip_pot.png",
     "badge": "New Arrival",
@@ -977,7 +1037,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 349,
     "size": {
       "h": 12,
-      "w": 6
+      "w": 6,
+      "varies": true
     },
     "image": "images/crochet_car_hanging.png",
     "description": "A soft handmade crochet hanging charm designed to brighten car mirrors, windows and thoughtful gift surprises. Personalise your yarn palette on WhatsApp to craft a warm keepsake piece."
@@ -989,7 +1050,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 799,
     "size": {
       "h": 20,
-      "w": 100
+      "w": 100,
+      "varies": true
     },
     "image": "images/crochet_wall_hanging_crochet-garland.png",
     "description": "A handmade garland for rooms, celebrations, nursery corners and gentle festive decor."
@@ -1001,7 +1063,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 599,
     "size": {
       "h": 15,
-      "w": 15
+      "w": 15,
+      "varies": true
     },
     "image": "images/doily_table_decor_table-decor-piece.png",
     "description": "A handcrafted decor accent for coffee tables, shelves, and gifting."
@@ -1013,7 +1076,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 699,
     "size": {
       "h": 25,
-      "w": 15
+      "w": 15,
+      "varies": true
     },
     "image": "images/crochet_wall_hanging_door-hanging.png",
     "description": "A soft door hanging for festive, nursery, or everyday decor."
@@ -1039,7 +1103,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 699,
     "size": {
       "h": 40,
-      "w": 40
+      "w": 40,
+      "varies": true
     },
     "image": "images/crochet_cushion_cover_crochet-cushion-cover.png",
     "badge": "Kept Favourite",
@@ -1052,7 +1117,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 499,
     "size": {
       "h": 15,
-      "w": 12
+      "w": 12,
+      "varies": true
     },
     "image": "images/crochet_plant_holder_crochet-plant-holder.png",
     "badge": "Kept Favourite",
@@ -1065,7 +1131,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 699,
     "size": {
       "h": 40,
-      "w": 30
+      "w": 30,
+      "varies": true
     },
     "image": "images/crochet_wall_hanging_wall-hanging.png",
     "badge": "Boho Premium",
@@ -1079,7 +1146,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 399,
     "size": {
       "h": 8,
-      "w": 8
+      "w": 8,
+      "varies": true
     },
     "image": "images/crochet_keychain_flower_combo.png",
     "badge": "Combo",
@@ -1092,7 +1160,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 499,
     "size": {
       "h": 15,
-      "w": 12
+      "w": 12,
+      "varies": true
     },
     "image": "images/crochet_rose_bouquet_mini-bouquet-note-card.png",
     "description": "A mini bouquet with a note card, best for birthdays, apologies and sweet surprise gifts."
@@ -1104,7 +1173,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 799,
     "size": {
       "h": 20,
-      "w": 15
+      "w": 15,
+      "varies": true
     },
     "image": "images/crochet_plushie_flower_combo.png",
     "description": "A cozy plushie paired with a handmade flower for birthdays, couple gifts and warm occasions."
@@ -1116,7 +1186,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 999,
     "size": {
       "h": 10,
-      "w": 10
+      "w": 10,
+      "varies": true
     },
     "image": "images/crochet_birthday_gift_box.png",
     "badge": "Birthday",
@@ -1129,7 +1200,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 499,
     "size": {
       "h": 8,
-      "w": 8
+      "w": 8,
+      "varies": true
     },
     "image": "images/heart_keychain_couple-keychain-combo.png",
     "description": "A couple-friendly charm combo with coordinated handmade keychains."
@@ -1141,7 +1213,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 1199,
     "size": {
       "h": 30,
-      "w": 25
+      "w": 25,
+      "varies": true
     },
     "image": "images/mixed_luxury_bouquet_couple-bouquet-combo.png",
     "description": "A romantic combo for anniversaries, couple surprises and bouquet gifts."
@@ -1153,7 +1226,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 1199,
     "size": {
       "h": 20,
-      "w": 25
+      "w": 25,
+      "varies": true
     },
     "image": "images/crochet_valentines_hamper.png",
     "badge": "Valentine's",
@@ -1166,7 +1240,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 1499,
     "size": {
       "h": 20,
-      "w": 20
+      "w": 20,
+      "varies": true
     },
     "image": "images/crochet_bunny_plush_baby-gift-combo.png",
     "description": "A sweet baby gift combo with plush, accessory or nursery elements, finalized through WhatsApp."
@@ -1178,7 +1253,8 @@ document.addEventListener('DOMContentLoaded', () => {
     "startingPrice": 1499,
     "size": {
       "h": 20,
-      "w": 20
+      "w": 20,
+      "varies": true
     },
     "image": "images/mixed_luxury_bouquet_anniversary-gift-box.png",
     "badge": "Anniversary",
