@@ -62,7 +62,7 @@ BloomyCocoon is a handmade crochet gifting brand based in Mampad, Malappuram, Ke
 
 ## Machine-Readable Manifests & Catalogs
 
-- [Complete 71-Product Catalog (llms-full.txt)](https://www.bloomycocoon.com/llms-full.txt): Comprehensive product list with Starting from prices, descriptions, and direct URLs.
+- [Complete 82-Product Catalog (llms-full.txt)](https://www.bloomycocoon.com/llms-full.txt): Comprehensive product list with Starting from prices, descriptions, and direct URLs.
 - [Google Merchant Centre Feed (XML)](https://www.bloomycocoon.com/google-merchant-feed.xml): Google Shopping RSS 2.0 product feed.
 - [XML Sitemap](https://www.bloomycocoon.com/sitemap.xml): Search engine index of all website URLs and product images.
 - [Robots.txt](https://www.bloomycocoon.com/robots.txt): Crawler rules and sitemap directives.
@@ -109,7 +109,7 @@ BloomyCocoon is a service-area based artisan business. The full residential addr
 
 ## Complete Product Catalog
 
-Below is the complete list of 71 handcrafted crochet gifts available at BloomyCocoon. All items are made slowly and customised on WhatsApp.
+Below is the complete list of 82 handcrafted crochet gifts available at BloomyCocoon. All items are made slowly and customised on WhatsApp.
 
 ### Bouquets
 
@@ -117,9 +117,11 @@ Below is the complete list of 71 handcrafted crochet gifts available at BloomyCo
 - [Single Crochet Tulip](https://www.bloomycocoon.com/products/single-crochet-tulip) (Starting from ₹169): A cheerful single stem for birthdays, desk corners and surprises, with shade choices confirmed on WhatsApp.
 - [Single Sunflower Stem](https://www.bloomycocoon.com/products/single-sunflower-stem) (Starting from ₹249): A sunny flower for desk corners, jars and small surprise gifts.
 - [Rose Bouquet](https://www.bloomycocoon.com/products/rose-bouquet) (Starting from ₹799): Best for anniversaries, couple gifts and soft surprises, with colours and wrapping confirmed on WhatsApp.
+- [Rose + Heart Bouquet](https://www.bloomycocoon.com/products/rose-heart-bouquet) (Starting from ₹699): Five crochet roses around one soft crochet heart, wrapped for anniversaries, proposals and Valentine's Day.
 - [Tulip Bouquet](https://www.bloomycocoon.com/products/tulip-bouquet) (Starting from ₹899): A graceful bouquet for birthdays, thank-you gifts and gentle celebrations.
 - [Lavender Bouquet](https://www.bloomycocoon.com/products/lavender-bouquet) (Starting from ₹799): A calming lavender bouquet for keepsake gifting, cozy decor and soft handmade surprises.
 - [Sunflower Bouquet](https://www.bloomycocoon.com/products/sunflower-bouquet) (Starting from ₹899): A bright sunflower bouquet for birthdays, congratulations and cheerful surprises, with colours confirmed on WhatsApp.
+- [Rose Flower Basket](https://www.bloomycocoon.com/products/rose-flower-basket) (Starting from ₹999): Seven crochet roses in a small crochet basket with a handle, ready to place on a table or shelf as a gift.
 - [Lily Bouquet](https://www.bloomycocoon.com/products/lily-bouquet) (Starting from ₹799): An elegant lily bouquet for anniversaries, thank-you gifts and gentle celebrations, with colours confirmed on WhatsApp.
 - [Custom Premium Bouquet](https://www.bloomycocoon.com/products/custom-premium-bouquet) (Starting from ₹1499): A premium custom bouquet tailored by flower type, palette, size and packaging, with final quote confirmed on WhatsApp.
 
@@ -134,6 +136,7 @@ Below is the complete list of 71 handcrafted crochet gifts available at BloomyCo
 - [Penguin Plushie](https://www.bloomycocoon.com/products/penguin-plushie) (Starting from ₹499): A rounded penguin plushie made for tiny shelves and warm gifting.
 - [Dinosaur Plushie](https://www.bloomycocoon.com/products/dinosaur-plushie) (Starting from ₹599): A friendly dinosaur plushie with handmade spikes and custom colours.
 - [Octopus Plushie](https://www.bloomycocoon.com/products/octopus-plushie) (Starting from ₹399): A tiny octopus plushie with soft tentacles and cheerful detail.
+- [Couple Teddy Pair](https://www.bloomycocoon.com/products/couple-teddy-pair) (Starting from ₹799): Two small matching crochet teddies sharing one red crochet heart, for couples, anniversaries and Valentine's Day.
 - [Custom Animal Plushie](https://www.bloomycocoon.com/products/custom-animal-plushie) (Starting from ₹699): A made-to-order animal plushie inspired by your idea, with size, colours and final quote confirmed on WhatsApp.
 - [Mini Pocket Plushies](https://www.bloomycocoon.com/products/mini-pocket-plushies) (Starting from ₹299): Small pocket plushies for tiny gifting, students, desk friends and surprise add-ons.
 
@@ -167,21 +170,28 @@ Below is the complete list of 71 handcrafted crochet gifts available at BloomyCo
 ### Accessories
 
 - [Crochet Bow Clip](https://www.bloomycocoon.com/products/crochet-bow-clip) (Starting from ₹149): A sweet bow clip for soft everyday styling, return gifts and custom shade requests.
+- [Rose Claw Clip](https://www.bloomycocoon.com/products/rose-claw-clip) (Starting from ₹199): A hair claw clip topped with two crochet roses and green leaves, for everyday styling and small return gifts.
 - [Crochet Scrunchie](https://www.bloomycocoon.com/products/crochet-scrunchie) (Starting from ₹149): A cozy crochet scrunchie crafted from soft yarn for gentle everyday hair styling and thoughtful return gifts. Choose soothing pastel or bold yarn shades on WhatsApp to match your wardrobe or hamper.
 - [Crochet Hair Band](https://www.bloomycocoon.com/products/crochet-hair-band) (Starting from ₹199): A handmade hair band with comfortable stretch and cozy texture.
+- [Sunflower Gajra](https://www.bloomycocoon.com/products/sunflower-gajra) (Starting from ₹199): A crochet gajra with small sunflowers to tie around a bun or braid, for Onam, weddings and festive days.
 - [Flower Brooch](https://www.bloomycocoon.com/products/flower-brooch) (Starting from ₹199): A crochet flower brooch for bags, sarees, jackets, and gift wraps.
 - [Crochet Bracelet](https://www.bloomycocoon.com/products/crochet-bracelet) (Starting from ₹149): A lightweight handmade crochet bracelet stitched in soft yarn for relaxed everyday wear and friendship gifting. Pick your preferred yarn colours and simple pairing ideas on WhatsApp.
 - [Crochet Earrings](https://www.bloomycocoon.com/products/crochet-earrings) (Starting from ₹199): Delicate crochet earrings for a soft handmade accessory moment.
 - [Bag Charm](https://www.bloomycocoon.com/products/bag-charm) (Starting from ₹249): A playful charm for tote bags, backpacks, and custom hampers.
 - [Phone Charm](https://www.bloomycocoon.com/products/phone-charm) (Starting from ₹199): A petite crochet phone charm crafted from soft handmade yarn for personal daily styling and cute gift add-ons. Select your favourite shade combination on WhatsApp before making starts.
 - [Crochet Coin Pouch](https://www.bloomycocoon.com/products/crochet-coin-pouch) (Starting from ₹399): A compact coin pouch for cards, coins, and small essentials.
+- [Crochet Ring Box](https://www.bloomycocoon.com/products/crochet-ring-box) (Starting from ₹399): A light blue shell-shaped crochet ring box with pink roses on the lid, for proposals and engagements. Ring not included.
 - [Crochet Phone Sleeve](https://www.bloomycocoon.com/products/crochet-phone-sleeve) (Starting from ₹399): A protective crochet phone sleeve for daily use, soft styling and handmade gifting.
+- [Phone Sling Bag](https://www.bloomycocoon.com/products/crochet-phone-sling-bag) (Starting from ₹699): A small crochet sling bag for your phone, with a long strap and a button flap, for walks, travel and quick errands.
 - [Crochet Tote Bag](https://www.bloomycocoon.com/products/crochet-tote-bag) (Starting from ₹799): A roomy handmade tote for everyday styling, gifting and custom colour requests.
+- [Sunflower Bag](https://www.bloomycocoon.com/products/crochet-sunflower-bag) (Starting from ₹999): A handmade shoulder bag with a big sunflower flap and a green strap that ends in two small crochet leaves.
+- [3D Rose Bag](https://www.bloomycocoon.com/products/crochet-3d-rose-bag) (Starting from ₹1499): A cream crochet shoulder bag covered in raised pink roses, made by hand for weddings, parties and gifting.
 
 ### Home decor
 
 - [Crochet Coaster](https://www.bloomycocoon.com/products/crochet-coaster) (Starting from ₹149): A single handmade coaster for mugs, desks, and cozy corners.
 - [Mini Flower Pot](https://www.bloomycocoon.com/products/mini-flower-pot) (Starting from ₹399): A mini crochet flower pot for desks, shelves, and small decor corners.
+- [Tulip Pot](https://www.bloomycocoon.com/products/tulip-pot) (Starting from ₹799): Five crochet tulips standing in a crochet pot, for desks, window sills and housewarming gifts, with no watering.
 - [Car Hanging Charm](https://www.bloomycocoon.com/products/car-hanging-charm) (Starting from ₹349): A soft handmade crochet hanging charm designed to brighten car mirrors, windows and thoughtful gift surprises. Personalise your yarn palette on WhatsApp to craft a warm keepsake piece.
 - [Crochet Garland](https://www.bloomycocoon.com/products/crochet-garland) (Starting from ₹799): A handmade garland for rooms, celebrations, nursery corners and gentle festive decor.
 - [Table Decor Piece](https://www.bloomycocoon.com/products/table-decor-piece) (Starting from ₹599): A handcrafted decor accent for coffee tables, shelves, and gifting.
@@ -199,6 +209,7 @@ Below is the complete list of 71 handcrafted crochet gifts available at BloomyCo
 - [Birthday Mini Gift Box](https://www.bloomycocoon.com/products/birthday-mini-gift-box) (Starting from ₹999): A birthday-ready crochet gift box with soft add-ons, packaging and final details confirmed on WhatsApp.
 - [Couple Keychain Combo](https://www.bloomycocoon.com/products/couple-keychain-combo) (Starting from ₹499): A couple-friendly charm combo with coordinated handmade keychains.
 - [Couple Bouquet Combo](https://www.bloomycocoon.com/products/couple-bouquet-combo) (Starting from ₹1199): A romantic combo for anniversaries, couple surprises and bouquet gifts.
+- [Valentine's Hamper](https://www.bloomycocoon.com/products/valentines-hamper) (Starting from ₹1199): A ready-to-gift box with a crochet rose, a couple keychain set, a mini teddy and a handwritten note card.
 - [Baby Gift Combo](https://www.bloomycocoon.com/products/baby-gift-combo) (Starting from ₹1499): A sweet baby gift combo with plush, accessory or nursery elements, finalized through WhatsApp.
 - [Anniversary Gift Box](https://www.bloomycocoon.com/products/anniversary-gift-box) (Starting from ₹1499): An anniversary box with crochet keepsakes, flowers and gift-ready packaging.
 - [Custom Crochet Hamper](https://www.bloomycocoon.com/products/custom-crochet-hamper) (Starting from ₹1999): A fully custom hamper combining crochet pieces, notes, flowers and packaging, with final quote confirmed on WhatsApp.
