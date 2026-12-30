@@ -16,6 +16,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { addSourceTag, CAMERA_PHOTOS } from './image-source-tag.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MAX_BYTES = 250 * 1024;
@@ -54,6 +55,7 @@ async function processOne(srcPath, { feed = false } = {}) {
   if (feed) {
     const feedOut = path.join(dir, `${base}-feed.jpg`);
     const feedBytes = await writeUnderCap(image, 1200, 1200, feedOut);
+    if (!CAMERA_PHOTOS.has(path.basename(feedOut))) await writeFile(feedOut, addSourceTag(await readFile(feedOut)));
     console.log(`wrote ${path.relative(ROOT, feedOut)} (${Math.round(feedBytes / 1024)} KB)`);
   }
   return true;
