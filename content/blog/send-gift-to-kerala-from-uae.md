@@ -53,7 +53,7 @@ Making begins only after this is clear. If you change your mind about a colour o
 
 ## How you pay
 
-Once your order is confirmed on WhatsApp, the standard payment is a 50% advance by UPI or Google Pay. If you are paying from abroad, message us on WhatsApp and we'll confirm a payment method that works for you.
+Once your order is confirmed on WhatsApp, the standard payment is a 50% advance by UPI or Google Pay, the same as for customers in India. The balance is due after you approve the photo of the finished gift, before dispatch.
 
 The balance is paid later, after you have approved the finished gift. You never pay the rest before you have seen the result.
 

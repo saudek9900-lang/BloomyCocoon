@@ -62,7 +62,7 @@ The [Keychain + Flower Combo](/products/keychain-flower-combo) is a small gift p
 
 ### More charms, beyond keys
 
-If the person you are gifting does not carry many keys, a charm may suit them better. The [Bag Charm](/products/bag-charm) starts from ₹249, the [Phone Charm](/products/phone-charm) from ₹199, and the [Car Hanging Charm](/products/car-hanging-charm) from ₹349. You can see these and more on our [crochet accessories page](/crochet-accessories).
+If the person you are gifting does not carry many keys, a charm may suit them better. The [Bag Charm](/products/bag-charm) starts from ₹249 and the [Phone Charm](/products/phone-charm) from ₹199 — see these and more on our [crochet accessories page](/crochet-accessories). The [Car Hanging Charm](/products/car-hanging-charm) starts from ₹349, and you'll find it on our [crochet home decor page](/crochet-home-decor).
 
 ## Crochet keychains for every occasion
 

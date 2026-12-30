@@ -64,7 +64,7 @@ You can also mix pieces: for example, one flower for every guest and a keychain 
 
 ## How to order return gifts in bulk
 
-Ordering is simple. Add your chosen pieces to the cart on the website or message us on WhatsApp, and tell us what you need. Our [return gifts page](/return-gifts) says that we welcome orders from single pieces up to bulk orders of 10, 25, 50 or 100+ items, and that special bundle pricing is confirmed personally on WhatsApp.
+Ordering is simple. Add your chosen pieces to the cart on the website or message us on WhatsApp, and tell us what you need. Our [return gifts page](/return-gifts) has ready-made packs of 10 or 20 keychains, and you can order any number of single pieces too. There is no pack discount. For larger quantities, ask us on WhatsApp.
 
 Each piece is individually packed, and we can add optional customised event name tags. We can also attach custom thank-you tags with the couple's names, the event date or a personal message to each piece before delivery.
 
@@ -76,7 +76,7 @@ Every piece is made by hand and delivered in 1–2 weeks. For larger quantities,
 
 ### What is the minimum quantity for return gifts?
 
-We welcome orders starting from single pieces up to bulk orders of 10, 25, 50 or 100+ items. Special bundle pricing is confirmed personally on WhatsApp.
+There is no minimum. Order any number of single pieces, or a ready-made pack of 10 or 20 keychains. The final price is confirmed on WhatsApp.
 
 ### Can you add a thank-you tag?
 

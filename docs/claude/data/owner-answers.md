@@ -98,15 +98,15 @@ Answer (Saud, 12 Dec 2026): Unindexed per Search Console URL Inspection, 12 Dec 
 
 ## Q21 Paying from abroad (P10-4)
 Q3 says "same as Indian customers (UPI / Google Pay)". Two blog posts say you'll find another way if UPI does not work. Is there another way (name the method only, no account details), or is it UPI and Google Pay only?
-TODO
+Answer (Saud, 30 Dec 2026): UPI and Google Pay only.
 
 ## Q22 Washing (P10-4)
 Which one rule is right for every gift: "ask us before washing", or "spot clean gently and air dry in the shade"?
-TODO
+Answer (Saud, 30 Dec 2026): Spot clean gently and air dry in the shade.
 
 ## Q23 Lines to check (P10-4)
 Are these true? (a) "The person who reads your message is the person who makes your gift" (home page). (b) "many customers order them as birthday and return gifts" (keychains page). (c) "they're popular as return gifts" (accessories page).
-TODO
+Answer (Saud, 30 Dec 2026): Replace all three. (a) home page: "Message us directly. Every gift is handmade by us." (b) keychains page: "People order them for birthdays, as return gifts and for themselves." (c) accessories page: "They also make good return gifts."
 
 ## Q24 What is inside each gift box (P10-5)
 The photos show the items below. Confirm or correct each one.
