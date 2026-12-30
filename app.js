@@ -190,6 +190,19 @@ document.addEventListener('DOMContentLoaded', () => {
     "description": "Best for anniversaries, couple gifts and soft surprises, with colours and wrapping confirmed on WhatsApp."
   },
   {
+    "id": "rose-heart-bouquet",
+    "name": "Rose + Heart Bouquet",
+    "category": "bouquets",
+    "startingPrice": 699,
+    "size": {
+      "h": 25,
+      "w": 16
+    },
+    "image": "images/crochet_rose_heart_bouquet.png",
+    "badge": "Made with Love",
+    "description": "Five crochet roses around one soft crochet heart, wrapped for anniversaries, proposals and Valentine's Day."
+  },
+  {
     "id": "tulip-bouquet",
     "name": "Tulip Bouquet",
     "category": "bouquets",
@@ -229,6 +242,19 @@ document.addEventListener('DOMContentLoaded', () => {
     "image": "images/crochet_sunflower_bouquet_sunflower-bouquet.png",
     "badge": "New Arrival",
     "description": "A bright sunflower bouquet for birthdays, congratulations and cheerful surprises, with colours confirmed on WhatsApp."
+  },
+  {
+    "id": "rose-flower-basket",
+    "name": "Rose Flower Basket",
+    "category": "bouquets",
+    "startingPrice": 999,
+    "size": {
+      "h": 22,
+      "w": 18
+    },
+    "image": "images/crochet_rose_flower_basket.png",
+    "badge": "New Arrival",
+    "description": "Seven crochet roses in a small crochet basket with a handle, ready to place on a table or shelf as a gift."
   },
   {
     "id": "lily-bouquet",
@@ -369,6 +395,19 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     "image": "images/cozy_bear_plushie_octopus-plushie.png",
     "description": "A tiny octopus plushie with soft tentacles and cheerful detail."
+  },
+  {
+    "id": "couple-teddy-pair",
+    "name": "Couple Teddy Pair",
+    "category": "plushies",
+    "startingPrice": 799,
+    "size": {
+      "h": 10,
+      "w": 14
+    },
+    "image": "images/crochet_couple_teddy_pair.png",
+    "badge": "Couple Gift",
+    "description": "Two small matching crochet teddies sharing one red crochet heart, for couples, anniversaries and Valentine's Day."
   },
   {
     "id": "custom-animal-plushie",
@@ -688,6 +727,19 @@ document.addEventListener('DOMContentLoaded', () => {
     "description": "A sweet bow clip for soft everyday styling, return gifts and custom shade requests."
   },
   {
+    "id": "rose-claw-clip",
+    "name": "Rose Claw Clip",
+    "category": "accessories",
+    "startingPrice": 199,
+    "size": {
+      "h": 5,
+      "w": 9
+    },
+    "image": "images/crochet_rose_claw_clip.png",
+    "badge": "Small Gift",
+    "description": "A hair claw clip topped with two crochet roses and green leaves, for everyday styling and small return gifts."
+  },
+  {
     "id": "crochet-scrunchie",
     "name": "Crochet Scrunchie",
     "category": "accessories",
@@ -712,6 +764,19 @@ document.addEventListener('DOMContentLoaded', () => {
     "image": "images/crochet_headband_crochet-hair-band.png",
     "badge": "Trending",
     "description": "A handmade hair band with comfortable stretch and cozy texture."
+  },
+  {
+    "id": "sunflower-gajra",
+    "name": "Sunflower Gajra",
+    "category": "accessories",
+    "startingPrice": 199,
+    "size": {
+      "h": 4,
+      "w": 25
+    },
+    "image": "images/crochet_sunflower_gajra.png",
+    "badge": "Festive",
+    "description": "A crochet gajra with small sunflowers to tie around a bun or braid, for Onam, weddings and festive days."
   },
   {
     "id": "flower-brooch",
@@ -787,6 +852,20 @@ document.addEventListener('DOMContentLoaded', () => {
     "description": "A compact coin pouch for cards, coins, and small essentials."
   },
   {
+    "id": "crochet-ring-box",
+    "name": "Crochet Ring Box",
+    "category": "accessories",
+    "startingPrice": 399,
+    "size": {
+      "h": 7,
+      "w": 9,
+      "varies": true
+    },
+    "image": "images/crochet_ring_box.png",
+    "badge": "New Arrival",
+    "description": "A light blue shell-shaped crochet ring box with pink roses on the lid, for proposals and engagements. Ring not included."
+  },
+  {
     "id": "crochet-phone-sleeve",
     "name": "Crochet Phone Sleeve",
     "category": "accessories",
@@ -798,6 +877,19 @@ document.addEventListener('DOMContentLoaded', () => {
     "image": "images/crochet_phone_sleeve_crochet-phone-sleeve.png",
     "badge": "Must Have",
     "description": "A protective crochet phone sleeve for daily use, soft styling and handmade gifting."
+  },
+  {
+    "id": "crochet-phone-sling-bag",
+    "name": "Phone Sling Bag",
+    "category": "accessories",
+    "startingPrice": 699,
+    "size": {
+      "h": 19,
+      "w": 12
+    },
+    "image": "images/crochet_phone_sling_bag.png",
+    "badge": "Everyday",
+    "description": "A small crochet sling bag for your phone, with a long strap and a button flap, for walks, travel and quick errands."
   },
   {
     "id": "crochet-tote-bag",
@@ -813,6 +905,33 @@ document.addEventListener('DOMContentLoaded', () => {
     "badge": "Kept Favourite",
     "featured": true,
     "description": "A roomy handmade tote for everyday styling, gifting and custom colour requests."
+  },
+  {
+    "id": "crochet-sunflower-bag",
+    "name": "Sunflower Bag",
+    "category": "accessories",
+    "startingPrice": 999,
+    "size": {
+      "h": 22,
+      "w": 24,
+      "varies": true
+    },
+    "image": "images/crochet_sunflower_bag.png",
+    "badge": "New Arrival",
+    "description": "A handmade shoulder bag with a big sunflower flap and a green strap that ends in two small crochet leaves."
+  },
+  {
+    "id": "crochet-3d-rose-bag",
+    "name": "3D Rose Bag",
+    "category": "accessories",
+    "startingPrice": 1499,
+    "size": {
+      "h": 22,
+      "w": 25
+    },
+    "image": "images/crochet_3d_rose_bag.png",
+    "badge": "New Arrival",
+    "description": "A cream crochet shoulder bag covered in raised pink roses, made by hand for weddings, parties and gifting."
   },
   {
     "id": "crochet-coaster",
@@ -837,6 +956,19 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     "image": "images/crochet_mini_flower_pot.png",
     "description": "A mini crochet flower pot for desks, shelves, and small decor corners."
+  },
+  {
+    "id": "tulip-pot",
+    "name": "Tulip Pot",
+    "category": "home-decor",
+    "startingPrice": 799,
+    "size": {
+      "h": 25,
+      "w": 12
+    },
+    "image": "images/crochet_tulip_pot.png",
+    "badge": "New Arrival",
+    "description": "Five crochet tulips standing in a crochet pot, for desks, window sills and housewarming gifts, with no watering."
   },
   {
     "id": "car-hanging-charm",
@@ -1013,6 +1145,19 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     "image": "images/mixed_luxury_bouquet_couple-bouquet-combo.png",
     "description": "A romantic combo for anniversaries, couple surprises and bouquet gifts."
+  },
+  {
+    "id": "valentines-hamper",
+    "name": "Valentine's Hamper",
+    "category": "gift-combos",
+    "startingPrice": 1199,
+    "size": {
+      "h": 20,
+      "w": 25
+    },
+    "image": "images/crochet_valentines_hamper.png",
+    "badge": "Valentine's",
+    "description": "A ready-to-gift box with a crochet rose, a couple keychain set, a mini teddy and a handwritten note card."
   },
   {
     "id": "baby-gift-combo",
