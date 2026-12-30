@@ -3,7 +3,7 @@
 ## When Saud says "continue" (or anything like "carry on", "next task")
 0. FIRST sync this local checkout with GitHub: `git fetch origin`, then `git status`. If there are uncommitted or unpushed changes, STOP and tell Saud what they are (never discard them). Otherwise `git checkout main && git pull --ff-only origin main`, and create the task branch from this fresh main.
 1. Read the task queue below. If there's an OPEN PR for one of these tasks, merge it first by the "Merging" rules below (you merge, Saud does not), sync main again, then continue. If it cannot be merged, stop and tell Saud why, with the PR link.
-2. Pick the first PARKED row that is now runnable: its owner answer in docs/claude/data/owner-answers.md is no longer TODO, its photos exist on main, or Saud has explicitly unparked it. If none is runnable, tell Saud which answers or photos unblock the next one, and stop.
+2. Every task in the queue is PARKED. Run one only if Saud names it and says to unpark it. Otherwise tell Saud there is nothing to run, and stop.
 3. Before running the chosen task, apply "Model and effort" below. Then run it: open its prompt file, follow it exactly, push only its branch, open the PR (`gh api repos/saudek9900-lang/BloomyCocoon/pulls -f title=... -f head=<branch> -f base=main -F body=@file`), merge the PR by the "Merging" rules below, sync local main again (`git checkout main && git pull --ff-only origin main`), give the final report, and STOP. One task per session.
 
 Saud usually pastes a complete prompt directly, rather than naming a queued task. A prompt pasted by Saud counts as a task in the queue and may be merged by the Merging rules, unless the prompt says otherwise.
@@ -15,7 +15,6 @@ Everything else has shipped. Only these are open, and all are PARKED (never run 
 | # | Task | Branch | Status | Needs |
 |---|------|--------|--------|-------|
 | P3-16 | "Customise this" link, optional | ui/p3-16-customise-link | PARKED (Saud: skip) | - |
-| P3-6 | Malayalam page | content/p3-6-malayalam | PARKED (owner: no Malayalam pages) | P2-2 |
 | P4-2 | Workshops details | content/p4-2-workshops | PARKED (Q10: owner parked it) | - |
 | P5-1 | Product photo galleries | img/p5-1-photos | PARKED (owner: no images for now) | - |
 | P5-3 | Hidden IPTC tag on feed images | - | PARKED (Q14) | - |
