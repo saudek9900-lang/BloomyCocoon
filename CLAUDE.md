@@ -17,7 +17,6 @@ Everything else has shipped. Only these are open, and all are PARKED (never run 
 | P3-16 | "Customise this" link, optional | ui/p3-16-customise-link | PARKED (Saud: skip) | - |
 | P4-2 | Workshops details | content/p4-2-workshops | PARKED (Q10: owner parked it) | - |
 | P5-1 | Product photo galleries | img/p5-1-photos | PARKED (owner: no images for now) | - |
-| P5-3 | Hidden IPTC tag on feed images | - | PARKED (Q14) | - |
 
 Rules that still apply:
 - Shared files that cause conflicts: index.html, app.js, styles.css, package.json, vercel.json, src/route-content.mjs, src/sitemap-generator.mjs, public/llms.txt, public/llms-full.txt. Keep edits small and local to your task.
@@ -90,4 +89,5 @@ Do NOT merge when anything above is false, when the PR is not yours, or when you
 - Every built page: exactly one H1, one canonical, one footer, valid JSON-LD. No shippingDetails, aggregateRating or review in JSON-LD.
 - Do not rename or remove Tailwind color tokens, and do not change their values unless Saud asks. The `brand-*` names from the redesign (see "Redesign" above) stay. Fonts stay Playfair Display + Inter.
 - Do not commit Faceless/, product-data/, .env files, dist/ or screenshots.
+- Merchant feed pictures carry a hidden IPTC source tag (scripts/image-source-tag.mjs), which Google requires. If a feed picture is replaced by a real camera photo, add its file name to CAMERA_PHOTOS there and make the file again without the tag.
 - Replies to Saud: short, direct, bullets. He is on his phone.

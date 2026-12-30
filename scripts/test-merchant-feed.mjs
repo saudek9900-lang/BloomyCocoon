@@ -6,6 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CAMERA_PHOTOS, hasSourceTag } from './image-source-tag.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const failures = [];
@@ -56,6 +57,16 @@ missingFromFeed.length
 for (const product of fixedPriceProducts) {
   const block = feedById.get(product.id);
   if (!block) continue; // already reported as missing above
+
+  // Every picture the feed points to carries the source tag, camera photos do not.
+  for (const m of block.matchAll(/<g:(?:additional_)?image_link>([^<]+)</g)) {
+    const file = path.join(dist, decodeURIComponent(new URL(m[1]).pathname));
+    const name = path.basename(file);
+    const tagged = existsSync(file) && hasSourceTag(readFileSync(file));
+    existsSync(file) && tagged !== CAMERA_PHOTOS.has(name)
+      ? pass(`${product.id}: ${name} source tag is right`)
+      : fail(`${product.id}: ${name} is missing or its source tag is wrong`);
+  }
 
   const expectedPrice = `${Number(product.startingPrice)}.00 INR`;
   const feedPrice = field(block, 'price');
