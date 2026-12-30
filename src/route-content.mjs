@@ -739,7 +739,7 @@ export const CATEGORY_PRODUCT_FAQS = {
   ],
   'gift-combos': [
     ["Can I customise what's included in this combo?", 'Yes, the mix of items in a combo is confirmed with you directly on WhatsApp.'],
-    ['Can I add a note card to this combo?', 'Yes, a handwritten note card can be added as a gift add-on at checkout.'],
+    ['Can I add a note card to this combo?', 'Yes, a handwritten note card can be added for ₹49.'],
     ['How long does a gift combo take to make?', 'Every combo is made to order and delivered in 1–2 weeks. The timeline is confirmed with you on WhatsApp before making begins.'],
   ],
 };

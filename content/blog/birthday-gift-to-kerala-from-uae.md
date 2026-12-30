@@ -84,7 +84,7 @@ A handwritten note card is available as an add-on. Send us your message on Whats
 
 ## Paying from the UAE
 
-You pay a 50% advance by UPI or Google Pay once your order is confirmed on WhatsApp, and the balance after you approve the photo. If UPI does not work for you in the UAE, tell us before you order and we confirm what is possible.
+You pay a 50% advance by UPI or Google Pay once your order is confirmed on WhatsApp, and the balance after you approve the photo. Payment is by UPI or Google Pay only, the same as for customers in India.
 
 ## Birthday gift questions from the UAE
 
