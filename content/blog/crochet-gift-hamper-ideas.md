@@ -4,6 +4,7 @@ description: "Handmade crochet gift hamper ideas for birthdays, anniversaries an
 titleSuffix: " | BloomyCocoon"
 slug: "crochet-gift-hamper-ideas"
 date: "2026-12-11"
+updated: "2026-12-30"
 image: "images/hero_crochet_scene_custom-crochet-hamper.png"
 imageAlt: "A wicker basket holding a crochet flower bouquet, a teddy bear in a green scarf, a drawstring pouch, a heart, a letter A keychain and a flower charm"
 related:
@@ -61,6 +62,10 @@ For more options, see our [birthday gifts page](/birthday-gifts).
 ### Couple Bouquet Combo
 
 The [Couple Bouquet Combo](/products/couple-bouquet-combo) is a romantic combo built around bouquet gifting, for couples who want a keepsake rather than fresh flowers that fade. Starting from ₹1,199.
+
+### Valentine's Hamper
+
+The [Valentine's Hamper](/products/valentines-hamper) brings a single crochet rose, a couple keychain set, a mini teddy and a handwritten note card together in one box. To have it ready for 14 February, message us by 31 January 2027. Starting from ₹1,199.
 
 ### Anniversary Gift Box
 

@@ -307,6 +307,11 @@ export const OCCASION_PRODUCTS = {
     'lavender-bouquet',
     'heart-keychain',
     'custom-crochet-hamper',
+    'rose-heart-bouquet',
+    'rose-flower-basket',
+    'couple-teddy-pair',
+    'crochet-3d-rose-bag',
+    'crochet-ring-box',
   ],
   'screen-valentines-day-gifts': [
     'rose-bouquet',
@@ -319,6 +324,13 @@ export const OCCASION_PRODUCTS = {
     'custom-premium-bouquet',
     'crochet-bracelet',
     'flower-brooch',
+    'valentines-hamper',
+    'rose-heart-bouquet',
+    'rose-flower-basket',
+    'couple-teddy-pair',
+    'crochet-3d-rose-bag',
+    'rose-claw-clip',
+    'crochet-ring-box',
   ],
   'screen-send-gifts-to-kerala': [
     'rose-bouquet',
@@ -379,6 +391,8 @@ export const OCCASION_PRODUCTS = {
     'crochet-tote-bag',
     'mini-flower-pot',
     'crochet-plant-holder',
+    'tulip-pot',
+    'crochet-3d-rose-bag',
   ],
   'screen-diwali-gifts': [
     'custom-crochet-hamper',
@@ -403,6 +417,8 @@ export const OCCASION_PRODUCTS = {
     'table-decor-piece',
     'plushie-flower-combo',
     'custom-crochet-hamper',
+    'tulip-pot',
+    'sunflower-gajra',
   ],
   'screen-raksha-bandhan-gifts': [
     'initial-letter-keychain',
@@ -427,6 +443,8 @@ export const OCCASION_PRODUCTS = {
     'single-crochet-rose',
     'mini-bouquet-note-card',
     'keychain-flower-combo',
+    'crochet-phone-sling-bag',
+    'rose-claw-clip',
   ],
   'screen-fathers-day-gifts': [
     'car-hanging-charm',
@@ -453,6 +471,10 @@ export const OCCASION_PRODUCTS = {
     'crochet-tote-bag',
     'custom-animal-plushie',
     'custom-crochet-hamper',
+    'rose-flower-basket',
+    'tulip-pot',
+    'crochet-sunflower-bag',
+    'crochet-phone-sling-bag',
   ],
   'screen-baby-shower-gifts': [
     'baby-shower-mini-set',
@@ -479,6 +501,7 @@ export const OCCASION_PRODUCTS = {
     'crochet-bracelet',
     'mini-pocket-plushies',
     'keychain-flower-combo',
+    'rose-claw-clip',
   ],
 };
 
@@ -487,10 +510,15 @@ export const OCCASION_PRODUCTS = {
 // same products the page's old "for her / for him / for couples" text lists named, not
 // OCCASION_PRODUCTS (which still drives the Gift Picks exclude-list below).
 export const VALENTINES_FOR_HER_IDS = [
+  'valentines-hamper',
   'rose-bouquet',
+  'rose-heart-bouquet',
+  'rose-flower-basket',
   'custom-premium-bouquet',
   'mini-bouquet-note-card',
   'single-crochet-rose',
+  'crochet-3d-rose-bag',
+  'rose-claw-clip',
   'crochet-bracelet',
   'flower-brooch',
   'plushie-flower-combo',
@@ -499,6 +527,8 @@ export const VALENTINES_FOR_COUPLES_IDS = [
   'couple-keychain-set',
   'couple-keychain-combo',
   'couple-bouquet-combo',
+  'couple-teddy-pair',
+  'crochet-ring-box',
 ];
 export const VALENTINES_FOR_HIM_IDS = ['heart-keychain'];
 
@@ -793,6 +823,7 @@ export const HOME_MORE_GIFTS_IDS = [
   'crochet-tote-bag',
   'crochet-plant-holder',
   'couple-bouquet-combo',
+  'valentines-hamper',
 ];
 
 // /collections "Featured" order (step 5 fix, 23 Dec 2026): these 16 show first, in this order,

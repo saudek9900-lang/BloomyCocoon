@@ -3,7 +3,7 @@ title: "Valentine's Day Crochet Gift Ideas"
 description: "Handmade crochet Valentine's Day gift ideas: flowers, plushies and keychains. Message us on WhatsApp by 31 Jan 2027 to have your gift ready for 14 Feb."
 slug: "valentines-day-crochet-gift-ideas"
 date: "2026-11-13"
-updated: "2026-12-19"
+updated: "2026-12-30"
 image: "images/strawberry_keychain.png"
 imageAlt: "A red and green handmade crochet strawberry keychain with a metal keyring"
 related:
@@ -69,15 +69,20 @@ These are Starting from prices; the final price is confirmed on WhatsApp.
 - [Couple Keychain Set](/products/couple-keychain-set): from ₹399
 - [Keychain + Flower Combo](/products/keychain-flower-combo): from ₹399
 - [Bunny Plushie](/products/bunny-plushie): from ₹499
+- [Rose Claw Clip](/products/rose-claw-clip): from ₹199
+- [Crochet Ring Box](/products/crochet-ring-box): from ₹399
 
 **₹500 to ₹1,000**
 
 - [Rose Bouquet](/products/rose-bouquet): from ₹799
 - [Plushie + Flower Combo](/products/plushie-flower-combo): from ₹799
+- [Rose + Heart Bouquet](/products/rose-heart-bouquet): from ₹699
+- [Rose Flower Basket](/products/rose-flower-basket): from ₹999
+- [Couple Teddy Pair](/products/couple-teddy-pair): from ₹799
 
 **Above ₹1,000**
 
-For a bigger gift, our [Valentine's Day gifts](/valentines-day-gifts) page includes bouquets and combos above ₹1,000.
+Our [Valentine's Hamper](/products/valentines-hamper) puts a crochet rose, a couple keychain set, a mini teddy and a note card in one box, from ₹1,199. Our [3D Rose Bag](/products/crochet-3d-rose-bag) is a cream crochet shoulder bag with raised roses stitched on by hand, from ₹1,499. For a bigger gift, our [Valentine's Day gifts](/valentines-day-gifts) page includes bouquets and combos above ₹1,000.
 
 ## Handcrafted Touches for Relationship Milestones
 
