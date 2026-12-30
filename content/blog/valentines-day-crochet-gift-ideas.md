@@ -1,21 +1,21 @@
 ---
 title: "Valentine's Day Crochet Gift Ideas"
-description: "Handmade crochet Valentine's Day gift ideas: flowers, plushies and keychains. Message us on WhatsApp by 31 Jan 2027 to have your gift ready for 14 Feb."
+description: "Crochet Valentine's gift ideas: a ready-made hamper, roses, a teddy pair and couple keychains, from ₹149. Message us by 31 January for 14 February 2027."
 slug: "valentines-day-crochet-gift-ideas"
 date: "2026-11-13"
 updated: "2026-12-30"
-image: "images/strawberry_keychain.png"
-imageAlt: "A red and green handmade crochet strawberry keychain with a metal keyring"
+image: "images/crochet_valentines_hamper.png"
+imageAlt: "An open gift box with a red crochet rose, two bear keychains, a brown teddy in a cream scarf and a blank card"
 related:
   - "/valentines-day-gifts"
   - "/crochet-bouquets"
   - "/crochet-plushies"
   - "/anniversary-gifts"
 products:
+  - "valentines-hamper"
+  - "rose-heart-bouquet"
+  - "couple-teddy-pair"
   - "rose-bouquet"
-  - "mini-teddy-plushie"
-  - "plushie-flower-combo"
-  - "couple-keychain-set"
 ---
 
 Valentine's Day gives us a chance to show appreciation to the people we care about. While chocolates and paper cards are common choices, they often disappear quickly. Many people look for gifts that feel more personal and thoughtful.
@@ -23,6 +23,24 @@ Valentine's Day gives us a chance to show appreciation to the people we care abo
 Handmade crochet items make wonderful Valentine's Day presents. Made by hand with soft yarn, they carry a gentle warmth that factory items cannot match. Here are sweet and simple crochet gift ideas to surprise your partner for Valentine's Day on 14 February 2027.
 
 Every gift here is made to order and delivered in 1–2 weeks, so message us on WhatsApp by 31 January 2027 to have it ready in time. See the full range on our [Valentine's Day Gifts](/valentines-day-gifts) page.
+
+## New for Valentine's Day 2027
+
+### Valentine's Hamper
+
+If you want one gift that is already complete, start here. The [Valentine's Hamper](/products/valentines-hamper) puts a single crochet rose, a couple keychain set, a mini teddy and a handwritten note card in one box, from ₹1,199. You each keep one keychain. Send us the words for the card on WhatsApp and we add them.
+
+### Rose + Heart Bouquet
+
+The [Rose + Heart Bouquet](/products/rose-heart-bouquet) has five crochet roses around one soft crochet heart, from ₹699. It is smaller than our Rose Bouquet, and the heart in the middle says it before anyone reads the card.
+
+### Rose Flower Basket
+
+The [Rose Flower Basket](/products/rose-flower-basket) holds seven roses in a crochet basket with a handle, from ₹999. It stands on its own, so it needs no vase.
+
+### Couple Teddy Pair
+
+The [Couple Teddy Pair](/products/couple-teddy-pair) is two small teddies sharing one red crochet heart, from ₹799. Our guide to [matching crochet gifts for couples](/blog/matching-crochet-gifts-for-couples) has more ideas for two.
 
 ## Crochet Roses and Bouquets
 
@@ -110,6 +128,14 @@ Valentine's Day is about showing your partner that you care. When you choose a h
 ### What is the last date to order for 14 February?
 
 Message us on WhatsApp by 31 January 2027. Every gift is made by hand and delivered in 1–2 weeks, so this leaves time to make and deliver it before 14 February 2027.
+
+### What is in the Valentine's Hamper?
+
+A single crochet rose, a couple keychain set, a mini teddy and a handwritten note card, together in one box. If you would like to swap a piece, ask us on WhatsApp and we confirm what is possible and the final price before making begins.
+
+### Can I send a Valentine's gift to Kerala from the UAE?
+
+Yes. Message us from your UAE number, and we deliver the gift to the address you share in India. See [how to send a gift to Kerala from the UAE](/blog/send-gift-to-kerala-from-uae).
 
 ### Can I add a note card?
 
