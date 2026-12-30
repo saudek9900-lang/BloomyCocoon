@@ -4,6 +4,7 @@
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
+import { matchesSearch } from '../src/search.mjs';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -108,6 +109,20 @@ try {
     check(page.url().includes('q=zzzz'), 'search: query is kept in the URL');
     const msg = await page.textContent('#collection-empty-state');
     check(/zzzz/.test(msg || ''), 'empty state: shows what was searched');
+    await ctx.close();
+  }
+
+  // 5. Typing "roses" finds the roses, and the "show 16 first" cap never hides a match.
+  {
+    const { page, errors, ctx } = await open(browser, '/collections');
+    check(errors.length === 0, 'search "roses": no script errors');
+    await page.fill('#collection-search-input', 'roses');
+    await page.waitForTimeout(400);
+    const ids = await visible(page).catch(() => []);
+    const expected = catalog.filter((p) => !p.hidden && matchesSearch(p, 'roses')).map((p) => p.id);
+    check(ids.length > 1, `search "roses": shows more than one gift (${ids.length})`);
+    check(ids.length === expected.length, `search "roses": every match is shown, none held back by the "show 16 first" rule (${ids.length} of ${expected.length})`);
+    check(!(await page.isVisible('#collection-show-more-wrap').catch(() => false)), 'search "roses": the "Show more gifts" button stays hidden');
     await ctx.close();
   }
 

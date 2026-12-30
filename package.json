@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test:jsonld": "node scripts/verify-jsonld-render.mjs",
     "test:collections": "node scripts/test-collections-deeplink.mjs",
+    "test:search": "node scripts/test-search.mjs",
     "test:forms": "node scripts/test-forms.mjs",
     "test:cart": "node scripts/test-cart.mjs",
     "test:icons": "node scripts/test-icons.mjs",

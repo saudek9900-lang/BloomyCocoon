@@ -21,6 +21,7 @@ import {
 import { getProductAltText, CATEGORY_SINGULAR, PRODUCT_CARD_SIZES } from './src/product-cards.mjs';
 import { getSizeDiagramSvg } from './src/product-size-diagram.mjs';
 import { PHOTO_COLOUR, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from './src/product-colours.mjs';
+import { matchesSearch } from './src/search.mjs';
 import { hydrateOrderPlaceholders } from './src/order-steps.mjs';
 import { setIcon } from './src/icons.mjs';
 import { hydrateSiteFooter, syncFooterGroups } from './src/site-footer.mjs';
@@ -4025,8 +4026,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const filterCategories = (card.getAttribute('data-filter-categories') || card.getAttribute('data-category') || '').split(/\s+/);
             const matchesCategory = (activeFilterCategory === 'all' || filterCategories.includes(activeFilterCategory));
 
-            const cardText = (card.textContent || '').toLowerCase();
-            const matchesQuery = !query || cardText.includes(query);
+            const product = collectionProducts.find(item => item.id === card.getAttribute('data-product-id'));
+            const matchesQuery = !query || (Boolean(product) && matchesSearch(product, query));
 
             if (matchesCategory && matchesQuery) {
                 matchCount++;
