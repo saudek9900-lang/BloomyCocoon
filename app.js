@@ -4174,6 +4174,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // Success animation
         const successPanel = document.createElement('div');
         successPanel.className = 'text-center py-xl space-y-md bg-primary-container rounded-3xl p-md soft-glow border border-outline-variant/10 animate-push-enter';
+        // The thank-you text repeats the customer's own name, so it is kept out of Clarity's
+        // session recordings, like the custom-order preview in index.html.
+        successPanel.setAttribute('data-clarity-mask', 'true');
 
         const iconWrapper = document.createElement('div');
         iconWrapper.className = 'w-16 h-16 bg-tertiary text-on-tertiary rounded-full flex items-center justify-center mx-auto mb-sm';

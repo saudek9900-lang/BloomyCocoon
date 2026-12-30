@@ -25,7 +25,6 @@ function cleanUrlsPlugin() {
 
 export default defineConfig({
   server: {
-    allowedHosts: true,
     hmr: false
   },
   plugins: [cleanUrlsPlugin()]
