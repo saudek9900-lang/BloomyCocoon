@@ -82,7 +82,7 @@ Do NOT merge when anything above is false, when the PR is not yours, or when you
 - Prices are "Starting from"; final price confirmed on WhatsApp. Delivery charge is not fixed; confirmed on WhatsApp before making begins.
 - Made and delivered in 1–2 weeks. 50% advance by UPI or Google Pay after WhatsApp confirmation; balance after photo approval, before dispatch.
 - Do not name a specific yarn brand or type.
-- A Google Business Profile exists and is waiting for verification (December 2026). Saud handles it himself. Workshops: no fees/dates yet, no Course schema.
+- A Google Business Profile exists and is waiting for verification (December 2026). Saud handles it himself. Workshops: first free workshop is 3 January 2027; paid course fees/dates are not public. No Course schema.
 - Never add any visible text, file name, alt text, title or caption about how images were made. Do not create images or change what they show. Resizing and format conversion with the repo's existing image setup is allowed (P5 tasks).
 - og:image, twitter:image and the feed image_link use the JPEG files made by scripts/generate-social-jpegs.mjs. Never WebP.
 - Keep existing page URLs, canonicals and redirects. /cart and /workshops stay noindex; /cart stays out of the sitemap.
