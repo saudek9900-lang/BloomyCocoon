@@ -788,9 +788,9 @@ export function getPairsWellWith(productId, catalog) {
 // hand-picked order; a budget only ever narrows it down, it never reorders it.
 export const GIFT_FINDER_LISTS = {
   partner: ['single-crochet-rose', 'couple-keychain-combo', 'lily-bouquet', 'heart-keychain', 'couple-keychain-set', 'anniversary-gift-box'],
-  baby: ['baby-booties', 'newborn-gift-hamper', 'baby-rattle', 'baby-cap', 'custom-name-decor'],
+  baby: ['baby-booties', 'newborn-gift-hamper', 'baby-rattle', 'baby-cap', 'custom-name-decor', 'baby-mittens'],
   friend: ['sunflower-bouquet', 'mini-pocket-plushies', 'initial-letter-keychain', 'strawberry-keychain', 'crochet-bow-clip', 'octopus-plushie', 'flower-brooch'],
-  home: ['door-hanging', 'custom-name-decor', 'crochet-cushion-cover', 'crochet-garland', 'wall-hanging'],
+  home: ['door-hanging', 'custom-name-decor', 'crochet-cushion-cover', 'crochet-garland', 'wall-hanging', 'crochet-plant-holder', 'mini-flower-pot', 'car-hanging-charm', 'crochet-coaster'],
 };
 
 export const GIFT_FINDER_WHO_LABELS = { partner: 'my partner', baby: 'a baby', friend: 'a friend', home: 'a home' };

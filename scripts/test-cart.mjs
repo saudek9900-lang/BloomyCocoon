@@ -120,6 +120,85 @@ try {
     await ctx.close();
   }
 
+  // P10-2: two colours of one gift are two lines, and the colour travels with the line.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(`${BASE}/products/rose-bouquet`, { waitUntil: 'networkidle' });
+    await page.evaluate(() => localStorage.clear());
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+
+    // Adding opens the drawer, which makes the page behind it inert - close it before the next pick.
+    const addInColour = async (colour) => {
+      await page.click(`#detail-colours [data-colour="${colour}"]`);
+      await page.click('#detail-add-to-cart-btn');
+      await page.waitForTimeout(400);
+      await page.evaluate(() => window.closeCart());
+      await page.waitForTimeout(400);
+    };
+    await addInColour('Lavender');
+    await addInColour('Baby Blue');
+
+    const lines = await page.evaluate(() => JSON.parse(localStorage.getItem('bloomy_cart')).map((i) => ({ lineId: i.lineId, colour: i.colour, qty: i.qty })));
+    check(lines.length === 2 && lines.every((l) => l.qty === 1), `two colours of one gift make 2 lines of 1 (${JSON.stringify(lines)})`);
+    check(lines.some((l) => l.colour === 'Lavender') && lines.some((l) => l.colour === 'Baby Blue'), 'each line keeps its own colour');
+
+    const msg = await page.evaluate(() => window.buildCartWhatsAppMessage());
+    check(/ {3}Colours: Lavender\n/.test(msg) && / {3}Colours: Baby Blue\n/.test(msg), 'cart message names both colours');
+
+    // The floating button on a product page sends that same order, with every name and colour.
+    const floatMsg = await page.getAttribute('#whatsapp-global-float', 'data-whatsapp-message');
+    check(/Rose Bouquet/.test(floatMsg) && /Colours: Lavender/.test(floatMsg) && /Colours: Baby Blue/.test(floatMsg), 'floating button on a product page holds each gift name and colour');
+
+    await page.evaluate(() => window.removeFromCart(JSON.parse(localStorage.getItem('bloomy_cart'))[0].lineId));
+    await page.waitForTimeout(300);
+    const left = await page.evaluate(() => JSON.parse(localStorage.getItem('bloomy_cart')).map((i) => i.colour));
+    check(left.length === 1 && left[0] === 'Baby Blue', `removing one colour keeps the other (${left.join(',')})`);
+
+    // A cart saved before P10-2 carried the colour as the note "Colours: X".
+    await page.evaluate(() => localStorage.setItem('bloomy_cart', JSON.stringify([
+      { id: 'rose-bouquet', name: 'Rose Bouquet', category: 'bouquets', price: 799, img: 'images/crochet_rose_bouquet_rose-bouquet.png', badge: '', description: '', itemNote: 'Colours: Lavender', qty: 1 },
+    ])));
+    await page.goto(`${BASE}/cart`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(600);
+    const migrated = await page.evaluate(() => JSON.parse(localStorage.getItem('bloomy_cart'))[0]);
+    check(migrated.colour === 'Lavender' && !migrated.itemNote, `an old saved cart opens as a Lavender line (colour "${migrated.colour}", note "${migrated.itemNote}")`);
+    check((await page.innerText('#screen-cart')).includes('Colours: Lavender'), '/cart shows the chosen colour on the line');
+    check(errors.length === 0, `cart colours: no script errors ${errors[0] ? '(' + errors[0] + ')' : ''}`);
+    await ctx.close();
+  }
+
+  // P10-2: the note card, the long text and the price comma on a product page.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    const noteRowShown = () => page.isVisible('#detail-note-card-row');
+
+    await page.goto(`${BASE}/products/valentines-hamper`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+    check(!(await noteRowShown()), 'hamper page: no note card tick box');
+    check(await page.isVisible('#detail-note-card-included'), 'hamper page: says the note card is included');
+    check((await page.innerText('#detail-product-price')) === 'Starting from ₹1,199', `hamper page: price reads ₹1,199 (${await page.innerText('#detail-product-price')})`);
+
+    // Tapping a card under "Goes well with it" must bring that product's full text with it.
+    await page.click('#detail-related-products-grid a.bc-card');
+    await page.waitForTimeout(1500);
+    const paragraphs = await page.$$eval('#detail-about-body p', (els) => els.length);
+    check(paragraphs > 1, `after tapping a card under "Goes well with it", About has more than one paragraph (${paragraphs})`);
+    check(await noteRowShown(), 'after tapping through, a normal gift gets the note card tick box back');
+
+    await page.goto(`${BASE}/products/rose-bouquet`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+    check(await noteRowShown(), 'rose bouquet page: has the note card tick box');
+    check(errors.length === 0, `product page: no script errors ${errors[0] ? '(' + errors[0] + ')' : ''}`);
+    await ctx.close();
+  }
+
   {
     const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
     const page = await ctx.newPage();

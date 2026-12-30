@@ -34,7 +34,7 @@ import {
   CATEGORY_SINGULAR,
 } from '../src/product-cards.mjs';
 import { getSizeDiagramSvg } from '../src/product-size-diagram.mjs';
-import { PHOTO_COLOUR, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from '../src/product-colours.mjs';
+import { PHOTO_COLOUR, NOTE_CARD_INCLUDED_IDS, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from '../src/product-colours.mjs';
 import { renderCollectionProductsHtml, getResponsiveWebpSrcset, getProductCardMarkup } from '../src/product-cards-build.mjs';
 import { generateSitemapXml, generateLlmsFullTxt } from '../src/sitemap-generator.mjs';
 import { generateGoogleMerchantXml } from '../src/merchant-feed-generator.mjs';
@@ -443,7 +443,9 @@ function injectProductDetail(html, product, catalog) {
   const image = getProductImage(product);
   const webpSrcset = getResponsiveWebpSrcset(image);
   const safePrice = Number(product.startingPrice) || 149;
-  const priceText = `Starting from ₹${safePrice}`;
+  // Shown to the visitor, so ₹1,199 and not ₹1199. JSON-LD, meta tags, the feed and the
+  // data attributes keep the plain number.
+  const priceText = `Starting from ₹${safePrice.toLocaleString('en-IN')}`;
   const categoryLabel = getCategoryLabel(product.category);
   const categoryPath = getCategoryPath(product.category);
   const waOptions = { name: product.name, price: safePrice, colour: PHOTO_COLOUR, noteCard: false };
@@ -569,6 +571,21 @@ function injectProductDetail(html, product, catalog) {
     'product colours',
   );
 
+  // 5b. Products that already come with a handwritten card say so, in place of the tick box.
+  const noteCardIncluded = NOTE_CARD_INCLUDED_IDS.includes(product.id);
+  next = replaceOne(
+    next,
+    /<label\b[^>]*\bid=["']detail-note-card-row["'][^>]*>/i,
+    `<label class="bc-note-row${noteCardIncluded ? ' hidden' : ''}" id="detail-note-card-row" for="detail-addon-card">`,
+    'note card row',
+  );
+  next = replaceOne(
+    next,
+    /<p\b[^>]*\bid=["']detail-note-card-included["'][^>]*>/i,
+    `<p class="bc-note-included${noteCardIncluded ? '' : ' hidden'}" id="detail-note-card-included">`,
+    'note card included line',
+  );
+
   // 6. "Your message to us": the same text the script builds, so it is right before the
   // script loads, and both order buttons send it.
   next = replaceOne(
@@ -677,7 +694,7 @@ function injectProductDetail(html, product, catalog) {
   next = replaceOne(
     next,
     /(<span\b[^>]*\bid=["']detail-sticky-price["'][^>]*>)[\s\S]*?(<\/span>)/i,
-    `$1From ₹${safePrice}$2`,
+    `$1From ₹${safePrice.toLocaleString('en-IN')}$2`,
     'order bar price',
   );
 

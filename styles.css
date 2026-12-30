@@ -378,10 +378,6 @@ button:disabled:focus-visible {
     -webkit-overflow-scrolling: touch;
 }
 
-#sideCart .cart-items-list {
-    min-height: 100%;
-}
-
 .cart-compact-note {
     display: none;
 }
@@ -846,6 +842,16 @@ button[onclick="navigateBack()"] span {
 .bc-btn.bc-btn-light:hover {
   background:#F7F3EE;
   color:#2A1611
+}
+.bc-btn.bc-btn-solid {
+  background:#2A1611;
+  border-color:#2A1611;
+  color:#F7F3EE
+}
+.bc-btn.bc-btn-solid:hover {
+  background:#4A342E;
+  border-color:#4A342E;
+  color:#F7F3EE
 }
 .bc-row {
   display:flex;
@@ -1722,6 +1728,13 @@ button[onclick="navigateBack()"] span {
     margin: -10px 0;
 }
 
+/* P10-2: the chosen colour, plain text on the cart page line. The note box below it stays
+   for extra wishes, so the two are never the same thing again. */
+#screen-cart .cart-item-colour {
+    font-size: 15px;
+    color: #725852;
+}
+
 /* Order steps ------------------------------------------------------- */
 /* The steps sit in [data-order-steps] on pages that are not rebuilt yet, outside any .bc
    wrapper, so they carry their own type here instead of relying on the .bc resets. */
@@ -2001,6 +2014,24 @@ button[onclick="navigateBack()"] span {
 }
 .bc-note-row span {
     flex: 1;
+}
+/* .bc-note-row sets its own display, so Tailwind's .hidden alone (same specificity, and
+   earlier in the sheet) would not hide the row on a product that already includes a card. */
+.bc-note-row.hidden {
+    display: none;
+}
+/* What those products show instead of the tick box, in its place and at its height. */
+.bc-note-included {
+    display: flex;
+    align-items: center;
+    min-height: 58px;
+    margin-top: 16px;
+    border-top: 1.5px solid #DCCFC0;
+    border-bottom: 1.5px solid #DCCFC0;
+    color: #2A1611;
+}
+.bc-note-included.hidden {
+    display: none;
 }
 
 /* Contact page duck (step 7 fix, 24 Dec 2026) ----------------------------- */
