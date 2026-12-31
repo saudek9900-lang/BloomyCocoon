@@ -8,8 +8,8 @@
 // (npm run dev), so the unbuilt app shows a footer too.
 
 export const WHATSAPP_URL = 'https://wa.me/919061174579';
-export const INSTAGRAM_URL = 'https://www.instagram.com/bloomy_cocoon_/';
-export const INSTAGRAM_HANDLE = '@bloomy_cocoon_';
+export const INSTAGRAM_URL = 'https://www.instagram.com/bloomycocoon/';
+export const INSTAGRAM_HANDLE = '@bloomycocoon';
 export const WHATSAPP_FOOTER_MESSAGE = 'Hi BloomyCocoon, I would like to enquire about your handmade crochet gifts.';
 
 export const FOOTER_PLACEHOLDER = '<footer data-site-footer></footer>';
