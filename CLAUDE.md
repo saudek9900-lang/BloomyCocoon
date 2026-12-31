@@ -32,7 +32,7 @@ Prompts live in docs/claude/prompts/, named by task id (P11-1 to P11-4 share P11
 | P11-2 | "Order by 31 January" lines | Sonnet 5, high | FROM 2027-02-01, ASK FIRST |
 | P11-3 | Valentine's block and menu link on the home page | Sonnet 5, high | FROM 2027-02-15, ASK FIRST |
 | P11-4 | Page titles and price guide | Sonnet 5, high | WAITING: result of the 25 January comparison |
-| P12 | Admin page, in steps (each step's model is in the file) | see file | WAITING: Saud's OK of the plan, then a full prompt per step |
+| P12-1 | Admin page, login and the workshop form. Order of the later steps: P12-admin-page.md | Opus 5, high | READY once P11-1 is done, not before 2027-01-04 |
 | P3-16 | "Customise this" link, optional | Sonnet 5, high | PARKED (Saud: skip) |
 | P5-1 | Product photo galleries | Sonnet 5, high | PARKED (owner: no images for now) |
 

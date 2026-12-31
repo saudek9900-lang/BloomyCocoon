@@ -133,3 +133,7 @@ Answer (Saud, 31 Dec 2026): Crochet Scrunchie starting price covers 3 scrunchies
 ## Q28 Baby Cap (P10-5)
 The photo shows a sun hat with a brim. Is that what the customer gets?
 Answer (Saud, 31 Dec 2026): Yes, it is the sun hat with a brim shown in the photo.
+
+## Q29 Admin page plan (P12)
+Is the plan OK, and where does the website stay?
+Answer (Saud, 30 Dec 2026): Plan approved. The website stays on Vercel. Don't move it unless Vercel stops it or Saud asks for the change.
