@@ -39,6 +39,7 @@ import { renderCollectionProductsHtml, getResponsiveWebpSrcset, getProductCardMa
 import { generateSitemapXml, generateLlmsFullTxt } from '../src/sitemap-generator.mjs';
 import { generateGoogleMerchantXml } from '../src/merchant-feed-generator.mjs';
 import { fillOrderPlaceholders } from '../src/order-steps.mjs';
+import { fillWorkshopPlaceholders } from '../src/workshop.mjs';
 import { getSiteFooterHtml } from '../src/site-footer.mjs';
 import { getAllBlogPosts, generateBlogIndexHtml, generateBlogPostHtml } from '../src/blog-engine.mjs';
 import { trimIconSpriteToUsed } from '../src/icons.mjs';
@@ -855,7 +856,7 @@ function injectHomeMoreGifts(html) {
 }
 
 const rawBaseHtml = fillCatalogPlaceholders(restoreFaqFocusOutline(await readFile(INDEX_PATH, 'utf8')));
-const baseHtml = injectHomeMoreGifts(injectHomeGiftFinder(fillOrderPlaceholders(injectPreRenderedProducts(rawBaseHtml))));
+const baseHtml = injectHomeMoreGifts(injectHomeGiftFinder(fillWorkshopPlaceholders(fillOrderPlaceholders(injectPreRenderedProducts(rawBaseHtml)))));
 await writeFile(
   INDEX_PATH,
   trimIconSpriteToUsed(
