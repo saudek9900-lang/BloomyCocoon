@@ -2149,6 +2149,20 @@ button[onclick="navigateBack()"] span {
 .bc-rows #detail-about-body > p + p {
     padding-top: 0;
 }
+.bc-rows #detail-about-body > p.bc-inside-label {
+    font-weight: 600;
+    padding-bottom: 8px;
+}
+.bc-inside-list {
+    list-style: disc;
+    margin: 0 0 20px;
+    padding: 0 0 0 22px;
+    max-width: 40em;
+}
+.bc-inside-list li {
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
 .bc-faq-heading {
     margin-bottom: 20px;
 }

@@ -1,6 +1,6 @@
 The Custom Premium Bouquet is made to your own idea. Instead of choosing a ready-made bouquet, you tell us the flower type, the palette, the size and the packaging you want, and we build the bouquet around that.
 
-It is the one to pick for a milestone anniversary, a Valentine's Day surprise or any occasion where an ordinary bouquet would not say enough. We list it on both our anniversary and Valentine's Day pages.
+It is the one to pick for a milestone anniversary, a Valentine's Day surprise or any occasion where an ordinary bouquet would not say enough.
 
 Because every detail is personal, the conversation happens on WhatsApp: send us your idea, and we confirm the final design and the final quote together before making begins. A handwritten note card can be added to carry your message.
 

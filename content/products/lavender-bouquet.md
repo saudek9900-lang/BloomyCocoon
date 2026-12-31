@@ -1,6 +1,6 @@
 The Lavender Bouquet is a calming handmade bouquet of crochet lavender, made in soft yarn to be kept rather than thrown away. It has a quieter, cosier look than a bunch of roses, and it suits rooms as well as occasions.
 
-People choose it for keepsake gifting, cosy decor and soft handmade surprises. It is listed on our anniversary gifts page, and it also works as a thank-you present for someone who would like to keep it on a shelf.
+People choose it for keepsake gifting, cosy decor and soft handmade surprises. It also works as a thank-you present for someone who would like to keep it on a shelf.
 
 Colour and styling details are confirmed with you on WhatsApp before we start stitching, so you can ask for the shades that suit the person or the room. You can add a handwritten note card to finish the gift.
 

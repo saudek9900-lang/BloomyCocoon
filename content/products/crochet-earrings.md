@@ -4,4 +4,4 @@ They suit gifts for friends and family, festive outfits and anyone who likes a h
 
 Colours are confirmed with you on WhatsApp before making begins, so you can match the earrings to an outfit or a person. Every pair is stitched to order in Mampad, Kerala.
 
-Keep it away from prolonged direct sunlight to protect the colour, and avoid placing heavy objects on it. Delicate accessories keep their shape when they are stored with care.
+Keep them away from prolonged direct sunlight to protect the colour, and avoid placing heavy objects on them. Delicate accessories keep their shape when they are stored with care.

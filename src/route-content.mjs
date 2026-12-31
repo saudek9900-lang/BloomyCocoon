@@ -216,7 +216,7 @@ export const ROUTE_CONTENT = {
     title: 'Crochet Return Gifts, Bulk OK: From ₹149 | BloomyCocoon',
     description: 'Handmade crochet return gifts from ₹149. Bulk orders, no minimum quantity, made in Kerala, delivery across India. Price confirmed on WhatsApp.',
     schemaType: 'CollectionPage',
-    breadcrumbName: 'Return Gifts & Favors',
+    breadcrumbName: 'Return Gifts & Favours',
   },
   'screen-crochet-bouquets': {
     path: '/crochet-bouquets',

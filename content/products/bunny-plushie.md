@@ -1,6 +1,6 @@
 The Bunny Plushie is a gentle handmade bunny, crocheted in soft yarn with a calm, friendly look. It has the kind of face that people tend to pick up and hold.
 
-It is a gift favourite for birthdays, baby gifting and keepsakes, and it appears on our birthday gifts page. Because the look is soft and simple, it suits a child's shelf, a new-baby celebration or a grown-up who simply likes bunnies.
+It is a gift favourite for birthdays, baby gifting and keepsakes. Because the look is soft and simple, it suits a child's shelf, a new-baby celebration or a grown-up who simply likes bunnies.
 
 Shade details are confirmed with you on WhatsApp before making begins, so the bunny can be cream, pastel or a colour you have in mind. If you want to dress up the gift, a note card can be added.
 

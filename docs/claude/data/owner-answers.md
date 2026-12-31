@@ -116,20 +116,20 @@ The photos show the items below. Confirm or correct each one.
 - birthday-mini-gift-box: bouquet, teddy, star keychain, cards
 - baby-gift-combo: bear, sun hat, rattle
 - newborn-gift-hamper: cap, booties, bunny, rattle, blanket
-TODO
+Answer (Saud, 31 Dec 2026): All six are correct exactly as listed above.
 
 ## Q25 Couple keychains (P10-5)
 What does the Couple Keychain Combo (from ₹499) have that the Couple Keychain Set (from ₹399) does not? The Combo photo shows the letters A and R.
-TODO
+Answer (Saud, 31 Dec 2026): Both should be the same starting price. Change Couple Keychain Combo from ₹499 to starting from ₹399, the same as Couple Keychain Set. No difference between the two otherwise — don't invent one.
 
 ## Q26 Mini Flower Pot (P10-5)
 The text says a crochet flower in a crochet pot. The photo shows a crochet cactus in a clay pot. Which is it?
-TODO
+Answer (Saud, 31 Dec 2026): It's a crochet flower in a crochet pot. The text stays as is — the photo is wrong and needs to be replaced (not done in this task).
 
 ## Q27 How many pieces for the price (P10-5)
 Scrunchie (photo shows 5), Mini Pocket Plushies (photo shows 6), and are the earrings in the Crochet Bracelet photo included?
-TODO
+Answer (Saud, 31 Dec 2026): Crochet Scrunchie starting price covers 3 scrunchies. Mini Pocket Plushies starting price covers 3 plushies. The photos show more (5 and 6) for display only — make the actual starting-price count clear in the text. The earrings in the Crochet Bracelet photo are not included.
 
 ## Q28 Baby Cap (P10-5)
 The photo shows a sun hat with a brim. Is that what the customer gets?
-TODO
+Answer (Saud, 31 Dec 2026): Yes, it is the sun hat with a brim shown in the photo.

@@ -1,6 +1,6 @@
 The Strawberry Keychain is a fruity little strawberry charm, crocheted by hand in soft yarn. It is a Kept Favourite among our keychains, and it is easy to see why: it is small, bright and a little sweet.
 
-It suits bags, keys, student gifts and playful handmade surprises, and we list it on our birthday and return gifts pages. It also works as a small gift when you want something cheerful without a big occasion.
+It suits bags, keys, student gifts and playful handmade surprises. It also works as a small gift when you want something cheerful without a big occasion.
 
 Tell us the colours you would like on WhatsApp, and we confirm the shades with you before we start stitching. If you are making a themed set of charms, mention it and we can plan the pieces together.
 

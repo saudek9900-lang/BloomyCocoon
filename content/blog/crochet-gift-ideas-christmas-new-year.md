@@ -23,7 +23,7 @@ Handmade crochet gifts offer a warm alternative. Each piece is made by hand with
 
 ## Soft Plushies for Comfort and Smiles
 
-Crochet plushies make delightful gifts for friends and family. Because they are made with soft yarn, they feel cozy to hold and look cute sitting on a bed, desk, or armchair.
+Crochet plushies make delightful gifts for friends and family. Because they are made with soft yarn, they feel cosy to hold and look cute sitting on a bed, desk, or armchair.
 
 Popular choices include our [Bunny Plushie](/products/bunny-plushie) and [Mini Teddy Plushie](/products/mini-teddy-plushie). These small animal figures bring a gentle presence to any room. New to the craft? Read [what amigurumi means](/blog/what-is-amigurumi-crochet-plushies-guide). When you give a plush toy made by hand, you give something created loop by loop with patience.
 
@@ -45,9 +45,9 @@ Items like our [Strawberry Keychain](/products/strawberry-keychain) and [Heart K
 
 You can explore our [Crochet Keychains & Charms](/crochet-keychains) to see different charm styles.
 
-## Home Accents for Cozy Spaces
+## Home Accents for Cosy Spaces
 
-Winter celebrations often centre around the home. Crochet items for living spaces help make rooms feel welcoming and cozy during cold holiday evenings.
+Winter celebrations often centre around the home. Crochet items for living spaces help make rooms feel welcoming and cosy during cold holiday evenings.
 
 Small decor pieces like our [Crochet Plant Holder](/products/crochet-plant-holder) and [Crochet Coaster](/products/crochet-coaster) add soft colour to dining tables, coffee tables, and kitchen corners. They make thoughtful hostess gifts when you visit friends for holiday dinners.
 

@@ -1,6 +1,6 @@
 The Keychain + Flower Combo is a small gift pairing: a handmade keychain together with a handmade flower. It is two small pieces made to be given together.
 
-It suits students, friends and surprise notes, and we list it with our return gifts. It is also a simple way to give something that feels like a complete gift without a big box.
+It suits students, friends and surprise notes. It is also a simple way to give something that feels like a complete gift without a big box.
 
 Colours are confirmed with you on WhatsApp before making begins, so the keychain and the flower can match each other. A handwritten note card can be added to finish the gift.
 

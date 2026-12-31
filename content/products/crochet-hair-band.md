@@ -1,4 +1,4 @@
-The Crochet Hair Band is a handmade hair band with a comfortable stretch and a cosy texture, worked in soft yarn. It carries a Trending badge.
+The Crochet Hair Band is a handmade hair band with a comfortable stretch and a cosy texture, worked in soft yarn.
 
 It suits daily wear, gifts for friends and a little extra in a hamper of handmade accessories. It also goes well beside a scrunchie or a bow clip if you want to give a small set.
 

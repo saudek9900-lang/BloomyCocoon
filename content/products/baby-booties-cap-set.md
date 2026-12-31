@@ -1,6 +1,6 @@
 The Baby Booties + Cap Set is a coordinated baby set with booties and a cap, made in matching yarn shades. Because the two pieces are made together, they look as though they belong together.
 
-It is a ready-made answer to the question of what to bring to a baby shower, and it is listed on our baby shower gifts page. It suits newborn hampers and family gifting.
+It is a ready-made answer to the question of what to bring to a baby shower. It suits newborn hampers and family gifting.
 
 Shades are confirmed with you on WhatsApp before making begins. The size shown on this page is about right for this set and varies by order, so tell us what you need and we agree the details with you first. A handwritten note card can be added to complete the gift.
 

@@ -28,7 +28,6 @@ A complete prompt pasted by Saud counts as a task in the queue and may be merged
 Prompts live in docs/claude/prompts/, named by task id (P11-1 to P11-4 share P11-dated-updates.md). Finished tasks and closed lanes: docs/claude/queue-history.md.
 | # | Task | Model, effort | Status |
 |---|------|---------------|--------|
-| P10-5 | Product texts and what's inside each gift box | Sonnet 5, high | ASK FIRST (5 questions) |
 | P11-1 | Workshops page after the first workshop | Sonnet 5, high | FROM 2027-01-04, ASK FIRST |
 | P11-2 | "Order by 31 January" lines | Sonnet 5, high | FROM 2027-02-01, ASK FIRST |
 | P11-3 | Valentine's block and menu link on the home page | Sonnet 5, high | FROM 2027-02-15, ASK FIRST |

@@ -1,4 +1,4 @@
-Custom Name Decor is a personalised crochet name decor piece for rooms, doors, baby gifting and keepsakes. Its Name Custom badge says the main idea: the piece is made around the name you choose.
+Custom Name Decor is a personalised crochet name decor piece for rooms, doors, baby gifting and keepsakes. The piece is made around the name you choose.
 
 It suits a child's room, a nursery door, a desk or a corner reserved for a keepsake, and it makes a gift that is clearly meant for one person. It is also a good way to mark a new baby or a new home.
 
