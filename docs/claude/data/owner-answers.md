@@ -137,3 +137,8 @@ Answer (Saud, 31 Dec 2026): Yes, it is the sun hat with a brim shown in the phot
 ## Q29 Admin page plan (P12)
 Is the plan OK, and where does the website stay?
 Answer (Saud, 30 Dec 2026): Plan approved. The website stays on Vercel. Don't move it unless Vercel stops it or Saud asks for the change.
+
+## Q30 Running P12-1 early (P12-1)
+The P12-1 prompt says to run it after P11-1 and never before 4 January 2027, because the workshops page takes sign-ups until Sunday 3 January.
+Answer (Saud, 31 Dec 2026): Run it now anyway. He knows sign-ups are still open. P11-1 is not done, so the "no workshop planned" wording on /workshops is the fallback line from the P12-1 prompt; P11-1 can still replace it later.
+

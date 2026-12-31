@@ -23,6 +23,7 @@ import { getSizeDiagramSvg } from './src/product-size-diagram.mjs';
 import { PHOTO_COLOUR, PRODUCT_COLOURS, NOTE_CARD_INCLUDED_IDS, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from './src/product-colours.mjs';
 import { matchesSearch } from './src/search.mjs';
 import { hydrateOrderPlaceholders } from './src/order-steps.mjs';
+import { hydrateWorkshopPlaceholders } from './src/workshop.mjs';
 import { setIcon } from './src/icons.mjs';
 import { hydrateSiteFooter, syncFooterGroups } from './src/site-footer.mjs';
 
@@ -4337,6 +4338,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Fill the shared order steps / trust strip if the page was not pre-rendered (for example the unbuilt dev app).
     hydrateOrderPlaceholders();
+    hydrateWorkshopPlaceholders();
 
     // Custom order: set the Send button's href and bubble text from the start, not just after
     // the first keystroke (the elements are always in the DOM, so this is safe on every page).

@@ -75,6 +75,7 @@ Prompts live in docs/claude/prompts/. Plan and reasons: docs/claude/roadmap.md. 
 | P10-3 | Gift picks, page alignment, Google price wording | fix/p10-3-picks-layout-google | DONE (2026-12-30) | - |
 | P10-4 | One answer everywhere: return gifts, damage, delivery, FAQ | content/p10-4-one-answer | DONE (2026-12-30) | - |
 | P10-5 | Product texts and what's inside each gift box | content/p10-5-product-texts | DONE (2026-12-31) | - |
+| P12-1 | Admin page, login and the workshop form | feat/p12-1-admin-workshop | DONE (2026-12-31) | Saud: 3 jobs after the merge (see docs/claude/prompts/P12-1-admin-workshop.md, "Saud's part") |
 
 Image tasks (P5) always ran last, and only once Saud had uploaded the images.
 

@@ -1,5 +1,10 @@
 import { isFixedPrice, getGalleryItems } from './product-cards.mjs';
 import { WHATSAPP_URL } from './site-footer.mjs';
+import { getWorkshopRouteMeta } from './workshop.mjs';
+
+// /workshops gets its title and description from content/workshop.json, which Saud edits in the
+// editor (admin/). Everything else on this page stays as it is written below.
+const WORKSHOP_ROUTE_META = getWorkshopRouteMeta();
 
 export const SITE_ORIGIN = 'https://www.bloomycocoon.com';
 export const CANONICAL_URL = `${SITE_ORIGIN}/`;
@@ -286,8 +291,8 @@ export const ROUTE_CONTENT = {
   'screen-workshops': {
     path: '/workshops',
     outputDir: 'workshops',
-    title: 'Free Online Crochet Workshop, 3 January | BloomyCocoon',
-    description: "Join BloomyCocoon's free online crochet workshop on Sunday 3 January at 5 PM India time. Learn the tools and your first stitches.",
+    title: WORKSHOP_ROUTE_META.title,
+    description: WORKSHOP_ROUTE_META.description,
     schemaType: 'WebPage',
     breadcrumbName: 'Workshops',
     robots: 'noindex, follow',

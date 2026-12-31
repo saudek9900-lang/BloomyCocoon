@@ -1,4 +1,5 @@
 {
+  "buildCommand": "npm run build:checked",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
