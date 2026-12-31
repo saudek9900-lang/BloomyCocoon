@@ -32,7 +32,6 @@ Prompts live in docs/claude/prompts/, named by task id (P11-1 to P11-4 share P11
 | P11-2 | "Order by 31 January" lines | Sonnet 5, high | FROM 2027-02-01, ASK FIRST |
 | P11-3 | Valentine's block and menu link on the home page | Sonnet 5, high | FROM 2027-02-15, ASK FIRST |
 | P11-4 | Page titles and price guide | Sonnet 5, high | WAITING: result of the 25 January comparison |
-| P12-1 | Admin page, login and the workshop form. Order of the later steps: P12-admin-page.md | Opus 5, high | READY once P11-1 is done, not before 2027-01-04 |
 | P3-16 | "Customise this" link, optional | Sonnet 5, high | PARKED (Saud: skip) |
 | P5-1 | Product photo galleries | Sonnet 5, high | PARKED (owner: no images for now) |
 
@@ -46,6 +45,7 @@ Prompts live in docs/claude/prompts/, named by task id (P11-1 to P11-4 share P11
 ### Queue rules
 - Close out in the task's own PR: take the row out of the table above and add it to "Finished tasks" in docs/claude/queue-history.md as `DONE (date)`. If parts are left, keep the row and write what is left. Write Saud's answers in docs/claude/data/owner-answers.md.
 - When Saud gives an OK, an answer, a date or a new task without starting one, update the table and owner-answers in a small docs PR.
+- Pull requests whose branch starts with cms/ are Saud's own drafts from the editor. Never merge, close, change or build on them, and don't count them as a queue task. Sync main before every task, because Saud can publish from the editor at any time.
 - This repository is public. Never write customer details, bank details, passwords, meeting links or an unfixed security problem in it. Prompts that must stay private go in claude-local/, which Git ignores.
 - Until P11-4 is done, don't change any page title (except /workshops), or anything on the bouquet price guide post.
 - Shared files that cause conflicts: index.html, app.js, styles.css, package.json, vercel.json, src/route-content.mjs, src/sitemap-generator.mjs, public/llms.txt, public/llms-full.txt. Keep edits small and local to your task.
@@ -110,7 +110,7 @@ Do NOT merge when anything above is false, when the PR is not yours, or when you
 - Prices are "Starting from"; final price confirmed on WhatsApp. Delivery charge is not fixed; confirmed on WhatsApp before making begins.
 - Made and delivered in 1–2 weeks. 50% advance by UPI or Google Pay after WhatsApp confirmation; balance after photo approval, before dispatch.
 - Do not name a specific yarn brand or type.
-- A Google Business Profile exists and is waiting for verification (December 2026). Saud handles it himself. Workshops: first free workshop is 3 January 2027; paid course fees/dates are not public. No Course schema.
+- A Google Business Profile exists and is waiting for verification (December 2026). Saud handles it himself. Workshops: the workshop facts (status, date, time, seats, sign-up link) live in content/workshop.json, and Saud edits them himself in the editor (admin/) - never write them by hand into index.html or src/route-content.mjs. Paid course fees/dates are not public. No Course schema.
 - Never add any visible text, file name, alt text, title or caption about how images were made. Do not create images or change what they show. Resizing and format conversion with the repo's existing image setup is allowed (P5 tasks).
 - og:image, twitter:image and the feed image_link use the JPEG files made by scripts/generate-social-jpegs.mjs. Never WebP.
 - Keep existing page URLs, canonicals and redirects. /cart and /workshops stay noindex; /cart stays out of the sitemap.

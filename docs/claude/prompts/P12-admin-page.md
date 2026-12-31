@@ -8,8 +8,8 @@
 
 | Step | What happens | When | Model, effort | Status |
 |------|--------------|------|---------------|--------|
-| 1 | Admin page, login and the workshop form: P12-1-admin-workshop.md | After P11-1, from 4 January | Opus 5, high | READY after P11-1 |
-| 2 | Blog posts | After step 1 | Sonnet 5, high | WAITING: step 1, then a full prompt |
+| 1 | Admin page, login and the workshop form: P12-1-admin-workshop.md | Ran early on 31 December 2026, at Saud's request | Opus 5, high | DONE (31 Dec 2026) |
+| 2 | Blog posts | After step 1 | Sonnet 5, high | WAITING: full prompt |
 | 3 | Home banner and its menu link | After step 1, before 14 February | Sonnet 5, high | WAITING: step 1, then a full prompt |
 | 4 | One file per product, nothing visible changes | After 31 January | Opus 5, high | WAITING: step 1, then a full prompt |
 | 5 | Product forms: edit, add, hide, photos, occasions | After step 4 | Sonnet 5, high | WAITING: step 4 |
