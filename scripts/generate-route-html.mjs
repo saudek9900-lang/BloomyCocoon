@@ -649,8 +649,15 @@ function injectProductDetail(html, product, catalog) {
   const longParagraphs = existsSync(longDescriptionPath)
     ? readFileSync(longDescriptionPath, 'utf8').split(/\r?\n\s*\r?\n/).map((text) => text.trim()).filter(Boolean)
     : [];
+  const insideHtml = Array.isArray(product.inside) && product.inside.length > 0
+    ? [
+        '<p class="bc-inside-label">What\'s inside:</p>',
+        `<ul class="bc-inside-list">${product.inside.map((text) => `<li>${escapeHtml(text)}</li>`).join('')}</ul>`,
+      ]
+    : [];
   const aboutHtml = [
     `<p id="detail-product-desc">${escapeHtml(product.description || '')}</p>`,
+    ...insideHtml,
     ...longParagraphs.map((text) => `<p>${escapeHtml(text)}</p>`),
   ].join('\n                                ');
   next = replaceOne(

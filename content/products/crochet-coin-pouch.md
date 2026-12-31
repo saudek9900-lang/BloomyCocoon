@@ -1,4 +1,4 @@
-The Crochet Coin Pouch is a compact pouch for cards, coins and small essentials, crocheted by hand in soft yarn. It carries a Retro Charm badge.
+The Crochet Coin Pouch is a compact pouch for cards, coins and small essentials, crocheted by hand in soft yarn.
 
 It suits daily use, small gifts for friends and family, and hampers that need a practical piece. It is a useful present for someone who likes to keep small things in one place.
 

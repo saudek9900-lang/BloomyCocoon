@@ -1,6 +1,6 @@
 The Cat Plushie is a cosy handmade cat, stitched in soft yarn with a friendly face. It is made to be a companion for a shelf, a bed or a work desk.
 
-It is a good gift for anyone who loves cats, and it is listed on our birthday gifts page. People also choose it as a thank-you or a get-well present, because a soft cat on the table is hard to ignore.
+It is a good gift for anyone who loves cats. People also choose it as a thank-you or a get-well present, because a soft cat on the table is hard to ignore.
 
 The plushie comes with custom colour options: tell us on WhatsApp which colours you would like, and we confirm the shades with you before we start.
 

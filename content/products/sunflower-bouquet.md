@@ -1,6 +1,6 @@
 The Sunflower Bouquet is a bright, cheerful handmade bouquet of crochet sunflowers, stitched slowly in soft yarn and wrapped as a gift. With golden yellow petals and warm brown centres, it brings sunny warmth that lasts without drooping or wilting.
 
-It suits birthdays, congratulations, thank-you gifts, and cheerful surprises. We also feature it on our birthday gifts page as a joyful centrepiece gift for friends, partners, or siblings who love vibrant flowers.
+It suits birthdays, congratulations, thank-you gifts, and cheerful surprises. It makes a joyful centrepiece gift for friends, partners, or siblings who love vibrant flowers.
 
 Preferred flower colours and wrapping styles are confirmed with you directly on WhatsApp before making begins. A handwritten note card can be added so your personal message accompanies the bouquet.
 

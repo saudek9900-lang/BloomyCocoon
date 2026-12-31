@@ -1,6 +1,6 @@
 The Plushie + Flower Combo is a cosy plushie paired with a handmade flower, made to be given together. It combines something to hold with something to display, which is why it feels like a complete gift.
 
-It suits birthdays, couple gifts and warm occasions, and we list it on both our birthday gifts and Valentine's Day pages. It is a good choice when a flower alone feels too small and a plushie alone feels too plain.
+It suits birthdays, couple gifts and warm occasions. It is a good choice when a flower alone feels too small and a plushie alone feels too plain.
 
 Colours are confirmed with you on WhatsApp before we start, so the plushie and the flower can match. A handwritten note card can be added to finish the gift.
 

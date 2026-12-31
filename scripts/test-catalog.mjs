@@ -125,6 +125,21 @@ for (const p of catalog) {
   checkBannedWords(id, 'name', p.name);
   checkBannedWords(id, 'badge', p.badge);
   checkBannedWords(id, 'short description (catalog.json "description")', p.description);
+
+  // "What's inside" (optional, P10-5): a gift box's contents, shown under the short description.
+  if ('inside' in p) {
+    if (!Array.isArray(p.inside) || p.inside.length === 0) {
+      fail(`${id}: "inside" must be a non-empty array when present`);
+    } else {
+      p.inside.forEach((text, i) => {
+        if (typeof text !== 'string' || !text.trim()) {
+          fail(`${id}: inside[${i}] is empty`);
+        } else {
+          checkBannedWords(id, `inside[${i}]`, text);
+        }
+      });
+    }
+  }
 }
 if (!failures.length) pass(`all ${catalog.length} products have a valid id, category, price, images and descriptions`);
 

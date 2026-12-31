@@ -1,6 +1,6 @@
 The Couple Bouquet Combo is a romantic combo for anniversaries, couple surprises and bouquet gifts. It is a combo made for couples, built around bouquet gifting.
 
-We list it on our anniversary and Valentine's Day pages. It suits couples who want a keepsake rather than a bunch of fresh flowers, and it is a thoughtful choice when you are marking a milestone together.
+It suits couples who want a keepsake rather than a bunch of fresh flowers, and it is a thoughtful choice when you are marking a milestone together.
 
 Colours and the final details are confirmed with you on WhatsApp before making begins, so the combo can follow the colours you both like. A handwritten note card can be added to finish the gift.
 

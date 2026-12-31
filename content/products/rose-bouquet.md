@@ -1,6 +1,6 @@
 The Rose Bouquet is a handmade crochet bouquet of roses, wrapped as a gift. Each flower is stitched slowly by hand in soft yarn, so the bouquet is made to be kept rather than thrown away.
 
-It is a natural choice for anniversaries and couple gifts, and it is one of the gifts we list for Valentine's Day. A crochet bouquet also suits soft surprises, simply as a way to say you were thinking of someone.
+It is a natural choice for anniversaries and couple gifts. A crochet bouquet also suits soft surprises, simply as a way to say you were thinking of someone.
 
 Colours and wrapping are confirmed with you on WhatsApp before we start, so the bouquet can match the person you are gifting and the occasion. A handwritten note card can be added if you want a little more to open.
 

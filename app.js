@@ -235,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     "image": "images/crochet_lavender_bouquet_lavender-bouquet.png",
     "badge": "Kept Favourite",
-    "description": "A calming lavender bouquet for keepsake gifting, cozy decor and soft handmade surprises."
+    "description": "A calming lavender bouquet for keepsake gifting, cosy decor and soft handmade surprises."
   },
   {
     "id": "sunflower-bouquet",
@@ -335,7 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "varies": true
     },
     "image": "images/crochet_cat_plushie_cat-plushie.png",
-    "description": "A cozy cat companion with handmade charm and custom colour options."
+    "description": "A cosy cat companion with handmade charm and custom colour options."
   },
   {
     "id": "duck-plushie",
@@ -374,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "varies": true
     },
     "image": "images/crochet_frog_plushie.png",
-    "description": "A playful frog plushie with custom expressions and cozy colours."
+    "description": "A playful frog plushie with custom expressions and cosy colours."
   },
   {
     "id": "penguin-plushie",
@@ -456,7 +456,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     "image": "images/cozy_bear_plushie_mini-pocket-plushies.png",
     "badge": "Kept Favourite",
-    "description": "Small pocket plushies for tiny gifting, students, desk friends and surprise add-ons."
+    "description": "A set of 3 small pocket plushies for tiny gifting, students, desk friends and surprise add-ons."
   },
   {
     "id": "heart-keychain",
@@ -523,7 +523,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "varies": true
     },
     "image": "images/mini_animal_keychain_bunny-keychain.png",
-    "description": "A handcrafted bunny keychain featuring petite ears and a cozy yarn texture for backpacks, keys and thoughtful gift add-ons. Share your favourite shade on WhatsApp to personalise the finish."
+    "description": "A handcrafted bunny keychain featuring petite ears and a cosy yarn texture for backpacks, keys and thoughtful gift add-ons. Share your favourite shade on WhatsApp to personalise the finish."
   },
   {
     "id": "cat-keychain",
@@ -645,7 +645,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "alt": "Crochet baby cap styled with dried flowers and linen"
       }
     ],
-    "description": "A cozy handmade baby cap with custom colour and sizing options."
+    "description": "A cosy handmade sun hat for a baby, crocheted in soft yarn with a brim, and with custom colour and sizing options."
   },
   {
     "id": "baby-mittens",
@@ -740,7 +740,13 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     "image": "images/crochet_bunny_plush_baby-shower-mini-set.png",
     "badge": "Shower Gift",
-    "description": "A curated mini baby set for shower tables, hampers and family gifting."
+    "description": "A curated mini baby set for shower tables, hampers and family gifting.",
+    "inside": [
+      "Crochet booties",
+      "A crochet cap",
+      "Crochet mittens",
+      "A crochet rattle"
+    ]
   },
   {
     "id": "newborn-gift-hamper",
@@ -755,7 +761,14 @@ document.addEventListener('DOMContentLoaded', () => {
     "image": "images/hero_crochet_scene_newborn-gift-hamper.png",
     "badge": "Hamper",
     "featured": true,
-    "description": "A larger newborn hamper with baby pieces, plush details and packaging, finalized personally on WhatsApp."
+    "description": "A larger newborn hamper with baby pieces, plush details and packaging, finalised personally on WhatsApp.",
+    "inside": [
+      "A crochet cap",
+      "Crochet booties",
+      "A crochet bunny",
+      "A crochet rattle",
+      "A crochet blanket"
+    ]
   },
   {
     "id": "crochet-bow-clip",
@@ -795,8 +808,8 @@ document.addEventListener('DOMContentLoaded', () => {
       "varies": true
     },
     "image": "images/crochet_scrunchies_crochet-scrunchie.png",
-    "badge": "Cozy Soft",
-    "description": "A cozy crochet scrunchie crafted from soft yarn for gentle everyday hair styling and thoughtful return gifts. Choose soothing pastel or bold yarn shades on WhatsApp to match your wardrobe or hamper."
+    "badge": "Cosy Soft",
+    "description": "A set of 3 cosy crochet scrunchies crafted from soft yarn for gentle everyday hair styling and thoughtful return gifts. Choose soothing pastel or bold yarn shades on WhatsApp to match your wardrobe or hamper."
   },
   {
     "id": "crochet-hair-band",
@@ -810,7 +823,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     "image": "images/crochet_headband_crochet-hair-band.png",
     "badge": "Trending",
-    "description": "A handmade hair band with comfortable stretch and cozy texture."
+    "description": "A handmade hair band with comfortable stretch and cosy texture."
   },
   {
     "id": "sunflower-gajra",
@@ -1002,7 +1015,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "varies": true
     },
     "image": "images/doily_table_decor_crochet-coaster.png",
-    "description": "A single handmade coaster for mugs, desks, and cozy corners."
+    "description": "A single handmade coaster for mugs, desks, and cosy corners."
   },
   {
     "id": "mini-flower-pot",
@@ -1109,7 +1122,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     "image": "images/crochet_cushion_cover_crochet-cushion-cover.png",
     "badge": "Kept Favourite",
-    "description": "A cozy cushion cover for warm corners, housewarming gifts and soft home decor."
+    "description": "A cosy cushion cover for warm corners, housewarming gifts and soft home decor."
   },
   {
     "id": "crochet-plant-holder",
@@ -1123,7 +1136,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     "image": "images/crochet_plant_holder_crochet-plant-holder.png",
     "badge": "Kept Favourite",
-    "description": "A cozy plant holder for shelves, windows and handmade home decor gifts."
+    "description": "A cosy plant holder for shelves, windows and handmade home decor gifts."
   },
   {
     "id": "wall-hanging",
@@ -1178,7 +1191,7 @@ document.addEventListener('DOMContentLoaded', () => {
       "varies": true
     },
     "image": "images/crochet_plushie_flower_combo.png",
-    "description": "A cozy plushie paired with a handmade flower for birthdays, couple gifts and warm occasions."
+    "description": "A cosy plushie paired with a handmade flower for birthdays, couple gifts and warm occasions."
   },
   {
     "id": "birthday-mini-gift-box",
@@ -1192,13 +1205,19 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     "image": "images/crochet_birthday_gift_box.png",
     "badge": "Birthday",
-    "description": "A birthday-ready crochet gift box with soft add-ons, packaging and final details confirmed on WhatsApp."
+    "description": "A birthday-ready crochet gift box with soft add-ons, packaging and final details confirmed on WhatsApp.",
+    "inside": [
+      "A crochet bouquet",
+      "A crochet teddy",
+      "A star keychain",
+      "Handwritten note cards"
+    ]
   },
   {
     "id": "couple-keychain-combo",
     "name": "Couple Keychain Combo",
     "category": "gift-combos",
-    "startingPrice": 499,
+    "startingPrice": 399,
     "size": {
       "h": 8,
       "w": 8,
@@ -1218,7 +1237,11 @@ document.addEventListener('DOMContentLoaded', () => {
       "varies": true
     },
     "image": "images/mixed_luxury_bouquet_couple-bouquet-combo.png",
-    "description": "A romantic combo for anniversaries, couple surprises and bouquet gifts."
+    "description": "A romantic combo for anniversaries, couple surprises and bouquet gifts.",
+    "inside": [
+      "A lavender crochet bouquet",
+      "Two bear keychains"
+    ]
   },
   {
     "id": "valentines-hamper",
@@ -1232,7 +1255,13 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     "image": "images/crochet_valentines_hamper.png",
     "badge": "Valentine's",
-    "description": "A ready-to-gift box with a crochet rose, a couple keychain set, a mini teddy and a handwritten note card."
+    "description": "A ready-to-gift box with a crochet rose, a couple keychain set, a mini teddy and a handwritten note card.",
+    "inside": [
+      "A crochet rose",
+      "A couple keychain set",
+      "A mini teddy",
+      "A handwritten note card"
+    ]
   },
   {
     "id": "baby-gift-combo",
@@ -1245,7 +1274,12 @@ document.addEventListener('DOMContentLoaded', () => {
       "varies": true
     },
     "image": "images/crochet_bunny_plush_baby-gift-combo.png",
-    "description": "A sweet baby gift combo with plush, accessory or nursery elements, finalized through WhatsApp."
+    "description": "A sweet baby gift combo with plush, accessory or nursery elements, finalised through WhatsApp.",
+    "inside": [
+      "A crochet bear",
+      "A crochet sun hat",
+      "A crochet rattle"
+    ]
   },
   {
     "id": "anniversary-gift-box",
@@ -1259,7 +1293,13 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     "image": "images/mixed_luxury_bouquet_anniversary-gift-box.png",
     "badge": "Anniversary",
-    "description": "An anniversary box with crochet keepsakes, flowers and gift-ready packaging."
+    "description": "An anniversary box with crochet keepsakes, flowers and gift-ready packaging.",
+    "inside": [
+      "A crochet rose",
+      "A small crochet bouquet",
+      "Two heart keychains",
+      "A handwritten note card"
+    ]
   },
   {
     "id": "custom-crochet-hamper",
@@ -1282,11 +1322,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const categoryDescriptions = {
         "all": "Explore handmade crochet gifts from BloomyCocoon in Mampad, Malappuram, Kerala, India. Find crochet bouquets, plushies, keychains, baby gifts, accessories, home decor and custom gift combos for birthdays, anniversaries, students, baby showers and surprise gifts, with delivery across Kerala and India.",
         "bouquets": "BloomyCocoon's crochet bouquets are handmade flowers that don't wilt for birthdays, anniversaries, couple gifts and soft surprises. Choose roses, tulips, sunflowers, lavender or custom bouquet styles, then confirm colours, Starting from price and final quote on WhatsApp before making begins.",
-        "plushies": "Soft handmade crochet plushies for birthdays, baby gifting, student desks, couple surprises and keepsake gifts. Each plushie can be discussed for colour, size and small details through WhatsApp, making it a cozy custom crochet gift from Kerala for moments that need a gentle hug.",
+        "plushies": "Soft handmade crochet plushies for birthdays, baby gifting, student desks, couple surprises and keepsake gifts. Each plushie can be discussed for colour, size and small details through WhatsApp, making it a cosy custom crochet gift from Kerala for moments that need a gentle hug.",
         "keychains": "Crochet keychains are small handmade gifts for students, friends, couples, bags, keys and custom hampers. Choose hearts, flowers, initials, animals or character-inspired charms, then confirm colours, quantity and final quote on WhatsApp before BloomyCocoon makes your order in Kerala with care.",
         "baby-gifts": "Gentle baby crochet gifts for newborns, baby showers, naming moments and soft family keepsakes. Explore booties, caps, mittens, rattles, baby plushies, name garlands and baby gift sets, with sizing, colours, Starting from price and delivery confirmed on WhatsApp before making.",
         "accessories": "Handmade crochet accessories for soft everyday styling, small surprises and affordable gifting. Browse scrunchies, hair bands, bow clips, brooches, earrings, bracelets, bag charms, phone charms and pouches, with custom shades and final details confirmed through WhatsApp for Kerala and India orders.",
-        "home-decor": "Cozy crochet home decor pieces for rooms, desks, cars, nursery corners and handmade housewarming gifts. Explore coasters, wall hangings, door hangings, car charms, garlands, plant holders and custom name decor made with a warm BloomyCocoon feel for personal spaces too.",
+        "home-decor": "Cosy crochet home decor pieces for rooms, desks, cars, nursery corners and handmade housewarming gifts. Explore coasters, wall hangings, door hangings, car charms, garlands, plant holders and custom name decor made with a warm BloomyCocoon feel for personal spaces too.",
         "gift-combos": "Gift combos and custom crochet hampers bring bouquets, plushies, keychains and notes together for birthdays, anniversaries, couple gifts, baby gifting and surprise moments. BloomyCocoon confirms the mix, Starting from price, final quote and delivery across Kerala and India on WhatsApp."
     };
 
@@ -2162,7 +2202,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const aboutBodyEl = document.getElementById('detail-about-body');
         const aboutNeedsLongText = Boolean(aboutBodyEl) && aboutBodyEl.dataset.aboutFor !== product.id;
         if (aboutNeedsLongText) {
-            aboutBodyEl.innerHTML = '<p id="detail-product-desc"></p>';
+            // "What's inside:" comes from catalog data, so it shows right away rather than
+            // waiting on the long-text fetch below.
+            const insideHtml = Array.isArray(product.inside) && product.inside.length > 0
+                ? `<p class="bc-inside-label">What's inside:</p><ul class="bc-inside-list">${product.inside.map((text) => `<li>${escapeHTML(text)}</li>`).join('')}</ul>`
+                : '';
+            aboutBodyEl.innerHTML = `<p id="detail-product-desc"></p>${insideHtml}`;
             aboutBodyEl.dataset.aboutFor = product.id;
         }
         const descEl = document.getElementById('detail-product-desc');

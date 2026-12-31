@@ -1,6 +1,6 @@
-The Baby Cap is a cosy handmade cap for a baby, crocheted in soft yarn with custom colour and sizing options. Like all our baby pieces it is stitched to order, so it can be matched to the person it is for.
+The Baby Cap is a cosy handmade sun hat for a baby, crocheted in soft yarn with a brim and custom colour and sizing options. Like all our baby pieces it is stitched to order, so it can be matched to the person it is for.
 
-It is a thoughtful gift for baby showers and newborn gifting, and it is listed on our baby shower gifts page. It also pairs well with booties if you want to give a small set.
+It is a thoughtful gift for baby showers and newborn gifting. It also pairs well with booties if you want to give a small set.
 
 Colour is confirmed with you on WhatsApp before we begin. The size shown on this page is about right for this cap and varies by order, so tell us what you need and we agree the details with you first.
 

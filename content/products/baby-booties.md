@@ -1,7 +1,7 @@
 Baby Booties are soft crochet booties made for newborn gifting and baby showers. They are stitched slowly by hand in gentle yarn, one pair at a time, in Mampad, Kerala.
 
-They suit baby showers, newborn gifts and newborn hampers, and we list them on our baby shower gifts page. A pair of booties is one of the simplest, sweetest things to give to new parents.
+They suit baby showers, newborn gifts and newborn hampers. A pair of booties is one of the simplest, sweetest things to give to new parents.
 
 Gentle shades are confirmed with you on WhatsApp before we begin. The size shown on this page is about right for this pair and varies by order, so tell us what you need to fit the little one. If you would like to add a matching piece, ask about the booties and cap set.
 
-Handle it gently, because it is handmade. Store it in a clean, dry place away from prolonged moisture, and avoid pulling at the stitches or attached details.
+Handle them gently, because they are handmade. Store them in a clean, dry place away from prolonged moisture, and avoid pulling at the stitches or attached details.

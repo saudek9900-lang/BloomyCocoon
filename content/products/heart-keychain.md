@@ -1,6 +1,6 @@
-The Heart Keychain is a soft little heart charm, crocheted by hand in yarn and made for keys, bags and small hampers. It is a small piece with a clear message, which is why it carries a badge that says Sweet Note.
+The Heart Keychain is a soft little heart charm, crocheted by hand in yarn and made for keys, bags and small hampers. It is a small piece with a clear message.
 
-It is a natural pick for anniversaries and Valentine's Day, and it is listed on both of those pages and on our return gifts page. It also slips easily into a gift box as a finishing touch for any occasion that needs a little warmth.
+It is a natural pick for anniversaries and Valentine's Day. It also slips easily into a gift box as a finishing touch for any occasion that needs a little warmth.
 
 Tell us on WhatsApp which colour you would like, and we confirm the shade with you before we start. If you are gifting it with a larger present, a handwritten note card can travel alongside it.
 

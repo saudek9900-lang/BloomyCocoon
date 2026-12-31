@@ -1,4 +1,4 @@
-The Wall Hanging is a crochet wall piece made to warm up rooms, doors and blank walls. It carries a Boho Premium badge, and it is crocheted by hand in soft yarn.
+The Wall Hanging is a crochet wall piece made to warm up rooms, doors and blank walls. It is crocheted by hand in soft yarn.
 
 It suits living rooms, bedrooms and nursery walls, and it makes a thoughtful housewarming or room gift. It is the kind of decor piece that turns a plain wall into something personal.
 
