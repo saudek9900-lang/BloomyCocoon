@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/generate-route-html.mjs",
+    "build:checked": "npm run build && npm run test:workshop && npm run test:jsonld && npm run test:catalog && npm run test:content-safety && npm run test:icons && npm run test:feed",
     "build:cloudflare": "npm run build && node scripts/cloudflare-files.mjs",
     "preview": "vite preview",
+    "test:workshop": "node scripts/test-workshop.mjs",
     "test:jsonld": "node scripts/verify-jsonld-render.mjs",
     "test:collections": "node scripts/test-collections-deeplink.mjs",
     "test:search": "node scripts/test-search.mjs",
