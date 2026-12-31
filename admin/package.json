@@ -1,0 +1,18 @@
+{
+  "name": "bloomycocoon-admin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The private editor for BloomyCocoon. Its own Vercel project, its own address, no analytics.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@sveltia/cms": "5.28.1"
+  },
+  "devDependencies": {
+    "vite": "8.4.6"
+  }
+}
