@@ -2380,6 +2380,14 @@ button[onclick="navigateBack()"] span {
     color: #F7F3EE;
     margin-top: 76px;
 }
+/* Visitors tap the picture, so it is a link to /valentines-day-gifts. The anchor takes the
+   picture's own width and centring, so its size on the page does not change. */
+.bc-home-valentine-link {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+}
 .bc-home-valentine-img {
     width: 100%;
     max-width: 560px;
