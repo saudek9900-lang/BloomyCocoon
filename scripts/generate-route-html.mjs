@@ -34,7 +34,7 @@ import {
   CATEGORY_SINGULAR,
 } from '../src/product-cards.mjs';
 import { getSizeDiagramSvg } from '../src/product-size-diagram.mjs';
-import { PHOTO_COLOUR, NOTE_CARD_INCLUDED_IDS, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from '../src/product-colours.mjs';
+import { PHOTO_COLOUR, NOTE_CARD_INCLUDED_IDS, NAME_BOX_IDS, getColourSwatchesHtml, getColourHint, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from '../src/product-colours.mjs';
 import { renderCollectionProductsHtml, getResponsiveWebpSrcset, getProductCardMarkup } from '../src/product-cards-build.mjs';
 import { generateSitemapXml, generateLlmsFullTxt } from '../src/sitemap-generator.mjs';
 import { generateGoogleMerchantXml } from '../src/merchant-feed-generator.mjs';
@@ -572,7 +572,25 @@ function injectProductDetail(html, product, catalog) {
     'product colours',
   );
 
-  // 5b. Products that already come with a handwritten card say so, in place of the tick box.
+  // 5a. The line under the circles. Every product page starts on "As in the photo".
+  next = replaceOne(
+    next,
+    /(<p\b[^>]*\bid=["']detail-colour-hint["'][^>]*>)[\s\S]*?(<\/p>)/i,
+    `$1${escapeHtml(getColourHint(PHOTO_COLOUR))}$2`,
+    'colour hint line',
+  );
+
+  // 5b. The box for the name, on the two name products only. Hidden everywhere else, and
+  // display:none keeps it off the Tab key there.
+  const hasNameBox = NAME_BOX_IDS.includes(product.id);
+  next = replaceOne(
+    next,
+    /<div\b[^>]*\bid=["']detail-name-row["'][^>]*>/i,
+    `<div class="bc-name-row${hasNameBox ? '' : ' hidden'}" id="detail-name-row">`,
+    'name box row',
+  );
+
+  // 5c. Products that already come with a handwritten card say so, in place of the tick box.
   const noteCardIncluded = NOTE_CARD_INCLUDED_IDS.includes(product.id);
   next = replaceOne(
     next,

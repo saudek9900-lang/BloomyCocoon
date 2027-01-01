@@ -2842,6 +2842,13 @@
                         <div class="bc-colours" id="detail-colours" role="group" aria-label="Colours"></div>
                         <p class="bc-colour-hint" id="detail-colour-hint" aria-live="polite">Pick a colour and we make yours in it. The photo stays the same.</p>
 
+                        <!-- Only the two name products show this. display:none keeps it off the Tab key. -->
+                        <div class="bc-name-row hidden" id="detail-name-row">
+                            <label for="detail-custom-name">Name to make</label>
+                            <input type="text" id="detail-custom-name" maxlength="30" autocomplete="off" data-clarity-mask="true" oninput="updateProductDetailCustomName(this.value)">
+                            <p class="bc-name-hint">You can also tell us on WhatsApp.</p>
+                        </div>
+
                         <label class="bc-note-row" id="detail-note-card-row" for="detail-addon-card">
                             <input type="checkbox" id="detail-addon-card" onchange="updateProductDetailAddons()">
                             <span>Add a handwritten note card</span>
@@ -2851,7 +2858,7 @@
 
                         <div class="bc-msg-card">
                             <p class="bc-msg-title">Your message to us</p>
-                            <div class="bc-bubble" id="detail-wa-preview" aria-live="polite">Hi BloomyCocoon, I would like to order the Handmade Crochet Gift (Starting from ₹149).
+                            <div class="bc-bubble" id="detail-wa-preview" aria-live="polite" data-clarity-mask="true">Hi BloomyCocoon, I would like to order the Handmade Crochet Gift (Starting from ₹149).
 Colours: As in the photo
 What is the final price with delivery?</div>
                             <a id="detail-whatsapp-btn" class="bc-btn bc-btn-wa bc-msg-btn" href="https://wa.me/919061174579" target="_blank" rel="noopener">

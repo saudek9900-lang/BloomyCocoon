@@ -20,7 +20,7 @@ import {
 } from './src/route-content.mjs';
 import { getProductAltText, CATEGORY_SINGULAR, PRODUCT_CARD_SIZES } from './src/product-cards.mjs';
 import { getSizeDiagramSvg } from './src/product-size-diagram.mjs';
-import { PHOTO_COLOUR, PRODUCT_COLOURS, NOTE_CARD_INCLUDED_IDS, getColourSwatchesHtml, getColourHint, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from './src/product-colours.mjs';
+import { PHOTO_COLOUR, PRODUCT_COLOURS, NOTE_CARD_INCLUDED_IDS, NAME_BOX_IDS, getColourSwatchesHtml, getColourHint, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from './src/product-colours.mjs';
 import { matchesSearch } from './src/search.mjs';
 import { hydrateOrderPlaceholders } from './src/order-steps.mjs';
 import { hydrateWorkshopPlaceholders } from './src/workshop.mjs';
@@ -1340,12 +1340,34 @@ document.addEventListener('DOMContentLoaded', () => {
         card: { enabled: false, price: 49, message: '' }
     };
 
-    // One cart line per colour (P10-2). '' is "As in the photo", the colour every product
-    // starts on. A lineId holds only a-z, 0-9 and hyphens, so it stays safe inside the
-    // onclick attributes the cart markup writes.
-    function getCartLineId(productId, colour) {
+    // A short, stable key for a typed name. A slug of the name would be empty for a name in
+    // Malayalam or any other non-Latin script, which would merge two lines into one, so two
+    // 32-bit hashes in base 36 stand in for it: always a-z and 0-9, and different for
+    // different names whatever the script.
+    function getCartNameKey(name) {
+        const text = String(name || '').trim();
+        if (!text) return '';
+        let a = 0x811c9dc5;
+        let b = 0x01000193;
+        for (let i = 0; i < text.length; i++) {
+            const code = text.charCodeAt(i);
+            a = Math.imul(a ^ code, 16777619) >>> 0;
+            b = Math.imul(b + code, 2246822519) >>> 0;
+        }
+        return `${a.toString(36)}${b.toString(36)}`;
+    }
+
+    // One cart line per colour (P10-2) and per typed name. '' is "As in the photo", the colour
+    // every product starts on, and no name. A lineId holds only a-z, 0-9 and hyphens, so it
+    // stays safe inside the onclick attributes the cart markup writes. A line with no name
+    // keeps the id it had before the name box existed, so carts saved then still load.
+    function getCartLineId(productId, colour, customName = '') {
         const slug = String(colour || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-        return slug ? `${productId}--${slug}` : productId;
+        const nameKey = getCartNameKey(customName);
+        let lineId = productId;
+        if (slug) lineId += `--${slug}`;
+        if (nameKey) lineId += `--n${nameKey}`;
+        return lineId;
     }
 
     function normaliseCartColour(colour) {
@@ -1355,7 +1377,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // What a screen reader hears for a line's quantity and remove buttons, so two lines of the
     // same gift in different colours can be told apart.
     function getCartLineLabel(item) {
-        return item.colour ? `${item.name} in ${item.colour}` : item.name;
+        const label = item.colour ? `${item.name} in ${item.colour}` : item.name;
+        return item.customName ? `${label}, name ${item.customName}` : label;
     }
 
     // Carts saved before P10-2 carried the colour as the note "Colours: X". Move a note that
@@ -1369,7 +1392,9 @@ document.addEventListener('DOMContentLoaded', () => {
             line.itemNote = '';
         }
         line.colour = normaliseCartColour(line.colour);
-        line.lineId = getCartLineId(line.id, line.colour);
+        // Carts saved before the name box carry no customName at all.
+        line.customName = String(line.customName || '').trim();
+        line.lineId = getCartLineId(line.id, line.colour, line.customName);
         return line;
     }
 
@@ -1599,6 +1624,9 @@ document.addEventListener('DOMContentLoaded', () => {
             message += `   Category: ${getCategoryLabel(item.category)}\n`;
             if (item.colour) {
                 message += `   Colours: ${item.colour}\n`;
+            }
+            if (item.customName) {
+                message += `   Name: ${item.customName}\n`;
             }
             message += `   Qty: ${item.qty} × ₹${formatPrice(getSafePrice(item.price))} = ₹${formatPrice(lineSubtotal)}\n`;
             if (item.itemNote && item.itemNote.trim()) {
@@ -1862,8 +1890,16 @@ document.addEventListener('DOMContentLoaded', () => {
     let detailGalleryItems = [];
     let detailGalleryIndex = 0;
     let detailSelectedColour = PHOTO_COLOUR;
+    let detailCustomName = '';
     let detailSelectedAddons = {
         card: false
+    };
+
+    // The name typed in the box on the two name products. It never goes to Google Analytics,
+    // Clarity or Meta: only into the WhatsApp message and the cart line.
+    window.updateProductDetailCustomName = function(value) {
+        detailCustomName = String(value || '');
+        updateProductDetailWhatsAppLinks();
     };
 
     window.updateProductDetailAddons = function() {
@@ -1902,7 +1938,8 @@ document.addEventListener('DOMContentLoaded', () => {
             name: detailCurrentProduct.name,
             price: Number(detailCurrentProduct.startingPrice) || 149,
             colour: detailSelectedColour,
-            noteCard: detailSelectedAddons.card
+            noteCard: detailSelectedAddons.card,
+            customName: detailCustomName
         };
         const preview = document.getElementById('detail-wa-preview');
         if (preview) preview.textContent = buildProductWhatsAppMessage(options);
@@ -1929,7 +1966,8 @@ document.addEventListener('DOMContentLoaded', () => {
             detailCurrentProduct.badge,
             detailCurrentProduct.description,
             1,
-            detailSelectedColour
+            detailSelectedColour,
+            detailCustomName
         );
 
         // If the note card was ticked, turn it on in the cart too
@@ -2140,7 +2178,14 @@ document.addEventListener('DOMContentLoaded', () => {
         detailCurrentProduct = product;
         trackProductView(product);
         detailSelectedColour = PHOTO_COLOUR;
+        detailCustomName = '';
         detailSelectedAddons = { card: false };
+
+        // The box shows only on the two name products, and is emptied whenever a product opens.
+        const nameRow = document.getElementById('detail-name-row');
+        if (nameRow) nameRow.classList.toggle('hidden', !NAME_BOX_IDS.includes(product.id));
+        const nameInput = document.getElementById('detail-custom-name');
+        if (nameInput) nameInput.value = '';
 
         // Reset the note card tick and the colour name
         const cardBox = document.getElementById('detail-addon-card');
@@ -3357,7 +3402,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    window.addToCart = function(id, name, category, price, img, badge, description, qty = 1, colour = '') {
+    window.addToCart = function(id, name, category, price, img, badge, description, qty = 1, colour = '', customName = '') {
         if (arguments.length === 4) {
             img = price;
             price = category;
@@ -3370,9 +3415,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const resolvedBadge = badge || catalogItem?.badge || '';
         const resolvedDesc = description || catalogItem?.description || '';
 
-        // Two colours of one gift are two lines, so only the same colour adds to a line.
+        // Two colours of one gift are two lines, and so are two names, so only the same
+        // colour and the same name add to a line.
         const lineColour = normaliseCartColour(colour);
-        const lineId = getCartLineId(id, lineColour);
+        const lineName = String(customName || '').trim();
+        const lineId = getCartLineId(id, lineColour, lineName);
         const existing = cart.find(item => item.lineId === lineId);
 
         if (existing) {
@@ -3382,6 +3429,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 id,
                 lineId,
                 colour: lineColour,
+                customName: lineName,
                 name,
                 category,
                 price: parsedPrice,
@@ -3595,6 +3643,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                         <p style="font-size: 15px">${item.qty > 1 ? `₹${formatPrice(item.price)} each` : `Starting from ₹${formatPrice(item.price)}`}</p>
                         ${item.colour ? `<p class="cart-item-colour">Colours: ${escapeHTML(item.colour)}</p>` : ''}
+                        ${item.customName ? `<p class="cart-item-colour" data-clarity-mask="true">Name: ${escapeHTML(item.customName)}</p>` : ''}
                         <div style="display: flex; align-items: center; margin-top: 6px">
                             <button type="button" class="bc-icon-btn" data-qty-btn="${escapeHTML(item.lineId)}" data-qty-delta="-1" onclick="updateQty('${item.lineId}', -1)" aria-label="One fewer ${escapeHTML(lineLabel)}">
                                 <svg class="bc-ico" aria-hidden="true" focusable="false"><use href="#i-bc_minus"/></svg>
@@ -3794,6 +3843,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                                 ${badge ? `<span class="bg-secondary/10 text-secondary text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider">${escapeHTML(badge)}</span>` : ''}
                                             </div>
                                             ${item.colour ? `<p class="cart-item-colour text-xs text-on-surface-variant mt-0.5">Colours: ${escapeHTML(item.colour)}</p>` : ''}
+                                            ${item.customName ? `<p class="cart-item-colour text-xs text-on-surface-variant mt-0.5" data-clarity-mask="true">Name: ${escapeHTML(item.customName)}</p>` : ''}
                                         </div>
                                         <button data-remove-btn="${escapeHTML(item.lineId)}" onclick="removeFromCart('${item.lineId}')" aria-label="Remove ${escapeHTML(lineLabel)} from cart" class="cart-remove-btn w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-error-container/30 text-on-surface-variant hover:text-error transition-all shrink-0" title="Remove item">
                                              <svg class="icon text-[18px]" aria-hidden="true" focusable="false"><use href="#i-delete"/></svg>

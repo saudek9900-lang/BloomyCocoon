@@ -11,6 +11,12 @@ export const NOTE_CARD_PRICE = 49;
 // offering one for ₹49. The cart still offers it, because a cart can hold other gifts.
 export const NOTE_CARD_INCLUDED_IDS = ['valentines-hamper', 'mini-bouquet-note-card', 'anniversary-gift-box', 'birthday-mini-gift-box'];
 
+// The two products whose page shows a box for the name (#detail-name-row). One visitor added
+// Custom Name Decor to the cart and then tapped the "Name Custom" label six times, because
+// there was nowhere to type it. Every other product page keeps the box hidden.
+export const NAME_BOX_IDS = ['custom-name-decor', 'baby-name-garland'];
+export const NAME_BOX_MAX_LENGTH = 30;
+
 // `swatch` is the CSS background of the circle. "As in the photo" has none: it shows the
 // product's own small picture instead.
 export const PRODUCT_COLOURS = [
@@ -57,11 +63,14 @@ export function getColourSwatchesHtml(photoImage, selected = PHOTO_COLOUR) {
 }
 
 // The exact text both order buttons send, and the text shown in the preview bubble.
-export function buildProductWhatsAppMessage({ name, price, colour = PHOTO_COLOUR, noteCard = false }) {
+export function buildProductWhatsAppMessage({ name, price, colour = PHOTO_COLOUR, noteCard = false, customName = '' }) {
   const lines = [
     `Hi BloomyCocoon, I would like to order the ${name} (Starting from ₹${Number(price).toLocaleString('en-IN')}).`,
     `Colours: ${colour}`,
   ];
+  // An empty box sends exactly the message it sent before the box existed.
+  const typedName = String(customName || '').trim();
+  if (typedName) lines.push(`Name: ${typedName}`);
   if (noteCard) lines.push(`Please add a handwritten note card (+₹${NOTE_CARD_PRICE}).`);
   lines.push('What is the final price with delivery?');
   return lines.join('\n');

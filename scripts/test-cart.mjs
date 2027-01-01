@@ -1,6 +1,7 @@
 // Guard for the cart drawer and /cart page: toast never covers the drawer's main button, header does not wrap,
 // 44px tap targets on /cart, advance amounts labelled as estimates, no popularity claims in the empty cart,
-// floating WhatsApp button hidden on /cart, phone header buttons work, footer groups stay open.
+// floating WhatsApp button hidden on /cart, phone header buttons work, footer groups stay open,
+// and the name box on the two name products (message, two lines per name, an older saved cart).
 // Usage: npm run build && npm run test:cart   (needs Playwright; Chromium must be installed)
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -254,6 +255,85 @@ try {
     await page.setViewportSize({ width: 390, height: 700 });
     await page.waitForTimeout(400);
     check(await group.evaluate((el) => el.open), 'phone footer: an opened group stays open when the window height changes');
+    await ctx.close();
+  }
+
+  // The name box on the two name products: a name with a colour, two different names as two
+  // lines, and a cart saved before the box existed.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    await page.goto(`${BASE}/products/custom-name-decor`, { waitUntil: 'networkidle' });
+    await page.evaluate(() => localStorage.clear());
+
+    // 1. A name with a colour.
+    await page.goto(`${BASE}/products/custom-name-decor`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+    check(await page.isVisible('#detail-custom-name'), 'name box: shows on /products/custom-name-decor');
+    const boxFont = await page.$eval('#detail-custom-name', (el) => parseFloat(getComputedStyle(el).fontSize));
+    check(boxFont >= 16, `name box: at least 16px text so iPhones do not zoom (${boxFont}px)`);
+    check(await page.$eval('#detail-custom-name', (el) => el.getAttribute('maxlength') === '30' && el.getAttribute('autocomplete') === 'off' && el.getAttribute('data-clarity-mask') === 'true'),
+      'name box: 30 characters, autocomplete off, masked for Clarity');
+    await page.fill('#detail-custom-name', 'Ayaan');
+    await page.click('#detail-colours [data-colour="Sage Green"]');
+    await page.waitForTimeout(300);
+    const preview = await page.innerText('#detail-wa-preview');
+    check(/Colours: Sage Green\nName: Ayaan/.test(preview), 'name box: preview sends "Name:" right after "Colours:"');
+    check(decodeURIComponent(await page.getAttribute('#detail-whatsapp-btn', 'href')).includes('Name: Ayaan')
+      && decodeURIComponent(await page.getAttribute('#detail-sticky-wa-btn', 'href')).includes('Name: Ayaan'),
+      'name box: both order buttons send the name');
+    await page.click('#detail-add-to-cart-btn');
+    await page.waitForTimeout(500);
+
+    // 2. The same gift with a second name is a second line. A name in Malayalam keeps its own.
+    await page.goto(`${BASE}/products/custom-name-decor`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+    check(await page.$eval('#detail-custom-name', (el) => el.value === ''), 'name box: empty again when the product opens');
+    await page.fill('#detail-custom-name', 'ആയാൻ');
+    await page.click('#detail-colours [data-colour="Sage Green"]');
+    await page.waitForTimeout(300);
+    await page.click('#detail-add-to-cart-btn');
+    await page.waitForTimeout(600);
+    const drawerText = await page.innerText('#sideCart');
+    check(drawerText.includes('Name: Ayaan') && drawerText.includes('Name: ആയാൻ'), 'name box: the side cart shows both names under the colour');
+    const lines = await page.evaluate(() => JSON.parse(localStorage.getItem('bloomy_cart') || '[]'));
+    check(lines.length === 2, `name box: two different names make two cart lines (${lines.length})`);
+    check(new Set(lines.map((l) => l.lineId)).size === 2, 'name box: the two lines have different ids');
+    check(lines.every((l) => /^[a-z0-9-]+$/.test(l.lineId)), `name box: line ids hold only a-z, 0-9 and hyphens (${lines.map((l) => l.lineId).join(', ')})`);
+    const cartMsg = await page.evaluate(() => window.buildCartWhatsAppMessage());
+    check(/Colours: Sage Green\n   Name: Ayaan/.test(cartMsg) && cartMsg.includes('Name: ആയാൻ'),
+      'name box: the cart message sends each name right after its colour');
+
+    // 3. Both names show on /cart and in the drawer.
+    await page.goto(`${BASE}/cart`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(600);
+    const cartText = await page.innerText('#screen-cart');
+    check(cartText.includes('Name: Ayaan') && cartText.includes('Name: ആയാൻ'), 'name box: /cart shows both names under the colour');
+    check(await page.$$eval('#screen-cart .cart-item-colour', (els) => els.filter((e) => /^Name:/.test(e.textContent.trim())).every((e) => e.getAttribute('data-clarity-mask') === 'true')),
+      'name box: the names on /cart are masked for Clarity');
+
+    // 4. No box on a product that is not a name product.
+    await page.goto(`${BASE}/products/single-crochet-rose`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+    check(!(await page.isVisible('#detail-custom-name')), 'name box: hidden on a product that is not a name product');
+    check(await page.evaluate(() => {
+      const el = document.getElementById('detail-custom-name');
+      return !el.matches(':focus') && getComputedStyle(document.getElementById('detail-name-row')).display === 'none';
+    }), 'name box: display:none there, so it is off the Tab key');
+
+    // 5. A cart saved before the name box still loads, and keeps its old line id.
+    await page.evaluate(() => {
+      localStorage.setItem('bloomy_cart', JSON.stringify([
+        { id: 'custom-name-decor', lineId: 'custom-name-decor--sage-green', colour: 'Sage Green', name: 'Custom Name Decor', category: 'home-decor', price: 599, img: '', badge: '', description: '', itemNote: '', qty: 2 },
+      ]));
+    });
+    await page.goto(`${BASE}/cart`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(600);
+    const old = await page.evaluate(() => JSON.parse(localStorage.getItem('bloomy_cart') || '[]'));
+    const oldText = await page.innerText('#screen-cart');
+    check(old.length === 1 && old[0].lineId === 'custom-name-decor--sage-green' && old[0].customName === '',
+      `old cart: a cart saved before the name box loads unchanged (${JSON.stringify(old.map((l) => l.lineId))})`);
+    check(oldText.includes('Colours: Sage Green') && !/Name:/.test(oldText), 'old cart: shows its colour and no empty "Name:" line');
     await ctx.close();
   }
 
