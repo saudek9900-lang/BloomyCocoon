@@ -23,6 +23,19 @@ export const PRODUCT_COLOURS = [
   { name: 'Custom Mix', swatch: 'conic-gradient(#EBC0C0,#F2D67C,#A8B5A2,#BCD3E4,#C6B6DA,#EBC0C0)' },
 ];
 
+// The line under the circles (#detail-colour-hint). Tapping a circle never changes the
+// photo, and recordings showed about half of all taps on a phone product page land on these
+// circles, so the line says in words what the choice does.
+export const CUSTOM_MIX_COLOUR = 'Custom Mix';
+export const COLOUR_HINT_PHOTO = 'Pick a colour and we make yours in it. The photo stays the same.';
+export const COLOUR_HINT_CUSTOM_MIX = 'Tell us your colours on WhatsApp. You see a photo before you pay the balance.';
+
+export function getColourHint(colour = PHOTO_COLOUR) {
+  if (!colour || colour === PHOTO_COLOUR) return COLOUR_HINT_PHOTO;
+  if (colour === CUSTOM_MIX_COLOUR) return COLOUR_HINT_CUSTOM_MIX;
+  return `We'll make yours in ${colour}. You see a photo of it before you pay the balance.`;
+}
+
 function escapeAttr(value) {
   return String(value)
     .replace(/&/g, '&amp;')

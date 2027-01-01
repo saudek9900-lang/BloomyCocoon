@@ -20,7 +20,7 @@ import {
 } from './src/route-content.mjs';
 import { getProductAltText, CATEGORY_SINGULAR, PRODUCT_CARD_SIZES } from './src/product-cards.mjs';
 import { getSizeDiagramSvg } from './src/product-size-diagram.mjs';
-import { PHOTO_COLOUR, PRODUCT_COLOURS, NOTE_CARD_INCLUDED_IDS, getColourSwatchesHtml, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from './src/product-colours.mjs';
+import { PHOTO_COLOUR, PRODUCT_COLOURS, NOTE_CARD_INCLUDED_IDS, getColourSwatchesHtml, getColourHint, buildProductWhatsAppMessage, buildProductWhatsAppUrl } from './src/product-colours.mjs';
 import { matchesSearch } from './src/search.mjs';
 import { hydrateOrderPlaceholders } from './src/order-steps.mjs';
 import { hydrateWorkshopPlaceholders } from './src/workshop.mjs';
@@ -1888,6 +1888,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 const nameEl = document.getElementById('detail-colour-name');
                 if (nameEl) nameEl.textContent = detailSelectedColour;
+                const hintEl = document.getElementById('detail-colour-hint');
+                if (hintEl) hintEl.textContent = getColourHint(detailSelectedColour);
                 updateProductDetailWhatsAppLinks();
             };
         });
@@ -2151,6 +2153,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const colourNameEl = document.getElementById('detail-colour-name');
         if (colourNameEl) colourNameEl.textContent = PHOTO_COLOUR;
+        const colourHintEl = document.getElementById('detail-colour-hint');
+        if (colourHintEl) colourHintEl.textContent = getColourHint(PHOTO_COLOUR);
         setupProductColours(product);
 
         const catLabel = getCategoryLabel(product.category);
